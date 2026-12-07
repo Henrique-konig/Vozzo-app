@@ -9,9 +9,9 @@ export default async function MemoryPage() {
   const v = await getViewer();
   const mem = await memoryMap(v.user.id, v.courseId);
   return (
-    <div className="mx-auto grid max-w-3xl gap-6">
+    <div className="mx-auto grid max-w-4xl gap-8 md:gap-10">
       <div>
-        <h1 className="text-3xl font-bold">Mapa da memória</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Mapa da memória</h1>
         <p className="mt-1 text-muted">Cada ponto é uma palavra. Quanto mais forte o brilho, melhor você lembra dela hoje. Pontos apagando = você está esquecendo.</p>
       </div>
       <div className="flex flex-wrap gap-3">

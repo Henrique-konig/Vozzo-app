@@ -1,0 +1,67 @@
+course: pt-de
+track: driving
+level: B1
+unit: 3
+status: reviewed
+title: "Unterwegs: Polizei, Unfall und Panne"
+goal: "Consigo falar com a polícia numa abordagem, relatar um acidente e explicar um problema no carro"
+grammar:
+  - key: als-ich
+    note: "Contar o acidente: *Ich stand an der Ampel, als das andere Auto aufgefahren ist*."
+    contrast: "Com *als*, o verbo vai para o fim da oração: *…, als das Auto aufgefahren ist*."
+  - key: hier-bitte
+    note: "Abordagem policial: *Hier sind mein Führerschein und der Fahrzeugschein*. Mãos visíveis, frases curtas."
+    contrast: "Na Alemanha é obrigatório levar *Führerschein* e *Fahrzeugschein* ao dirigir."
+items:
+  - { kind: phrase, term: "der Führerschein", translation: "a carteira de motorista", example: "Ihren Führerschein, bitte." }
+  - { kind: phrase, term: "der Fahrzeugschein", translation: "o documento do veículo", example: "Hier ist der Fahrzeugschein." }
+  - { kind: phrase, term: "die Versicherung", translation: "o seguro", example: "Bei welcher Versicherung sind Sie?" }
+  - { kind: phrase, term: "die Geschwindigkeitsbegrenzung", translation: "o limite de velocidade", example: "Hier gilt eine Geschwindigkeitsbegrenzung von fünfzig." }
+  - { kind: phrase, term: "der Strafzettel", translation: "a multa", example: "Ich habe einen Strafzettel bekommen." }
+  - { kind: phrase, term: "der Unfall", translation: "o acidente", example: "Es gab einen Unfall." }
+  - { kind: phrase, term: "die Delle", translation: "o amassado", example: "Die Tür hat eine Delle." }
+  - { kind: phrase, term: "einen Platten", translation: "um pneu furado", example: "Ich habe einen Platten." }
+  - { kind: phrase, term: "die Motorkontrollleuchte", translation: "a luz do motor", example: "Die Motorkontrollleuchte leuchtet." }
+  - { kind: phrase, term: "die Tankstelle", translation: "o posto de gasolina", example: "Ich muss an der Tankstelle halten." }
+  - { kind: phrase, term: "die Daten austauschen", translation: "trocar os dados", example: "Lassen Sie uns die Daten austauschen." }
+  - { kind: word, term: "aufgefahren", translation: "bateu na traseira", example: "Das andere Auto ist aufgefahren." }
+story:
+  title: "Ein langer Freitag"
+  lines:
+    - { speaker: "Polizist", text: "Guten Abend. Allgemeine Verkehrskontrolle. Ihren Führerschein, bitte.", translation: "Boa noite. Fiscalização de trânsito. Sua carteira, por favor." }
+    - { speaker: "Paulo", text: "Hier sind mein Führerschein und der Fahrzeugschein. Entschuldigung, ich habe das Schild nicht gesehen.", translation: "Aqui estão minha carteira e o documento do carro. Desculpe, não vi a placa." }
+    - { speaker: "Polizist", text: "Hier gilt eine Geschwindigkeitsbegrenzung von fünfzig. Diesmal nur eine Verwarnung.", translation: "Aqui o limite é cinquenta. Desta vez só uma advertência." }
+    - { speaker: "Paulo", text: "Später … Ich stand an der Ampel, als das andere Auto aufgefahren ist. Die Tür hat eine Delle.", translation: "Mais tarde… Eu estava parado no semáforo quando o outro carro bateu atrás. A porta tem um amassado." }
+    - { speaker: "Anderer Fahrer", text: "Das tut mir leid. Ist jemand verletzt? Lassen Sie uns die Daten austauschen. Hier ist meine Versicherung.", translation: "Sinto muito. Alguém se machucou? Vamos trocar os dados. Aqui está meu seguro." }
+    - { speaker: "Paulo", text: "Alle okay. Und jetzt leuchtet die Motorkontrollleuchte. Ich muss an der Tankstelle halten.", translation: "Todos bem. E agora a luz do motor acendeu. Preciso parar no posto." }
+lessons:
+  - title: "Abordagem policial"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Führerschein", "a carteira de motorista"], ["der Fahrzeugschein", "o documento do veículo"], ["die Versicherung", "o seguro"], ["der Strafzettel", "a multa"]], items: ["der Führerschein", "der Fahrzeugschein", "die Versicherung", "der Strafzettel"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "O policial pede os documentos. Você diz:" }, options: ["Hier sind mein Führerschein und der Fahrzeugschein.", "Nimm, meine Papiere, Polizei.", "Warum Sie stoppen mich?"], solution: { index: 0 }, items: ["der Führerschein", "der Fahrzeugschein"], tags: [hier-bitte] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Ich habe einen ___ bekommen." }, options: ["Strafzettel", "Zettel Strafe", "Strafbrief"], solution: { accepted: ["Strafzettel"] }, items: ["der Strafzettel"], tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Bei welcher Versicherung sind Sie?" }, options: ["Qual é a sua seguradora?", "Qual é a sua profissão?", "Onde o senhor mora?"], solution: { index: 0 }, items: ["die Versicherung"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sua carteira de motorista, por favor." }, solution: { accepted: ["Ihren Führerschein, bitte.", "Ihren Führerschein bitte."] }, items: ["der Führerschein"], tags: [hier-bitte] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpe, não vi a placa." }, distractors: ["sah", "Kennzeichen"], solution: { accepted: ["Entschuldigung , ich habe das Schild nicht gesehen ."] }, explanation: "Placa de trânsito é *das Schild*. A placa do carro é *das Kennzeichen*.", tags: [hier-bitte] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Diesmal nur eine Verwarnung.\" O que aconteceu?" }, options: ["Só levou uma advertência, sem multa.", "Levou multa dobrada.", "Perdeu a carteira."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ihren Führerschein, bitte." }, solution: { accepted: ["Ihren Führerschein, bitte.", "Ihren Führerschein bitte."] }, items: ["der Führerschein"], tags: [driving, listening] }
+  - title: "Acidente"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Unfall", "o acidente"], ["die Delle", "o amassado"], ["die Daten austauschen", "trocar os dados"], ["aufgefahren", "bateu atrás"]], items: ["der Unfall", "die Delle", "die Daten austauschen", "aufgefahren"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Eu estava no semáforo quando o carro bateu atrás.\"" }, options: ["Ich stand an der Ampel, als das Auto aufgefahren ist.", "Ich stand an der Ampel, als das Auto ist aufgefahren.", "Ich stehe Ampel, wenn Auto auffahren."], solution: { index: 0 }, items: ["aufgefahren"], tags: [als-ich] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich stand an der Ampel, ___ das andere Auto aufgefahren ist." }, options: ["als", "wenn", "wann"], solution: { accepted: ["als"] }, tags: [als-ich] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lassen Sie uns die Daten austauschen." }, options: ["Vamos trocar os dados.", "Vamos trocar de carro.", "Vamos chamar a polícia."], solution: { index: 0 }, items: ["die Daten austauschen"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A porta tem um amassado." }, solution: { accepted: ["Die Tür hat eine Delle."] }, items: ["die Delle"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Houve um acidente." }, distractors: ["hatte", "ein"], solution: { accepted: ["Es gab einen Unfall ."] }, items: ["der Unfall"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na frase com \"als\", onde fica o verbo da segunda parte?" }, options: ["No fim da oração", "Logo depois de \"als\"", "No começo da frase"], solution: { index: 0 }, tags: [als-ich] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Das andere Auto ist aufgefahren." }, solution: { accepted: ["Das andere Auto ist aufgefahren."] }, items: ["aufgefahren"], tags: [als-ich, listening] }
+  - title: "Problema no carro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["einen Platten", "um pneu furado"], ["die Motorkontrollleuchte", "a luz do motor"], ["die Tankstelle", "o posto"], ["die Geschwindigkeitsbegrenzung", "o limite de velocidade"]], items: ["einen Platten", "die Motorkontrollleuchte", "die Tankstelle", "die Geschwindigkeitsbegrenzung"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O pneu furou. Você liga e diz:" }, options: ["Ich habe einen Platten.", "Mein Reifen ist Loch.", "Ich habe ein Reifen kaputt Luft."], solution: { index: 0 }, items: ["einen Platten"], tags: [driving] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ich muss an der ___ halten." }, options: ["Tankstelle", "Haltestelle", "Bahnhof"], solution: { accepted: ["Tankstelle"] }, items: ["die Tankstelle"], tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Die Motorkontrollleuchte leuchtet." }, options: ["A luz do motor acendeu.", "O farol queimou.", "O motor desligou."], solution: { index: 0 }, items: ["die Motorkontrollleuchte"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estou com um pneu furado." }, solution: { accepted: ["Ich habe einen Platten.", "Ich habe einen platten Reifen."] }, items: ["einen Platten"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aqui o limite é cinquenta." }, distractors: ["gelten", "fünfzehn"], solution: { accepted: ["Hier gilt eine Geschwindigkeitsbegrenzung von fünfzig ."] }, items: ["die Geschwindigkeitsbegrenzung"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Haltestelle\" × \"Tankstelle\": onde se abastece?" }, options: ["Tankstelle", "Haltestelle", "nas duas"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich muss an der Tankstelle halten." }, solution: { accepted: ["Ich muss an der Tankstelle halten."] }, items: ["die Tankstelle"], tags: [driving, listening] }

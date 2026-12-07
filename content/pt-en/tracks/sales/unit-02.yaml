@@ -1,0 +1,67 @@
+course: pt-en
+track: sales
+level: B1
+unit: 2
+status: reviewed
+title: "Returns and exchanges"
+goal: "Consigo atender troca e devolução, explicar a política da loja e acalmar um cliente insatisfeito"
+grammar:
+  - key: im-afraid
+    note: "Dar notícia ruim com educação: *I'm afraid we can't refund it without the receipt*, *I'm afraid it's past the 30 days*."
+    contrast: "'Não dá' seco (*We can't*) soa rude. *I'm afraid…* amacia sem mudar a resposta."
+  - key: past-simple-complaint
+    note: "Entender a reclamação no passado: *I bought it last week*, *It broke after two days*, *It didn't fit*."
+    contrast: "Verbos irregulares mais comuns no balcão: buy → *bought*, break → *broke*, wear → *wore*."
+items:
+  - { kind: word, term: "refund", translation: "reembolso / devolver o dinheiro", example: "Can I get a refund?" }
+  - { kind: word, term: "exchange", translation: "troca / trocar", example: "Would you like to exchange it for another size?" }
+  - { kind: phrase, term: "store credit", translation: "crédito na loja (vale-troca)", example: "We can give you store credit." }
+  - { kind: phrase, term: "return policy", translation: "política de devolução", example: "Our return policy is thirty days." }
+  - { kind: phrase, term: "proof of purchase", translation: "comprovante de compra", example: "Do you have proof of purchase?" }
+  - { kind: word, term: "faulty", translation: "com defeito", example: "The zipper is faulty." }
+  - { kind: word, term: "tag", translation: "etiqueta", example: "The tags are still on it." }
+  - { kind: word, term: "manager", translation: "gerente", example: "Let me get my manager." }
+  - { kind: phrase, term: "I'm afraid", translation: "infelizmente / sinto dizer que", example: "I'm afraid we can't do that." }
+  - { kind: phrase, term: "sort it out", translation: "resolver", example: "Don't worry, we'll sort it out." }
+  - { kind: word, term: "inconvenience", translation: "transtorno", example: "Sorry for the inconvenience." }
+  - { kind: word, term: "unworn", translation: "sem uso (roupa/calçado)", example: "Items must be unworn." }
+story:
+  title: "The broken zipper"
+  lines:
+    - { speaker: "Customer", text: "Hi, I bought this jacket last week and the zipper broke. I'd like a refund.", translation: "Oi, comprei esta jaqueta semana passada e o zíper quebrou. Queria o reembolso." }
+    - { speaker: "Carla", text: "I'm so sorry for the inconvenience. Do you have proof of purchase?", translation: "Sinto muito pelo transtorno. Você tem o comprovante de compra?" }
+    - { speaker: "Customer", text: "I lost the receipt, but I paid by card.", translation: "Perdi a nota, mas paguei no cartão." }
+    - { speaker: "Carla", text: "No problem, I can find it with your card. Since it's faulty, you can get a refund or exchange it.", translation: "Sem problema, consigo achar pelo cartão. Como está com defeito, você pode pegar o reembolso ou trocar." }
+    - { speaker: "Customer", text: "And these shoes? I wore them once.", translation: "E estes sapatos? Usei uma vez." }
+    - { speaker: "Carla", text: "I'm afraid our return policy says items must be unworn, but I can give you store credit. Let me get my manager and we'll sort it out.", translation: "Infelizmente nossa política diz que os itens não podem ter sido usados, mas posso te dar crédito na loja. Vou chamar minha gerente e a gente resolve." }
+lessons:
+  - title: "Troca ou reembolso"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["refund", "reembolso"], ["exchange", "troca"], ["tag", "etiqueta"], ["manager", "gerente"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O cliente quer o dinheiro de volta. Ele pede um…" }, options: ["refund", "refill", "return ticket"], solution: { index: 0 }, tags: [sales] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Would you like to ___ it for another size?" }, options: ["exchange", "change", "switch on"], solution: { accepted: ["exchange"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "We can give you store credit." }, options: ["Podemos te dar crédito na loja.", "Podemos te dar um cartão de crédito.", "Podemos guardar na loja."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você tem o comprovante de compra?" }, solution: { accepted: ["Do you have proof of purchase?", "Do you have the proof of purchase?", "Do you have your proof of purchase?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "As etiquetas ainda estão na peça." }, distractors: ["labels", "is"], solution: { accepted: ["The tags are still on it ."] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Store credit\" é…" }, options: ["um vale para gastar na própria loja", "um cartão de crédito da loja", "um desconto no próximo mês"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Can I get a refund?" }, solution: { accepted: ["Can I get a refund?"] }, tags: [sales, listening] }
+  - title: "A política da loja"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["return policy", "política de devolução"], ["proof of purchase", "comprovante de compra"], ["unworn", "sem uso"], ["store credit", "crédito na loja"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Recusar a devolução com educação:" }, options: ["I'm afraid we can't refund it without the receipt.", "No. Without receipt, no money.", "You can't, sorry, bye."], solution: { index: 0 }, tags: [im-afraid] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I'm ___ it's past the thirty days." }, options: ["afraid", "scared", "sorry that"], solution: { accepted: ["afraid"] }, tags: [im-afraid] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Our return policy is thirty days." }, options: ["Nossa política de devolução é de trinta dias.", "Nossa loja abre em trinta dias.", "Nosso desconto é de trinta por cento."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Infelizmente não podemos fazer isso." }, solution: { accepted: ["I'm afraid we can't do that.", "I'm afraid we cannot do that.", "I am afraid we can't do that."] }, tags: [im-afraid] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Os itens não podem ter sido usados." }, distractors: ["used", "are"], solution: { accepted: ["Items must be unworn ."] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"I'm afraid\" na frase \"I'm afraid it's out of stock\" quer dizer…" }, options: ["infelizmente", "estou com medo", "tenho certeza"], solution: { index: 0 }, tags: [im-afraid] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I'm afraid we can't do that." }, solution: { accepted: ["I'm afraid we can't do that.", "I'm afraid we cannot do that."] }, tags: [im-afraid, listening] }
+  - title: "Cliente insatisfeito"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["faulty", "com defeito"], ["inconvenience", "transtorno"], ["sort it out", "resolver"], ["I'm afraid", "infelizmente"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Comprei semana passada.\"" }, options: ["I bought it last week.", "I buyed it last week.", "I buy it last week."], solution: { index: 0 }, tags: [past-simple-complaint] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "The zipper ___ after two days." }, options: ["broke", "breaked", "broken"], solution: { accepted: ["broke"] }, tags: [past-simple-complaint] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sorry for the inconvenience." }, options: ["Desculpe pelo transtorno.", "Desculpe pela demora.", "Desculpe, está fechado."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou chamar minha gerente." }, solution: { accepted: ["Let me get my manager.", "I'll get my manager.", "I will get my manager."] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não se preocupe, a gente resolve." }, distractors: ["solve", "worried"], solution: { accepted: ["Don't worry , we'll sort it out ."] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Produto com defeito de fábrica é…" }, options: ["faulty", "guilty", "fault"], solution: { index: 0 }, tags: [sales] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I bought this jacket last week and the zipper broke." }, solution: { accepted: ["I bought this jacket last week and the zipper broke."] }, tags: [past-simple-complaint, listening] }

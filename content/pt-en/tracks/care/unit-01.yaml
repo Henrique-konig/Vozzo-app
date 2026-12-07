@@ -1,0 +1,67 @@
+course: pt-en
+track: care
+level: A2
+unit: 1
+status: reviewed
+title: "Cleaning a house"
+goal: "Consigo combinar com o cliente o que limpar, pedir produtos e avisar o que terminei"
+grammar:
+  - key: do-you-want-me-to
+    note: "Confirmar o serviço: *Do you want me to clean the oven?*, *Would you like me to change the sheets?*"
+    contrast: "'Quer que eu limpe?' não é *Do you want I clean?*. A estrutura é *want me to* + verbo."
+  - key: have-already
+    note: "Avisar o que já fez: *I've already vacuumed the living room*, *I've finished the kitchen*."
+    contrast: "*Already* fica entre *have* e o particípio: *I've already done it*."
+items:
+  - { kind: word, term: "vacuum", translation: "aspirar / aspirador", example: "I'll vacuum the carpet." }
+  - { kind: word, term: "mop", translation: "passar pano / esfregão", example: "I'll mop the kitchen floor." }
+  - { kind: word, term: "dust", translation: "tirar o pó", example: "Should I dust the shelves?" }
+  - { kind: phrase, term: "change the sheets", translation: "trocar a roupa de cama", example: "Would you like me to change the sheets?" }
+  - { kind: word, term: "laundry", translation: "roupa para lavar / lavanderia", example: "Should I do the laundry too?" }
+  - { kind: word, term: "bleach", translation: "água sanitária", example: "Don't use bleach on the wood." }
+  - { kind: word, term: "sponge", translation: "esponja", example: "We need a new sponge." }
+  - { kind: phrase, term: "trash bags", translation: "sacos de lixo", example: "Where are the trash bags?" }
+  - { kind: word, term: "spotless", translation: "impecável / sem uma mancha", example: "The bathroom is spotless." }
+  - { kind: phrase, term: "take out the trash", translation: "levar o lixo para fora", example: "I'll take out the trash." }
+  - { kind: word, term: "oven", translation: "forno", example: "Do you want me to clean the oven?" }
+  - { kind: phrase, term: "fold the clothes", translation: "dobrar as roupas", example: "I folded the clothes and put them on the bed." }
+story:
+  title: "First day at the Millers'"
+  lines:
+    - { speaker: "Mrs. Miller", text: "Hi, Rosa. Today I need the whole house, but the kitchen is the priority.", translation: "Oi, Rosa. Hoje preciso da casa toda, mas a cozinha é prioridade." }
+    - { speaker: "Rosa", text: "OK. Do you want me to clean the oven too?", translation: "Ok. Quer que eu limpe o forno também?" }
+    - { speaker: "Mrs. Miller", text: "Yes, please. And don't use bleach on the wood floor.", translation: "Sim, por favor. E não use água sanitária no piso de madeira." }
+    - { speaker: "Rosa", text: "No problem. Should I change the sheets and do the laundry?", translation: "Sem problema. Troco a roupa de cama e lavo a roupa?" }
+    - { speaker: "Mrs. Miller", text: "Just the sheets. Where are the trash bags… under the sink.", translation: "Só a roupa de cama. Onde estão os sacos de lixo… embaixo da pia." }
+    - { speaker: "Rosa", text: "Done! I've already vacuumed and mopped. The bathroom is spotless, and I'll take out the trash now.", translation: "Pronto! Já aspirei e passei pano. O banheiro está impecável, e vou levar o lixo agora." }
+lessons:
+  - title: "Combinando o serviço"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["vacuum", "aspirar"], ["mop", "passar pano"], ["dust", "tirar o pó"], ["oven", "forno"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Quer que eu limpe o forno?\"" }, options: ["Do you want me to clean the oven?", "Do you want I clean the oven?", "You want that I clean the oven?"], solution: { index: 0 }, tags: [do-you-want-me-to] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Should I ___ the shelves?" }, options: ["dust", "powder", "dirt"], solution: { accepted: ["dust"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "I'll vacuum the carpet." }, options: ["Vou aspirar o tapete.", "Vou lavar o tapete.", "Vou tirar o tapete."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou passar pano no chão da cozinha." }, solution: { accepted: ["I'll mop the kitchen floor.", "I will mop the kitchen floor."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quer que eu troque a roupa de cama?" }, distractors: ["that", "shall"], solution: { accepted: ["Would you like me to change the sheets ?", "Do you want me to change the sheets ?"] }, tags: [do-you-want-me-to] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Dust the shelves\" quer dizer…" }, options: ["tirar o pó das prateleiras", "sujar as prateleiras", "pintar as prateleiras"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Do you want me to clean the oven?" }, solution: { accepted: ["Do you want me to clean the oven?"] }, tags: [do-you-want-me-to, listening] }
+  - title: "Produtos e cuidados"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["bleach", "água sanitária"], ["sponge", "esponja"], ["trash bags", "sacos de lixo"], ["laundry", "roupa para lavar"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Onde ficam os sacos de lixo? Em inglês:" }, options: ["Where are the trash bags?", "Where are the garbage sacks of the trash?", "Where is the bag trash?"], solution: { index: 0 }, tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Don't use ___ on the wood." }, options: ["bleach", "beach", "sponge"], solution: { accepted: ["bleach"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "We need a new sponge." }, options: ["Precisamos de uma esponja nova.", "Precisamos de um pano novo.", "Precisamos de sabão novo."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Lavo a roupa também?" }, solution: { accepted: ["Should I do the laundry too?", "Shall I do the laundry too?", "Should I do the laundry as well?"] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Onde estão os sacos de lixo?" }, distractors: ["is", "garbages"], solution: { accepted: ["Where are the trash bags ?"] }, tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Do the laundry\" é…" }, options: ["lavar a roupa", "ir à lavanderia comprar sabão", "passar a roupa"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Don't use bleach on the wood." }, solution: { accepted: ["Don't use bleach on the wood.", "Do not use bleach on the wood."] }, tags: [care, listening] }
+  - title: "Serviço feito"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["spotless", "impecável"], ["take out the trash", "levar o lixo"], ["fold the clothes", "dobrar as roupas"], ["change the sheets", "trocar a roupa de cama"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Já aspirei a sala.\"" }, options: ["I've already vacuumed the living room.", "I already have vacuum the living room.", "I've vacuumed already the living room yesterday."], solution: { index: 0 }, tags: [have-already] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I've ___ the kitchen." }, options: ["finished", "finish", "finishing"], solution: { accepted: ["finished"] }, tags: [have-already] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "The bathroom is spotless." }, options: ["O banheiro está impecável.", "O banheiro está manchado.", "O banheiro está ocupado."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou levar o lixo para fora." }, solution: { accepted: ["I'll take out the trash.", "I will take out the trash.", "I'll take the trash out."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Dobrei as roupas e coloquei na cama." }, distractors: ["fold", "in"], solution: { accepted: ["I folded the clothes and put them on the bed ."] }, tags: [have-already] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Spotless\" descreve um lugar…" }, options: ["completamente limpo", "sem luz", "sem lugar livre"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "I've already vacuumed and mopped." }, solution: { accepted: ["I've already vacuumed and mopped.", "I have already vacuumed and mopped."] }, tags: [have-already, listening] }

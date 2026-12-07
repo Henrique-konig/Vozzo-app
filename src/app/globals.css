@@ -28,7 +28,7 @@
   --lang-fr: oklch(0.6 0.2 15);
 
   --radius: 1rem;
-  --shadow: 0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -12px oklch(0.3 0.1 285 / 0.18);
+  --shadow: 0 1px 2px oklch(0 0 0 / 0.03), 0 12px 40px -20px oklch(0.3 0.1 285 / 0.22);
 }
 
 .dark {
@@ -99,9 +99,10 @@
   50% { transform: scale(0.92); opacity: 0.6; }
 }
 
-html { background: var(--bg); color: var(--fg); }
-body { font-family: var(--font-body), system-ui, sans-serif; }
-h1, h2, h3 { font-family: var(--font-display-face), var(--font-body), sans-serif; letter-spacing: -0.02em; }
+/* A slightly larger base size: every rem-based size (text, spacing, widths) grows with it. */
+html { background: var(--bg); color: var(--fg); font-size: 106.25%; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--font-body), system-ui, sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--font-display-face), var(--font-body), sans-serif; letter-spacing: -0.025em; line-height: 1.15; text-wrap: balance; }
 
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
 

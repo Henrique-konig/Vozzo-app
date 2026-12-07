@@ -1,0 +1,67 @@
+course: pt-de
+track: beauty
+level: B1
+unit: 2
+status: reviewed
+title: "Farbe und Nägel"
+goal: "Consigo explicar uma coloração, avisar sobre teste de alergia e atender na manicure"
+grammar:
+  - key: wird-werden
+    note: "Prever o resultado: *Die Farbe wird etwas verblassen*, *Das wird in der Sonne heller aussehen*."
+    contrast: "*Werden* + infinitivo no fim: *Die Farbe wird … verblassen*. O verbo principal vai para o final."
+  - key: sollten-nicht
+    note: "Orientar a cliente: *Sie sollten die Haare 48 Stunden nicht waschen*, *Bitte nicht berühren*."
+    contrast: "*Sollten* é conselho educado. *Sie müssen* soa como ordem."
+items:
+  - { kind: word, term: "Strähnchen", translation: "luzes / mechas", example: "Ich hätte gern Strähnchen." }
+  - { kind: phrase, term: "der Ansatz", translation: "a raiz (do cabelo)", example: "Der Ansatz ist schon zu sehen." }
+  - { kind: phrase, term: "das Nachfärben", translation: "o retoque de cor", example: "In sechs Wochen ist Nachfärben dran." }
+  - { kind: phrase, term: "der Allergietest", translation: "o teste de alergia", example: "Vor der Farbe machen wir einen Allergietest." }
+  - { kind: word, term: "verblassen", translation: "desbotar", example: "Die Farbe wird etwas verblassen." }
+  - { kind: word, term: "blondieren", translation: "descolorir", example: "Für Blond müssen wir zuerst blondieren." }
+  - { kind: phrase, term: "die Maniküre", translation: "a manicure", example: "Ich habe eine Maniküre gebucht." }
+  - { kind: phrase, term: "die Pediküre", translation: "a pedicure", example: "Die Pediküre dauert etwa eine Stunde." }
+  - { kind: phrase, term: "der Nagellack", translation: "o esmalte", example: "Welchen Nagellack möchten Sie?" }
+  - { kind: phrase, term: "die Nagelhaut", translation: "a cutícula", example: "Ich schiebe die Nagelhaut zurück." }
+  - { kind: word, term: "abgesplittert", translation: "lascado", example: "Der Lack ist nach zwei Tagen abgesplittert." }
+  - { kind: phrase, term: "der Überlack", translation: "o extra brilho / camada final", example: "Mit Überlack hält es länger." }
+story:
+  title: "Endlich blond"
+  lines:
+    - { speaker: "Kundin", text: "Ich hätte gern Strähnchen. Und der Ansatz ist schon zu sehen.", translation: "Queria fazer luzes. E a raiz já está aparecendo." }
+    - { speaker: "Bia", text: "Gut. Für so ein helles Blond müssen wir zuerst blondieren. Haben Sie schon mal gefärbt?", translation: "Certo. Para um loiro tão claro precisamos descolorir antes. A senhora já pintou?" }
+    - { speaker: "Kundin", text: "Noch nie. Ist das sicher?", translation: "Nunca. É seguro?" }
+    - { speaker: "Bia", text: "Wir machen immer zuerst einen Allergietest. Und die Farbe wird nach ein paar Wäschen etwas verblassen.", translation: "Sempre fazemos primeiro um teste de alergia. E a cor vai desbotar um pouco depois de algumas lavagens." }
+    - { speaker: "Bia", text: "Sie sollten die Haare 48 Stunden nicht waschen. In sechs Wochen ist Nachfärben dran.", translation: "A senhora não deve lavar o cabelo por 48 horas. Em seis semanas é hora do retoque." }
+    - { speaker: "Kundin", text: "Perfekt. Kann ich danach eine Maniküre haben? Mein Lack ist abgesplittert.", translation: "Perfeito. Posso fazer a mão depois? Meu esmalte lascou." }
+lessons:
+  - title: "Coloração"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["Strähnchen", "luzes"], ["der Ansatz", "a raiz"], ["blondieren", "descolorir"], ["verblassen", "desbotar"]], items: ["Strähnchen", "der Ansatz", "blondieren", "verblassen"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A cliente quer \"luzes\". Em alemão:" }, options: ["Strähnchen", "Lichter", "Lampen"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der ___ ist schon zu sehen." }, options: ["Ansatz", "Anfang", "Boden"], solution: { accepted: ["Ansatz"] }, items: ["der Ansatz"], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Für Blond müssen wir zuerst blondieren." }, options: ["Para loiro precisamos descolorir antes.", "Para loiro precisamos lavar antes.", "Para loiro precisamos cortar antes."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu queria fazer luzes." }, solution: { accepted: ["Ich hätte gern Strähnchen.", "Ich hätte gerne Strähnchen.", "Ich möchte Strähnchen."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A cor vai desbotar um pouco." }, distractors: ["verblasst", "werden"], solution: { accepted: ["Die Farbe wird etwas verblassen ."] }, tags: [wird-werden] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Der Ansatz ist zu sehen.\" significa que…" }, options: ["a raiz natural está aparecendo", "o couro cabeludo está machucado", "a cor está perfeita"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Farbe wird etwas verblassen." }, solution: { accepted: ["Die Farbe wird etwas verblassen."] }, tags: [wird-werden, listening] }
+  - title: "Segurança e cuidados"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Allergietest", "o teste de alergia"], ["das Nachfärben", "o retoque de cor"], ["Strähnchen", "mechas"], ["der Ansatz", "a raiz"]], items: ["der Allergietest", "das Nachfärben"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Conselho educado:" }, options: ["Sie sollten die Haare 48 Stunden nicht waschen.", "Sie sollten nicht die Haare waschen 48 Stunden.", "Du musst nicht waschen, klar?"], solution: { index: 0 }, tags: [sollten-nicht] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Die Farbe wird etwas ___." }, options: ["verblassen", "verblasst", "verblasste"], solution: { accepted: ["verblassen"] }, items: ["verblassen"], tags: [wird-werden] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vor der Farbe machen wir einen Allergietest." }, options: ["Antes da cor fazemos um teste de alergia.", "Depois da cor fazemos um teste.", "Pagamos a cor antes."], solution: { index: 0 }, items: ["der Allergietest"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Em seis semanas é hora do retoque." }, solution: { accepted: ["In sechs Wochen ist Nachfärben dran.", "In sechs Wochen ist das Nachfärben dran."] }, items: ["das Nachfärben"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por favor, não lave o cabelo por dois dias." }, distractors: ["wäscht", "kein"], solution: { accepted: ["Bitte waschen Sie die Haare zwei Tage nicht ."] }, tags: [sollten-nicht] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Para que serve o \"Allergietest\"?" }, options: ["Ver se a cliente tem alergia à tinta", "Testar a cor numa peruca", "Medir o cabelo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Sie sollten die Haare nicht waschen." }, solution: { accepted: ["Sie sollten die Haare nicht waschen."] }, tags: [sollten-nicht, listening] }
+  - title: "Mãos e pés"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Nagellack", "o esmalte"], ["die Nagelhaut", "a cutícula"], ["abgesplittert", "lascado"], ["der Überlack", "a camada final"]], items: ["der Nagellack", "die Nagelhaut", "abgesplittert", "der Überlack"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Fazer as unhas dos pés é…" }, options: ["die Pediküre", "die Maniküre", "die Fußpflege der Hände"], solution: { index: 0 }, items: ["die Pediküre"], tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Welchen ___ möchten Sie?" }, options: ["Nagellack", "Nagelfarbe Lack", "Malerei"], solution: { accepted: ["Nagellack"] }, items: ["der Nagellack"], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Der Lack ist nach zwei Tagen abgesplittert." }, options: ["O esmalte lascou depois de dois dias.", "O esmalte secou em dois dias.", "A unha quebrou há dois dias."], solution: { index: 0 }, items: ["abgesplittert"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu marquei uma manicure." }, solution: { accepted: ["Ich habe eine Maniküre gebucht.", "Ich habe eine Maniküre reserviert."] }, items: ["die Maniküre"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Com a camada final dura mais." }, distractors: ["lange", "hat"], solution: { accepted: ["Mit Überlack hält es länger ."] }, items: ["der Überlack"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Ich schiebe die Nagelhaut zurück.\" A manicure vai…" }, options: ["empurrar a cutícula", "cortar a unha curta", "pintar de novo"], solution: { index: 0 }, items: ["die Nagelhaut"], tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Pediküre dauert etwa eine Stunde." }, solution: { accepted: ["Die Pediküre dauert etwa eine Stunde."] }, items: ["die Pediküre"], tags: [beauty, listening] }

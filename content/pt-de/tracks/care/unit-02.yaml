@@ -1,0 +1,67 @@
+course: pt-de
+track: care
+level: B1
+unit: 2
+status: reviewed
+title: "Kinderbetreuung"
+goal: "Consigo entender a rotina das crianças, impor limites com carinho e contar aos pais como foi o dia"
+grammar:
+  - key: lass-uns
+    note: "Redirecionar a criança: *Lass uns das Tablet weglegen und lieber ein Buch lesen*, *Wollen wir…?*"
+    contrast: "*Nein!* repetido soa duro. *Lass uns…* e *Wir hauen nicht, wir reden* funcionam melhor."
+  - key: perfekt-bericht
+    note: "Relatar aos pais: *Sie hat alles aufgegessen*, *Er hat von eins bis zwei geschlafen*, *Sie haben sich nicht gestritten*."
+    contrast: "No relato falado, o alemão usa Perfekt, não Präteritum: *Er hat geschlafen*, não *Er schlief*."
+items:
+  - { kind: phrase, term: "der Mittagsschlaf", translation: "a soneca depois do almoço", example: "Er macht nach dem Essen Mittagsschlaf." }
+  - { kind: phrase, term: "die Schlafenszeit", translation: "a hora de dormir", example: "Schlafenszeit ist um acht." }
+  - { kind: phrase, term: "die Bildschirmzeit", translation: "o tempo de tela", example: "Höchstens eine Stunde Bildschirmzeit." }
+  - { kind: phrase, term: "der Snack", translation: "o lanchinho", example: "Darf ich einen Snack haben?" }
+  - { kind: phrase, term: "die Windel", translation: "a fralda", example: "Ich habe um drei die Windel gewechselt." }
+  - { kind: phrase, term: "einen Wutanfall", translation: "uma birra", example: "Sie hatte einen Wutanfall im Park." }
+  - { kind: phrase, term: "allergisch gegen", translation: "alérgico a", example: "Er ist allergisch gegen Erdnüsse." }
+  - { kind: word, term: "abholen", translation: "buscar (alguém)", example: "Ich hole sie um drei von der Schule ab." }
+  - { kind: phrase, term: "der Spielplatz", translation: "o parquinho", example: "Wir waren auf dem Spielplatz." }
+  - { kind: phrase, term: "sich abwechseln", translation: "revezar", example: "Ihr wechselt euch mit dem Ball ab." }
+  - { kind: word, term: "aufräumen", translation: "arrumar / guardar", example: "Lass uns die Spielsachen aufräumen." }
+  - { kind: phrase, term: "brav", translation: "bem-comportado", example: "Sie waren den ganzen Tag brav." }
+story:
+  title: "Ein Tag mit Lili und Max"
+  lines:
+    - { speaker: "Mutter", text: "Max macht nach dem Essen Mittagsschlaf, Schlafenszeit ist um acht. Höchstens eine Stunde Bildschirmzeit.", translation: "O Max tira soneca depois do almoço, a hora de dormir é às oito. No máximo uma hora de tela." }
+    - { speaker: "Ana", text: "Alles klar. Sind sie gegen etwas allergisch?", translation: "Tudo certo. Eles são alérgicos a alguma coisa?" }
+    - { speaker: "Mutter", text: "Lili ist allergisch gegen Erdnüsse. Bitte jeden Snack prüfen.", translation: "A Lili é alérgica a amendoim. Por favor, confere todo lanche." }
+    - { speaker: "Ana", text: "Lili, lass uns das Tablet weglegen und lieber auf den Spielplatz gehen. Ihr könnt euch an der Schaukel abwechseln.", translation: "Lili, vamos guardar o tablet e ir ao parquinho. Vocês podem revezar no balanço." }
+    - { speaker: "Ana", text: "Alles gut gelaufen. Max hatte einen kleinen Wutanfall, aber er hat sich beruhigt. Er hat von eins bis zwei geschlafen.", translation: "Correu tudo bem. O Max fez uma pequena birra, mas se acalmou. Dormiu da uma às duas." }
+    - { speaker: "Ana", text: "Lili hat alles aufgegessen, und sie waren den ganzen Nachmittag brav.", translation: "A Lili comeu tudo, e eles se comportaram bem a tarde toda." }
+lessons:
+  - title: "A rotina"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Mittagsschlaf", "a soneca"], ["die Schlafenszeit", "a hora de dormir"], ["der Snack", "o lanchinho"], ["die Windel", "a fralda"]], items: ["der Mittagsschlaf", "die Schlafenszeit", "der Snack", "die Windel"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A mãe limita celular e TV. Ela fala de…" }, options: ["Bildschirmzeit", "Bildschirmschoner", "Fernsehstunde Zeit"], solution: { index: 0 }, items: ["die Bildschirmzeit"], tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Er ist allergisch ___ Erdnüsse." }, options: ["gegen", "von", "mit"], solution: { accepted: ["gegen"] }, items: ["allergisch gegen"], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Schlafenszeit ist um acht." }, options: ["A hora de dormir é às oito.", "O café é às oito.", "A escola começa às oito."], solution: { index: 0 }, items: ["die Schlafenszeit"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu busco eles na escola às três." }, solution: { accepted: ["Ich hole sie um drei von der Schule ab.", "Ich hole sie um drei Uhr von der Schule ab."] }, items: ["abholen"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ele tira soneca depois do almoço." }, distractors: ["schläft", "machen"], solution: { accepted: ["Er macht nach dem Essen Mittagsschlaf ."] }, items: ["der Mittagsschlaf"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Bitte jeden Snack prüfen.\" O que a babá deve fazer?" }, options: ["Conferir se o lanche tem amendoim", "Comprar lanches novos", "Não dar lanche nenhum"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Er ist allergisch gegen Erdnüsse." }, solution: { accepted: ["Er ist allergisch gegen Erdnüsse."] }, items: ["allergisch gegen"], tags: [care, listening] }
+  - title: "Limites com carinho"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["einen Wutanfall", "uma birra"], ["sich abwechseln", "revezar"], ["aufräumen", "arrumar"], ["der Spielplatz", "o parquinho"]], items: ["einen Wutanfall", "sich abwechseln", "aufräumen", "der Spielplatz"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual frase redireciona com carinho?" }, options: ["Lass uns das Tablet weglegen und lieber ein Buch lesen.", "Gib sofort das Tablet her!", "Kein Tablet. Böses Kind."], solution: { index: 0 }, tags: [lass-uns] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Lass uns die Spielsachen ___." }, options: ["aufräumen", "aufräumt", "räumen auf"], solution: { accepted: ["aufräumen"] }, items: ["aufräumen"], tags: [lass-uns] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Wir waren auf dem Spielplatz." }, options: ["Fomos ao parquinho.", "Fomos ao mercado.", "Ficamos em casa."], solution: { index: 0 }, items: ["der Spielplatz"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vamos para o parquinho." }, solution: { accepted: ["Lass uns auf den Spielplatz gehen.", "Lasst uns auf den Spielplatz gehen.", "Gehen wir auf den Spielplatz."] }, items: ["der Spielplatz"], tags: [lass-uns] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela fez birra no parque." }, distractors: ["machte", "ein"], solution: { accepted: ["Sie hatte einen Wutanfall im Park ."] }, items: ["einen Wutanfall"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Wir hauen nicht, wir reden.\" A babá está…" }, options: ["ensinando a conversar em vez de bater", "proibindo falar", "pedindo silêncio"], solution: { index: 0 }, tags: [lass-uns] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lass uns die Spielsachen aufräumen." }, solution: { accepted: ["Lass uns die Spielsachen aufräumen."] }, items: ["aufräumen"], tags: [lass-uns, listening] }
+  - title: "Contando aos pais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["brav", "bem-comportado"], ["abholen", "buscar"], ["die Bildschirmzeit", "o tempo de tela"], ["allergisch gegen", "alérgico a"]], items: ["brav", "abholen", "die Bildschirmzeit", "allergisch gegen"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Ele não dormiu.\" (relato falado)" }, options: ["Er hat nicht geschlafen.", "Er ist nicht geschlafen.", "Er nicht schlafte."], solution: { index: 0 }, tags: [perfekt-bericht] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Sie hat alles ___." }, options: ["aufgegessen", "aufessen", "gegessen auf"], solution: { accepted: ["aufgegessen"] }, tags: [perfekt-bericht] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich habe um drei die Windel gewechselt." }, options: ["Troquei a fralda às três.", "Troquei a roupa às três.", "Dei banho às três."], solution: { index: 0 }, items: ["die Windel"], tags: [perfekt-bericht, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eles se comportaram bem o dia todo." }, solution: { accepted: ["Sie waren den ganzen Tag brav."] }, items: ["brav"], tags: [perfekt-bericht] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ele dormiu da uma às duas." }, distractors: ["ist", "geschlaft"], solution: { accepted: ["Er hat von eins bis zwei geschlafen ."] }, tags: [perfekt-bericht] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Max hatte einen Wutanfall, aber er hat sich beruhigt.\" Como terminou?" }, options: ["Ele se acalmou.", "Ele chorou até a mãe chegar.", "Ele dormiu chorando."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Lili hat alles aufgegessen." }, solution: { accepted: ["Lili hat alles aufgegessen."] }, tags: [perfekt-bericht, listening] }

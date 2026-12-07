@@ -1,0 +1,67 @@
+course: pt-de
+track: beauty
+level: A2
+unit: 1
+status: reviewed
+title: "Im Friseursalon"
+goal: "Consigo receber a cliente, marcar horário e entender que corte ela quer"
+grammar:
+  - key: wie-haetten-sies
+    note: "Perguntar o que a cliente quer: *Wie hätten Sie es gern?*, *Wie kurz soll es werden?*"
+    contrast: "*Wie hätten Sie es gern?* é a fórmula clássica de salão e restaurante: educada, sem *Sie wollen*."
+  - key: etwas-kuerzer
+    note: "Quantidade no corte: *nur die Spitzen*, *etwas kürzer*, *zwei Zentimeter ab*."
+    contrast: "Na Alemanha mede-se em centímetros: *zwei Zentimeter ab* = tirar dois centímetros."
+items:
+  - { kind: phrase, term: "der Termin", translation: "o horário marcado", example: "Haben Sie einen Termin?" }
+  - { kind: phrase, term: "ohne Termin", translation: "sem hora marcada", example: "Ich komme ohne Termin." }
+  - { kind: phrase, term: "der Haarschnitt", translation: "o corte de cabelo", example: "Ich hätte gern einen Haarschnitt." }
+  - { kind: phrase, term: "nur die Spitzen", translation: "só as pontas", example: "Nur die Spitzen, bitte." }
+  - { kind: phrase, term: "der Pony", translation: "a franja", example: "Möchten Sie den Pony behalten?" }
+  - { kind: word, term: "Stufen", translation: "repicado / camadas", example: "Ein paar Stufen geben mehr Volumen." }
+  - { kind: word, term: "föhnen", translation: "fazer escova / secar", example: "Soll ich föhnen?" }
+  - { kind: phrase, term: "der Spliss", translation: "as pontas duplas", example: "Sie haben ein bisschen Spliss." }
+  - { kind: phrase, term: "Waschen und Schneiden", translation: "lavar e cortar", example: "Waschen und Schneiden kostet vierzig Euro." }
+  - { kind: word, term: "kürzer", translation: "mais curto", example: "An den Seiten etwas kürzer." }
+  - { kind: phrase, term: "zwei Zentimeter ab", translation: "tirar dois centímetros", example: "Bitte zwei Zentimeter ab." }
+  - { kind: phrase, term: "die Friseurin", translation: "a cabeleireira", example: "Ihre Friseurin kommt gleich." }
+story:
+  title: "Eine neue Kundin"
+  lines:
+    - { speaker: "Bia", text: "Hallo, herzlich willkommen! Haben Sie einen Termin?", translation: "Olá, seja bem-vinda! Tem horário marcado?" }
+    - { speaker: "Kundin", text: "Nein, ich komme ohne Termin. Haben Sie Zeit für einen Haarschnitt?", translation: "Não, vim sem marcar. Vocês têm tempo para um corte?" }
+    - { speaker: "Bia", text: "Ja, ich bin heute Ihre Friseurin. Wie hätten Sie es gern?", translation: "Sim, eu sou sua cabeleireira hoje. Como a senhora quer?" }
+    - { speaker: "Kundin", text: "Nur die Spitzen, vielleicht zwei Zentimeter ab. Ich habe Spliss.", translation: "Só as pontas, talvez tirar dois centímetros. Estou com pontas duplas." }
+    - { speaker: "Bia", text: "Möchten Sie den Pony behalten? Ein paar Stufen geben mehr Volumen.", translation: "Quer manter a franja? Um repicado dá mais volume." }
+    - { speaker: "Kundin", text: "Ja, den Pony etwas kürzer. Und bitte föhnen.", translation: "Sim, a franja um pouco mais curta. E faz escova, por favor." }
+lessons:
+  - title: "Na recepção"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Termin", "o horário marcado"], ["ohne Termin", "sem hora marcada"], ["der Haarschnitt", "o corte"], ["die Friseurin", "a cabeleireira"]], items: ["der Termin", "ohne Termin", "der Haarschnitt", "die Friseurin"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A cliente chega. Você pergunta se ela marcou:" }, options: ["Haben Sie einen Termin?", "Haben Sie eine Uhr?", "Sind Sie markiert?"], solution: { index: 0 }, items: ["der Termin"], tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ich komme ___ Termin." }, options: ["ohne", "mit", "kein"], solution: { accepted: ["ohne"] }, items: ["ohne Termin"], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ihre Friseurin kommt gleich." }, options: ["Sua cabeleireira já vem.", "Sua amiga chegou.", "A cabeleireira saiu."], solution: { index: 0 }, items: ["die Friseurin"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu queria um corte de cabelo." }, solution: { accepted: ["Ich hätte gern einen Haarschnitt.", "Ich möchte einen Haarschnitt.", "Ich hätte gerne einen Haarschnitt."] }, items: ["der Haarschnitt"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vocês têm tempo para um corte?" }, distractors: ["Uhr", "Seid"], solution: { accepted: ["Haben Sie Zeit für einen Haarschnitt ?"] }, items: ["der Haarschnitt"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Ich komme ohne Termin.\" — A cliente…" }, options: ["veio sem marcar", "veio atrasada", "quer remarcar"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Haben Sie einen Termin?" }, solution: { accepted: ["Haben Sie einen Termin?"] }, items: ["der Termin"], tags: [beauty, listening] }
+  - title: "Que corte?"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["nur die Spitzen", "só as pontas"], ["der Pony", "a franja"], ["Stufen", "repicado"], ["der Spliss", "pontas duplas"]], items: ["nur die Spitzen", "der Pony", "Stufen", "der Spliss"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Pergunta clássica do salão:" }, options: ["Wie hätten Sie es gern?", "Wie wollen du es?", "Was du willst Haare?"], solution: { index: 0 }, tags: [wie-haetten-sies] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Nur die ___, bitte." }, options: ["Spitzen", "Enden", "Seiten"], solution: { accepted: ["Spitzen"] }, items: ["nur die Spitzen"], tags: [etwas-kuerzer] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Möchten Sie den Pony behalten?" }, options: ["Quer manter a franja?", "Quer um cavalo?", "Quer pintar a franja?"], solution: { index: 0 }, items: ["der Pony"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A senhora tem um pouco de pontas duplas." }, solution: { accepted: ["Sie haben ein bisschen Spliss.", "Sie haben etwas Spliss."] }, items: ["der Spliss"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Um repicado dá mais volume." }, distractors: ["gibt", "Stufe"], solution: { accepted: ["Ein paar Stufen geben mehr Volumen ."] }, items: ["Stufen"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Pony\" no salão é…" }, options: ["a franja", "o rabo de cavalo", "um penteado infantil"], solution: { index: 0 }, explanation: "Rabo de cavalo é *der Pferdeschwanz*. *Pony* é franja.", tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wie hätten Sie es gern?" }, solution: { accepted: ["Wie hätten Sie es gern?", "Wie hätten Sie es gerne?"] }, tags: [wie-haetten-sies, listening] }
+  - title: "Medidas e acabamento"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["föhnen", "fazer escova"], ["zwei Zentimeter ab", "tirar dois centímetros"], ["kürzer", "mais curto"], ["Waschen und Schneiden", "lavar e cortar"]], items: ["föhnen", "zwei Zentimeter ab", "kürzer", "Waschen und Schneiden"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Bitte zwei Zentimeter ab\" quer dizer…" }, options: ["tirar dois centímetros", "deixar dois centímetros", "cortar até o ombro"], solution: { index: 0 }, items: ["zwei Zentimeter ab"], tags: [etwas-kuerzer] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "An den Seiten etwas ___." }, options: ["kürzer", "kurzer", "am kürzesten"], solution: { accepted: ["kürzer"] }, items: ["kürzer"], tags: [etwas-kuerzer] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Soll ich föhnen?" }, options: ["Faço escova?", "Lavo de novo?", "Corto mais?"], solution: { index: 0 }, items: ["föhnen"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Só as pontas, por favor." }, solution: { accepted: ["Nur die Spitzen, bitte.", "Bitte nur die Spitzen."] }, items: ["nur die Spitzen"], tags: [etwas-kuerzer] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Lavar e cortar custa quarenta euros." }, distractors: ["kosten", "ist"], solution: { accepted: ["Waschen und Schneiden kostet vierzig Euro ."] }, items: ["Waschen und Schneiden"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Föhnen\" vem de \"der Föhn\", que é…" }, options: ["o secador de cabelo", "a chapinha", "a escova de dentes"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "An den Seiten etwas kürzer." }, solution: { accepted: ["An den Seiten etwas kürzer."] }, items: ["kürzer"], tags: [etwas-kuerzer, listening] }

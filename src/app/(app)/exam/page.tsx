@@ -17,8 +17,8 @@ export default async function ExamPage() {
     examHistory(v.user.id, v.courseId),
   ]);
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
-      <h1 className="text-3xl font-bold">Prova semanal</h1>
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
+      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Prova semanal</h1>
       <Card className="grid gap-3">
         <CalendarCheck className="size-10 text-brand" />
         <p className="text-sm font-semibold text-muted">Semana {week}</p>

@@ -1,0 +1,67 @@
+course: pt-de
+track: sales
+level: A2
+unit: 1
+status: reviewed
+title: "Im Laden"
+goal: "Consigo receber o cliente na loja, ajudar com tamanho e provador e fechar a venda no caixa"
+grammar:
+  - key: kann-ich-helfen
+    note: "Abordar o cliente: *Kann ich Ihnen helfen?*, *Suchen Sie etwas Bestimmtes?* Com cliente, sempre *Sie*."
+    contrast: "*Ihnen* (dativo), não *Sie*: *Kann ich Ihnen helfen?* O verbo *helfen* pede dativo."
+  - key: moechten-sie
+    note: "Oferecer com educação: *Möchten Sie eine Tüte?*, *Möchten Sie es anprobieren?*"
+    contrast: "*Wollen Sie…?* é correto, mas soa direto demais com cliente. *Möchten Sie…?* é o padrão."
+items:
+  - { kind: phrase, term: "die Umkleidekabine", translation: "o provador", example: "Die Umkleidekabine ist links." }
+  - { kind: word, term: "anprobieren", translation: "provar (roupa)", example: "Möchten Sie es anprobieren?" }
+  - { kind: word, term: "Größe", translation: "tamanho", example: "Welche Größe suchen Sie?" }
+  - { kind: phrase, term: "im Angebot", translation: "em promoção", example: "Die Jeans ist im Angebot." }
+  - { kind: phrase, term: "der Rabatt", translation: "o desconto", example: "Heute gibt es zehn Prozent Rabatt." }
+  - { kind: phrase, term: "der Kassenbon", translation: "a nota / o cupom", example: "Hier ist Ihr Kassenbon." }
+  - { kind: word, term: "ausverkauft", translation: "esgotado", example: "Die Größe ist leider ausverkauft." }
+  - { kind: phrase, term: "die Kasse", translation: "o caixa", example: "Sie können an der Kasse zahlen." }
+  - { kind: phrase, term: "die Tüte", translation: "a sacola", example: "Möchten Sie eine Tüte?" }
+  - { kind: phrase, term: "etwas Bestimmtes", translation: "algo em específico", example: "Suchen Sie etwas Bestimmtes?" }
+  - { kind: phrase, term: "der Gang", translation: "o corredor", example: "Das ist im Gang fünf." }
+  - { kind: phrase, term: "nur schauen", translation: "só olhar", example: "Ich möchte nur schauen, danke." }
+story:
+  title: "Samstag im Geschäft"
+  lines:
+    - { speaker: "Carla", text: "Guten Tag! Suchen Sie etwas Bestimmtes?", translation: "Bom dia! Está procurando algo em específico?" }
+    - { speaker: "Kunde", text: "Ich möchte nur schauen, danke. Haben Sie dieses Hemd in M?", translation: "Só quero olhar, obrigado. Vocês têm esta camisa no M?" }
+    - { speaker: "Carla", text: "Moment. M ist leider ausverkauft, aber wir haben L. Möchten Sie es anprobieren?", translation: "Um momento. O M infelizmente está esgotado, mas temos o G. Quer provar?" }
+    - { speaker: "Kunde", text: "Gern. Wo ist die Umkleidekabine?", translation: "Quero. Onde fica o provador?" }
+    - { speaker: "Carla", text: "Gleich da drüben. Und das Hemd ist im Angebot: zwanzig Prozent Rabatt.", translation: "Logo ali. E a camisa está em promoção: vinte por cento de desconto." }
+    - { speaker: "Carla", text: "Sie können an der Kasse zahlen. Möchten Sie eine Tüte? Hier ist Ihr Kassenbon.", translation: "Pode pagar no caixa. Quer uma sacola? Aqui está sua nota." }
+lessons:
+  - title: "Recebendo o cliente"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["die Größe", "o tamanho"], ["die Tüte", "a sacola"], ["der Gang", "o corredor"], ["der Kassenbon", "a nota"]], items: ["Größe", "die Tüte", "der Gang", "der Kassenbon"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Um cliente entra. Você oferece ajuda:" }, options: ["Kann ich Ihnen helfen?", "Kann ich Sie helfen?", "Kann ich dir helfen, Herr?"], solution: { index: 0 }, tags: [kann-ich-helfen] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ich möchte nur ___, danke." }, options: ["schauen", "sehen", "suchen"], solution: { accepted: ["schauen"] }, items: ["nur schauen"], tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Das ist im Gang fünf." }, options: ["Está no corredor cinco.", "Está na prateleira cinco.", "Custa cinco euros."], solution: { index: 0 }, items: ["der Gang"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Que tamanho o senhor procura?" }, solution: { accepted: ["Welche Größe suchen Sie?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Está procurando algo em específico?" }, distractors: ["Suchst", "Bestimmte"], solution: { accepted: ["Suchen Sie etwas Bestimmtes ?"] }, tags: [kann-ich-helfen] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Ich möchte nur schauen.\" — O cliente quer dizer…" }, options: ["que só está olhando", "que quer o mais barato", "que quer falar com o gerente"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Kann ich Ihnen helfen?" }, solution: { accepted: ["Kann ich Ihnen helfen?"] }, tags: [kann-ich-helfen, listening] }
+  - title: "Tamanho e provador"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Umkleidekabine", "o provador"], ["anprobieren", "provar"], ["ausverkauft", "esgotado"], ["etwas Bestimmtes", "algo em específico"]], items: ["die Umkleidekabine", "anprobieren", "ausverkauft", "etwas Bestimmtes"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Onde o cliente prova a roupa?" }, options: ["In der Umkleidekabine.", "In der Küche.", "An der Kasse."], solution: { index: 0 }, items: ["die Umkleidekabine"], tags: [sales] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Möchten Sie es ___?" }, options: ["anprobieren", "probieren an", "anprobiert"], solution: { accepted: ["anprobieren"] }, tags: [moechten-sie] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Die Größe ist leider ___." }, options: ["ausverkauft", "verkauft aus", "verkaufen"], solution: { accepted: ["ausverkauft"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Die Umkleidekabine ist links." }, options: ["O provador fica à esquerda.", "O caixa fica à esquerda.", "A saída fica à direita."], solution: { index: 0 }, items: ["die Umkleidekabine"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor quer provar?" }, solution: { accepted: ["Möchten Sie es anprobieren?", "Wollen Sie es anprobieren?"] }, tags: [moechten-sie] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O M infelizmente está esgotado." }, distractors: ["leer", "sind"], solution: { accepted: ["M ist leider ausverkauft ."] }, tags: [sales] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Möchten Sie es anprobieren?" }, solution: { accepted: ["Möchten Sie es anprobieren?"] }, tags: [moechten-sie, listening] }
+  - title: "No caixa"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Kasse", "o caixa"], ["im Angebot", "em promoção"], ["der Rabatt", "o desconto"], ["nur schauen", "só olhar"]], items: ["die Kasse", "im Angebot", "der Rabatt", "nur schauen"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Oferecer a sacola com educação:" }, options: ["Möchten Sie eine Tüte?", "Du willst Tüte?", "Brauchen Tüte?"], solution: { index: 0 }, items: ["die Tüte"], tags: [moechten-sie] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Die Jeans ist im ___." }, options: ["Angebot", "Verkauf", "Rabatt"], solution: { accepted: ["Angebot"] }, items: ["im Angebot"], tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Hier ist Ihr Kassenbon." }, options: ["Aqui está sua nota.", "Aqui está seu troco.", "Aqui está sua sacola."], solution: { index: 0 }, items: ["der Kassenbon"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor pode pagar no caixa." }, solution: { accepted: ["Sie können an der Kasse zahlen.", "Sie können an der Kasse bezahlen."] }, items: ["die Kasse"], tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hoje tem dez por cento de desconto." }, distractors: ["ist", "Prozente"], solution: { accepted: ["Heute gibt es zehn Prozent Rabatt ."] }, items: ["der Rabatt"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Das ist im Angebot.\" significa…" }, options: ["Está em promoção.", "Está esgotado.", "Está no estoque."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Möchten Sie eine Tüte?" }, solution: { accepted: ["Möchten Sie eine Tüte?"] }, tags: [moechten-sie, listening] }

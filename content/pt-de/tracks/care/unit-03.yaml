@@ -1,0 +1,67 @@
+course: pt-de
+track: care
+level: B1
+unit: 3
+status: reviewed
+title: "Seniorenbetreuung"
+goal: "Consigo ajudar um idoso no dia a dia, controlar remédios e relatar mudanças à família"
+grammar:
+  - key: darf-ich-helfen
+    note: "Oferecer ajuda respeitando a autonomia: *Darf ich Ihnen aufhelfen?*, *Lassen Sie sich Zeit*, *Möchten Sie es allein versuchen?*"
+    contrast: "Com idoso, sempre *Sie*. *Lassen Sie sich Zeit* respeita; *Schneller, bitte* nunca."
+  - key: scheint
+    note: "Relatar sem diagnosticar: *Er scheint müder als sonst*, *Sie wirkt heute etwas verwirrt*."
+    contrast: "Cuidador observa, não diagnostica: *wirkt / scheint* é mais seguro que *ist krank*."
+items:
+  - { kind: phrase, term: "die Tabletten", translation: "os comprimidos", example: "Es ist Zeit für Ihre Tabletten." }
+  - { kind: phrase, term: "die Tablettenbox", translation: "o porta-comprimidos", example: "Ich fülle die Tablettenbox jeden Sonntag." }
+  - { kind: phrase, term: "der Rollator", translation: "o andador", example: "Bitte nehmen Sie den Rollator." }
+  - { kind: phrase, term: "der Rollstuhl", translation: "a cadeira de rodas", example: "Der Rollstuhl steht an der Tür." }
+  - { kind: word, term: "aufhelfen", translation: "ajudar a levantar", example: "Darf ich Ihnen aufhelfen?" }
+  - { kind: phrase, term: "lassen Sie sich Zeit", translation: "sem pressa", example: "Lassen Sie sich Zeit, wir haben keine Eile." }
+  - { kind: word, term: "schwindelig", translation: "tonto", example: "Ist Ihnen schwindelig?" }
+  - { kind: word, term: "gestürzt", translation: "caiu (sofreu queda)", example: "Sie ist letzten Monat gestürzt." }
+  - { kind: word, term: "verwirrt", translation: "confuso / desorientado", example: "Er wirkt heute etwas verwirrt." }
+  - { kind: phrase, term: "der Blutdruck", translation: "a pressão arterial", example: "Ich habe seinen Blutdruck gemessen." }
+  - { kind: phrase, term: "der Appetit", translation: "o apetite", example: "Sie hat heute guten Appetit." }
+  - { kind: phrase, term: "ein Auge auf", translation: "ficar de olho em", example: "Bitte haben Sie ein Auge auf ihn." }
+story:
+  title: "Herr Brauns Morgen"
+  lines:
+    - { speaker: "Joana", text: "Guten Morgen, Herr Braun. Darf ich Ihnen aufhelfen? Lassen Sie sich Zeit.", translation: "Bom dia, Sr. Braun. Posso ajudar o senhor a levantar? Sem pressa." }
+    - { speaker: "Herr Braun", text: "Danke. Mir ist ein bisschen schwindelig.", translation: "Obrigado. Estou um pouco tonto." }
+    - { speaker: "Joana", text: "Setzen Sie sich kurz. Ich messe Ihren Blutdruck. Dann bitte den Rollator nehmen.", translation: "Sente um pouco. Vou medir sua pressão. Depois use o andador, por favor." }
+    - { speaker: "Joana", text: "Es ist Zeit für Ihre Tabletten. Ich habe die Tablettenbox am Sonntag gefüllt.", translation: "É hora dos seus comprimidos. Enchi o porta-comprimidos no domingo." }
+    - { speaker: "Joana (Telefon)", text: "Hallo Frau Braun. Ihr Vater wirkt müder als sonst und etwas verwirrt. Er hat wenig Appetit.", translation: "Olá, Sra. Braun. Seu pai parece mais cansado que o normal e um pouco confuso. Está com pouco apetite." }
+    - { speaker: "Tochter", text: "Danke, Joana. Bitte haben Sie ein Auge auf ihn. Er ist letzten Monat gestürzt.", translation: "Obrigada, Joana. Por favor, fique de olho nele. Ele caiu mês passado." }
+lessons:
+  - title: "Mobilidade"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Rollator", "o andador"], ["der Rollstuhl", "a cadeira de rodas"], ["aufhelfen", "ajudar a levantar"], ["lassen Sie sich Zeit", "sem pressa"]], items: ["der Rollator", "der Rollstuhl", "aufhelfen", "lassen Sie sich Zeit"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual frase respeita o ritmo do idoso?" }, options: ["Lassen Sie sich Zeit, wir haben keine Eile.", "Schneller, bitte.", "Los, wir sind spät dran!"], solution: { index: 0 }, items: ["lassen Sie sich Zeit"], tags: [darf-ich-helfen] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Darf ich Ihnen ___?" }, options: ["aufhelfen", "helfen auf", "aufgeholfen"], solution: { accepted: ["aufhelfen"] }, items: ["aufhelfen"], tags: [darf-ich-helfen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Bitte nehmen Sie den Rollator." }, options: ["Use o andador, por favor.", "Chame a enfermeira, por favor.", "Ande mais rápido, por favor."], solution: { index: 0 }, items: ["der Rollator"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A cadeira de rodas está na porta." }, solution: { accepted: ["Der Rollstuhl steht an der Tür.", "Der Rollstuhl ist an der Tür."] }, items: ["der Rollstuhl"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela caiu mês passado." }, distractors: ["hat", "fiel"], solution: { accepted: ["Sie ist letzten Monat gestürzt ."] }, items: ["gestürzt"], explanation: "*Stürzen* (cair) muda de lugar/estado, então o Perfekt é com *sein*: *ist gestürzt*.", tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Möchten Sie es allein versuchen?\" A cuidadora está…" }, options: ["incentivando a autonomia", "se recusando a ajudar", "pedindo para ele sair"], solution: { index: 0 }, tags: [darf-ich-helfen] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Darf ich Ihnen aufhelfen?" }, solution: { accepted: ["Darf ich Ihnen aufhelfen?"] }, items: ["aufhelfen"], tags: [darf-ich-helfen, listening] }
+  - title: "Remédios e sinais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Tabletten", "os comprimidos"], ["die Tablettenbox", "o porta-comprimidos"], ["der Blutdruck", "a pressão arterial"], ["schwindelig", "tonto"]], items: ["die Tabletten", "die Tablettenbox", "der Blutdruck", "schwindelig"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Hora do remédio. Você diz:" }, options: ["Es ist Zeit für Ihre Tabletten.", "Es ist Stunde von Ihre Medizin.", "Ist Zeit zu Tabletten."], solution: { index: 0 }, items: ["die Tabletten"], tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ich habe seinen ___ gemessen." }, options: ["Blutdruck", "Blutdrück", "Druckblut"], solution: { accepted: ["Blutdruck"] }, items: ["der Blutdruck"], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ist Ihnen schwindelig?" }, options: ["O senhor está tonto?", "O senhor está com sono?", "O senhor está com fome?"], solution: { index: 0 }, items: ["schwindelig"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu encho o porta-comprimidos todo domingo." }, solution: { accepted: ["Ich fülle die Tablettenbox jeden Sonntag."] }, items: ["die Tablettenbox"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vou medir sua pressão (do senhor)." }, distractors: ["deinen", "misst"], solution: { accepted: ["Ich messe Ihren Blutdruck ."] }, items: ["der Blutdruck"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Mir ist schwindelig\" — por que \"mir\" e não \"ich\"?" }, options: ["A sensação 'acontece' com a pessoa (dativo).", "Porque é passado.", "Porque é pergunta."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es ist Zeit für Ihre Tabletten." }, solution: { accepted: ["Es ist Zeit für Ihre Tabletten."] }, items: ["die Tabletten"], tags: [care, listening] }
+  - title: "Relatando à família"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["verwirrt", "confuso"], ["der Appetit", "o apetite"], ["ein Auge auf", "ficar de olho em"], ["gestürzt", "caiu"]], items: ["verwirrt", "der Appetit", "ein Auge auf", "gestürzt"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Relatar sem diagnosticar:" }, options: ["Er wirkt müder als sonst.", "Er hat eine Depression.", "Er ist krank am Herz."], solution: { index: 0 }, tags: [scheint] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Er ___ heute etwas verwirrt." }, options: ["wirkt", "wirken", "gewirkt"], solution: { accepted: ["wirkt"] }, items: ["verwirrt"], tags: [scheint] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Bitte haben Sie ein Auge auf ihn." }, options: ["Por favor, fique de olho nele.", "Por favor, olhe nos olhos dele.", "Por favor, leve-o ao oculista."], solution: { index: 0 }, items: ["ein Auge auf"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Ela está com bom apetite hoje." }, solution: { accepted: ["Sie hat heute guten Appetit.", "Sie hat heute einen guten Appetit."] }, items: ["der Appetit"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Seu pai parece mais cansado que o normal." }, distractors: ["wie", "müde"], solution: { accepted: ["Ihr Vater wirkt müder als sonst ."] }, tags: [scheint] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que a cuidadora diz \"wirkt\" e não \"ist\"?" }, options: ["Porque ela observa; quem diagnostica é o médico.", "Porque é mais curto.", "Porque é passado."], solution: { index: 0 }, tags: [scheint] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Er wirkt heute etwas verwirrt." }, solution: { accepted: ["Er wirkt heute etwas verwirrt."] }, items: ["verwirrt"], tags: [scheint, listening] }

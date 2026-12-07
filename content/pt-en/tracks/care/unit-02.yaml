@@ -1,0 +1,67 @@
+course: pt-en
+track: care
+level: B1
+unit: 2
+status: reviewed
+title: "Babysitting"
+goal: "Consigo entender a rotina das crianças, impor limites com carinho e contar aos pais como foi o dia"
+grammar:
+  - key: lets-instead
+    note: "Redirecionar a criança: *Let's put the tablet away and read a book instead*, *How about we…?*"
+    contrast: "'Não pode!' repetido soa duro. Em inglês com criança, *Let's…* e *We don't hit, we use our words* funcionam melhor."
+  - key: past-report
+    note: "Relatar aos pais no passado: *She ate all her lunch*, *He napped from one to two*, *They didn't fight*."
+    contrast: "Negativa no passado usa *didn't* + verbo base: *He didn't sleep*, nunca *He didn't slept*."
+items:
+  - { kind: word, term: "nap", translation: "soneca / cochilar", example: "He usually naps after lunch." }
+  - { kind: word, term: "bedtime", translation: "hora de dormir", example: "Bedtime is at eight." }
+  - { kind: phrase, term: "screen time", translation: "tempo de tela", example: "No more than one hour of screen time." }
+  - { kind: word, term: "snack", translation: "lanchinho", example: "Can I have a snack?" }
+  - { kind: word, term: "diaper", translation: "fralda", example: "I changed his diaper at three." }
+  - { kind: word, term: "tantrum", translation: "birra", example: "She had a tantrum in the park." }
+  - { kind: phrase, term: "allergic to", translation: "alérgico a", example: "He's allergic to peanuts." }
+  - { kind: phrase, term: "pick up", translation: "buscar / pegar (alguém)", example: "I'll pick them up from school at three." }
+  - { kind: word, term: "playground", translation: "parquinho", example: "We went to the playground." }
+  - { kind: phrase, term: "take turns", translation: "revezar / esperar a vez", example: "Let's take turns with the ball." }
+  - { kind: phrase, term: "put away", translation: "guardar", example: "Let's put the toys away." }
+  - { kind: phrase, term: "behaved well", translation: "se comportou bem", example: "They behaved well all day." }
+story:
+  title: "A day with Lily and Max"
+  lines:
+    - { speaker: "Mom", text: "Max naps after lunch, and bedtime is at eight. No more than one hour of screen time.", translation: "O Max tira soneca depois do almoço, e a hora de dormir é às oito. No máximo uma hora de tela." }
+    - { speaker: "Ana", text: "Got it. Are they allergic to anything?", translation: "Entendi. Eles têm alergia a alguma coisa?" }
+    - { speaker: "Mom", text: "Lily is allergic to peanuts, so check every snack.", translation: "A Lily é alérgica a amendoim, então confere todo lanche." }
+    - { speaker: "Ana", text: "Lily, let's put the tablet away and go to the playground instead. You can take turns on the swing.", translation: "Lily, vamos guardar o tablet e ir ao parquinho. Vocês podem revezar no balanço." }
+    - { speaker: "Ana", text: "Everything went well. Max had a small tantrum, but he calmed down. He napped from one to two.", translation: "Correu tudo bem. O Max fez uma pequena birra, mas se acalmou. Ele dormiu da uma às duas." }
+    - { speaker: "Ana", text: "Lily ate all her lunch, and they behaved well all afternoon.", translation: "A Lily comeu todo o almoço, e eles se comportaram bem a tarde toda." }
+lessons:
+  - title: "A rotina"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["nap", "soneca"], ["bedtime", "hora de dormir"], ["snack", "lanchinho"], ["diaper", "fralda"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A mãe pede no máximo uma hora de celular e TV. Ela fala de…" }, options: ["screen time", "screen saver", "watch hour"], solution: { index: 0 }, tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "He's allergic ___ peanuts." }, options: ["to", "of", "with"], solution: { accepted: ["to"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Bedtime is at eight." }, options: ["A hora de dormir é às oito.", "O café da manhã é às oito.", "A escola começa às oito."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou buscar eles na escola às três." }, solution: { accepted: ["I'll pick them up from school at three.", "I will pick them up from school at three.", "I'll pick them up at school at three."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ele costuma tirar soneca depois do almoço." }, distractors: ["nap", "use"], solution: { accepted: ["He usually naps after lunch ."] }, tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Lily is allergic to peanuts, so check every snack.\" O que a babá precisa fazer?" }, options: ["Conferir se os lanches têm amendoim", "Dar amendoim só no lanche", "Levar a Lily ao médico"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "He usually naps after lunch." }, solution: { accepted: ["He usually naps after lunch."] }, tags: [care, listening] }
+  - title: "Limites com carinho"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["tantrum", "birra"], ["take turns", "revezar"], ["put away", "guardar"], ["playground", "parquinho"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual frase redireciona a criança com carinho?" }, options: ["Let's put the tablet away and read a book instead.", "Give me the tablet now!", "No tablet. Bad girl."], solution: { index: 0 }, tags: [lets-instead] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Let's take ___ with the ball." }, options: ["turns", "times", "rounds"], solution: { accepted: ["turns"] }, tags: [lets-instead] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Let's put the toys away." }, options: ["Vamos guardar os brinquedos.", "Vamos jogar fora os brinquedos.", "Vamos emprestar os brinquedos."], solution: { index: 0 }, tags: [lets-instead, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vamos para o parquinho." }, solution: { accepted: ["Let's go to the playground.", "Let us go to the playground."] }, tags: [lets-instead] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela fez birra no parque." }, distractors: ["made", "do"], solution: { accepted: ["She had a tantrum in the park ."] }, explanation: "Em inglês a birra se *tem*: *have a tantrum*. Não se diz *make a tantrum*.", tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"We don't hit, we use our words.\" A babá está…" }, options: ["ensinando a falar em vez de bater", "proibindo a criança de falar", "pedindo silêncio"], solution: { index: 0 }, tags: [lets-instead] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let's take turns with the ball." }, solution: { accepted: ["Let's take turns with the ball."] }, tags: [lets-instead, listening] }
+  - title: "Contando aos pais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["behaved well", "se comportou bem"], ["pick up", "buscar"], ["screen time", "tempo de tela"], ["allergic to", "alérgico a"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Ele não dormiu.\"" }, options: ["He didn't sleep.", "He didn't slept.", "He not sleeped."], solution: { index: 0 }, tags: [past-report] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "She ___ all her lunch." }, options: ["ate", "eated", "eat"], solution: { accepted: ["ate"] }, tags: [past-report] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I changed his diaper at three." }, options: ["Troquei a fralda dele às três.", "Troquei a roupa dele às três.", "Dei banho nele às três."], solution: { index: 0 }, tags: [past-report, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eles se comportaram bem o dia todo." }, solution: { accepted: ["They behaved well all day.", "They behaved well the whole day.", "They behaved well all day long."] }, tags: [past-report] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ele dormiu da uma às duas." }, distractors: ["sleeped", "until"], solution: { accepted: ["He napped from one to two ."] }, tags: [past-report] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Max had a small tantrum, but he calmed down.\" Como terminou?" }, options: ["Ele se acalmou.", "Ele chorou até a mãe chegar.", "Ele dormiu chorando."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Lily ate all her lunch." }, solution: { accepted: ["Lily ate all her lunch."] }, tags: [past-report, listening] }

@@ -1,0 +1,67 @@
+course: pt-en
+track: sales
+level: B2
+unit: 3
+status: reviewed
+title: "Upselling, targets and the phone"
+goal: "Consigo sugerir produtos sem forçar, falar de metas com a equipe e atender pedido por telefone"
+grammar:
+  - key: if-you-like
+    note: "Sugerir sem pressionar: *If you like this one, you might also like…*, *It goes really well with…*"
+    contrast: "'Você tem que levar' (*You have to take it*) soa agressivo em inglês. Prefira *You might want to…*"
+  - key: present-perfect-results
+    note: "Falar de resultado até agora: *We've already hit eighty percent of the target*, *I've sold five this morning*."
+    contrast: "Com *already*, *so far*, *this week* (período ainda aberto) use present perfect, não passado simples."
+items:
+  - { kind: word, term: "upsell", translation: "vender algo a mais / de valor maior", example: "Don't push too hard when you upsell." }
+  - { kind: phrase, term: "goes well with", translation: "combina com", example: "This belt goes well with those shoes." }
+  - { kind: word, term: "warranty", translation: "garantia", example: "It comes with a two-year warranty." }
+  - { kind: word, term: "target", translation: "meta", example: "We've hit our monthly target." }
+  - { kind: phrase, term: "so far", translation: "até agora", example: "We've sold twenty so far." }
+  - { kind: word, term: "commission", translation: "comissão", example: "I get a commission on every sale." }
+  - { kind: phrase, term: "loyalty card", translation: "cartão fidelidade", example: "Do you have our loyalty card?" }
+  - { kind: phrase, term: "place an order", translation: "fazer um pedido", example: "I'd like to place an order." }
+  - { kind: phrase, term: "in stock", translation: "disponível em estoque", example: "Is it in stock?" }
+  - { kind: phrase, term: "back in stock", translation: "de volta ao estoque", example: "It'll be back in stock next week." }
+  - { kind: word, term: "delivery", translation: "entrega", example: "Delivery takes three to five days." }
+  - { kind: phrase, term: "hold the line", translation: "aguardar na linha", example: "Could you hold the line, please?" }
+story:
+  title: "Monday morning huddle"
+  lines:
+    - { speaker: "Manager", text: "Morning, team. Good news: we've already hit eighty percent of the monthly target.", translation: "Bom dia, equipe. Boa notícia: já batemos oitenta por cento da meta do mês." }
+    - { speaker: "Carla", text: "I've sold five warranties so far this week.", translation: "Vendi cinco garantias até agora nesta semana." }
+    - { speaker: "Manager", text: "Great. Remember: when you upsell, don't push. Say what goes well with what they're buying.", translation: "Ótimo. Lembrem: quando oferecerem algo a mais, não forcem. Digam o que combina com o que estão comprando." }
+    - { speaker: "Carla", text: "And always ask if they have our loyalty card.", translation: "E sempre perguntar se têm nosso cartão fidelidade." }
+    - { speaker: "Customer (phone)", text: "Hi, I'd like to place an order. Is the blue sofa in stock?", translation: "Oi, queria fazer um pedido. O sofá azul está disponível?" }
+    - { speaker: "Carla", text: "Could you hold the line, please? … It'll be back in stock next week, and delivery takes three days.", translation: "Pode aguardar na linha, por favor? … Ele volta ao estoque semana que vem, e a entrega leva três dias." }
+lessons:
+  - title: "Sugerir sem forçar"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["upsell", "vender a mais"], ["goes well with", "combina com"], ["warranty", "garantia"], ["loyalty card", "cartão fidelidade"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual sugestão soa natural e sem pressão?" }, options: ["If you like this one, you might also like the grey one.", "You must buy the grey one too.", "Take the grey one, it's obligatory."], solution: { index: 0 }, tags: [if-you-like] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "This belt goes well ___ those shoes." }, options: ["with", "to", "for"], solution: { accepted: ["with"] }, tags: [if-you-like] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "It comes with a two-year warranty." }, options: ["Vem com garantia de dois anos.", "Chega em dois anos.", "Vem com dois anos de desconto."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Você tem nosso cartão fidelidade?" }, solution: { accepted: ["Do you have our loyalty card?", "Have you got our loyalty card?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não force demais quando oferecer algo a mais." }, distractors: ["pull", "very"], solution: { accepted: ["Don't push too hard when you upsell ."] }, tags: [if-you-like] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Upsell\" é quando o vendedor…" }, options: ["oferece um produto melhor ou adicional", "sobe o preço sem avisar", "vende no andar de cima"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "This belt goes well with those shoes." }, solution: { accepted: ["This belt goes well with those shoes."] }, tags: [if-you-like, listening] }
+  - title: "Metas e comissão"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["target", "meta"], ["so far", "até agora"], ["commission", "comissão"], ["delivery", "entrega"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Já batemos a meta do mês.\"" }, options: ["We've already hit the monthly target.", "We already hit the monthly target yesterday since.", "We have hit already target month."], solution: { index: 0 }, tags: [present-perfect-results] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I've ___ five this morning." }, options: ["sold", "sell", "selled"], solution: { accepted: ["sold"] }, tags: [present-perfect-results] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I get a commission on every sale." }, options: ["Ganho comissão em cada venda.", "Pago uma taxa em cada venda.", "Tenho uma missão em cada venda."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Vendemos vinte até agora." }, solution: { accepted: ["We've sold twenty so far.", "We have sold twenty so far."] }, tags: [present-perfect-results] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Batemos nossa meta mensal." }, distractors: ["beat", "goal"], solution: { accepted: ["We've hit our monthly target ."] }, tags: [present-perfect-results] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que \"We've sold twenty so far\" e não \"We sold twenty so far\"?" }, options: ["Porque \"so far\" fala de um período que ainda não acabou.", "Porque vinte é um número grande.", "Tanto faz, os dois são iguais em qualquer contexto."], solution: { index: 0 }, tags: [present-perfect-results] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We've already hit eighty percent of the target." }, solution: { accepted: ["We've already hit eighty percent of the target.", "We have already hit eighty percent of the target.", "We've already hit 80% of the target.", "We've already hit 80 percent of the target."] }, tags: [present-perfect-results, listening] }
+  - title: "Pedido por telefone"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["place an order", "fazer um pedido"], ["in stock", "disponível"], ["back in stock", "de volta ao estoque"], ["hold the line", "aguardar na linha"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O cliente liga e diz: \"I'd like to place an order.\" Ele quer…" }, options: ["fazer um pedido", "reclamar do pedido", "cancelar um pedido"], solution: { index: 0 }, tags: [sales] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Could you hold the ___, please?" }, options: ["line", "phone", "call"], solution: { accepted: ["line"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "It'll be back in stock next week." }, options: ["Volta ao estoque semana que vem.", "Vai ser devolvido semana que vem.", "Fica no estoque até semana que vem."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Está disponível em estoque?" }, solution: { accepted: ["Is it in stock?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A entrega leva de três a cinco dias." }, distractors: ["take", "between"], solution: { accepted: ["Delivery takes three to five days ."] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Out of stock\" vs \"back in stock\": qual é a boa notícia?" }, options: ["back in stock", "out of stock", "nenhuma das duas"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I'd like to place an order." }, solution: { accepted: ["I'd like to place an order.", "I would like to place an order."] }, tags: [sales, listening] }

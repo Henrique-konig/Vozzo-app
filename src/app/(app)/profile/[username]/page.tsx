@@ -25,7 +25,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
   if (!p) notFound();
 
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
       <header className="flex items-center gap-4">
         <Avatar name={p.name} src={p.image} size={80} />
         <div className="min-w-0 flex-1">

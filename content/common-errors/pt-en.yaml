@@ -120,7 +120,7 @@ errors:
     explanation: "'Você gosta de café?' vira *Do you like coffee?*. Não dá para só subir a entonação como em português."
     wrong: ["You like coffee?"]
     right: ["Do you like coffee?"]
-    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|thought|lost|met|sent|found|paid|never|already|ever|just|to|a bit)\\b)|speak|live|work|need(?! (not|to)\\b))\\b"]
+    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|sold|hit|thought|lost|met|sent|found|paid|never|already|ever|just|to|a bit)\\b)|speak|live|work|need(?! (not|to)\\b))\\b"]
   - key: how-much-is-cost
     category: grammar
     title: "*How much is it?* — sem *cost* junto de *is*"

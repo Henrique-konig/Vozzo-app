@@ -20,11 +20,11 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
   const a = (hash: string) => (hasAudio(v.courseId, v.accent, hash) ? audioUrl(v.courseId, v.accent, hash) : undefined);
 
   return (
-    <article className="mx-auto grid max-w-2xl gap-6">
+    <article className="mx-auto grid max-w-3xl gap-8 md:gap-10">
       <Link href="/learn" className="text-sm font-semibold text-brand">← Trilha</Link>
       <header>
         <p className="text-xs font-bold uppercase tracking-wider text-lang-en">{unit.level} · Unidade {unit.number}</p>
-        <h1 className="text-3xl font-bold">{unit.title}</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{unit.title}</h1>
         <p className="text-muted">{unit.goal}</p>
       </header>
 

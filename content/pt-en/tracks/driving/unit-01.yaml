@@ -1,0 +1,67 @@
+course: pt-en
+track: driving
+level: A2
+unit: 1
+status: reviewed
+title: "Rideshare driver"
+goal: "Consigo confirmar o passageiro, combinar o trajeto e conversar o básico durante a corrida"
+grammar:
+  - key: are-you-going-to
+    note: "Confirmar destino e pessoa: *Are you Mike? Going to the airport?*, *Which terminal?*"
+    contrast: "Antes de abrir a porta, confirme o nome que *o passageiro diz*: *Who are you waiting for?* é mais seguro."
+  - key: directions-imperative
+    note: "Instruções curtas: *Turn left at the light*, *Drop me off at the corner*, *Pull over here*."
+    contrast: "Em inglês o imperativo é o verbo puro: *Turn left*, sem 'você' na frente."
+items:
+  - { kind: phrase, term: "pick up", translation: "pegar (passageiro)", example: "I'm here to pick you up." }
+  - { kind: phrase, term: "drop off", translation: "deixar (passageiro)", example: "Can you drop me off at the corner?" }
+  - { kind: word, term: "ride", translation: "corrida", example: "Thanks for the ride!" }
+  - { kind: word, term: "trunk", translation: "porta-malas", example: "Can I put my bag in the trunk?" }
+  - { kind: phrase, term: "seat belt", translation: "cinto de segurança", example: "Please put on your seat belt." }
+  - { kind: phrase, term: "traffic light", translation: "semáforo", example: "Turn left at the traffic light." }
+  - { kind: word, term: "terminal", translation: "terminal (aeroporto)", example: "Which terminal are you going to?" }
+  - { kind: phrase, term: "pull over", translation: "encostar o carro", example: "I'll pull over here." }
+  - { kind: phrase, term: "heavy traffic", translation: "trânsito pesado", example: "There's heavy traffic on the highway." }
+  - { kind: word, term: "highway", translation: "rodovia / estrada", example: "Let's take the highway." }
+  - { kind: word, term: "tip", translation: "gorjeta", example: "You can add a tip in the app." }
+  - { kind: word, term: "rating", translation: "avaliação (nota)", example: "Please leave a rating." }
+story:
+  title: "To the airport"
+  lines:
+    - { speaker: "Paulo", text: "Hi! Who are you waiting for?", translation: "Oi! Você está esperando quem?" }
+    - { speaker: "Passenger", text: "Paulo, in a white Corolla. That's you!", translation: "Paulo, num Corolla branco. É você!" }
+    - { speaker: "Paulo", text: "Yes. Can I put your bag in the trunk? Please put on your seat belt. Which terminal?", translation: "Sim. Posso colocar sua mala no porta-malas? Coloque o cinto, por favor. Qual terminal?" }
+    - { speaker: "Passenger", text: "Terminal B. Is there heavy traffic?", translation: "Terminal B. Está com trânsito pesado?" }
+    - { speaker: "Paulo", text: "A little on the highway. I'll take the side streets.", translation: "Um pouco na rodovia. Vou pelas ruas de dentro." }
+    - { speaker: "Passenger", text: "Great. You can drop me off right here. Thanks for the ride!", translation: "Ótimo. Pode me deixar aqui mesmo. Obrigado pela corrida!" }
+lessons:
+  - title: "Pegando o passageiro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["pick up", "pegar"], ["drop off", "deixar"], ["trunk", "porta-malas"], ["seat belt", "cinto de segurança"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pergunta mais segura para confirmar o passageiro:" }, options: ["Who are you waiting for?", "Are you my passenger, yes?", "You is Mike?"], solution: { index: 0 }, tags: [are-you-going-to] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Please put on your seat ___." }, options: ["belt", "bell", "band"], solution: { accepted: ["belt"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Can I put my bag in the trunk?" }, options: ["Posso colocar minha mala no porta-malas?", "Posso deixar a mala no banco?", "Posso levar a mala no colo?"], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estou aqui para te pegar." }, solution: { accepted: ["I'm here to pick you up.", "I am here to pick you up."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual terminal?" }, distractors: ["What's", "the"], solution: { accepted: ["Which terminal ?"] }, tags: [are-you-going-to] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Em inglês americano, \"trunk\" no carro é…" }, options: ["o porta-malas", "o capô", "o tronco do motor"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Please put on your seat belt." }, solution: { accepted: ["Please put on your seat belt.", "Please put your seat belt on."] }, tags: [driving, listening] }
+  - title: "No caminho"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["traffic light", "semáforo"], ["highway", "rodovia"], ["heavy traffic", "trânsito pesado"], ["pull over", "encostar"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Vira à esquerda no semáforo.\"" }, options: ["Turn left at the traffic light.", "You turn to left in the light.", "Turning left on semaphore."], solution: { index: 0 }, tags: [directions-imperative] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "There's ___ traffic on the highway." }, options: ["heavy", "big", "fat"], solution: { accepted: ["heavy"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "I'll pull over here." }, options: ["Vou encostar aqui.", "Vou puxar a porta aqui.", "Vou acelerar aqui."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vamos pela rodovia." }, solution: { accepted: ["Let's take the highway.", "Let us take the highway."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vira à direita no semáforo." }, distractors: ["to", "in"], solution: { accepted: ["Turn right at the traffic light ."] }, tags: [directions-imperative] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Pull over\" significa…" }, options: ["encostar o carro na beira", "ultrapassar", "puxar o freio de mão"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Turn left at the traffic light." }, solution: { accepted: ["Turn left at the traffic light."] }, tags: [directions-imperative, listening] }
+  - title: "Fim da corrida"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["ride", "corrida"], ["tip", "gorjeta"], ["rating", "avaliação"], ["drop off", "deixar"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O passageiro quer descer na esquina:" }, options: ["Can you drop me off at the corner?", "Can you drop me down at the corner?", "Can you leave out me at the corner?"], solution: { index: 0 }, tags: [directions-imperative] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Thanks for the ___!" }, options: ["ride", "race", "run"], solution: { accepted: ["ride"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "You can add a tip in the app." }, options: ["Você pode dar gorjeta no app.", "Você pode ver a dica no app.", "Você pode pagar em dinheiro."], solution: { index: 0 }, explanation: "*Tip* é gorjeta, mas também 'dica'. No fim da corrida, é gorjeta.", tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode me deixar aqui mesmo." }, solution: { accepted: ["You can drop me off right here.", "You can drop me off here."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por favor, deixe uma avaliação." }, distractors: ["note", "let"], solution: { accepted: ["Please leave a rating ."] }, tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Which terminal?\" — o motorista quer saber…" }, options: ["em qual terminal do aeroporto deixar", "qual o terminal de pagamento", "qual o ônibus"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Can you drop me off at the corner?" }, solution: { accepted: ["Can you drop me off at the corner?"] }, tags: [driving, listening] }

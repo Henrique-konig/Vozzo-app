@@ -25,7 +25,7 @@ export default async function ExamResult({ params }: { params: Promise<{ id: str
   const up = exam.levelAfter !== exam.levelBefore;
 
   return (
-    <div className="mx-auto grid max-w-xl gap-6 text-center">
+    <div className="mx-auto grid max-w-2xl gap-8 md:gap-10 text-center">
       <p className="text-sm font-semibold text-muted">Semana {exam.isoWeek}</p>
       <h1 className="font-display text-7xl font-extrabold">{score}%</h1>
       {delta !== null && (

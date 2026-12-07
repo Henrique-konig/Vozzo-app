@@ -8,6 +8,10 @@ export const PROFESSIONS = {
   mechanics: { name: "Mecânica automotiva", emoji: "🔧", blurb: "Motor, freios, diagnóstico, orçamento", hue: 0 },
   logistics: { name: "Logística e armazém", emoji: "📦", blurb: "Estoque, empilhadeira, entrega, turno", hue: 300 },
   office: { name: "Escritório e administração", emoji: "🗂️", blurb: "E-mails, reuniões, planilhas, prazos", hue: 200 },
+  sales: { name: "Vendas e atendimento", emoji: "🛍️", blurb: "Loja, caixa, trocas, cliente difícil", hue: 130 },
+  beauty: { name: "Beleza e estética", emoji: "💇", blurb: "Salão, corte, cor, unhas, agendamento", hue: 330 },
+  care: { name: "Cuidados e limpeza", emoji: "🧺", blurb: "Babá, cuidador de idosos, faxina", hue: 275 },
+  driving: { name: "Motorista e entregas", emoji: "🚗", blurb: "Corridas, rotas, entregas, trânsito", hue: 60 },
 } as const;
 
 export type Profession = keyof typeof PROFESSIONS;

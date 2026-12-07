@@ -1,0 +1,67 @@
+course: pt-en
+track: sales
+level: A2
+unit: 1
+status: reviewed
+title: "On the shop floor"
+goal: "Consigo receber o cliente na loja, ajudar com tamanho e provador e fechar a venda no caixa"
+grammar:
+  - key: can-i-help
+    note: "Abordar o cliente sem pressionar: *Can I help you find anything?*, *Let me know if you need anything*."
+    contrast: "'Posso ajudar?' seco (*Can I help?*) funciona, mas *Are you looking for anything in particular?* soa mais natural na loja."
+  - key: would-you-like
+    note: "Oferecer com educação: *Would you like a bag?*, *Would you like to pay by card?*"
+    contrast: "Evite *Do you want…?* com cliente: é correto, mas soa mais seco que *Would you like…?*"
+items:
+  - { kind: phrase, term: "fitting room", translation: "provador", example: "The fitting room is on the left." }
+  - { kind: phrase, term: "try it on", translation: "provar (roupa)", example: "Would you like to try it on?" }
+  - { kind: word, term: "size", translation: "tamanho", example: "What size are you looking for?" }
+  - { kind: phrase, term: "on sale", translation: "em promoção", example: "These jeans are on sale." }
+  - { kind: word, term: "discount", translation: "desconto", example: "There's a ten percent discount today." }
+  - { kind: word, term: "receipt", translation: "nota / recibo", example: "Here's your receipt." }
+  - { kind: phrase, term: "out of stock", translation: "em falta no estoque", example: "Sorry, that size is out of stock." }
+  - { kind: word, term: "checkout", translation: "caixa (de pagamento)", example: "You can pay at the checkout." }
+  - { kind: word, term: "bag", translation: "sacola", example: "Would you like a bag?" }
+  - { kind: phrase, term: "in particular", translation: "em específico", example: "Are you looking for anything in particular?" }
+  - { kind: word, term: "aisle", translation: "corredor (de loja)", example: "It's in aisle five." }
+  - { kind: phrase, term: "just browsing", translation: "só olhando", example: "I'm just browsing, thanks." }
+story:
+  title: "Saturday at the store"
+  lines:
+    - { speaker: "Carla", text: "Hi there! Are you looking for anything in particular?", translation: "Oi! Está procurando algo em específico?" }
+    - { speaker: "Customer", text: "I'm just browsing, thanks. Actually, do you have this shirt in a medium?", translation: "Só olhando, obrigado. Na verdade, vocês têm essa camisa no tamanho médio?" }
+    - { speaker: "Carla", text: "Let me check. Sorry, the medium is out of stock, but we have a large. Would you like to try it on?", translation: "Deixa eu ver. Desculpa, o médio está em falta, mas temos o grande. Quer provar?" }
+    - { speaker: "Customer", text: "Sure. Where's the fitting room?", translation: "Claro. Onde fica o provador?" }
+    - { speaker: "Carla", text: "Right over there. And good news: it's on sale, twenty percent discount.", translation: "Logo ali. E uma boa notícia: está em promoção, vinte por cento de desconto." }
+    - { speaker: "Carla", text: "You can pay at the checkout. Would you like a bag? Here's your receipt.", translation: "Pode pagar no caixa. Quer uma sacola? Aqui está sua nota." }
+lessons:
+  - title: "Recebendo o cliente"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["size", "tamanho"], ["bag", "sacola"], ["aisle", "corredor"], ["receipt", "nota"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Um cliente entra na loja. Você pergunta:" }, options: ["Are you looking for anything in particular?", "What do you want to buy now?", "You are looking what?"], solution: { index: 0 }, tags: [can-i-help] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "I'm just ___, thanks." }, options: ["browsing", "looking", "seeing"], solution: { accepted: ["browsing"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "It's in aisle five." }, options: ["Está no corredor cinco.", "Está na prateleira cinco.", "Custa cinco."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Que tamanho você está procurando?" }, solution: { accepted: ["What size are you looking for?", "Which size are you looking for?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Posso te ajudar a encontrar algo?" }, distractors: ["Do", "search"], solution: { accepted: ["Can I help you find anything ?", "Can I help you find something ?"] }, tags: [can-i-help] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"I'm just browsing.\" — O que o cliente quer dizer?" }, options: ["Está só olhando, não precisa de ajuda agora.", "Está navegando no celular.", "Quer falar com o gerente."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let me know if you need anything." }, solution: { accepted: ["Let me know if you need anything."] }, tags: [can-i-help, listening] }
+  - title: "Tamanho e provador"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["fitting room", "provador"], ["try it on", "provar"], ["out of stock", "em falta"], ["in particular", "em específico"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Onde o cliente prova a roupa?" }, options: ["In the fitting room.", "In the testing room.", "In the proof room."], solution: { index: 0 }, tags: [sales] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Would you like to try it ___?" }, options: ["on", "in", "up"], solution: { accepted: ["on"] }, tags: [would-you-like] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Sorry, that size is out of ___." }, options: ["stock", "store", "storage"], solution: { accepted: ["stock"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "The fitting room is on the left." }, options: ["O provador fica à esquerda.", "O caixa fica à esquerda.", "A saída fica à direita."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quer provar?" }, solution: { accepted: ["Would you like to try it on?", "Do you want to try it on?"] }, tags: [would-you-like] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpa, o médio está em falta." }, distractors: ["stocks", "are"], solution: { accepted: ["Sorry , the medium is out of stock ."] }, tags: [sales] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Would you like to try it on?" }, solution: { accepted: ["Would you like to try it on?"] }, tags: [would-you-like, listening] }
+  - title: "No caixa"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["checkout", "caixa"], ["on sale", "em promoção"], ["discount", "desconto"], ["just browsing", "só olhando"]], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Oferecer a sacola com educação:" }, options: ["Would you like a bag?", "You want bag?", "Do you like a bag?"], solution: { index: 0 }, tags: [would-you-like] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "These jeans are on ___." }, options: ["sale", "sell", "promotion"], solution: { accepted: ["sale"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Here's your receipt." }, options: ["Aqui está sua nota.", "Aqui está sua receita.", "Aqui está seu troco."], solution: { index: 0 }, explanation: "*Receipt* é a nota/recibo. Receita (de bolo ou médica) é *recipe* ou *prescription*.", tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você pode pagar no caixa." }, solution: { accepted: ["You can pay at the checkout.", "You can pay at checkout."] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hoje tem dez por cento de desconto." }, distractors: ["of", "has"], solution: { accepted: ["There's a ten percent discount today ."] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"It's on sale.\" significa…" }, options: ["Está em promoção.", "Está à venda (sem desconto).", "Está esgotado."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Would you like a bag?" }, solution: { accepted: ["Would you like a bag?"] }, tags: [would-you-like, listening] }

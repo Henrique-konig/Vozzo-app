@@ -1,0 +1,67 @@
+course: pt-de
+track: beauty
+level: B1
+unit: 3
+status: reviewed
+title: "Termine, Produkte und unzufriedene Kundinnen"
+goal: "Consigo remarcar horários, recomendar produto e lidar com cliente que não gostou do resultado"
+grammar:
+  - key: koennten-wir-verschieben
+    note: "Remarcar com educação: *Könnten wir den Termin auf Donnerstag verschieben?*, *Passt Ihnen 15 Uhr?*"
+    contrast: "'Fica bom para você?' = *Passt Ihnen das?* (dativo *Ihnen*), não *Passt Sie das?*"
+  - key: haette-sollen
+    note: "Admitir o erro: *Ich hätte das Foto noch einmal anschauen sollen*."
+    contrast: "*Hätte … sollen* = 'devia ter'. Os dois infinitivos vão para o fim: *anschauen sollen*."
+items:
+  - { kind: word, term: "verschieben", translation: "remarcar / adiar", example: "Kann ich meinen Termin verschieben?" }
+  - { kind: word, term: "absagen", translation: "cancelar", example: "Bitte sagen Sie 24 Stunden vorher ab." }
+  - { kind: phrase, term: "die Ausfallgebühr", translation: "a taxa de não comparecimento", example: "Bei Nichterscheinen gibt es eine Ausfallgebühr." }
+  - { kind: word, term: "ausgebucht", translation: "lotado (agenda)", example: "Samstag ist komplett ausgebucht." }
+  - { kind: phrase, term: "die Spülung", translation: "o condicionador", example: "Nehmen Sie eine Spülung ohne Salz." }
+  - { kind: phrase, term: "die Haarkur", translation: "a máscara de hidratação", example: "Einmal pro Woche eine Haarkur." }
+  - { kind: word, term: "kraus", translation: "com frizz / arrepiado", example: "Bei Regen werden meine Haare kraus." }
+  - { kind: phrase, term: "der Hitzeschutz", translation: "o protetor térmico", example: "Vor dem Glätteisen immer Hitzeschutz." }
+  - { kind: phrase, term: "das Glätteisen", translation: "a chapinha", example: "Nicht jeden Tag das Glätteisen benutzen." }
+  - { kind: word, term: "schief", translation: "torto", example: "Der Pony ist etwas schief." }
+  - { kind: word, term: "kostenlos", translation: "sem custo", example: "Wir korrigieren das kostenlos." }
+  - { kind: word, term: "gelbstichig", translation: "amarelado (loiro)", example: "Das Blond ist etwas gelbstichig." }
+story:
+  title: "So wollte ich das nicht"
+  lines:
+    - { speaker: "Kundin", text: "Hallo, ich war am Montag hier. Das Blond ist gelbstichig und der Pony ist schief.", translation: "Oi, estive aqui na segunda. O loiro ficou amarelado e a franja está torta." }
+    - { speaker: "Bia", text: "Das tut mir sehr leid. Ich hätte das Foto noch einmal anschauen sollen. Wir korrigieren das kostenlos.", translation: "Sinto muito. Eu devia ter olhado a foto de novo. Corrigimos sem custo." }
+    - { speaker: "Kundin", text: "Danke. Geht das heute?", translation: "Obrigada. Dá para hoje?" }
+    - { speaker: "Bia", text: "Heute sind wir ausgebucht. Passt Ihnen Donnerstag um 15 Uhr?", translation: "Hoje estamos lotados. Quinta às 15h fica bom para a senhora?" }
+    - { speaker: "Kundin", text: "Ja. Und bei Regen werden meine Haare immer kraus.", translation: "Sim. E quando chove meu cabelo sempre fica com frizz." }
+    - { speaker: "Bia", text: "Einmal pro Woche eine Haarkur, und vor dem Glätteisen immer Hitzeschutz.", translation: "Uma máscara por semana, e sempre protetor térmico antes da chapinha." }
+lessons:
+  - title: "Agenda"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["verschieben", "remarcar"], ["absagen", "cancelar"], ["die Ausfallgebühr", "a taxa de não comparecimento"], ["ausgebucht", "lotado"]], items: ["verschieben", "absagen", "die Ausfallgebühr", "ausgebucht"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Propor outro horário com educação:" }, options: ["Passt Ihnen Donnerstag um 15 Uhr?", "Passt Sie Donnerstag um 15 Uhr?", "Du kommst Donnerstag, okay?"], solution: { index: 0 }, tags: [koennten-wir-verschieben] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Samstag ist komplett ___." }, options: ["ausgebucht", "ausgebuchtet", "gebucht aus"], solution: { accepted: ["ausgebucht"] }, items: ["ausgebucht"], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Bitte sagen Sie 24 Stunden vorher ab." }, options: ["Por favor, cancele com 24 horas de antecedência.", "Por favor, chegue 24 minutos antes.", "Por favor, pague 24 euros antes."], solution: { index: 0 }, items: ["absagen"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Posso remarcar meu horário?" }, solution: { accepted: ["Kann ich meinen Termin verschieben?", "Könnte ich meinen Termin verschieben?"] }, items: ["verschieben"], tags: [koennten-wir-verschieben] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Poderíamos passar o horário para quinta?" }, distractors: ["Können", "am"], solution: { accepted: ["Könnten wir den Termin auf Donnerstag verschieben ?"] }, items: ["verschieben"], tags: [koennten-wir-verschieben] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Quando se paga a \"Ausfallgebühr\"?" }, options: ["Quando se marca e não aparece", "Quando se paga com cartão", "Quando se chega cedo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Kann ich meinen Termin verschieben?" }, solution: { accepted: ["Kann ich meinen Termin verschieben?"] }, items: ["verschieben"], tags: [koennten-wir-verschieben, listening] }
+  - title: "Recomendar produtos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Spülung", "o condicionador"], ["die Haarkur", "a máscara"], ["der Hitzeschutz", "o protetor térmico"], ["das Glätteisen", "a chapinha"]], items: ["die Spülung", "die Haarkur", "der Hitzeschutz", "das Glätteisen"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Cabelo \"com frizz\" em alemão:" }, options: ["kraus", "kraut", "krank"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Vor dem Glätteisen immer ___." }, options: ["Hitzeschutz", "Sonnenschutz", "Schutzhitze"], solution: { accepted: ["Hitzeschutz"] }, items: ["der Hitzeschutz", "das Glätteisen"], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Einmal pro Woche eine Haarkur." }, options: ["Uma máscara por semana.", "Um corte por semana.", "Lavar uma vez por semana."], solution: { index: 0 }, items: ["die Haarkur"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não use a chapinha todo dia." }, solution: { accepted: ["Nicht jeden Tag das Glätteisen benutzen.", "Benutzen Sie nicht jeden Tag das Glätteisen."] }, items: ["das Glätteisen"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quando chove, meu cabelo fica com frizz." }, distractors: ["wird", "Regnen"], solution: { accepted: ["Bei Regen werden meine Haare kraus ."] }, items: ["kraus"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Spülung\" no salão é…" }, options: ["o condicionador", "a pia", "a lava-louças"], solution: { index: 0 }, items: ["die Spülung"], tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Nehmen Sie eine Spülung ohne Salz." }, solution: { accepted: ["Nehmen Sie eine Spülung ohne Salz."] }, items: ["die Spülung"], tags: [beauty, listening] }
+  - title: "Cliente insatisfeita"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["schief", "torto"], ["gelbstichig", "amarelado"], ["kostenlos", "sem custo"], ["kraus", "com frizz"]], items: ["schief", "gelbstichig", "kostenlos", "kraus"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Eu devia ter olhado a foto.\"" }, options: ["Ich hätte das Foto anschauen sollen.", "Ich sollte das Foto angeschaut.", "Ich habe das Foto sollen anschauen."], solution: { index: 0 }, tags: [haette-sollen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich ___ das Foto noch einmal anschauen sollen." }, options: ["hätte", "habe", "hatte"], solution: { accepted: ["hätte"] }, tags: [haette-sollen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das Blond ist etwas gelbstichig." }, options: ["O loiro está um pouco amarelado.", "O loiro está claro demais.", "O loiro ficou perfeito."], solution: { index: 0 }, items: ["gelbstichig"], tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Corrigimos isso sem custo." }, solution: { accepted: ["Wir korrigieren das kostenlos."] }, items: ["kostenlos"], tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A franja está um pouco torta." }, distractors: ["gerade", "sind"], solution: { accepted: ["Der Pony ist etwas schief ."] }, items: ["schief"], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que a cabeleireira diz \"Ich hätte … sollen\"?" }, options: ["Assume o erro sem culpar a cliente.", "Promete fazer amanhã.", "Pede desconto."], solution: { index: 0 }, tags: [haette-sollen] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ich hätte das Foto noch einmal anschauen sollen." }, solution: { accepted: ["Ich hätte das Foto noch einmal anschauen sollen."] }, tags: [haette-sollen, listening] }

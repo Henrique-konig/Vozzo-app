@@ -1,0 +1,67 @@
+course: pt-en
+track: beauty
+level: B1
+unit: 3
+status: reviewed
+title: "Bookings, products and unhappy clients"
+goal: "Consigo remarcar horários, recomendar produto e lidar com cliente que não gostou do resultado"
+grammar:
+  - key: could-we-move
+    note: "Remarcar com educação: *Could we move your appointment to Thursday?*, *Would 3 p.m. work for you?*"
+    contrast: "'Dá para ser quinta?' = *Does Thursday work for you?*, não *Is possible Thursday?*"
+  - key: should-have
+    note: "Admitir o erro sem culpar a cliente: *I should have checked the photo again*, *We should have done a strand test*."
+    contrast: "*Should have* + particípio fala do passado: o que era o certo e não foi feito."
+items:
+  - { kind: word, term: "reschedule", translation: "remarcar", example: "Can I reschedule my appointment?" }
+  - { kind: phrase, term: "no-show", translation: "cliente que não aparece", example: "We charge a fee for no-shows." }
+  - { kind: phrase, term: "cancellation fee", translation: "taxa de cancelamento", example: "There's a cancellation fee within 24 hours." }
+  - { kind: word, term: "booked", translation: "lotado / agendado", example: "Saturday is fully booked." }
+  - { kind: word, term: "conditioner", translation: "condicionador", example: "Use a conditioner without salt." }
+  - { kind: phrase, term: "hair mask", translation: "máscara de hidratação", example: "Use a hair mask once a week." }
+  - { kind: word, term: "frizzy", translation: "com frizz / arrepiado", example: "My hair gets frizzy when it rains." }
+  - { kind: phrase, term: "heat protectant", translation: "protetor térmico", example: "Always use a heat protectant before the flat iron." }
+  - { kind: phrase, term: "flat iron", translation: "chapinha", example: "Don't use the flat iron every day." }
+  - { kind: word, term: "uneven", translation: "torto / desigual", example: "The fringe is a bit uneven." }
+  - { kind: phrase, term: "free of charge", translation: "sem custo", example: "We'll fix it free of charge." }
+  - { kind: word, term: "brassy", translation: "amarelado / alaranjado (loiro)", example: "The blonde looks a bit brassy." }
+story:
+  title: "Not what I asked for"
+  lines:
+    - { speaker: "Client", text: "Hi, I was here on Monday. The blonde looks brassy and the fringe is uneven.", translation: "Oi, estive aqui na segunda. O loiro está amarelado e a franja ficou torta." }
+    - { speaker: "Bia", text: "I'm really sorry. I should have checked your photo again. We'll fix it free of charge.", translation: "Sinto muito. Eu devia ter conferido sua foto de novo. Vamos arrumar sem custo." }
+    - { speaker: "Client", text: "Thank you. Can we do it today?", translation: "Obrigada. Dá para fazer hoje?" }
+    - { speaker: "Bia", text: "Today is fully booked. Would Thursday at 3 p.m. work for you?", translation: "Hoje está lotado. Quinta às 15h fica bom para você?" }
+    - { speaker: "Client", text: "Yes. Also, my hair gets frizzy when it rains.", translation: "Sim. Ah, e meu cabelo fica com frizz quando chove." }
+    - { speaker: "Bia", text: "Use a hair mask once a week, and always use a heat protectant before the flat iron.", translation: "Use uma máscara uma vez por semana e sempre protetor térmico antes da chapinha." }
+lessons:
+  - title: "Agenda"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["reschedule", "remarcar"], ["no-show", "cliente que não aparece"], ["cancellation fee", "taxa de cancelamento"], ["booked", "lotado"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Propor outro horário com educação:" }, options: ["Would Thursday at 3 p.m. work for you?", "Is possible Thursday 3 p.m.?", "You come Thursday, OK?"], solution: { index: 0 }, tags: [could-we-move] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Saturday is fully ___." }, options: ["booked", "full", "busy"], solution: { accepted: ["booked"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "There's a cancellation fee within 24 hours." }, options: ["Tem taxa de cancelamento com menos de 24 horas.", "O cancelamento é grátis em 24 horas.", "A taxa é de 24 dólares."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Posso remarcar meu horário?" }, solution: { accepted: ["Can I reschedule my appointment?", "Could I reschedule my appointment?"] }, tags: [could-we-move] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Podemos passar seu horário para quinta?" }, distractors: ["change", "Do"], solution: { accepted: ["Could we move your appointment to Thursday ?", "Can we move your appointment to Thursday ?"] }, tags: [could-we-move] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"We charge a fee for no-shows.\" Quem paga a taxa?" }, options: ["Quem marca e não aparece", "Quem chega atrasado cinco minutos", "Quem paga em dinheiro"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Can I reschedule my appointment?" }, solution: { accepted: ["Can I reschedule my appointment?"] }, tags: [could-we-move, listening] }
+  - title: "Recomendar produtos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["conditioner", "condicionador"], ["hair mask", "máscara"], ["heat protectant", "protetor térmico"], ["flat iron", "chapinha"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Cabelo \"com frizz\" em inglês é…" }, options: ["frizzy", "fuzzy face", "crispy"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Always use a heat ___ before the flat iron." }, options: ["protectant", "protector", "shield"], solution: { accepted: ["protectant"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Use a hair mask once a week." }, options: ["Use máscara uma vez por semana.", "Use touca uma vez por semana.", "Lave uma vez por semana."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não use a chapinha todo dia." }, solution: { accepted: ["Don't use the flat iron every day.", "Do not use the flat iron every day."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Meu cabelo fica com frizz quando chove." }, distractors: ["stays", "rain"], solution: { accepted: ["My hair gets frizzy when it rains ."] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Flat iron\" no salão é…" }, options: ["a chapinha", "o ferro de passar", "o babyliss"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Use a conditioner without salt." }, solution: { accepted: ["Use a conditioner without salt."] }, tags: [beauty, listening] }
+  - title: "Cliente insatisfeita"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["uneven", "torto"], ["brassy", "amarelado"], ["free of charge", "sem custo"], ["frizzy", "com frizz"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Eu devia ter conferido a foto.\"" }, options: ["I should have checked the photo.", "I should checked the photo.", "I must check the photo yesterday."], solution: { index: 0 }, tags: [should-have] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "We should have ___ a strand test." }, options: ["done", "did", "do"], solution: { accepted: ["done"] }, tags: [should-have] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The blonde looks a bit brassy." }, options: ["O loiro está um pouco amarelado.", "O loiro está muito claro.", "O loiro ficou perfeito."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Vamos arrumar sem custo." }, solution: { accepted: ["We'll fix it free of charge.", "We will fix it free of charge."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A franja está um pouco torta." }, distractors: ["even", "are"], solution: { accepted: ["The fringe is a bit uneven ."] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que a cabeleireira diz \"I should have checked\" em vez de \"You didn't show me\"?" }, options: ["Assume o erro sem culpar a cliente.", "Porque é mais curto.", "Porque está falando do futuro."], solution: { index: 0 }, tags: [should-have] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I should have checked your photo again." }, solution: { accepted: ["I should have checked your photo again.", "I should've checked your photo again."] }, tags: [should-have, listening] }

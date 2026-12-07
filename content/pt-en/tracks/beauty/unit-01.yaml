@@ -1,0 +1,67 @@
+course: pt-en
+track: beauty
+level: A2
+unit: 1
+status: reviewed
+title: "At the salon"
+goal: "Consigo receber a cliente, marcar horário e entender que corte ela quer"
+grammar:
+  - key: how-would-you-like
+    note: "Perguntar o que a cliente quer: *How would you like your hair today?*, *How short would you like it?*"
+    contrast: "'Como você quer?' não é *How you want?*. Em pergunta, o auxiliar vem antes: *How would you like…?*"
+  - key: just-a-little
+    note: "Quantidade no corte: *just a trim*, *a little shorter*, *an inch off*, *not too short*."
+    contrast: "Nos EUA medem em *inches* (1 inch ≈ 2,5 cm). *Two inches off* ≈ cinco centímetros."
+items:
+  - { kind: word, term: "appointment", translation: "horário marcado", example: "Do you have an appointment?" }
+  - { kind: phrase, term: "walk-in", translation: "cliente sem hora marcada", example: "We take walk-ins on weekdays." }
+  - { kind: word, term: "haircut", translation: "corte de cabelo", example: "I'd like a haircut, please." }
+  - { kind: word, term: "trim", translation: "aparar (só as pontas)", example: "Just a trim, please." }
+  - { kind: word, term: "bangs", translation: "franja", example: "Do you want to keep your bangs?" }
+  - { kind: word, term: "layers", translation: "repicado / camadas", example: "Some layers would give it volume." }
+  - { kind: phrase, term: "blow-dry", translation: "escova (secar com secador)", example: "Would you like a blow-dry?" }
+  - { kind: phrase, term: "split ends", translation: "pontas duplas", example: "You have some split ends." }
+  - { kind: phrase, term: "wash and cut", translation: "lavar e cortar", example: "A wash and cut is forty dollars." }
+  - { kind: word, term: "shorter", translation: "mais curto", example: "A little shorter on the sides." }
+  - { kind: word, term: "inch", translation: "polegada (≈ 2,5 cm)", example: "Take an inch off, please." }
+  - { kind: word, term: "stylist", translation: "cabeleireiro(a)", example: "Your stylist will be right with you." }
+story:
+  title: "A new client"
+  lines:
+    - { speaker: "Bia", text: "Hi! Welcome. Do you have an appointment?", translation: "Oi! Bem-vinda. Você tem horário marcado?" }
+    - { speaker: "Client", text: "No, I'm a walk-in. Do you have time for a haircut?", translation: "Não, vim sem marcar. Vocês têm horário para um corte?" }
+    - { speaker: "Bia", text: "Sure, I'm your stylist today. How would you like your hair?", translation: "Claro, eu sou sua cabeleireira hoje. Como você quer o cabelo?" }
+    - { speaker: "Client", text: "Just a trim. Maybe an inch off. I have split ends.", translation: "Só aparar. Talvez tirar uns dois centímetros e meio. Estou com pontas duplas." }
+    - { speaker: "Bia", text: "Do you want to keep your bangs? Some layers would give it volume.", translation: "Quer manter a franja? Um repicado daria volume." }
+    - { speaker: "Client", text: "Yes, keep the bangs, a little shorter. And a blow-dry, please.", translation: "Sim, mantém a franja, um pouco mais curta. E uma escova, por favor." }
+lessons:
+  - title: "Na recepção"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["appointment", "horário marcado"], ["walk-in", "sem hora marcada"], ["haircut", "corte de cabelo"], ["stylist", "cabeleireira"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A cliente chega. Você pergunta se ela marcou horário:" }, options: ["Do you have an appointment?", "Do you have a schedule?", "Are you marked?"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "We take walk-___ on weekdays." }, options: ["ins", "outs", "ons"], solution: { accepted: ["ins"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Your stylist will be right with you." }, options: ["Sua cabeleireira já vem te atender.", "Seu estilo vai ficar ótimo.", "Sua cabeleireira saiu."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu queria um corte de cabelo, por favor." }, solution: { accepted: ["I'd like a haircut, please.", "I would like a haircut, please."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vocês têm horário para um corte?" }, distractors: ["hour", "Are"], solution: { accepted: ["Do you have time for a haircut ?"] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"I'm a walk-in.\" — A cliente quer dizer que…" }, options: ["veio sem marcar horário", "veio caminhando", "vai sair logo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Do you have an appointment?" }, solution: { accepted: ["Do you have an appointment?"] }, tags: [beauty, listening] }
+  - title: "Que corte?"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["trim", "aparar"], ["bangs", "franja"], ["layers", "repicado"], ["split ends", "pontas duplas"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Pergunta certa para a cliente:" }, options: ["How would you like your hair today?", "How you want your hair today?", "How do you would like your hair?"], solution: { index: 0 }, tags: [how-would-you-like] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Just a ___, please." }, options: ["trim", "cut off", "short"], solution: { accepted: ["trim"] }, tags: [just-a-little] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Do you want to keep your bangs?" }, options: ["Quer manter a franja?", "Quer manter o volume?", "Quer pintar a franja?"], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Seu cabelo tem algumas pontas duplas." }, solution: { accepted: ["Your hair has some split ends.", "Your hair has split ends."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Um repicado daria volume." }, distractors: ["will", "gives"], solution: { accepted: ["Some layers would give it volume ."] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Just a trim\" quer dizer que a cliente quer…" }, options: ["só aparar as pontas", "um corte bem curto", "raspar a nuca"], solution: { index: 0 }, tags: [just-a-little] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "How would you like your hair today?" }, solution: { accepted: ["How would you like your hair today?"] }, tags: [how-would-you-like, listening] }
+  - title: "Medidas e acabamento"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["blow-dry", "escova"], ["inch", "polegada"], ["shorter", "mais curto"], ["wash and cut", "lavar e cortar"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Take two inches off\" é mais ou menos…" }, options: ["cortar uns cinco centímetros", "cortar dois centímetros", "cortar vinte centímetros"], solution: { index: 0 }, tags: [just-a-little] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "A little ___ on the sides." }, options: ["shorter", "more short", "shortest"], solution: { accepted: ["shorter"] }, tags: [just-a-little] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Would you like a blow-dry?" }, options: ["Quer uma escova?", "Quer secar sozinha?", "Quer lavar de novo?"], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Corta uma polegada, por favor." }, solution: { accepted: ["Take an inch off, please.", "Take one inch off, please.", "Cut an inch off, please."] }, tags: [just-a-little] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Lavar e cortar custa quarenta dólares." }, distractors: ["cost", "has"], solution: { accepted: ["A wash and cut is forty dollars ."] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Blow-dry\" no salão é…" }, options: ["a escova com secador", "a chapinha", "a lavagem"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "A little shorter on the sides." }, solution: { accepted: ["A little shorter on the sides."] }, tags: [just-a-little, listening] }

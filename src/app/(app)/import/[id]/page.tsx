@@ -17,10 +17,10 @@ export default async function ImportedPage({ params }: { params: Promise<{ id: s
   if (!src) notFound();
   const a = src.sentences as Pick<ImportAnalysis, "sentences" | "topNew">;
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
       <header className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">{src.title}</h1>
+          <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{src.title}</h1>
           <p className="text-muted">
             Você já conhece <strong className="text-brand">{Math.round((src.knownRatio ?? 0) * 100)}%</strong> das palavras deste texto.
           </p>

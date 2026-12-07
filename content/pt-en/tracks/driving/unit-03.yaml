@@ -1,0 +1,67 @@
+course: pt-en
+track: driving
+level: B1
+unit: 3
+status: reviewed
+title: "On the road: police, accidents and the car"
+goal: "Consigo falar com a polícia numa abordagem, relatar um acidente e explicar um problema no carro"
+grammar:
+  - key: was-ing-when
+    note: "Contar o acidente: *I was driving slowly when the other car hit me*, *I was stopped at the light when…*"
+    contrast: "Ação de fundo no *past continuous* (*was driving*); o impacto no passado simples (*hit*)."
+  - key: here-you-go-officer
+    note: "Abordagem policial: mãos visíveis e frases curtas: *Here's my license and registration, officer*."
+    contrast: "Nos EUA, fique no carro e espere o policial vir até você, a menos que ele mande sair."
+items:
+  - { kind: phrase, term: "driver's license", translation: "carteira de motorista", example: "Can I see your driver's license?" }
+  - { kind: word, term: "registration", translation: "documento do veículo", example: "Here's my license and registration." }
+  - { kind: word, term: "insurance", translation: "seguro", example: "Do you have proof of insurance?" }
+  - { kind: phrase, term: "speed limit", translation: "limite de velocidade", example: "The speed limit here is forty." }
+  - { kind: word, term: "ticket", translation: "multa", example: "I got a ticket for speeding." }
+  - { kind: word, term: "accident", translation: "acidente", example: "There's been an accident." }
+  - { kind: word, term: "dent", translation: "amassado", example: "There's a dent in the door." }
+  - { kind: phrase, term: "flat tire", translation: "pneu furado", example: "I have a flat tire." }
+  - { kind: phrase, term: "check engine light", translation: "luz de injeção / do motor", example: "The check engine light is on." }
+  - { kind: phrase, term: "gas station", translation: "posto de gasolina", example: "I need to stop at a gas station." }
+  - { kind: phrase, term: "exchange information", translation: "trocar dados (após acidente)", example: "Let's exchange information." }
+  - { kind: word, term: "officer", translation: "policial (tratamento)", example: "Yes, officer." }
+story:
+  title: "A long Friday"
+  lines:
+    - { speaker: "Officer", text: "Good evening. Do you know the speed limit here? Can I see your driver's license?", translation: "Boa noite. Sabe o limite de velocidade aqui? Posso ver sua carteira de motorista?" }
+    - { speaker: "Paulo", text: "Here's my license and registration, officer. Sorry, I didn't see the sign.", translation: "Aqui estão a carteira e o documento do carro, policial. Desculpe, não vi a placa." }
+    - { speaker: "Officer", text: "Just a warning this time. Drive safe.", translation: "Só uma advertência desta vez. Dirija com cuidado." }
+    - { speaker: "Paulo", text: "Later… I was stopped at the light when another car hit me. There's a dent in the door.", translation: "Mais tarde… Eu estava parado no semáforo quando outro carro bateu em mim. Tem um amassado na porta." }
+    - { speaker: "Other driver", text: "I'm so sorry. Is everyone OK? Let's exchange information. Here's my insurance.", translation: "Desculpa mesmo. Todo mundo bem? Vamos trocar os dados. Aqui está meu seguro." }
+    - { speaker: "Paulo", text: "Everyone's fine. And now the check engine light is on. I need to stop at a gas station.", translation: "Todos bem. E agora a luz do motor acendeu. Preciso parar num posto de gasolina." }
+lessons:
+  - title: "Abordagem policial"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["driver's license", "carteira de motorista"], ["registration", "documento do veículo"], ["insurance", "seguro"], ["officer", "policial"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "O policial pede seus documentos. Você diz:" }, options: ["Here's my license and registration, officer.", "Take, my papers, police.", "Why you stop me?"], solution: { index: 0 }, tags: [here-you-go-officer] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The speed ___ here is forty." }, options: ["limit", "maximum", "top"], solution: { accepted: ["limit"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Do you have proof of insurance?" }, options: ["Você tem o comprovante do seguro?", "Você tem certeza disso?", "Você tem a nota do carro?"], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Levei uma multa por excesso de velocidade." }, solution: { accepted: ["I got a ticket for speeding.", "I got a speeding ticket."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpe, não vi a placa." }, distractors: ["saw", "plate"], solution: { accepted: ["Sorry , I didn't see the sign ."] }, explanation: "Placa de trânsito é *sign*. *Plate* é a placa do carro (*license plate*).", tags: [here-you-go-officer] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Nos EUA, quando a polícia manda parar, o mais seguro é…" }, options: ["ficar no carro com as mãos visíveis", "sair do carro e ir até o policial", "procurar os documentos embaixo do banco antes de ele chegar"], solution: { index: 0 }, tags: [here-you-go-officer] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Can I see your driver's license?" }, solution: { accepted: ["Can I see your driver's license?"] }, tags: [driving, listening] }
+  - title: "Acidente"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["accident", "acidente"], ["dent", "amassado"], ["exchange information", "trocar dados"], ["ticket", "multa"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Eu estava dirigindo devagar quando o outro carro bateu em mim.\"" }, options: ["I was driving slowly when the other car hit me.", "I drove slowly when the other car was hitting me.", "I was drive slowly when the other car hitted me."], solution: { index: 0 }, tags: [was-ing-when] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I was ___ at the light when another car hit me." }, options: ["stopped", "stop", "stops"], solution: { accepted: ["stopped"] }, tags: [was-ing-when] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let's exchange information." }, options: ["Vamos trocar os dados.", "Vamos trocar de carro.", "Vamos chamar a polícia."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tem um amassado na porta." }, solution: { accepted: ["There's a dent in the door.", "There is a dent in the door.", "There's a dent on the door."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aconteceu um acidente." }, distractors: ["happened", "had"], solution: { accepted: ["There's been an accident ."] }, tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na frase \"I was driving when the car hit me\", qual ação interrompeu a outra?" }, options: ["hit (a batida)", "was driving (dirigir)", "nenhuma"], solution: { index: 0 }, tags: [was-ing-when] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I was stopped at the light when another car hit me." }, solution: { accepted: ["I was stopped at the light when another car hit me."] }, tags: [was-ing-when, listening] }
+  - title: "Problema no carro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["flat tire", "pneu furado"], ["check engine light", "luz do motor"], ["gas station", "posto de gasolina"], ["speed limit", "limite de velocidade"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O pneu furou. Você liga e diz:" }, options: ["I have a flat tire.", "My tire is broken holed.", "I have a tire with hole of air."], solution: { index: 0 }, tags: [driving] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The check engine ___ is on." }, options: ["light", "lamp", "signal"], solution: { accepted: ["light"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "I need to stop at a gas station." }, options: ["Preciso parar num posto de gasolina.", "Preciso parar numa estação de trem.", "Preciso parar no estacionamento."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estou com um pneu furado." }, solution: { accepted: ["I have a flat tire.", "I've got a flat tire.", "I have a flat tyre."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A luz do motor acendeu." }, distractors: ["lighted", "off"], solution: { accepted: ["The check engine light is on ."] }, tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Gas\" nos EUA, no posto, é…" }, options: ["gasolina", "gás de cozinha", "gás natural veicular"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "The check engine light is on." }, solution: { accepted: ["The check engine light is on."] }, tags: [driving, listening] }
