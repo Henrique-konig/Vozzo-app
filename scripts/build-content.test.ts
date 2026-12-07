@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkAnswer, type Answer } from "../src/server/domain/answer-check";
+import { checkAnswer, type Answer, optionOrder } from "../src/server/domain/answer-check";
 import type { Exercise } from "../src/server/content/types";
 import { build } from "./build-content";
 
@@ -16,13 +16,13 @@ describe("build-content", () => {
     const { out } = build();
     const bad: string[] = [];
     for (const ex of Object.values(out.exercises) as Exercise[]) {
-      let right: Answer;
+      let right: Answer = {};
       const wrong: Answer[] = [];
       switch (ex.type) {
         case "MULTIPLE_CHOICE":
         case "LISTEN_SELECT":
-          right = { index: ex.solution.index };
-          ex.options.forEach((_, i) => i !== ex.solution.index && wrong.push({ index: i }));
+          // The client sees the options reordered; answers are indexes into that order.
+          optionOrder(ex.id, ex.options.length).forEach((orig, shown) => (orig === ex.solution.index ? (right = { index: shown }) : wrong.push({ index: shown })));
           break;
         case "MATCH_PAIRS":
           right = { pairs: ex.pairs };

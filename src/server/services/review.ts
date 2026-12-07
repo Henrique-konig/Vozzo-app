@@ -1,7 +1,7 @@
 import "server-only";
 import { db } from "../db";
 import { content, courseLessons } from "../content";
-import { expectedAnswer } from "../domain/answer-check";
+import { expectedAnswer, pickedOption } from "../domain/answer-check";
 import { buildDailyLesson } from "../domain/daily-lesson";
 import { isMastered, retrievability } from "../domain/srs";
 import { completedLessonIds, lessonPath } from "./lesson";
@@ -126,7 +126,7 @@ export async function mistakeNotebook(userId: string, courseId: string) {
     const given = a.answer as { text?: string; tokens?: string[]; index?: number };
     const prompt = "prompt" in ex && ex.prompt && "text" in ex.prompt ? ex.prompt.text : "🎧";
     const correct = expectedAnswer(ex);
-    const givenText = given.text ?? given.tokens?.join(" ") ?? ("options" in ex && given.index !== undefined ? ex.options?.[given.index] : "");
+    const givenText = given.text ?? given.tokens?.join(" ") ?? (given.index !== undefined ? pickedOption(ex, given.index) : "");
     g.entries.push({ exerciseId: ex.id, prompt, correct, given: givenText ?? "", errorKey: a.errorKey ?? undefined });
     groups.set(tag, g);
   }

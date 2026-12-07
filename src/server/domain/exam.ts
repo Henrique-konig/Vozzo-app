@@ -70,7 +70,7 @@ export function gradeExam(answers: ExamAnswer[], levelBefore: CefrLevel): ExamRe
 // ---------- Placement (adaptive) ----------
 export const PLACEMENT_PER_LEVEL = 5;
 export const PLACEMENT_PASS = 4;
-export const PLACEMENT_MAX = 25;
+export const PLACEMENT_MAX = PLACEMENT_PER_LEVEL * CEFR.length;
 
 export type PlacementState = { level: CefrLevel; answers: { level: CefrLevel; correct: boolean }[] };
 export type PlacementStep = { done: false; level: CefrLevel } | { done: true; estimated: CefrLevel };

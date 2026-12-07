@@ -1,5 +1,6 @@
 import "server-only";
 import type { Exercise } from "./types";
+import { optionOrder } from "../domain/answer-check";
 import { hasAudio } from "./index";
 
 /** What the client may see BEFORE answering. Never includes the solution. */
@@ -31,6 +32,8 @@ export function audioUrl(courseId: string, accent: string, hash: string) {
   return `/audio/${courseId}/${accent}/${hash}.mp3`;
 }
 
+const shown = (ex: Exercise & { options: string[] }) => optionOrder(ex.id, ex.options.length).map((i) => ex.options[i]);
+
 export function toPublic(ex: Exercise, courseId: string, accent: string): PublicExercise {
   const base = { id: ex.id, type: ex.type, skill: ex.skill };
   const audio = () =>
@@ -39,7 +42,7 @@ export function toPublic(ex: Exercise, courseId: string, accent: string): Public
       : { ttsText: ex.type === "LISTEN_TYPE" || ex.type === "LISTEN_SELECT" ? ex.prompt.audioText : undefined };
   switch (ex.type) {
     case "MULTIPLE_CHOICE":
-      return { ...base, prompt: ex.prompt.text, options: ex.options };
+      return { ...base, prompt: ex.prompt.text, options: shown(ex) };
     case "TRANSLATE_TYPE":
       return { ...base, prompt: ex.prompt.text };
     case "WORD_BANK":
@@ -51,6 +54,6 @@ export function toPublic(ex: Exercise, courseId: string, accent: string): Public
     case "LISTEN_TYPE":
       return { ...base, ...audio() };
     case "LISTEN_SELECT":
-      return { ...base, options: ex.options, ...audio() };
+      return { ...base, options: shown(ex), ...audio() };
   }
 }
