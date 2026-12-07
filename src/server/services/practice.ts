@@ -1,0 +1,92 @@
+import "server-only";
+import { db } from "../db";
+import { env } from "../env";
+import { content, commonErrorsFor } from "../content";
+import { normalize } from "../domain/answer-check";
+import { applyCorrections, type LtMatch } from "../domain/journal";
+import { analyzeImport } from "../domain/import-text";
+import { scorePronunciation } from "../domain/pronunciation";
+import { applyActivity } from "./progress";
+import { LessonError } from "./lesson";
+import { todayFor } from "./user";
+
+export const JOURNAL_XP = 10;
+
+/** D5 — free grammar check (LanguageTool public API: no key, ~20 req/min/IP). */
+async function languageTool(text: string): Promise<LtMatch[]> {
+  const res = await fetch(env.LANGUAGETOOL_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
+    body: new URLSearchParams({ text, language: "en-US", motherTongue: "pt-BR" }),
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null);
+  if (!res?.ok) throw new LessonError("O corretor está indisponível agora. Seu texto não foi perdido: tente de novo em 1 minuto.");
+  const body = (await res.json()) as { matches?: LtMatch[] };
+  return body.matches ?? [];
+}
+
+export async function writeJournal(userId: string, courseId: string, text: string) {
+  const { feedback: fixes, corrected } = applyCorrections(text, await languageTool(text));
+  // D2 — flag Brazilian-specific mistakes too (LanguageTool misses most of them).
+  const catalog = commonErrorsFor(courseId);
+  const plain = normalize(text);
+  const brErrors = catalog.filter((e) => e.patterns.some((p) => new RegExp(p, "i").test(plain))).map((e) => e.key);
+
+  const { today, timezone } = await todayFor(userId);
+  return db.$transaction(async (tx) => {
+    const existing = await tx.journalEntry.findUnique({ where: { userId_courseId_localDate: { userId, courseId, localDate: today } }, select: { id: true } });
+    const entry = await tx.journalEntry.upsert({
+      where: { userId_courseId_localDate: { userId, courseId, localDate: today } },
+      create: { userId, courseId, localDate: today, original: text, corrected, feedback: { fixes, brErrors } },
+      update: { original: text, corrected, feedback: { fixes, brErrors }, rewrittenAt: new Date() },
+    });
+    // XP + streak only for the first entry of the day; rewrites are free practice.
+    const activity = existing ? null : await applyActivity(tx, { userId, courseId, xp: JOURNAL_XP, minutes: 5, countsForStreak: true, at: new Date(), timezone, today });
+    return { id: entry.id, corrected, fixes, brErrors, xp: existing ? 0 : JOURNAL_XP, newAchievements: activity?.newAchievements ?? [] };
+  });
+}
+
+export async function journalEntries(userId: string, courseId: string) {
+  return db.journalEntry.findMany({ where: { userId, courseId }, orderBy: { localDate: "desc" }, take: 30 });
+}
+
+/** Sentences to practice speaking: examples of words the learner has studied, then the course's first ones. */
+export async function speakingSentences(userId: string, courseId: string, limit = 12) {
+  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true }, orderBy: { due: "asc" }, take: 60 });
+  const studied = cards.map((c) => content.items[c.itemId]).filter(Boolean);
+  const all = Object.values(content.items).filter((i) => i.id.startsWith(`${courseId}.`));
+  const seen = new Set<string>();
+  const out: { itemId: string; text: string; translation: string }[] = [];
+  for (const i of [...studied, ...all]) {
+    if (!i.example || seen.has(i.example)) continue;
+    seen.add(i.example);
+    out.push({ itemId: i.id, text: i.example, translation: i.translation });
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+export async function savePronunciation(userId: string, input: { text: string; heard: string; accent: string; itemId?: string }) {
+  const r = scorePronunciation(input.text, input.heard);
+  await db.pronunciationAttempt.create({ data: { userId, itemId: input.itemId ?? null, text: input.text, accent: input.accent, overall: r.overall, wordScores: r.words } });
+  return r;
+}
+
+function wordsOf(terms: string[]) {
+  return new Set(terms.flatMap((t) => normalize(t).split(" ")).filter(Boolean));
+}
+
+export const MAX_IMPORTS = 30;
+
+export async function importText(userId: string, courseId: string, input: { title: string; text: string }) {
+  if ((await db.importedSource.count({ where: { userId } })) >= MAX_IMPORTS) throw new LessonError(`Limite de ${MAX_IMPORTS} textos. Apague um antigo primeiro.`);
+  const items = Object.values(content.items).filter((i) => i.id.startsWith(`${courseId}.`));
+  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true } });
+  const studied = new Set(cards.map((c) => c.itemId));
+  const a = analyzeImport(input.text, wordsOf(items.filter((i) => studied.has(i.id)).map((i) => i.term)), wordsOf(items.map((i) => i.term)));
+  if (!a.sentences.length) throw new LessonError("Não encontrei frases nesse texto.");
+  const src = await db.importedSource.create({
+    data: { userId, courseId, title: input.title, kind: "text", rawText: input.text, sentences: { sentences: a.sentences, topNew: a.topNew }, knownRatio: a.knownRatio },
+  });
+  return { id: src.id };
+}

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Brain, CalendarCheck, GraduationCap, House, Trophy, User, Users } from "lucide-react";
+import { Brain, CalendarCheck, FileText, GraduationCap, House, Mic, NotebookPen, Trophy, User, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function NavLinks({ variant, username }: { variant: "side" | "bottom"; username: string }) {
@@ -13,6 +13,9 @@ export function NavLinks({ variant, username }: { variant: "side" | "bottom"; us
     { href: "/people", label: "Pessoas", icon: Users },
     { href: "/achievements", label: "Conquistas", icon: Trophy, side: true },
     { href: "/memory", label: "Memória", icon: GraduationCap, side: true },
+    { href: "/journal", label: "Diário", icon: NotebookPen, side: true },
+    { href: "/speak", label: "Pronúncia", icon: Mic, side: true },
+    { href: "/import", label: "Importar texto", icon: FileText, side: true },
     { href: `/profile/${username}`, label: "Perfil", icon: User },
   ].filter((l) => variant === "side" || !l.side);
 
