@@ -24,3 +24,6 @@ App PWA de idiomas (PT-BR → EN), Next.js 16 + Prisma 7 + Neon Free + Better Au
 - Componentes UI próprios no estilo shadcn (cva + Tailwind) sem Radix — menos dependências.
 - Avatar: foto do OAuth ou gradiente com iniciais gerado localmente (sem DiceBear).
 - Placement e prova semanal usam `ExamAttempt` (`kind`).
+- Sem fila offline de respostas: a correção precisa do servidor (a solução nunca vai ao cliente). Offline = `/offline` + áudio em cache.
+- D5 diário usa a API pública do LanguageTool (`LANGUAGETOOL_URL`; dá para apontar para uma instância própria). D6 pronúncia usa Web Speech no navegador, e a nota é calculada no servidor.
+- `/admin/usage` só para `ADMIN_EMAILS`. Acompanhar o tamanho do banco (Neon Free = 512 MB).
