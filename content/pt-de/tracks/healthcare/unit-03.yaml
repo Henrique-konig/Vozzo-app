@@ -1,0 +1,67 @@
+course: pt-de
+track: healthcare
+level: B2
+unit: 3
+status: reviewed
+title: "Notfall und Entlassung"
+goal: "Consigo agir numa emergência, reportar ao médico e orientar a alta do paciente"
+grammar:
+  - key: sbar-de
+    note: "Passagem ao médico (SBAR): comece pela situação. *Ich rufe wegen Herrn Lehmann an, die Sättigung fällt*. Recomendação: *Ich denke, er sollte sofort angesehen werden*."
+    contrast: "*Wegen* + genitivo (ou dativo na fala): *wegen Herrn Lehmann*. Não comece contando a história desde a internação."
+  - key: sollten-rat
+    note: "Orientação de alta: *Sie sollten sich schonen*, *Sie dürfen nichts Schweres heben*, *Nehmen Sie die Tablette nach dem Essen*."
+    contrast: "*Sie dürfen nicht* = está proibido. *Sie müssen nicht* = não precisa. É o oposto do que parece para o brasileiro."
+items:
+  - { kind: word, term: "nicht ansprechbar", translation: "não responsivo", example: "Der Patient ist nicht ansprechbar." }
+  - { kind: phrase, term: "der Notfallwagen", translation: "o carrinho de emergência", example: "Bring den Notfallwagen!" }
+  - { kind: phrase, term: "die Sauerstoffsättigung", translation: "a saturação de oxigênio", example: "Die Sauerstoffsättigung fällt." }
+  - { kind: word, term: "fällt", translation: "cai / está caindo", example: "Der Blutdruck fällt." }
+  - { kind: phrase, term: "der Reanimationsalarm", translation: "o alarme de parada (código)", example: "Reanimationsalarm, Zimmer zwölf!" }
+  - { kind: phrase, term: "die Entlassung", translation: "a alta hospitalar", example: "Morgen ist Ihre Entlassung." }
+  - { kind: phrase, term: "das Rezept", translation: "a receita", example: "Hier ist Ihr Rezept." }
+  - { kind: phrase, term: "der Kontrolltermin", translation: "a consulta de retorno", example: "Ihr Kontrolltermin ist nächste Woche." }
+  - { kind: phrase, term: "die Fäden", translation: "os pontos (sutura)", example: "Halten Sie die Fäden trocken." }
+  - { kind: phrase, term: "der Verband", translation: "o curativo", example: "Wechseln Sie den Verband jeden Tag." }
+  - { kind: phrase, term: "die Nebenwirkungen", translation: "os efeitos colaterais", example: "Rufen Sie an, wenn Sie Nebenwirkungen haben." }
+  - { kind: word, term: "schonen", translation: "poupar-se / descansar", example: "Sie sollten sich schonen." }
+story:
+  title: "Nachtdienst"
+  lines:
+    - { speaker: "Pflegerin Bia", text: "Herr Doktor, ich rufe wegen Herrn Lehmann an, Zimmer zwölf. Die Sauerstoffsättigung fällt.", translation: "Doutor, estou ligando sobre o Sr. Lehmann, quarto doze. A saturação está caindo." }
+    - { speaker: "Dr. Schmidt", text: "Wie viel ist es jetzt?", translation: "Quanto está agora?" }
+    - { speaker: "Pflegerin Bia", text: "Achtundachtzig Prozent. Ich denke, er sollte sofort angesehen werden.", translation: "Oitenta e oito por cento. Acho que ele deveria ser avaliado agora." }
+    - { speaker: "Dr. Schmidt", text: "Ich komme. Bringen Sie sicherheitshalber den Notfallwagen.", translation: "Estou indo. Leve o carrinho de emergência por precaução." }
+    - { speaker: "Pflegerin Bia", text: "Drei Tage später: Morgen ist Ihre Entlassung, Herr Lehmann. Hier ist Ihr Rezept.", translation: "Três dias depois: amanhã é sua alta, Sr. Lehmann. Aqui está sua receita." }
+    - { speaker: "Pflegerin Bia", text: "Halten Sie die Fäden trocken, und Sie dürfen nichts Schweres heben.", translation: "Mantenha os pontos secos, e o senhor não pode pegar peso." }
+lessons:
+  - title: "Emergência"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["nicht ansprechbar", "não responsivo"], ["der Notfallwagen", "o carrinho de emergência"], ["fällt", "está caindo"], ["die Sauerstoffsättigung", "a saturação"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Paciente em parada. Você aciona:" }, options: ["der Reanimationsalarm", "der Kontrolltermin", "die Entlassung"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Bring den ___!" }, options: ["Notfallwagen", "Verband", "Kontrolltermin"], solution: { accepted: ["Notfallwagen"] }, items: ["der Notfallwagen"], tags: [healthcare] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Patient ist nicht ansprechbar." }, options: ["O paciente não responde.", "O paciente não quer falar.", "O paciente teve alta."], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A pressão está caindo." }, solution: { accepted: ["Der Blutdruck fällt.", "Der Blutdruck sinkt."] }, items: ["fällt"], tags: [healthcare] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Alarme de parada, quarto doze!" }, distractors: ["Raum", "die"], solution: { accepted: ["Reanimationsalarm , Zimmer zwölf !"] }, items: ["der Reanimationsalarm"], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Sauerstoffsättigung 88 %\" — Isso é…" }, options: ["baixo, precisa de avaliação", "perfeito", "uma temperatura"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Die Sauerstoffsättigung fällt." }, solution: { accepted: ["Die Sauerstoffsättigung fällt."] }, tags: [healthcare, listening] }
+  - title: "Reportando ao médico"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Começo de ligação no formato SBAR:" }, options: ["Ich rufe wegen Herrn Lehmann an, die Sättigung fällt.", "Hallo, wie geht's? Also, gestern kam Herr Lehmann…", "Herr Lehmann ist nett."], solution: { index: 0 }, tags: [sbar-de] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich denke, er sollte sofort angesehen ___." }, options: ["werden", "worden", "wird"], solution: { accepted: ["werden"] }, tags: [sbar-de] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Qual parte do SBAR é \"Er sollte sofort angesehen werden\"?" }, options: ["Recommendation (Empfehlung)", "Background", "Situation"], solution: { index: 0 }, tags: [sbar-de] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich komme. Bringen Sie sicherheitshalber den Notfallwagen." }, options: ["Estou indo. Leve o carrinho de emergência por precaução.", "Não posso ir. Chame outro médico.", "Já cheguei. Guarde o carrinho."], solution: { index: 0 }, items: ["der Notfallwagen"], tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Acho que ele deveria ser avaliado agora." }, solution: { accepted: ["Ich denke, er sollte sofort angesehen werden.", "Ich denke, er sollte jetzt angesehen werden.", "Ich glaube, er sollte sofort angesehen werden."] }, tags: [sbar-de] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Estou ligando por causa do Sr. Lehmann." }, distractors: ["für", "Herr"], solution: { accepted: ["Ich rufe wegen Herrn Lehmann an ."] }, tags: [sbar-de] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"A saturação está caindo\": verbo para 'cair'?" }, options: ["fällt", "fliegt", "liegt"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Er sollte sofort angesehen werden." }, solution: { accepted: ["Er sollte sofort angesehen werden."] }, tags: [sbar-de, listening] }
+  - title: "Alta e orientações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Entlassung", "a alta"], ["das Rezept", "a receita"], ["die Fäden", "os pontos"], ["der Verband", "o curativo"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"O senhor NÃO PODE pegar peso.\" (proibido)" }, options: ["Sie dürfen nichts Schweres heben.", "Sie müssen nichts Schweres heben.", "Sie sollen Schweres heben."], solution: { index: 0 }, explanation: "*Nicht dürfen* = proibido. *Nicht müssen* = não é necessário.", tags: [sollten-rat] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ihr ___ ist nächste Woche." }, options: ["Kontrolltermin", "Verband", "Rezept"], solution: { accepted: ["Kontrolltermin"] }, items: ["der Kontrolltermin"], tags: [healthcare] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sie sollten sich ___." }, options: ["schonen", "geschont", "schont"], solution: { accepted: ["schonen"] }, tags: [sollten-rat] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wechseln Sie den Verband jeden Tag." }, options: ["Troque o curativo todo dia.", "Troque de roupa todo dia.", "Tome banho todo dia."], solution: { index: 0 }, items: ["der Verband"], tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Mantenha os pontos secos." }, solution: { accepted: ["Halten Sie die Fäden trocken."] }, tags: [sollten-rat] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ligue se tiver efeitos colaterais." }, distractors: ["dass", "hat"], solution: { accepted: ["Rufen Sie an , wenn Sie Nebenwirkungen haben ."] }, items: ["die Nebenwirkungen"], tags: [sollten-rat] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Hier ist Ihr Rezept." }, solution: { accepted: ["Hier ist Ihr Rezept."] }, items: ["das Rezept"], tags: [healthcare, listening] }

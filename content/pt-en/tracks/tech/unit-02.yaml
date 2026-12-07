@@ -1,0 +1,67 @@
+course: pt-en
+track: tech
+level: B1
+unit: 2
+status: reviewed
+title: "Code review and pull requests"
+goal: "Consigo comentar código, pedir mudanças e responder revisão sem soar grosseiro"
+grammar:
+  - key: soft-suggestions
+    note: "Revisão educada usa sugestão: *Could we rename this?*, *What about extracting a function?*, *Nit: missing semicolon*."
+    contrast: "Em português 'muda isso' soa normal entre colegas. Em inglês, imperativo seco em review soa agressivo: prefira *could we*, *maybe*, *what about*."
+  - key: present-perfect-done
+    note: "Para dizer o que já foi feito no PR: *I've addressed your comments*, *I've added tests*."
+    contrast: "'Já fiz' não é *I already did* no contexto de PR aberto: use *I've (already) done*."
+items:
+  - { kind: word, term: "merge", translation: "mesclar / fazer merge", example: "Can you merge it after lunch?" }
+  - { kind: phrase, term: "merge conflict", translation: "conflito de merge", example: "I have a merge conflict in the config file." }
+  - { kind: word, term: "branch", translation: "branch / ramo", example: "Create a new branch for this feature." }
+  - { kind: word, term: "approve", translation: "aprovar", example: "Could you approve my pull request?" }
+  - { kind: phrase, term: "request changes", translation: "pedir alterações", example: "She requested changes on my PR." }
+  - { kind: word, term: "nit", translation: "detalhe pequeno (não bloqueante)", example: "Nit: this variable name is a bit long." }
+  - { kind: word, term: "rename", translation: "renomear", example: "Could we rename this function?" }
+  - { kind: phrase, term: "edge case", translation: "caso extremo / de borda", example: "This doesn't handle the empty list edge case." }
+  - { kind: phrase, term: "unit test", translation: "teste unitário", example: "I've added a unit test for it." }
+  - { kind: word, term: "addressed", translation: "resolvido / tratado (comentário)", example: "I've addressed all your comments." }
+  - { kind: word, term: "refactor", translation: "refatorar", example: "Let's refactor this in a separate PR." }
+  - { kind: phrase, term: "LGTM", translation: "Looks good to me (aprovado)", example: "LGTM, ship it!" }
+story:
+  title: "The first review"
+  lines:
+    - { speaker: "Ana", text: "I left some comments on your pull request.", translation: "Deixei uns comentários no seu PR." }
+    - { speaker: "Léo", text: "Thanks! Is anything blocking?", translation: "Valeu! Tem algo bloqueante?" }
+    - { speaker: "Ana", text: "Just one thing: it doesn't handle the empty list edge case. The rest are nits.", translation: "Só uma coisa: não trata o caso da lista vazia. O resto são detalhes." }
+    - { speaker: "Léo", text: "Got it. Could we refactor the parser in a separate PR?", translation: "Entendi. Podemos refatorar o parser em outro PR?" }
+    - { speaker: "Ana", text: "Sure. Add a unit test for the edge case and I'll approve.", translation: "Claro. Adiciona um teste unitário pro caso de borda que eu aprovo." }
+    - { speaker: "Léo", text: "Done. I've addressed all your comments.", translation: "Feito. Resolvi todos os seus comentários." }
+lessons:
+  - title: "Fluxo do PR"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["merge", "mesclar"], ["branch", "ramo"], ["approve", "aprovar"], ["rename", "renomear"]], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Dois PRs mexeram na mesma linha. Você tem um…" }, options: ["merge conflict", "merge fight", "branch problem error"], solution: { index: 0 }, tags: [tech] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Create a new ___ for this feature." }, options: ["branch", "merge", "nit"], solution: { accepted: ["branch"] }, tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Could you approve my pull request?" }, options: ["Você pode aprovar meu pull request?", "Você pode abrir um pull request?", "Você fechou meu pull request?"], solution: { index: 0 }, tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho um conflito de merge no arquivo de configuração." }, solution: { accepted: ["I have a merge conflict in the config file.", "I've got a merge conflict in the config file.", "I have a merge conflict in the configuration file."] }, tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você pode fazer o merge depois do almoço?" }, distractors: ["Do", "in"], solution: { accepted: ["Can you merge it after lunch ?"] }, tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Comentário no PR: \"LGTM, ship it!\" — O que significa?" }, options: ["Está aprovado, pode subir.", "Precisa de mais testes.", "Tem um conflito."], solution: { index: 0 }, items: ["LGTM"], tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Create a new branch for this feature." }, solution: { accepted: ["Create a new branch for this feature."] }, tags: [tech, listening] }
+  - title: "Comentando com educação"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual comentário soa educado em inglês?" }, options: ["Could we rename this function?", "Rename this function.", "This name is wrong, change."], solution: { index: 0 }, tags: [soft-suggestions] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Detalhe pequeno, não bloqueante, começa com…" }, options: ["Nit:", "Bug:", "Blocker:"], solution: { index: 0 }, items: ["nit"], tags: [soft-suggestions] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "What ___ extracting a function here?" }, options: ["about", "if", "for"], solution: { accepted: ["about"] }, tags: [soft-suggestions] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["edge case", "caso de borda"], ["unit test", "teste unitário"], ["refactor", "refatorar"], ["request changes", "pedir alterações"]], tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "This doesn't handle the empty list edge case." }, options: ["Isso não trata o caso da lista vazia.", "A lista está vazia de propósito.", "Esse caso já foi testado."], solution: { index: 0 }, tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Podemos renomear esta função?" }, solution: { accepted: ["Could we rename this function?", "Can we rename this function?"] }, tags: [soft-suggestions] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vamos refatorar isso em outro PR." }, distractors: ["other", "to"], solution: { accepted: ["Let's refactor this in a separate PR ."] }, tags: [soft-suggestions] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Could we rename this function?" }, solution: { accepted: ["Could we rename this function?"] }, tags: [soft-suggestions, listening] }
+  - title: "Respondendo à revisão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Resolvi todos os seus comentários.\"" }, options: ["I've addressed all your comments.", "I addressed all your comments tomorrow.", "I'm addressing all your comments yesterday."], solution: { index: 0 }, tags: [present-perfect-done] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "I've ___ a unit test for it." }, options: ["added", "add", "adding"], solution: { accepted: ["added"] }, tags: [present-perfect-done] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "A revisora clicou em \"request changes\". O que aconteceu?" }, options: ["Ela pediu alterações antes de aprovar.", "Ela aprovou o PR.", "Ela fez o merge."], solution: { index: 0 }, items: ["request changes"], tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela pediu alterações no meu PR." }, distractors: ["asked", "at"], solution: { accepted: ["She requested changes on my PR ."] }, tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I've addressed all your comments." }, options: ["Resolvi todos os seus comentários.", "Ainda vou ler seus comentários.", "Apaguei seus comentários."], solution: { index: 0 }, tags: [present-perfect-done, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Adicionei um teste unitário para o caso de borda." }, solution: { accepted: ["I've added a unit test for the edge case.", "I have added a unit test for the edge case.", "I added a unit test for the edge case."] }, tags: [present-perfect-done] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Ana: \"The rest are nits.\" — O que Léo precisa fazer com o resto?" }, options: ["Nada urgente: são detalhes não bloqueantes.", "Reescrever todo o código.", "Abrir um incidente."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Let's refactor this in a separate PR." }, solution: { accepted: ["Let's refactor this in a separate PR.", "Let's refactor this in a separate pull request."] }, tags: [soft-suggestions, listening] }

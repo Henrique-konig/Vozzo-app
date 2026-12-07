@@ -1,0 +1,67 @@
+course: pt-en
+track: electrical
+level: B2
+unit: 3
+status: reviewed
+title: "Troubleshooting and inspection"
+goal: "Consigo diagnosticar defeito, explicar a causa ao cliente e passar na vistoria"
+grammar:
+  - key: must-have-been
+    note: "Dedução sobre o passado: *It must have been a loose connection* (com certeza foi), *It might have been the dimmer* (talvez tenha sido)."
+    contrast: "Em português basta 'deve ter sido'. Em inglês é *must have* + particípio, nunca *must be* para o passado."
+  - key: code-passive
+    note: "Norma fala na voz passiva: *GFCI outlets are required near water*, *The panel must be labeled*."
+    contrast: "Em português a norma diz 'exige-se' ou 'é obrigatório'. Em inglês: *is required* / *must be* + particípio."
+items:
+  - { kind: word, term: "flickering", translation: "piscando (luz)", example: "The lights are flickering in the hallway." }
+  - { kind: phrase, term: "loose connection", translation: "mau contato / conexão frouxa", example: "It must have been a loose connection." }
+  - { kind: word, term: "overloaded", translation: "sobrecarregado", example: "The circuit is overloaded." }
+  - { kind: word, term: "GFCI", translation: "tomada com DR (proteção contra choque)", example: "Install a GFCI outlet near the sink." }
+  - { kind: phrase, term: "building code", translation: "norma técnica / código de obras", example: "The building code requires it." }
+  - { kind: word, term: "inspection", translation: "vistoria", example: "The inspection is on Friday." }
+  - { kind: word, term: "permit", translation: "licença / alvará", example: "Do you have a permit for this job?" }
+  - { kind: word, term: "scorched", translation: "chamuscado", example: "The outlet is scorched behind the plate." }
+  - { kind: word, term: "labeled", translation: "identificado / etiquetado", example: "Every breaker must be labeled." }
+  - { kind: word, term: "upgrade", translation: "atualizar / trocar por um maior", example: "You need to upgrade the panel." }
+  - { kind: phrase, term: "up to code", translation: "dentro da norma", example: "The wiring is not up to code." }
+  - { kind: word, term: "dimmer", translation: "dimmer / variador", example: "The dimmer is buzzing." }
+story:
+  title: "The flickering lights"
+  lines:
+    - { speaker: "Client", text: "The lights in the hallway keep flickering. Is it dangerous?", translation: "As luzes do corredor ficam piscando. É perigoso?" }
+    - { speaker: "Rafa", text: "It can be. Look, this outlet is scorched. It must have been a loose connection.", translation: "Pode ser. Olha, esta tomada está chamuscada. Deve ter sido mau contato." }
+    - { speaker: "Client", text: "Can you just fix that one?", translation: "Dá para arrumar só essa?" }
+    - { speaker: "Rafa", text: "I can, but the panel is overloaded and none of the breakers are labeled.", translation: "Dá, mas o quadro está sobrecarregado e nenhum disjuntor está identificado." }
+    - { speaker: "Rafa", text: "Honestly, the wiring isn't up to code. You need to upgrade the panel.", translation: "Sinceramente, a fiação não está dentro da norma. Você precisa trocar o quadro." }
+    - { speaker: "Client", text: "Will we need a permit and an inspection?", translation: "Vamos precisar de alvará e vistoria?" }
+lessons:
+  - title: "Sintomas do defeito"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["flickering", "piscando"], ["scorched", "chamuscado"], ["overloaded", "sobrecarregado"], ["dimmer", "variador"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Mau contato\" em inglês técnico:" }, options: ["loose connection", "bad touch", "weak contact feeling"], solution: { index: 0 }, explanation: "*Bad touch* é outra coisa (e constrangedora). O termo é *loose connection*.", tags: [electrical] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The lights are ___ in the hallway." }, options: ["flickering", "flicking", "flashing up"], solution: { accepted: ["flickering"] }, tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The outlet is scorched behind the plate." }, options: ["A tomada está chamuscada atrás do espelho.", "A tomada está solta da parede.", "Falta o espelho da tomada."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O circuito está sobrecarregado." }, solution: { accepted: ["The circuit is overloaded.", "The circuit's overloaded."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O dimmer está zumbindo." }, distractors: ["buzz", "on"], solution: { accepted: ["The dimmer is buzzing ."] }, tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"The circuit is overloaded.\" — O que isso costuma causar?" }, options: ["O disjuntor desarmar", "A tomada mudar de cor sozinha", "O fio ficar mais fino"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The lights are flickering in the hallway." }, solution: { accepted: ["The lights are flickering in the hallway."] }, tags: [electrical, listening] }
+  - title: "Deduzindo a causa"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Deve ter sido mau contato.\"" }, options: ["It must have been a loose connection.", "It must be a loose connection yesterday.", "It must has been a loose connection."], solution: { index: 0 }, tags: [must-have-been] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "It might have ___ the dimmer." }, options: ["been", "be", "being"], solution: { accepted: ["been"] }, items: ["dimmer"], tags: [must-have-been] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você tem quase certeza; qual frase usar?" }, options: ["It must have overheated.", "It might have overheated.", "It overheats maybe."], solution: { index: 0 }, explanation: "*Must have* = quase certeza; *might have* = possibilidade.", tags: [must-have-been] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Deve ter sido mau contato." }, distractors: ["be", "was"], solution: { accepted: ["It must have been a loose connection ."] }, tags: [must-have-been] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "It must have been a loose connection." }, options: ["Deve ter sido mau contato.", "Pode ser que tenha um fio solto amanhã.", "Precisa trocar a conexão."], solution: { index: 0 }, tags: [must-have-been, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Talvez tenha sido o dimmer." }, solution: { accepted: ["It might have been the dimmer.", "It may have been the dimmer.", "It could have been the dimmer."] }, tags: [must-have-been] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Rafa: \"This outlet is scorched. It must have been a loose connection.\" — Qual é a pista?" }, options: ["A tomada chamuscada", "O cliente reclamou do preço", "O disjuntor era novo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "It might have been the dimmer." }, solution: { accepted: ["It might have been the dimmer."] }, tags: [must-have-been, listening] }
+  - title: "Norma e vistoria"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["building code", "norma técnica"], ["inspection", "vistoria"], ["permit", "alvará"], ["labeled", "identificado"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Como a norma diz \"É obrigatório DR perto de água\"?" }, options: ["GFCI outlets are required near water.", "GFCI outlets require near water.", "GFCI outlets are requiring near water."], solution: { index: 0 }, tags: [code-passive] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Every breaker must be ___." }, options: ["labeled", "label", "labeling"], solution: { accepted: ["labeled", "labelled"] }, tags: [code-passive] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "The wiring is not up to ___." }, options: ["code", "rule", "norm"], solution: { accepted: ["code"] }, explanation: "*Up to code* = conforme a norma.", tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "You need to upgrade the panel." }, options: ["Você precisa trocar o quadro por um maior.", "Você precisa pintar o quadro.", "Você precisa desligar o quadro agora."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Instale uma tomada GFCI perto da pia." }, solution: { accepted: ["Install a GFCI outlet near the sink.", "Install a GFCI outlet next to the sink.", "Install a GFCI near the sink."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Você tem alvará para este serviço?" }, distractors: ["Are", "at"], solution: { accepted: ["Do you have a permit for this job ?"] }, tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The building code requires it." }, solution: { accepted: ["The building code requires it."] }, items: ["building code"], tags: [code-passive, listening] }

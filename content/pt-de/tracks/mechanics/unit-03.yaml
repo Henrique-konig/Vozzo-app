@@ -1,0 +1,67 @@
+course: pt-de
+track: mechanics
+level: B2
+unit: 3
+status: reviewed
+title: "Diagnose und Garantie"
+goal: "Consigo ler código de falha, explicar o diagnóstico e negociar garantia e peças"
+grammar:
+  - key: passiv-perfekt
+    note: "Relatório de serviço: *Der Fehlerspeicher wurde gelöscht*, *Die Zündspule ist ersetzt worden*, *Das Auto wird gerade getestet*."
+    contrast: "No Perfekt passivo o particípio de *werden* perde o *ge-*: *ist ersetzt worden* (não *geworden*)."
+  - key: es-sei-denn
+    note: "Condição de garantia: *Das ist abgedeckt, es sei denn, der Schaden kommt von einem Unfall*; *solange Sie die Belege aufheben*."
+    contrast: "*Es sei denn* = a menos que, e a frase seguinte mantém a ordem normal (verbo na 2ª posição)."
+items:
+  - { kind: phrase, term: "der Fehlercode", translation: "o código de falha", example: "Das Diagnosegerät zeigt einen Fehlercode." }
+  - { kind: phrase, term: "das Diagnosegerät", translation: "o scanner", example: "Schließ das Diagnosegerät an." }
+  - { kind: phrase, term: "der Fehlerspeicher", translation: "a memória de falhas", example: "Der Fehlerspeicher wurde gelöscht." }
+  - { kind: phrase, term: "die Fehlzündung", translation: "a falha de ignição", example: "Zylinder drei hat eine Fehlzündung." }
+  - { kind: phrase, term: "die Garantie", translation: "a garantia", example: "Ist das noch in der Garantie?" }
+  - { kind: word, term: "abgedeckt", translation: "coberto", example: "Das Teil ist abgedeckt." }
+  - { kind: phrase, term: "die Arbeitszeit", translation: "a mão de obra (tempo)", example: "Die Arbeitszeit ist eine Stunde." }
+  - { kind: phrase, term: "das Originalteil", translation: "a peça original", example: "Ich empfehle ein Originalteil." }
+  - { kind: phrase, term: "das Nachbauteil", translation: "a peça paralela", example: "Ein Nachbauteil ist billiger." }
+  - { kind: phrase, term: "die Probefahrt", translation: "o teste de rodagem", example: "Ich mache eine Probefahrt." }
+  - { kind: word, term: "gelöscht", translation: "apagado", example: "Der Fehlerspeicher wurde gelöscht." }
+  - { kind: phrase, term: "es sei denn", translation: "a menos que", example: "Es ist abgedeckt, es sei denn, es war ein Unfall." }
+story:
+  title: "Schon wieder die Motorkontrollleuchte"
+  lines:
+    - { speaker: "Kunde", text: "Die Motorkontrollleuchte ist wieder an. Das Auto ruckelt im Leerlauf.", translation: "A luz de injeção acendeu de novo. O carro treme em marcha lenta." }
+    - { speaker: "Gui", text: "Ich schließe das Diagnosegerät an. Fehlercode P0303: Zylinder drei hat eine Fehlzündung.", translation: "Vou ligar o scanner. Código P0303: falha de ignição no cilindro três." }
+    - { speaker: "Kunde", text: "Ist das noch in der Garantie?", translation: "Ainda está na garantia?" }
+    - { speaker: "Gui", text: "Die Zündspule ist abgedeckt, es sei denn, ein Nachbauteil hat den Schaden verursacht.", translation: "A bobina é coberta, a menos que uma peça paralela tenha causado o dano." }
+    - { speaker: "Gui", text: "Die Arbeitszeit ist eine Stunde. Ich empfehle ein Originalteil.", translation: "A mão de obra é uma hora. Recomendo peça original." }
+    - { speaker: "Gui", text: "Fertig. Die Zündspule ist ersetzt worden, der Fehlerspeicher wurde gelöscht, jetzt mache ich eine Probefahrt.", translation: "Pronto. A bobina foi trocada, a memória de falhas foi apagada, agora faço um teste de rodagem." }
+lessons:
+  - title: "Diagnóstico"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Fehlercode", "o código de falha"], ["das Diagnosegerät", "o scanner"], ["die Fehlzündung", "a falha de ignição"], ["der Fehlerspeicher", "a memória de falhas"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Falha de ignição no cilindro três\"" }, options: ["Zylinder drei hat eine Fehlzündung.", "Zylinder drei hat ein Feuer.", "Zylinder drei fehlt."], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Schließ das ___ an." }, options: ["Diagnosegerät", "Nachbauteil", "Originalteil"], solution: { accepted: ["Diagnosegerät"] }, items: ["das Diagnosegerät"], tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das Diagnosegerät zeigt einen Fehlercode." }, options: ["O scanner mostra um código de falha.", "O scanner está quebrado.", "O scanner não liga."], solution: { index: 0 }, items: ["der Fehlercode"], tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou fazer um teste de rodagem." }, solution: { accepted: ["Ich mache eine Probefahrt.", "Ich mache jetzt eine Probefahrt."] }, items: ["die Probefahrt"], tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O carro treme em marcha lenta." }, distractors: ["ruckeln", "am"], solution: { accepted: ["Das Auto ruckelt im Leerlauf ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "P0303 = falha no cilindro 3. O que significaria P0301?" }, options: ["Falha no cilindro 1", "Falha no freio", "Bateria fraca"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Zylinder drei hat eine Fehlzündung." }, solution: { accepted: ["Zylinder drei hat eine Fehlzündung.", "Zylinder 3 hat eine Fehlzündung."] }, items: ["die Fehlzündung"], tags: [mechanics, listening] }
+  - title: "Relatório de serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"A memória de falhas foi apagada.\"" }, options: ["Der Fehlerspeicher wurde gelöscht.", "Der Fehlerspeicher hat gelöscht.", "Wurde gelöscht der Fehlerspeicher hat."], solution: { index: 0 }, tags: [passiv-perfekt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Die Zündspule ist ersetzt ___." }, options: ["worden", "geworden", "werden"], solution: { accepted: ["worden"] }, explanation: "Perfekt passivo: *ist … worden* (sem *ge-*).", tags: [passiv-perfekt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Das Auto ___ gerade getestet." }, options: ["wird", "ist", "hat"], solution: { accepted: ["wird"] }, tags: [passiv-perfekt] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Zündspule ist ersetzt worden." }, options: ["A bobina foi trocada.", "A bobina está com defeito.", "Falta trocar a bobina."], solution: { index: 0 }, tags: [passiv-perfekt, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "A memória de falhas foi apagada." }, solution: { accepted: ["Der Fehlerspeicher wurde gelöscht.", "Der Fehlerspeicher ist gelöscht worden."] }, tags: [passiv-perfekt] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "A memória de falhas foi apagada." }, distractors: ["löschte", "hat"], solution: { accepted: ["Der Fehlerspeicher wurde gelöscht ."] }, tags: [passiv-perfekt] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Die Zündspule ist ersetzt worden, der Fehlerspeicher wurde gelöscht.\" — O que falta?" }, options: ["O teste de rodagem", "Trocar a bobina", "Ligar o scanner"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Fehlerspeicher wurde gelöscht." }, solution: { accepted: ["Der Fehlerspeicher wurde gelöscht."] }, tags: [passiv-perfekt, listening] }
+  - title: "Garantia e peças"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Garantie", "a garantia"], ["die Arbeitszeit", "a mão de obra"], ["das Nachbauteil", "a peça paralela"], ["abgedeckt", "coberto"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Peça feita pela montadora:" }, options: ["das Originalteil", "das Nachbauteil", "das Gebrauchtteil"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es ist abgedeckt, es sei ___, es war ein Unfall." }, options: ["denn", "dann", "dass"], solution: { accepted: ["denn"] }, items: ["es sei denn"], tags: [es-sei-denn] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ist das noch in der Garantie?" }, options: ["Ainda está na garantia?", "A garantia acabou?", "Quanto custa a garantia?"], solution: { index: 0 }, items: ["die Garantie"], tags: [es-sei-denn, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mão de obra é de uma hora." }, solution: { accepted: ["Die Arbeitszeit ist eine Stunde.", "Die Arbeitszeit beträgt eine Stunde."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Recomendo uma peça original." }, distractors: ["einen", "empfehlen"], solution: { accepted: ["Ich empfehle ein Originalteil ."] }, items: ["das Originalteil"], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "\"Abgedeckt, es sei denn, ein Nachbauteil hat den Schaden verursacht.\" — Quando NÃO cobre?" }, options: ["Se uma peça paralela causou o dano", "Se a peça é original", "Sempre cobre"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ein Nachbauteil ist billiger." }, solution: { accepted: ["Ein Nachbauteil ist billiger."] }, tags: [mechanics, listening] }

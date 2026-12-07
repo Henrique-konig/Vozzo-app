@@ -1,0 +1,67 @@
+course: pt-en
+track: office
+level: B2
+unit: 3
+status: reviewed
+title: "Presenting results and negotiating"
+goal: "Consigo apresentar números, descrever tendências e negociar uma proposta"
+grammar:
+  - key: trends
+    note: "Tendência: *Sales rose by 10%*, *Costs fell slightly*, *Revenue went up from 2 to 3 million*. *By* = a diferença; *to* = o valor final."
+    contrast: "'Subiu 10%' = *rose by 10%*. Sem *by*, *rose 10%* também aparece, mas nunca *rose in 10%*."
+  - key: hedging
+    note: "Negociar sem fechar porta: *We might be able to…*, *Would you consider…?*, *I'm afraid that's not possible*."
+    contrast: "Em português 'não dá' é comum. Em inglês de negócios, *no* direto soa rude: use *I'm afraid we can't…*"
+items:
+  - { kind: word, term: "revenue", translation: "receita / faturamento", example: "Revenue rose by ten percent." }
+  - { kind: word, term: "quarter", translation: "trimestre", example: "Sales fell in the third quarter." }
+  - { kind: word, term: "rose", translation: "subiu (passado de rise)", example: "Costs rose slightly." }
+  - { kind: word, term: "fell", translation: "caiu (passado de fall)", example: "Profit fell by five percent." }
+  - { kind: word, term: "slightly", translation: "levemente", example: "Prices fell slightly." }
+  - { kind: word, term: "slide", translation: "slide / lâmina", example: "On the next slide, you can see the numbers." }
+  - { kind: word, term: "proposal", translation: "proposta", example: "We sent the proposal on Friday." }
+  - { kind: word, term: "discount", translation: "desconto", example: "Would you consider a discount?" }
+  - { kind: word, term: "counteroffer", translation: "contraproposta", example: "They made a counteroffer." }
+  - { kind: word, term: "compromise", translation: "meio-termo / acordo", example: "Let's find a compromise." }
+  - { kind: word, term: "terms", translation: "condições", example: "What are the payment terms?" }
+  - { kind: phrase, term: "I'm afraid", translation: "infelizmente (educado)", example: "I'm afraid that's not possible." }
+story:
+  title: "The quarterly review and the client"
+  lines:
+    - { speaker: "Paula", text: "On this slide you can see that revenue rose by twelve percent this quarter.", translation: "Neste slide vocês veem que a receita subiu doze por cento neste trimestre." }
+    - { speaker: "Paula", text: "Costs fell slightly, so profit went up.", translation: "Os custos caíram levemente, então o lucro subiu." }
+    - { speaker: "Client", text: "Nice numbers. About our proposal: would you consider a fifteen percent discount?", translation: "Bons números. Sobre nossa proposta: vocês considerariam quinze por cento de desconto?" }
+    - { speaker: "Paula", text: "I'm afraid fifteen isn't possible. We might be able to offer eight.", translation: "Infelizmente quinze não dá. Talvez consigamos oito." }
+    - { speaker: "Client", text: "That's our counteroffer then: ten percent, with sixty-day payment terms.", translation: "Então essa é nossa contraproposta: dez por cento, com pagamento em sessenta dias." }
+    - { speaker: "Paula", text: "Ten with thirty days. That seems like a fair compromise.", translation: "Dez com trinta dias. Parece um meio-termo justo." }
+lessons:
+  - title: "Números e tendências"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["revenue", "receita"], ["quarter", "trimestre"], ["slightly", "levemente"], ["slide", "lâmina"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"A receita subiu 10%.\"" }, options: ["Revenue rose by 10%.", "Revenue rose in 10%.", "Revenue raised of 10%."], solution: { index: 0 }, tags: [trends] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Profit ___ by five percent." }, options: ["fell", "falled", "fall"], solution: { accepted: ["fell"] }, tags: [trends] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Revenue went up from 2 million ___ 3 million." }, options: ["to", "by", "until"], solution: { accepted: ["to"] }, items: ["revenue"], tags: [trends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sales fell in the third quarter." }, options: ["As vendas caíram no terceiro trimestre.", "As vendas subiram no terceiro mês.", "As vendas ficaram estáveis."], solution: { index: 0 }, tags: [trends, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Os custos subiram levemente." }, solution: { accepted: ["Costs rose slightly.", "Costs went up slightly.", "Costs increased slightly."] }, tags: [trends] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No próximo slide, vocês podem ver os números." }, distractors: ["in", "sees"], solution: { accepted: ["On the next slide , you can see the numbers ."] }, tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Revenue rose by ten percent." }, solution: { accepted: ["Revenue rose by ten percent.", "Revenue rose by 10 percent.", "Revenue rose by 10%."] }, tags: [trends, listening] }
+  - title: "Proposta"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["proposal", "proposta"], ["discount", "desconto"], ["counteroffer", "contraproposta"], ["terms", "condições"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pedir desconto sem impor:" }, options: ["Would you consider a discount?", "Give us a discount.", "You must discount."], solution: { index: 0 }, tags: [hedging] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "What are the payment ___?" }, options: ["terms", "conditions of", "rules"], solution: { accepted: ["terms"] }, tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "They made a counteroffer." }, options: ["Eles fizeram uma contraproposta.", "Eles aceitaram a proposta.", "Eles cancelaram o contrato."], solution: { index: 0 }, tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Mandamos a proposta na sexta." }, solution: { accepted: ["We sent the proposal on Friday.", "We sent the proposal last Friday."] }, tags: [office] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Vocês considerariam um desconto?" }, distractors: ["Do", "will"], solution: { accepted: ["Would you consider a discount ?"] }, tags: [hedging] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Ten percent, with sixty-day payment terms.\" — O que o cliente quer além do desconto?" }, options: ["Pagar em 60 dias", "Receber em 60 dias", "Um contrato de 60 meses"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Would you consider a discount?" }, solution: { accepted: ["Would you consider a discount?"] }, tags: [hedging, listening] }
+  - title: "Fechando acordo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Recusar com educação: \"Infelizmente não dá.\"" }, options: ["I'm afraid that's not possible.", "No. Impossible.", "I'm scared that's not possible."], solution: { index: 0 }, explanation: "*I'm afraid* aqui não é medo: é a forma educada de dar uma má notícia.", tags: [hedging] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "We ___ be able to offer eight percent." }, options: ["might", "must", "should to"], solution: { accepted: ["might"] }, tags: [hedging] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Let's find a ___." }, options: ["compromise", "commitment", "promise"], solution: { accepted: ["compromise"] }, explanation: "*Compromise* = meio-termo. Compromisso de agenda = *appointment* / *commitment*.", tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "That seems like a fair compromise." }, options: ["Parece um meio-termo justo.", "Parece um compromisso marcado.", "Parece uma promessa difícil."], solution: { index: 0 }, tags: [hedging, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Infelizmente isso não é possível." }, solution: { accepted: ["I'm afraid that's not possible.", "I'm afraid that isn't possible.", "I'm afraid it's not possible."] }, tags: [hedging] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Talvez consigamos oferecer oito por cento." }, distractors: ["can", "offering"], solution: { accepted: ["We might be able to offer eight percent ."] }, tags: [hedging] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "Cliente pediu 15%, Paula ofereceu 8%, fecharam em 10% com 30 dias. Quem cedeu no prazo?" }, options: ["O cliente (queria 60 dias)", "A Paula", "Ninguém"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I'm afraid that's not possible." }, solution: { accepted: ["I'm afraid that's not possible.", "I'm afraid that is not possible."] }, tags: [hedging, listening] }

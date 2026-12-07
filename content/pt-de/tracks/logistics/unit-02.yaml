@@ -1,0 +1,67 @@
+course: pt-de
+track: logistics
+level: A2
+unit: 2
+status: reviewed
+title: "Kommissionieren und Verpacken"
+goal: "Consigo separar pedido, embalar, conferir e despachar"
+grammar:
+  - key: wo-ist
+    note: "Localização: *Das steht in Gang fünf, im obersten Regal*, *auf der zweiten Ebene*, *neben dem Tor*. Posição (onde?) = dativo."
+    contrast: "'Na prateleira de cima' = *im obersten Regal* (in + dem). Movimento (para onde?) muda para acusativo: *Stell es ins Regal*."
+  - key: schon-gemacht
+    note: "Conferência: *Hast du die Menge schon geprüft?* — *Ja, schon* / *Nein, noch nicht*."
+    contrast: "'Já conferiu?' = *Hast du … schon geprüft?* O particípio vai para o fim."
+items:
+  - { kind: phrase, term: "der Gang", translation: "o corredor", example: "Das steht in Gang fünf." }
+  - { kind: phrase, term: "das Regal", translation: "a prateleira / estante", example: "Stell es ins oberste Regal." }
+  - { kind: phrase, term: "die Pickliste", translation: "a lista de separação", example: "Druck die Pickliste aus." }
+  - { kind: word, term: "kommissionieren", translation: "separar pedidos", example: "Ich kommissioniere heute." }
+  - { kind: phrase, term: "der Lieferschein", translation: "a nota de entrega / romaneio", example: "Leg den Lieferschein in den Karton." }
+  - { kind: phrase, term: "die Luftpolsterfolie", translation: "o plástico bolha", example: "Nimm Luftpolsterfolie für die Gläser." }
+  - { kind: word, term: "zerbrechlich", translation: "frágil", example: "Der Karton ist zerbrechlich." }
+  - { kind: phrase, term: "die Menge", translation: "a quantidade", example: "Hast du die Menge schon geprüft?" }
+  - { kind: phrase, term: "die Sendungsnummer", translation: "o código de rastreio", example: "Hier ist die Sendungsnummer." }
+  - { kind: phrase, term: "der Spediteur", translation: "a transportadora", example: "Der Spediteur holt um vier ab." }
+  - { kind: word, term: "zukleben", translation: "fechar com fita / lacrar", example: "Kleb den Karton gut zu." }
+  - { kind: phrase, term: "der Karton", translation: "a caixa de papelão", example: "Der Karton ist voll." }
+story:
+  title: "Ein Eilauftrag"
+  lines:
+    - { speaker: "Schichtleiter", text: "Wir haben einen Eilauftrag. Der Spediteur holt um vier ab.", translation: "Temos um pedido urgente. A transportadora coleta às quatro." }
+    - { speaker: "Nina", text: "Okay. Wo sind die Gläser?", translation: "Ok. Onde estão os copos?" }
+    - { speaker: "Schichtleiter", text: "Gang fünf, im obersten Regal. Die sind zerbrechlich, nimm Luftpolsterfolie.", translation: "Corredor cinco, na prateleira de cima. São frágeis, usa plástico bolha." }
+    - { speaker: "Nina", text: "Hab sie. Zwölf Kartons, oder?", translation: "Peguei. Doze caixas, né?" }
+    - { speaker: "Schichtleiter", text: "Hast du die Menge auf der Pickliste schon geprüft?", translation: "Já conferiu a quantidade na lista de separação?" }
+    - { speaker: "Nina", text: "Ja, schon. Der Lieferschein ist im Karton, ich klebe ihn jetzt zu.", translation: "Sim. O romaneio está na caixa, vou lacrar agora." }
+lessons:
+  - title: "Separação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Gang", "o corredor"], ["das Regal", "a prateleira"], ["die Pickliste", "a lista de separação"], ["kommissionieren", "separar pedidos"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Na prateleira de cima\" (onde está)" }, options: ["im obersten Regal", "ins oberste Regal", "auf oben Regal"], solution: { index: 0 }, tags: [wo-ist] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Das steht ___ Gang fünf." }, options: ["in", "auf", "an"], solution: { accepted: ["in"] }, tags: [wo-ist] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Druck die Pickliste aus." }, options: ["Imprime a lista de separação.", "Escolhe uma lista.", "Joga a lista fora."], solution: { index: 0 }, items: ["die Pickliste"], tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Está no corredor cinco." }, solution: { accepted: ["Das steht in Gang fünf.", "Das ist in Gang fünf.", "Es steht in Gang fünf.", "Das steht in Gang 5."] }, items: ["der Gang"], tags: [wo-ist] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Põe na prateleira de cima." }, distractors: ["im", "obersten"], solution: { accepted: ["Stell es ins oberste Regal ."] }, items: ["das Regal"], tags: [wo-ist] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Ich kommissioniere heute.\" — Qual é a função dela hoje?" }, options: ["Separar pedidos", "Dirigir a empilhadeira", "Fazer inventário"], solution: { index: 0 }, items: ["kommissionieren"], tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Stell es ins oberste Regal." }, solution: { accepted: ["Stell es ins oberste Regal."] }, items: ["das Regal"], tags: [wo-ist, listening] }
+  - title: "Embalagem"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Luftpolsterfolie", "o plástico bolha"], ["zerbrechlich", "frágil"], ["der Lieferschein", "o romaneio"], ["zukleben", "lacrar"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Para proteger copos de vidro, use…" }, options: ["die Luftpolsterfolie", "die Palette", "den Gabelstapler"], solution: { index: 0 }, tags: [logistics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der ___ ist voll." }, options: ["Karton", "Gang", "Spediteur"], solution: { accepted: ["Karton"] }, items: ["der Karton"], tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Karton ist zerbrechlich." }, options: ["A caixa é frágil.", "A caixa está vazia.", "A caixa é pesada."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloca o romaneio na caixa." }, solution: { accepted: ["Leg den Lieferschein in den Karton.", "Leg den Lieferschein in den Karton!"] }, items: ["der Lieferschein"], tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fecha bem a caixa com fita." }, distractors: ["auf", "klebst"], solution: { accepted: ["Kleb den Karton gut zu ."] }, items: ["zukleben"], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Die sind zerbrechlich, nimm Luftpolsterfolie.\" — Por quê?" }, options: ["Porque os itens são frágeis", "Porque é mais barato", "Porque está chovendo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Nimm Luftpolsterfolie für die Gläser." }, solution: { accepted: ["Nimm Luftpolsterfolie für die Gläser."] }, items: ["die Luftpolsterfolie"], tags: [logistics, listening] }
+  - title: "Conferência e despacho"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Você já conferiu a quantidade?\"" }, options: ["Hast du die Menge schon geprüft?", "Hast du schon prüfen die Menge?", "Prüfst du die Menge gestern?"], solution: { index: 0 }, tags: [schon-gemacht] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Resposta: \"Ainda não.\"" }, options: ["Nein, noch nicht.", "Nein, schon nicht.", "Nein, nicht noch."], solution: { index: 0 }, tags: [schon-gemacht] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der ___ holt um vier ab." }, options: ["Spediteur", "Karton", "Gang"], solution: { accepted: ["Spediteur"] }, items: ["der Spediteur"], tags: [logistics] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Sendungsnummer", "o código de rastreio"], ["der Spediteur", "a transportadora"], ["die Menge", "a quantidade"], ["der Karton", "a caixa"]], tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hier ist die Sendungsnummer." }, options: ["Aqui está o código de rastreio.", "Aqui está a nota fiscal.", "Aqui está o número do portão."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você já conferiu a quantidade?" }, solution: { accepted: ["Hast du die Menge schon geprüft?", "Hast du schon die Menge geprüft?"] }, items: ["die Menge"], tags: [schon-gemacht] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A transportadora coleta às quatro." }, distractors: ["abholen", "am"], solution: { accepted: ["Der Spediteur holt um vier ab ."] }, items: ["der Spediteur"], tags: [logistics] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Hast du die Menge schon geprüft?" }, solution: { accepted: ["Hast du die Menge schon geprüft?"] }, tags: [schon-gemacht, listening] }

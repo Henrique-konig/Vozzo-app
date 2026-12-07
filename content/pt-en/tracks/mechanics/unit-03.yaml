@@ -1,0 +1,67 @@
+course: pt-en
+track: mechanics
+level: B2
+unit: 3
+status: reviewed
+title: "Diagnostics and warranty"
+goal: "Consigo ler código de falha, explicar o diagnóstico e negociar garantia e peças"
+grammar:
+  - key: passive-done
+    note: "Relatório de serviço na passiva: *The fault code was cleared*, *The sensor has been replaced*, *The car is being tested*."
+    contrast: "'Foi trocado o sensor' em inglês exige sujeito na frente: *The sensor was replaced*."
+  - key: unless-covered
+    note: "Condição de garantia: *It's covered unless the damage was caused by an accident*, *as long as you keep the receipts*."
+    contrast: "*Unless* = a menos que (já é negativo). Não diga *unless it isn't*: vira dupla negação."
+items:
+  - { kind: phrase, term: "fault code", translation: "código de falha", example: "The scanner shows a fault code." }
+  - { kind: word, term: "scanner", translation: "scanner / aparelho de diagnóstico", example: "Plug in the scanner." }
+  - { kind: word, term: "sensor", translation: "sensor", example: "The oxygen sensor has been replaced." }
+  - { kind: word, term: "misfire", translation: "falha de ignição", example: "Cylinder three has a misfire." }
+  - { kind: word, term: "warranty", translation: "garantia", example: "Is it still under warranty?" }
+  - { kind: word, term: "covered", translation: "coberto (pela garantia)", example: "The part is covered." }
+  - { kind: word, term: "labor", translation: "mão de obra", example: "Labor is two hours." }
+  - { kind: word, term: "aftermarket", translation: "paralela (peça não original)", example: "An aftermarket part is cheaper." }
+  - { kind: phrase, term: "OEM part", translation: "peça original", example: "I'd recommend an OEM part." }
+  - { kind: phrase, term: "test drive", translation: "teste de rodagem", example: "I'll take it for a test drive." }
+  - { kind: word, term: "cleared", translation: "apagado (código)", example: "The fault code was cleared." }
+  - { kind: word, term: "unless", translation: "a menos que", example: "It's covered unless it was an accident." }
+story:
+  title: "The check engine light again"
+  lines:
+    - { speaker: "Customer", text: "The check engine light came on again. The car shakes at idle.", translation: "A luz de injeção acendeu de novo. O carro treme em marcha lenta." }
+    - { speaker: "Gui", text: "Let me plug in the scanner. OK, fault code P0303: cylinder three has a misfire.", translation: "Deixa eu ligar o scanner. Ok, código P0303: falha de ignição no cilindro três." }
+    - { speaker: "Customer", text: "Is it still under warranty?", translation: "Ainda está na garantia?" }
+    - { speaker: "Gui", text: "The coil is covered, unless the damage was caused by an aftermarket part.", translation: "A bobina é coberta, a menos que o dano tenha sido causado por peça paralela." }
+    - { speaker: "Gui", text: "Labor is one hour. I'd recommend an OEM part.", translation: "A mão de obra é uma hora. Eu recomendaria peça original." }
+    - { speaker: "Gui", text: "Done. The coil has been replaced, the code was cleared, and I'll take it for a test drive.", translation: "Pronto. A bobina foi trocada, o código foi apagado, e vou fazer um teste de rodagem." }
+lessons:
+  - title: "Diagnóstico"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["fault code", "código de falha"], ["scanner", "aparelho de diagnóstico"], ["misfire", "falha de ignição"], ["unless", "a menos que"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Falha de ignição no cilindro três\"" }, options: ["Cylinder three has a misfire.", "Cylinder three has a fire.", "Cylinder three is missing."], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Plug in the ___." }, options: ["scanner", "warranty", "labor"], solution: { accepted: ["scanner"] }, tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The scanner shows a fault code." }, options: ["O scanner mostra um código de falha.", "O scanner está com defeito.", "O scanner não liga."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou fazer um teste de rodagem." }, solution: { accepted: ["I'll take it for a test drive.", "I will take it for a test drive.", "I'll do a test drive."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O carro treme em marcha lenta." }, distractors: ["shaking", "on"], solution: { accepted: ["The car shakes at idle ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Código P0303 = falha no cilindro 3. O que significaria P0301?" }, options: ["Falha no cilindro 1", "Falha no freio", "Bateria fraca"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Cylinder three has a misfire." }, solution: { accepted: ["Cylinder three has a misfire.", "Cylinder 3 has a misfire."] }, tags: [mechanics, listening] }
+  - title: "Relatório de serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"O código foi apagado.\"" }, options: ["The fault code was cleared.", "The fault code cleared it.", "Was cleared the fault code."], solution: { index: 0 }, tags: [passive-done] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "The sensor has ___ replaced." }, options: ["been", "be", "being"], solution: { accepted: ["been"] }, tags: [passive-done] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "The car is ___ tested right now." }, options: ["being", "been", "be"], solution: { accepted: ["being"] }, tags: [passive-done] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The oxygen sensor has been replaced." }, options: ["O sensor de oxigênio foi trocado.", "O sensor de oxigênio está com defeito.", "Falta trocar o sensor."], solution: { index: 0 }, tags: [passive-done, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O sensor foi trocado." }, solution: { accepted: ["The sensor was replaced.", "The sensor has been replaced.", "The sensor was changed."] }, tags: [passive-done] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "O código de falha foi apagado." }, distractors: ["clear", "has"], solution: { accepted: ["The fault code was cleared ."] }, tags: [passive-done] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"The coil has been replaced, the code was cleared.\" — O que falta fazer?" }, options: ["O teste de rodagem", "Trocar a bobina", "Ligar o scanner"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The fault code was cleared." }, solution: { accepted: ["The fault code was cleared."] }, tags: [passive-done, listening] }
+  - title: "Garantia e peças"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["warranty", "garantia"], ["labor", "mão de obra"], ["aftermarket", "paralela"], ["covered", "coberto"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Peça feita pela montadora:" }, options: ["OEM part", "aftermarket part", "used part"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "It's covered ___ it was an accident." }, options: ["unless", "if", "because"], solution: { accepted: ["unless"] }, tags: [unless-covered] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Is it still under warranty?" }, options: ["Ainda está na garantia?", "A garantia acabou?", "Quanto custa a garantia?"], solution: { index: 0 }, tags: [unless-covered, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mão de obra é de duas horas." }, solution: { accepted: ["Labor is two hours.", "The labor is two hours.", "Labor is 2 hours."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Eu recomendaria uma peça original." }, distractors: ["will", "original"], solution: { accepted: ["I'd recommend an OEM part ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "\"The coil is covered, unless the damage was caused by an aftermarket part.\" — Quando a garantia NÃO cobre?" }, options: ["Se uma peça paralela causou o dano", "Se a peça é original", "Sempre cobre"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "An aftermarket part is cheaper." }, solution: { accepted: ["An aftermarket part is cheaper."] }, tags: [mechanics, listening] }

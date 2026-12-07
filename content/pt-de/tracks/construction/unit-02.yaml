@@ -1,0 +1,67 @@
+course: pt-de
+track: construction
+level: B1
+unit: 2
+status: reviewed
+title: "Fundament und Rohbau"
+goal: "Consigo ler a planta, falar de fundação, estrutura e quantidade de material"
+grammar:
+  - key: mengen
+    note: "Quantidade com embalagem: *ein Sack Zement*, *drei Säcke Zement*, *zwei Kubikmeter Beton*, *eine Platte Gipskarton*. O material não vai para o genitivo."
+    contrast: "'Três sacos de cimento' = *drei Säcke Zement* — sem 'de' (*von*). *Drei Säcke von Zement* soa errado."
+  - key: muss-sein
+    note: "Especificação: *Die Wand muss lotrecht sein*, *Der Beton muss eine Woche aushärten*."
+    contrast: "'Tem que estar no prumo' = *muss lotrecht sein*: o infinitivo vai para o fim."
+items:
+  - { kind: phrase, term: "der Bauplan", translation: "a planta / o projeto", example: "Schau in den Bauplan, bevor du schneidest." }
+  - { kind: phrase, term: "das Fundament", translation: "a fundação", example: "Das Fundament ist fertig." }
+  - { kind: phrase, term: "die Bodenplatte", translation: "a laje de piso / radier", example: "Die Bodenplatte muss eine Woche aushärten." }
+  - { kind: word, term: "aushärten", translation: "curar / endurecer (concreto)", example: "Der Beton muss aushärten." }
+  - { kind: phrase, term: "der Bewehrungsstahl", translation: "o vergalhão", example: "Der Bewehrungsstahl muss vor dem Betonieren gebunden sein." }
+  - { kind: word, term: "betonieren", translation: "concretar", example: "Morgen um sieben betonieren wir." }
+  - { kind: phrase, term: "der Gipskarton", translation: "o drywall", example: "Wir brauchen zehn Platten Gipskarton." }
+  - { kind: word, term: "lotrecht", translation: "no prumo", example: "Die Wand muss lotrecht sein." }
+  - { kind: phrase, term: "der Zement", translation: "o cimento", example: "Bring drei Säcke Zement." }
+  - { kind: phrase, term: "der Sack", translation: "o saco", example: "Ein Sack Zement wiegt 25 Kilo." }
+  - { kind: phrase, term: "der Rohbau", translation: "a obra bruta / estrutura", example: "Der Rohbau ist fast fertig." }
+  - { kind: word, term: "Kubikmeter", translation: "metros cúbicos", example: "Wir haben zwölf Kubikmeter Beton bestellt." }
+story:
+  title: "Vor dem Betonieren"
+  lines:
+    - { speaker: "Polier", text: "Morgen um sieben betonieren wir. Ist der Bewehrungsstahl gebunden?", translation: "Amanhã às sete concretamos. O vergalhão está amarrado?" }
+    - { speaker: "Caio", text: "Fast. Wie viel Beton haben wir bestellt?", translation: "Quase. Quanto concreto pedimos?" }
+    - { speaker: "Polier", text: "Zwölf Kubikmeter. Danach muss die Bodenplatte eine Woche aushärten.", translation: "Doze metros cúbicos. Depois a laje tem que curar uma semana." }
+    - { speaker: "Caio", text: "Und der Rohbau für die Garage?", translation: "E a estrutura da garagem?" }
+    - { speaker: "Polier", text: "Schau in den Bauplan. Und die Wände müssen lotrecht sein.", translation: "Olha a planta. E as paredes têm que estar no prumo." }
+    - { speaker: "Caio", text: "Alles klar. Wie viele Platten Gipskarton brauchen wir?", translation: "Beleza. Quantas placas de drywall precisamos?" }
+lessons:
+  - title: "Fundação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Bauplan", "a planta"], ["das Fundament", "a fundação"], ["der Bewehrungsstahl", "o vergalhão"], ["der Zement", "o cimento"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Verbo para 'concretar':" }, options: ["betonieren", "bauen", "bohren"], solution: { index: 0 }, tags: [construction] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der Beton muss ___." }, options: ["aushärten", "austrocknen gehen", "heilen"], solution: { accepted: ["aushärten"] }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Morgen um sieben betonieren wir." }, options: ["Amanhã às sete concretamos.", "Amanhã às sete começa a reunião.", "Hoje às sete acabamos."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A fundação está pronta." }, solution: { accepted: ["Das Fundament ist fertig."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A laje tem que curar uma semana." }, distractors: ["aushärtet", "für"], solution: { accepted: ["Die Bodenplatte muss eine Woche aushärten ."] }, items: ["die Bodenplatte"], tags: [muss-sein] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Ist der Bewehrungsstahl gebunden?\" — Isso precisa estar pronto antes de…" }, options: ["concretar", "pintar", "colocar o drywall"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das Fundament ist fertig." }, solution: { accepted: ["Das Fundament ist fertig."] }, tags: [construction, listening] }
+  - title: "Quantidades"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Três sacos de cimento\"" }, options: ["drei Säcke Zement", "drei Säcke von Zement", "drei Sack des Zements"], solution: { index: 0 }, items: ["der Zement"], tags: [mengen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Wie ___ Beton haben wir bestellt?" }, options: ["viel", "viele", "vielen"], solution: { accepted: ["viel"] }, explanation: "Incontável = *viel*; contável no plural = *viele* (*wie viele Platten*).", tags: [mengen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Wie ___ Platten Gipskarton brauchen wir?" }, options: ["viele", "viel", "vielen"], solution: { accepted: ["viele"] }, items: ["der Gipskarton"], tags: [mengen] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Gipskarton", "o drywall"], ["der Sack", "o saco"], ["die Bodenplatte", "a laje"], ["Kubikmeter", "metros cúbicos"]], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir haben zwölf Kubikmeter Beton bestellt." }, options: ["Pedimos doze metros cúbicos de concreto.", "Usamos doze sacos de cimento.", "Faltam doze metros de cabo."], solution: { index: 0 }, tags: [mengen, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Traga três sacos de cimento." }, solution: { accepted: ["Bring drei Säcke Zement.", "Bring bitte drei Säcke Zement.", "Bringen Sie drei Säcke Zement."] }, items: ["der Zement"], tags: [mengen] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Um saco de cimento pesa 25 quilos." }, distractors: ["von", "wiegen"], solution: { accepted: ["Ein Sack Zement wiegt 25 Kilo ."] }, items: ["der Sack"], tags: [mengen] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Bring drei Säcke Zement." }, solution: { accepted: ["Bring drei Säcke Zement."] }, tags: [mengen, listening] }
+  - title: "Estrutura"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"No prumo\"" }, options: ["lotrecht", "waagerecht", "schräg"], solution: { index: 0 }, explanation: "*Lotrecht* = vertical (prumo); *waagerecht* = horizontal (nível).", tags: [construction] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Die Wand muss lotrecht ___." }, options: ["sein", "ist", "bleiben zu"], solution: { accepted: ["sein"] }, tags: [muss-sein] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der ___ ist fast fertig." }, options: ["Rohbau", "Sack", "Zement"], solution: { accepted: ["Rohbau"] }, items: ["der Rohbau"], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Schau in den Bauplan, bevor du schneidest." }, options: ["Olha a planta antes de cortar.", "Corta antes de olhar a planta.", "A planta está errada."], solution: { index: 0 }, items: ["der Bauplan"], tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A estrutura está quase pronta." }, solution: { accepted: ["Der Rohbau ist fast fertig."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "As paredes têm que estar no prumo." }, distractors: ["muss", "sind"], solution: { accepted: ["Die Wände müssen lotrecht sein ."] }, tags: [muss-sein] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na Alemanha se mede em metros. \"Zwölf Kubikmeter\" é…" }, options: ["volume", "comprimento", "peso"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Die Wand muss lotrecht sein." }, solution: { accepted: ["Die Wand muss lotrecht sein."] }, tags: [muss-sein, listening] }

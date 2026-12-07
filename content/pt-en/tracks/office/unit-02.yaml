@@ -1,0 +1,67 @@
+course: pt-en
+track: office
+level: B1
+unit: 2
+status: reviewed
+title: "Calls and video meetings"
+goal: "Consigo conduzir ligação e reunião por vídeo, pedir para repetir e resumir os próximos passos"
+grammar:
+  - key: polite-interrupt
+    note: "Interromper e pedir para repetir: *Sorry to interrupt, but…*, *Could you say that again?*, *You're on mute*."
+    contrast: "'Não entendi' dito seco (*I didn't understand*) soa como culpa do outro. Prefira *Sorry, could you repeat that?*"
+  - key: next-steps-will
+    note: "Fechar reunião com responsáveis: *I'll send the minutes*, *Paula will follow up with the client*."
+    contrast: "Em português 'fico de mandar a ata' vira simplesmente *I'll send the minutes*."
+items:
+  - { kind: phrase, term: "on mute", translation: "no mudo", example: "You're on mute." }
+  - { kind: phrase, term: "share my screen", translation: "compartilhar minha tela", example: "Let me share my screen." }
+  - { kind: phrase, term: "breaking up", translation: "cortando (áudio/ligação)", example: "Sorry, you're breaking up." }
+  - { kind: word, term: "agenda", translation: "pauta", example: "Let's go through the agenda." }
+  - { kind: word, term: "minutes", translation: "ata (da reunião)", example: "I'll send the minutes after the call." }
+  - { kind: phrase, term: "action items", translation: "tarefas definidas / pendências", example: "Let's review the action items." }
+  - { kind: word, term: "interrupt", translation: "interromper", example: "Sorry to interrupt, but we're out of time." }
+  - { kind: phrase, term: "wrap up", translation: "encerrar / fechar", example: "Let's wrap up." }
+  - { kind: phrase, term: "on the same page", translation: "alinhados", example: "Just to make sure we're on the same page." }
+  - { kind: phrase, term: "get back to you", translation: "te dar um retorno", example: "I'll get back to you tomorrow." }
+  - { kind: phrase, term: "hold on", translation: "espera um pouco", example: "Hold on, I'll check." }
+  - { kind: word, term: "recap", translation: "resumo / recapitular", example: "Quick recap before we finish." }
+story:
+  title: "Monday video call"
+  lines:
+    - { speaker: "Paula", text: "Good morning, everyone. Let's go through the agenda. Marcos, you're on mute.", translation: "Bom dia, pessoal. Vamos passar a pauta. Marcos, você está no mudo." }
+    - { speaker: "Marcos", text: "Sorry! Can you hear me now? Let me share my screen.", translation: "Desculpa! Me ouvem agora? Deixa eu compartilhar a tela." }
+    - { speaker: "Paula", text: "Sorry, you're breaking up. Could you say that again?", translation: "Desculpa, você está cortando. Pode repetir?" }
+    - { speaker: "Marcos", text: "The report is late. I'll get back to you tomorrow with the numbers.", translation: "O relatório está atrasado. Te dou um retorno amanhã com os números." }
+    - { speaker: "Paula", text: "OK, let's wrap up. Quick recap of the action items: Marcos sends the numbers, I'll send the minutes.", translation: "Ok, vamos encerrar. Resumo das pendências: Marcos manda os números, eu mando a ata." }
+    - { speaker: "Marcos", text: "Great, we're on the same page.", translation: "Ótimo, estamos alinhados." }
+lessons:
+  - title: "Problemas na chamada"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["on mute", "no mudo"], ["breaking up", "cortando"], ["share my screen", "compartilhar minha tela"], ["hold on", "espera um pouco"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O colega fala e ninguém ouve. Você avisa:" }, options: ["You're on mute.", "You're in silence.", "You are muted off."], solution: { index: 0 }, tags: [office] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Sorry, you're breaking ___." }, options: ["up", "down", "out"], solution: { accepted: ["up"] }, tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Let me share my screen." }, options: ["Deixa eu compartilhar minha tela.", "Deixa eu desligar a câmera.", "Deixa eu trocar de sala."], solution: { index: 0 }, tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Espera, vou conferir." }, solution: { accepted: ["Hold on, I'll check.", "Hold on, I will check.", "Hold on, let me check."] }, tags: [office] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vocês me ouvem agora?" }, distractors: ["listen", "Do"], solution: { accepted: ["Can you hear me now ?"] }, tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"You're breaking up.\" — O que está acontecendo?" }, options: ["A conexão está falhando.", "A pessoa está terminando um namoro.", "A reunião acabou."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sorry, you're breaking up." }, solution: { accepted: ["Sorry, you're breaking up.", "Sorry, you are breaking up."] }, tags: [office, listening] }
+  - title: "Conduzindo a reunião"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["agenda", "pauta"], ["minutes", "ata"], ["wrap up", "encerrar"], ["interrupt", "interromper"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Agenda\" numa reunião em inglês é…" }, options: ["a pauta", "a agenda pessoal (caderno)", "o calendário do mês"], solution: { index: 0 }, items: ["agenda"], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Como pedir para repetir com educação?" }, options: ["Sorry, could you say that again?", "I didn't understand you.", "Repeat."], solution: { index: 0 }, tags: [polite-interrupt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sorry to ___, but we're out of time." }, options: ["interrupt", "interrupting", "interruption"], solution: { accepted: ["interrupt"] }, tags: [polite-interrupt] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let's go through the agenda." }, options: ["Vamos passar a pauta.", "Vamos marcar na agenda.", "Vamos sair da reunião."], solution: { index: 0 }, tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Desculpa, pode repetir?" }, solution: { accepted: ["Sorry, could you repeat that?", "Sorry, could you say that again?", "Sorry, can you repeat that?"] }, tags: [polite-interrupt] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vamos encerrar." }, distractors: ["close", "Let"], solution: { accepted: ["Let's wrap up ."] }, tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Sorry to interrupt, but we're out of time." }, solution: { accepted: ["Sorry to interrupt, but we're out of time.", "Sorry to interrupt, but we are out of time."] }, tags: [polite-interrupt, listening] }
+  - title: "Próximos passos"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Fico de mandar a ata.\"" }, options: ["I'll send the minutes.", "I stay to send the minutes.", "I sending the minutes."], solution: { index: 0 }, tags: [next-steps-will] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Let's review the action ___." }, options: ["items", "things", "acts"], solution: { accepted: ["items"] }, tags: [office] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Just to make sure we're on the same ___." }, options: ["page", "line", "paper"], solution: { accepted: ["page"] }, tags: [office] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["action items", "pendências"], ["recap", "resumo"], ["get back to you", "te dar um retorno"], ["on the same page", "alinhados"]], tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I'll get back to you tomorrow." }, options: ["Te dou um retorno amanhã.", "Volto pra empresa amanhã.", "Te devolvo amanhã."], solution: { index: 0 }, tags: [next-steps-will, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Vou mandar a ata depois da ligação." }, solution: { accepted: ["I'll send the minutes after the call.", "I will send the minutes after the call."] }, tags: [next-steps-will] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Resumo rápido antes de terminar." }, distractors: ["resume", "to"], solution: { accepted: ["Quick recap before we finish ."] }, explanation: "*Resume* em inglês é currículo (ou retomar). Resumo = *recap* / *summary*.", tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Let's review the action items." }, solution: { accepted: ["Let's review the action items."] }, tags: [next-steps-will, listening] }

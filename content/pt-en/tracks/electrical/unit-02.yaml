@@ -1,0 +1,67 @@
+course: pt-en
+track: electrical
+level: B1
+unit: 2
+status: reviewed
+title: "Wiring a new room"
+goal: "Consigo planejar e executar uma instalação nova: eletroduto, caixa, fios e carga"
+grammar:
+  - key: going-to-plan
+    note: "Para combinar o plano do serviço: *We're going to run conduit along the wall*. Para decidir na hora: *I'll grab the wire nuts*."
+    contrast: "Em português 'vou passar o eletroduto' serve para as duas coisas. Em inglês, plano já combinado = *going to*; decisão no momento = *will*."
+  - key: rated-for
+    note: "Capacidade de peça = *rated for*: *This breaker is rated for 20 amps*. Pergunta: *What is it rated for?*"
+    contrast: "Não se diz *'is for 20 amps'* nem *'supports 20 amps'* em especificação: o termo técnico é *rated*."
+items:
+  - { kind: word, term: "conduit", translation: "eletroduto", example: "Run the wire through the conduit." }
+  - { kind: phrase, term: "junction box", translation: "caixa de passagem / de ligação", example: "Mount the junction box on the stud." }
+  - { kind: phrase, term: "neutral wire", translation: "fio neutro", example: "The white wire is the neutral wire." }
+  - { kind: phrase, term: "wire nut", translation: "conector de torção", example: "Twist the wires and add a wire nut." }
+  - { kind: word, term: "amps", translation: "ampères", example: "This circuit is 20 amps." }
+  - { kind: phrase, term: "rated for", translation: "com capacidade nominal de", example: "The breaker is rated for 15 amps." }
+  - { kind: word, term: "load", translation: "carga", example: "Calculate the load before you add outlets." }
+  - { kind: phrase, term: "wire stripper", translation: "desencapador de fio", example: "Hand me the wire stripper." }
+  - { kind: word, term: "fixture", translation: "luminária (fixa)", example: "Install the light fixture on the ceiling." }
+  - { kind: phrase, term: "run the wire", translation: "passar o fio", example: "We're going to run the wire through the attic." }
+  - { kind: word, term: "gauge", translation: "bitola (do fio)", example: "Use 12 gauge wire for this circuit." }
+  - { kind: word, term: "dedicated", translation: "exclusivo (circuito)", example: "The oven needs a dedicated circuit." }
+story:
+  title: "Planning the new office"
+  lines:
+    - { speaker: "Client", text: "We want six outlets and two light fixtures in this room.", translation: "Queremos seis tomadas e duas luminárias nesta sala." }
+    - { speaker: "Rafa", text: "OK. We're going to run conduit along this wall.", translation: "Certo. Vamos passar eletroduto ao longo desta parede." }
+    - { speaker: "Client", text: "Can the coffee machine share a circuit with the computers?", translation: "A máquina de café pode dividir circuito com os computadores?" }
+    - { speaker: "Rafa", text: "Better not. It needs a dedicated circuit, 20 amps.", translation: "Melhor não. Ela precisa de um circuito exclusivo, 20 ampères." }
+    - { speaker: "Client", text: "What gauge wire will you use?", translation: "Que bitola de fio vocês vão usar?" }
+    - { speaker: "Rafa", text: "Twelve gauge. The breaker is rated for 20 amps, so it matches.", translation: "Doze. O disjuntor é de 20 ampères, então bate." }
+lessons:
+  - title: "Materiais da instalação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["conduit", "eletroduto"], ["junction box", "caixa de passagem"], ["wire nut", "conector de torção"], ["fixture", "luminária"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Que ferramenta tira a capa do fio?" }, options: ["wire stripper", "tape measure", "level"], solution: { index: 0 }, tags: [electrical] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The white wire is the ___ wire." }, options: ["neutral", "live", "ground"], solution: { accepted: ["neutral"] }, explanation: "Nos EUA: branco = neutro, verde ou nu = terra, preto/vermelho = fase.", tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Mount the junction box on the stud." }, options: ["Fixe a caixa de passagem no montante.", "Tire a caixa do teto.", "Compre outra caixa de fios."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Me passa o desencapador de fio." }, solution: { accepted: ["Hand me the wire stripper.", "Pass me the wire stripper.", "Give me the wire stripper."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Torça os fios e coloque um conector." }, distractors: ["twisted", "on"], solution: { accepted: ["Twist the wires and add a wire nut ."] }, tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Luminária de teto\" em inglês técnico:" }, options: ["ceiling fixture", "ceiling lamp post", "roof light thing"], solution: { index: 0 }, items: ["fixture"], tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Run the wire through the conduit." }, solution: { accepted: ["Run the wire through the conduit."] }, tags: [electrical, listening] }
+  - title: "Carga e capacidade"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Esse disjuntor é de 20 ampères.\"" }, options: ["This breaker is rated for 20 amps.", "This breaker supports for 20 amps.", "This breaker has 20 amps of rate."], solution: { index: 0 }, tags: [rated-for] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "What is this outlet rated ___?" }, options: ["for", "to", "by"], solution: { accepted: ["for"] }, tags: [rated-for] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["load", "carga"], ["amps", "ampères"], ["gauge", "bitola"], ["dedicated", "exclusivo"]], tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The oven needs a dedicated circuit." }, options: ["O forno precisa de um circuito exclusivo.", "O forno está no circuito errado.", "O forno desarmou o circuito."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Calcule a carga antes de adicionar tomadas." }, solution: { accepted: ["Calculate the load before you add outlets.", "Calculate the load before adding outlets.", "Calculate the load before you add more outlets."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Use fio bitola 12 neste circuito." }, distractors: ["thick", "at"], solution: { accepted: ["Use 12 gauge wire for this circuit ."] }, tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Rafa: \"The breaker is rated for 20 amps, so it matches.\" — O que combina com o quê?" }, options: ["A capacidade do disjuntor com a bitola do fio", "A cor do fio com a tomada", "O preço com o orçamento"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The breaker is rated for 15 amps." }, solution: { accepted: ["The breaker is rated for 15 amps.", "The breaker is rated for fifteen amps."] }, tags: [rated-for, listening] }
+  - title: "Combinando o serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Plano já combinado com a equipe: \"Vamos passar o fio pelo sótão.\"" }, options: ["We're going to run the wire through the attic.", "We run the wire through the attic yesterday.", "We would run wire the attic."], solution: { index: 0 }, tags: [going-to-plan] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Faltou conector; você decide na hora: \"Eu pego os conectores.\"" }, options: ["I'll grab the wire nuts.", "I'm going to grabbing the wire nuts.", "I grab the wire nuts tomorrow."], solution: { index: 0 }, explanation: "Decisão no momento = *will* ('ll).", tags: [going-to-plan] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "We're ___ to install two fixtures." }, options: ["going", "will", "go"], solution: { accepted: ["going"] }, tags: [going-to-plan] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vamos passar eletroduto ao longo desta parede." }, distractors: ["will", "by"], solution: { accepted: ["We're going to run conduit along this wall ."] }, tags: [going-to-plan] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Install the light fixture on the ceiling." }, options: ["Instale a luminária no teto.", "Tire a lâmpada do teto.", "Pinte o teto antes da luminária."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Vamos passar o fio pelo sótão." }, solution: { accepted: ["We're going to run the wire through the attic.", "We are going to run the wire through the attic."] }, tags: [going-to-plan] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Cliente: \"Can the coffee machine share a circuit with the computers?\" — Melhor resposta técnica:" }, options: ["It needs a dedicated circuit.", "It needs a new fixture.", "It needs a wire stripper."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We're going to run the wire through the attic." }, solution: { accepted: ["We're going to run the wire through the attic.", "We are going to run the wire through the attic."] }, tags: [going-to-plan, listening] }

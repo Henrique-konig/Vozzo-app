@@ -1,0 +1,67 @@
+course: pt-en
+track: hospitality
+level: B1
+unit: 3
+status: reviewed
+title: "Guest complaints and requests"
+goal: "Consigo lidar com reclamação de hóspede, oferecer solução e fazer upgrade com educação"
+grammar:
+  - key: apologize-offer
+    note: "Fórmula de reclamação: desculpa + ação + oferta: *I'm so sorry about that. I'll send someone right away. Can I offer you a free breakfast?*"
+    contrast: "Em português 'vou ver o que dá pra fazer' é comum. Em hotelaria em inglês isso soa vago: diga a ação concreta (*I'll send…*, *I've moved you to…*)."
+  - key: would-you-prefer
+    note: "Oferecer opção: *Would you prefer a room with a view?*, *Would you like me to call a taxi?*"
+    contrast: "'Quer que eu chame um táxi?' = *Would you like me to call a taxi?* — nunca *Do you want that I call*."
+items:
+  - { kind: word, term: "housekeeping", translation: "governança / camareiras", example: "I'll call housekeeping right away." }
+  - { kind: word, term: "complimentary", translation: "cortesia / grátis", example: "Breakfast is complimentary." }
+  - { kind: word, term: "upgrade", translation: "upgrade / categoria superior", example: "We can offer you an upgrade." }
+  - { kind: phrase, term: "late checkout", translation: "saída mais tarde", example: "Can I have a late checkout?" }
+  - { kind: phrase, term: "wake-up call", translation: "serviço de despertar", example: "I'd like a wake-up call at six." }
+  - { kind: word, term: "noisy", translation: "barulhento", example: "My room is too noisy." }
+  - { kind: phrase, term: "air conditioning", translation: "ar-condicionado", example: "The air conditioning isn't working." }
+  - { kind: phrase, term: "right away", translation: "imediatamente", example: "I'll send someone right away." }
+  - { kind: word, term: "inconvenience", translation: "transtorno", example: "Sorry for the inconvenience." }
+  - { kind: phrase, term: "room service", translation: "serviço de quarto", example: "Room service is open until midnight." }
+  - { kind: phrase, term: "front desk", translation: "recepção", example: "Please call the front desk." }
+  - { kind: word, term: "refund", translation: "reembolso", example: "Can I get a refund?" }
+story:
+  title: "Room 304"
+  lines:
+    - { speaker: "Guest", text: "Hi, I'm in room 304. The air conditioning isn't working and the room is very noisy.", translation: "Oi, estou no 304. O ar-condicionado não funciona e o quarto é muito barulhento." }
+    - { speaker: "Lia", text: "I'm so sorry about that. I'll send maintenance right away.", translation: "Sinto muito. Vou mandar a manutenção imediatamente." }
+    - { speaker: "Guest", text: "I have an early meeting. I really need to sleep.", translation: "Tenho uma reunião cedo. Preciso muito dormir." }
+    - { speaker: "Lia", text: "I understand. Would you prefer a quieter room? We can offer you an upgrade to a suite.", translation: "Entendo. Prefere um quarto mais silencioso? Podemos oferecer um upgrade para uma suíte." }
+    - { speaker: "Guest", text: "That would be great. And can I have a wake-up call at six?", translation: "Seria ótimo. E posso ter um despertar às seis?" }
+    - { speaker: "Lia", text: "Of course. Breakfast is complimentary tomorrow. Sorry for the inconvenience.", translation: "Claro. O café amanhã é cortesia. Desculpe pelo transtorno." }
+lessons:
+  - title: "Pedidos do hóspede"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["housekeeping", "governança"], ["room service", "serviço de quarto"], ["front desk", "recepção"], ["late checkout", "saída mais tarde"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Hóspede quer ser acordado às 6h. Ele pede um…" }, options: ["wake-up call", "awake phone", "morning ring service"], solution: { index: 0 }, tags: [hospitality] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Room service is open ___ midnight." }, options: ["until", "by", "since"], solution: { accepted: ["until"] }, tags: [hospitality] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Can I have a late checkout?" }, options: ["Posso sair mais tarde do quarto?", "Posso fazer o check-in antes?", "Posso pagar depois?"], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu gostaria de um despertar às seis." }, solution: { accepted: ["I'd like a wake-up call at six.", "I would like a wake-up call at six.", "I'd like a wake-up call at 6."] }, tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por favor, ligue para a recepção." }, distractors: ["to", "reception"], solution: { accepted: ["Please call the front desk ."] }, tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Breakfast is complimentary.\" — O hóspede paga o café?" }, options: ["Não, é cortesia.", "Sim, à parte.", "Só elogiam o café."], solution: { index: 0 }, explanation: "*Complimentary* = cortesia (grátis). *Complementary* = complementar.", tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "I'll call housekeeping right away." }, solution: { accepted: ["I'll call housekeeping right away.", "I will call housekeeping right away."] }, tags: [hospitality, listening] }
+  - title: "Reclamações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["noisy", "barulhento"], ["air conditioning", "ar-condicionado"], ["refund", "reembolso"], ["inconvenience", "transtorno"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Melhor resposta a uma reclamação:" }, options: ["I'm so sorry about that. I'll send someone right away.", "Not my problem, call tomorrow.", "Maybe I see what I can do."], solution: { index: 0 }, tags: [apologize-offer] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Sorry for the ___." }, options: ["inconvenience", "inconvenient", "problems"], solution: { accepted: ["inconvenience"] }, tags: [apologize-offer] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The air conditioning isn't working." }, options: ["O ar-condicionado não está funcionando.", "O aquecedor está ligado.", "A janela não abre."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu quarto é barulhento demais." }, solution: { accepted: ["My room is too noisy.", "My room is way too noisy."] }, tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vou mandar alguém imediatamente." }, distractors: ["sending", "later"], solution: { accepted: ["I'll send someone right away ."] }, tags: [apologize-offer] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Hóspede: \"Can I get a refund?\" — O que ele quer?" }, options: ["O dinheiro de volta", "Outro quarto", "Uma toalha"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I'm so sorry about that." }, solution: { accepted: ["I'm so sorry about that.", "I am so sorry about that."] }, items: ["right away"], tags: [apologize-offer, listening] }
+  - title: "Oferecendo soluções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Quer que eu chame um táxi?\"" }, options: ["Would you like me to call a taxi?", "Do you want that I call a taxi?", "You like I call taxi?"], solution: { index: 0 }, tags: [would-you-prefer] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Would you ___ a quieter room?" }, options: ["prefer", "preferring", "prefers"], solution: { accepted: ["prefer"] }, tags: [would-you-prefer] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Passar o hóspede para uma categoria melhor:" }, options: ["upgrade", "upstairs", "uplift"], solution: { index: 0 }, tags: [hospitality] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "We can offer you an upgrade to a suite." }, options: ["Podemos oferecer um upgrade para uma suíte.", "A suíte custa mais caro.", "Não temos suítes livres."], solution: { index: 0 }, tags: [would-you-prefer, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O senhor prefere um quarto mais silencioso?" }, solution: { accepted: ["Would you prefer a quieter room?", "Would you prefer a more quiet room?"] }, tags: [would-you-prefer] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Quer que eu chame um táxi?" }, distractors: ["that", "Do"], solution: { accepted: ["Would you like me to call a taxi ?"] }, tags: [would-you-prefer] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Lia ofereceu três coisas ao hóspede. Qual NÃO foi oferecida?" }, options: ["Reembolso", "Upgrade", "Café da manhã cortesia"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Breakfast is complimentary." }, solution: { accepted: ["Breakfast is complimentary."] }, tags: [hospitality, listening] }

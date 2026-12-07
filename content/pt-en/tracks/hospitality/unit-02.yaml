@@ -1,0 +1,67 @@
+course: pt-en
+track: hospitality
+level: A2
+unit: 2
+status: reviewed
+title: "In the kitchen line"
+goal: "Consigo entender e dar ordens na cozinha profissional, falar de preparo e ponto da carne"
+grammar:
+  - key: kitchen-calls
+    note: "Cozinha fala curto e alto: *Two burgers, medium rare!*, *Fire table six!*, *Heard!* (entendido), *Behind!*"
+    contrast: "Em português se responde 'ok' ou 'sim, chef'. Em inglês a resposta padrão a uma ordem é *Heard!* ou *Yes, chef!*"
+  - key: how-long-cook
+    note: "Tempo e preparo: *Cook it for five minutes*, *Let it rest*, *It needs two more minutes*."
+    contrast: "'Deixa descansar' = *let it rest* (não *let it sleep*). 'Falta dois minutos' = *it needs two more minutes*."
+items:
+  - { kind: word, term: "heard", translation: "entendido! (resposta na cozinha)", example: "Two salads, table four! — Heard!" }
+  - { kind: word, term: "fire", translation: "pode soltar / começar o prato", example: "Fire table six!" }
+  - { kind: phrase, term: "medium rare", translation: "ao ponto para malpassado", example: "One steak, medium rare." }
+  - { kind: phrase, term: "well done", translation: "bem passado", example: "He wants it well done." }
+  - { kind: word, term: "grill", translation: "grelha / grelhar", example: "Put the chicken on the grill." }
+  - { kind: word, term: "simmer", translation: "cozinhar em fogo baixo", example: "Let the sauce simmer." }
+  - { kind: word, term: "rest", translation: "descansar (carne)", example: "Let the steak rest for five minutes." }
+  - { kind: word, term: "prep", translation: "pré-preparo / mise en place", example: "Finish your prep before service." }
+  - { kind: phrase, term: "walk-in", translation: "câmara fria", example: "Get the butter from the walk-in." }
+  - { kind: word, term: "garnish", translation: "guarnição / decoração do prato", example: "Add the garnish and send it." }
+  - { kind: phrase, term: "eighty-six", translation: "acabou (item do cardápio)", example: "Eighty-six the salmon!" }
+  - { kind: word, term: "burned", translation: "queimado", example: "This one is burned. Start again." }
+story:
+  title: "Friday night service"
+  lines:
+    - { speaker: "Chef", text: "Fire table six! Two steaks, one medium rare, one well done.", translation: "Solta a mesa seis! Dois bifes, um ao ponto pra mal, um bem passado." }
+    - { speaker: "Duda", text: "Heard, chef!", translation: "Entendido, chef!" }
+    - { speaker: "Chef", text: "And eighty-six the salmon. We're out.", translation: "E tira o salmão. Acabou." }
+    - { speaker: "Duda", text: "Chef, this steak is burned.", translation: "Chef, esse bife queimou." }
+    - { speaker: "Chef", text: "Start again. Let the new one rest for five minutes before you cut it.", translation: "Começa de novo. Deixa o novo descansar cinco minutos antes de cortar." }
+    - { speaker: "Duda", text: "Heard. Can someone get more butter from the walk-in?", translation: "Entendido. Alguém pega mais manteiga na câmara fria?" }
+lessons:
+  - title: "Ordens da cozinha"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["heard", "entendido"], ["walk-in", "câmara fria"], ["prep", "pré-preparo"], ["garnish", "guarnição"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O chef dá uma ordem. Resposta padrão:" }, options: ["Heard!", "Listened!", "I hear you maybe."], solution: { index: 0 }, tags: [kitchen-calls] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Eighty-six the salmon!\" quer dizer…" }, options: ["O salmão acabou, tira do cardápio.", "Faça 86 salmões.", "O salmão está pronto."], solution: { index: 0 }, items: ["eighty-six"], tags: [kitchen-calls] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "___ table six!" }, options: ["Fire", "Burn", "Shoot"], solution: { accepted: ["Fire"] }, tags: [kitchen-calls] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Get the butter from the walk-in." }, options: ["Pega a manteiga na câmara fria.", "Leva a manteiga para o salão.", "Derrete a manteiga."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Termine seu pré-preparo antes do serviço." }, solution: { accepted: ["Finish your prep before service.", "Finish your prep before the service."] }, tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Coloca a guarnição e manda." }, distractors: ["puts", "to"], solution: { accepted: ["Add the garnish and send it ."] }, tags: [hospitality] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Eighty-six the salmon!" }, solution: { accepted: ["Eighty-six the salmon!", "86 the salmon!"] }, tags: [kitchen-calls, listening] }
+  - title: "Ponto e preparo"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["medium rare", "ao ponto pra mal"], ["well done", "bem passado"], ["burned", "queimado"], ["grill", "grelha"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Cliente quer a carne bem passada:" }, options: ["well done", "good done", "very cooked done"], solution: { index: 0 }, tags: [hospitality] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Let the sauce ___." }, options: ["simmer", "summer", "sleep"], solution: { accepted: ["simmer"] }, tags: [how-long-cook] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "One steak, medium rare." }, options: ["Um bife ao ponto pra mal.", "Um bife bem passado.", "Um bife cru."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloca o frango na grelha." }, solution: { accepted: ["Put the chicken on the grill.", "Put the chicken on the grill, please."] }, tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Esse queimou. Começa de novo." }, distractors: ["burn", "restart"], solution: { accepted: ["This one is burned . Start again ."] }, tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Two steaks, one medium rare, one well done.\" — Quantos bifes bem passados?" }, options: ["Um", "Dois", "Nenhum"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "He wants it well done." }, solution: { accepted: ["He wants it well done."] }, tags: [hospitality, listening] }
+  - title: "Tempo e serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Deixa o bife descansar cinco minutos.\"" }, options: ["Let the steak rest for five minutes.", "Let the steak sleep five minutes.", "Leave the steak to stop five minutes."], solution: { index: 0 }, tags: [how-long-cook] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "It needs two ___ minutes." }, options: ["more", "plus", "else"], solution: { accepted: ["more"] }, tags: [how-long-cook] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Cook it ___ five minutes." }, options: ["for", "during", "since"], solution: { accepted: ["for"] }, tags: [how-long-cook] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let the steak rest for five minutes." }, options: ["Deixa o bife descansar cinco minutos.", "Corta o bife em cinco pedaços.", "Serve o bife em cinco minutos."], solution: { index: 0 }, tags: [how-long-cook, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Falta mais dois minutos." }, solution: { accepted: ["It needs two more minutes.", "It needs 2 more minutes.", "Two more minutes."] }, tags: [how-long-cook] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Deixa o molho cozinhar em fogo baixo." }, distractors: ["low", "fire"], solution: { accepted: ["Let the sauce simmer ."] }, tags: [how-long-cook] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Chef: \"Let the new one rest before you cut it.\" — O que vem primeiro?" }, options: ["Descansar", "Cortar", "Servir"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Let the sauce simmer." }, solution: { accepted: ["Let the sauce simmer."] }, tags: [how-long-cook, listening] }

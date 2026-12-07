@@ -1,0 +1,67 @@
+course: pt-en
+track: logistics
+level: B1
+unit: 3
+status: reviewed
+title: "Safety, delays and returns"
+goal: "Consigo seguir regras de segurança, avisar atraso de carga e tratar devolução"
+grammar:
+  - key: must-mustnt
+    note: "Regra de segurança: *You must wear a vest*, *You mustn't stand under the load*, *You don't have to…* (não é obrigatório)."
+    contrast: "*Mustn't* = proibido. *Don't have to* = não precisa. Em português os dois viram 'não precisa/não pode', mas em inglês o sentido é oposto."
+  - key: supposed-to
+    note: "O que era para ter acontecido: *The truck was supposed to arrive at nine*, *It's supposed to be here by noon*."
+    contrast: "'Era pra chegar às nove' = *was supposed to arrive* (não *was to suppose*)."
+items:
+  - { kind: phrase, term: "hi-vis vest", translation: "colete refletivo", example: "You must wear a hi-vis vest." }
+  - { kind: phrase, term: "steel-toe boots", translation: "botina com bico de aço", example: "Steel-toe boots are required." }
+  - { kind: word, term: "load", translation: "carga", example: "Never stand under the load." }
+  - { kind: word, term: "spill", translation: "derramamento / derramar", example: "There's a spill in aisle three." }
+  - { kind: word, term: "truck", translation: "caminhão", example: "The truck is stuck in traffic." }
+  - { kind: word, term: "delayed", translation: "atrasado", example: "The shipment is delayed." }
+  - { kind: phrase, term: "supposed to", translation: "era para / deveria", example: "It was supposed to arrive at nine." }
+  - { kind: word, term: "return", translation: "devolução", example: "We received a return today." }
+  - { kind: word, term: "restock", translation: "repor no estoque", example: "Check it and restock it." }
+  - { kind: word, term: "refused", translation: "recusado", example: "The customer refused the delivery." }
+  - { kind: word, term: "customs", translation: "alfândega", example: "The container is held at customs." }
+  - { kind: word, term: "container", translation: "contêiner", example: "The container arrives on Monday." }
+story:
+  title: "A bad morning"
+  lines:
+    - { speaker: "Supervisor", text: "Nina, there's a spill in aisle three. Nobody goes in there until it's clean.", translation: "Nina, tem um derramamento no corredor três. Ninguém entra lá até limpar." }
+    - { speaker: "Nina", text: "Got it. Also, the truck from Ohio was supposed to arrive at nine.", translation: "Entendi. E o caminhão de Ohio era pra ter chegado às nove." }
+    - { speaker: "Supervisor", text: "It's delayed. The driver is stuck in traffic.", translation: "Está atrasado. O motorista está preso no trânsito." }
+    - { speaker: "Nina", text: "And the container from China?", translation: "E o contêiner da China?" }
+    - { speaker: "Supervisor", text: "Held at customs. Meanwhile, a customer refused a delivery. Check the return and restock it.", translation: "Retido na alfândega. Enquanto isso, um cliente recusou uma entrega. Confere a devolução e repõe." }
+    - { speaker: "Nina", text: "Will do. And Leo, you mustn't stand under the load!", translation: "Pode deixar. E Leo, você não pode ficar embaixo da carga!" }
+lessons:
+  - title: "Segurança"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["hi-vis vest", "colete refletivo"], ["steel-toe boots", "botina de bico de aço"], ["spill", "derramamento"], ["load", "carga"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Proibido ficar embaixo da carga:" }, options: ["You mustn't stand under the load.", "You don't have to stand under the load.", "You must stand under the load."], solution: { index: 0 }, tags: [must-mustnt] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"You don't have to wear gloves here.\" significa…" }, options: ["Luva não é obrigatória aqui.", "É proibido usar luva aqui.", "Você precisa usar luva aqui."], solution: { index: 0 }, tags: [must-mustnt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "You ___ wear a hi-vis vest." }, options: ["must", "mustn't", "don't have to"], solution: { accepted: ["must"] }, tags: [must-mustnt] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "There's a spill in aisle three." }, options: ["Tem um derramamento no corredor três.", "Tem uma caixa no corredor três.", "O corredor três está livre."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Botina com bico de aço é obrigatória." }, solution: { accepted: ["Steel-toe boots are required.", "Steel-toe boots are mandatory."] }, tags: [must-mustnt] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Nunca fique embaixo da carga." }, distractors: ["Don't", "on"], solution: { accepted: ["Never stand under the load ."] }, tags: [must-mustnt] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "You must wear a hi-vis vest." }, solution: { accepted: ["You must wear a hi-vis vest.", "You must wear a high-vis vest."] }, tags: [must-mustnt, listening] }
+  - title: "Atrasos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["truck", "caminhão"], ["delayed", "atrasado"], ["customs", "alfândega"], ["container", "contêiner"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Era pra chegar às nove.\"" }, options: ["It was supposed to arrive at nine.", "It supposed to arrive at nine.", "It was suppose arriving at nine."], solution: { index: 0 }, tags: [supposed-to] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "It's ___ to be here by noon." }, options: ["supposed", "suppose", "supposing"], solution: { accepted: ["supposed"] }, tags: [supposed-to] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The container is held at customs." }, options: ["O contêiner está retido na alfândega.", "O contêiner já foi liberado.", "O contêiner está vazio."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A carga está atrasada." }, solution: { accepted: ["The shipment is delayed.", "The load is delayed.", "The shipment's delayed."] }, items: ["delayed"], tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O caminhão está preso no trânsito." }, distractors: ["on", "stucked"], solution: { accepted: ["The truck is stuck in traffic ."] }, tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"The container arrives on Monday, if it clears customs.\" — Do que depende a chegada?" }, options: ["Da liberação na alfândega", "Do clima", "Do turno da noite"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "It was supposed to arrive at nine." }, solution: { accepted: ["It was supposed to arrive at nine.", "It was supposed to arrive at 9."] }, tags: [supposed-to, listening] }
+  - title: "Devoluções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O cliente não aceitou a entrega. Ele…" }, options: ["refused the delivery", "refunded the delivery", "returned the truck"], solution: { index: 0 }, tags: [logistics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Check it and ___ it." }, options: ["restock", "restore", "rest"], solution: { accepted: ["restock"] }, tags: [logistics] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["return", "devolução"], ["restock", "repor"], ["refused", "recusado"], ["supposed to", "era para"]], tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "We received a return today." }, options: ["Recebemos uma devolução hoje.", "Mandamos uma entrega hoje.", "Voltamos hoje."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O cliente recusou a entrega." }, solution: { accepted: ["The customer refused the delivery.", "The client refused the delivery."] }, tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Confere e repõe no estoque." }, distractors: ["stock", "to"], solution: { accepted: ["Check it and restock it ."] }, tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Item devolvido chegou danificado. Faz sentido repor no estoque?" }, options: ["Não, separa como avaria.", "Sim, direto na prateleira.", "Sim, e manda de novo ao cliente."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The customer refused the delivery." }, solution: { accepted: ["The customer refused the delivery."] }, tags: [logistics, listening] }
