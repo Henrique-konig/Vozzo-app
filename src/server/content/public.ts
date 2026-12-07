@@ -1,0 +1,56 @@
+import "server-only";
+import type { Exercise } from "./types";
+import { hasAudio } from "./index";
+
+/** What the client may see BEFORE answering. Never includes the solution. */
+export type PublicExercise = {
+  id: string;
+  type: Exercise["type"];
+  skill: Exercise["skill"];
+  prompt?: string;
+  hint?: string;
+  options?: string[];
+  tokens?: string[];
+  left?: string[];
+  right?: string[];
+  audioUrl?: string;
+  /** Only when no generated audio exists: text for the browser's speechSynthesis fallback. */
+  ttsText?: string;
+};
+
+function shuffle<T>(a: T[]): T[] {
+  const r = [...a];
+  for (let i = r.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [r[i], r[j]] = [r[j], r[i]];
+  }
+  return r;
+}
+
+export function audioUrl(courseId: string, accent: string, hash: string) {
+  return `/audio/${courseId}/${accent}/${hash}.mp3`;
+}
+
+export function toPublic(ex: Exercise, courseId: string, accent: string): PublicExercise {
+  const base = { id: ex.id, type: ex.type, skill: ex.skill };
+  const audio = () =>
+    ex.audio && hasAudio(courseId, accent, ex.audio)
+      ? { audioUrl: audioUrl(courseId, accent, ex.audio) }
+      : { ttsText: ex.type === "LISTEN_TYPE" || ex.type === "LISTEN_SELECT" ? ex.prompt.audioText : undefined };
+  switch (ex.type) {
+    case "MULTIPLE_CHOICE":
+      return { ...base, prompt: ex.prompt.text, options: ex.options };
+    case "TRANSLATE_TYPE":
+      return { ...base, prompt: ex.prompt.text };
+    case "WORD_BANK":
+      return { ...base, prompt: ex.prompt.text, tokens: shuffle([...ex.solution.accepted[0].split(" ").filter(Boolean), ...ex.distractors]) };
+    case "MATCH_PAIRS":
+      return { ...base, prompt: ex.prompt.text, left: shuffle(ex.pairs.map((p) => p[0])), right: shuffle(ex.pairs.map((p) => p[1])) };
+    case "FILL_BLANK":
+      return { ...base, prompt: ex.prompt.text, hint: ex.prompt.hint, options: ex.options && shuffle(ex.options) };
+    case "LISTEN_TYPE":
+      return { ...base, ...audio() };
+    case "LISTEN_SELECT":
+      return { ...base, options: ex.options, ...audio() };
+  }
+}
