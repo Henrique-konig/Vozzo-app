@@ -1,0 +1,319 @@
+course: pt-en
+level: A1
+unit: 2
+status: reviewed
+title: "No café"
+goal: "Consigo pedir algo para comer e beber"
+grammar:
+  - key: can-i-have
+    note: "Use *Can I have...?* para pedir algo com educação. Mais formal: *Could I have...?* ou *I'd like...*"
+    contrast: "'Eu quero um café' traduzido direto (*I want a coffee*) soa ríspido em inglês. Prefira *Can I have a coffee, please?*"
+  - key: a-an
+    note: "Artigo indefinido: *a* antes de som de consoante (*a tea*), *an* antes de som de vogal (*an orange juice*)."
+    contrast: "Em português 'um/uma' muda pelo gênero. Em inglês *a/an* muda pelo SOM da palavra seguinte."
+  - key: how-much
+    note: "Para perguntar o preço: *How much is it?* ou *How much is the coffee?*"
+items:
+  - { kind: word, term: "coffee", translation: "café", example: "Can I have a coffee?" }
+  - { kind: word, term: "tea", translation: "chá", example: "A tea, please." }
+  - { kind: word, term: "water", translation: "água", example: "Can I have some water?" }
+  - { kind: word, term: "juice", translation: "suco", example: "An orange juice, please." }
+  - { kind: word, term: "milk", translation: "leite", example: "Coffee with milk." }
+  - { kind: word, term: "sugar", translation: "açúcar", example: "No sugar, thanks." }
+  - { kind: word, term: "sandwich", translation: "sanduíche", example: "A cheese sandwich, please." }
+  - { kind: word, term: "cake", translation: "bolo", example: "This cake is good!" }
+  - { kind: word, term: "cheese", translation: "queijo", example: "A cheese sandwich." }
+  - { kind: word, term: "bread", translation: "pão", example: "Bread and butter." }
+  - { kind: word, term: "please", translation: "por favor", example: "A coffee, please." }
+  - { kind: phrase, term: "can I have", translation: "pode me ver / posso pegar", example: "Can I have a tea?" }
+  - { kind: phrase, term: "I'd like", translation: "eu gostaria", example: "I'd like a sandwich." }
+  - { kind: phrase, term: "how much", translation: "quanto (custa)", example: "How much is it?" }
+  - { kind: word, term: "hot", translation: "quente", example: "A hot coffee." }
+  - { kind: word, term: "cold", translation: "gelado / frio", example: "A cold water." }
+  - { kind: word, term: "small", translation: "pequeno", example: "A small coffee." }
+  - { kind: word, term: "large", translation: "grande", example: "A large tea, please." }
+  - { kind: word, term: "menu", translation: "cardápio", example: "Can I see the menu?" }
+  - { kind: phrase, term: "the bill", translation: "a conta", example: "Can I have the bill, please?" }
+story:
+  title: "Um café, por favor"
+  lines:
+    - { speaker: "Waiter", text: "Hi! What can I get you?", translation: "Oi! O que vai querer?" }
+    - { speaker: "Bia", text: "Can I have a coffee, please?", translation: "Pode me ver um café, por favor?" }
+    - { speaker: "Waiter", text: "Small or large?", translation: "Pequeno ou grande?" }
+    - { speaker: "Bia", text: "Small, please. And a cheese sandwich.", translation: "Pequeno, por favor. E um sanduíche de queijo." }
+    - { speaker: "Waiter", text: "Sure. Anything else?", translation: "Claro. Mais alguma coisa?" }
+    - { speaker: "Bia", text: "No, thanks. How much is it?", translation: "Não, obrigada. Quanto é?" }
+    - { speaker: "Waiter", text: "It's seven dollars.", translation: "São sete dólares." }
+lessons:
+  - title: "Bebidas"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"café\"?" }
+        options: ["coffee", "cake", "cheese", "tea"]
+        solution: { index: 0 }
+        tags: [food]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["water", "água"], ["tea", "chá"], ["juice", "suco"], ["milk", "leite"], ["sugar", "açúcar"]]
+        tags: [food]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "water" }
+        options: ["water", "waiter", "winter"]
+        solution: { index: 0 }
+        tags: [food, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Can I have ___ tea, please?" }
+        options: ["a", "an"]
+        solution: { accepted: ["a"] }
+        commonErrorKeys: [article-a-an]
+        tags: [a-an]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Can I have ___ orange juice?" }
+        options: ["a", "an"]
+        solution: { accepted: ["an"] }
+        explanation: "*Orange* começa com som de vogal, então *an orange juice*."
+        commonErrorKeys: [article-a-an]
+        tags: [a-an]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Pode me ver um café?" }
+        solution: { accepted: ["Can I have a coffee?", "Can I have a coffee, please?", "Could I have a coffee?", "Could I have a coffee, please?", "Can I get a coffee?", "Can I get a coffee, please?"] }
+        commonErrorKeys: [i-want-polite]
+        tags: [can-i-have, food]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Uma água, por favor." }
+        distractors: ["an", "want"]
+        solution: { accepted: ["A water , please ."] }
+        tags: [food]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "A tea with milk, please." }
+        solution: { accepted: ["A tea with milk, please.", "A tea with milk please"] }
+        tags: [food, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual é o jeito mais educado de pedir?" }
+        options: ["I want a juice.", "Can I have a juice, please?", "Give juice."]
+        solution: { index: 1 }
+        commonErrorKeys: [i-want-polite]
+        tags: [can-i-have, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Café com leite, sem açúcar." }
+        solution: { accepted: ["Coffee with milk, no sugar.", "Coffee with milk, without sugar.", "A coffee with milk, no sugar.", "A coffee with milk, without sugar."] }
+        tags: [food]
+  - title: "Comida"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["sandwich", "sanduíche"], ["cake", "bolo"], ["cheese", "queijo"], ["bread", "pão"]]
+        tags: [food]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Cake\" é…" }
+        options: ["bolo", "café", "queijo"]
+        solution: { index: 0 }
+        tags: [food]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Um sanduíche de queijo, por favor." }
+        solution: { accepted: ["A cheese sandwich, please.", "One cheese sandwich, please."] }
+        commonErrorKeys: [adjective-order]
+        explanation: "O que descreve vem antes: *cheese sandwich* (sanduíche de queijo)."
+        tags: [food, word-order]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu gostaria de um bolo." }
+        distractors: ["want", "an"]
+        solution: { accepted: ["I'd like a cake .", "I would like a cake ."] }
+        tags: [can-i-have, food]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Bread and ___ (manteiga)" }
+        options: ["butter", "better", "bitter"]
+        solution: { accepted: ["butter"] }
+        tags: [food]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "A cheese sandwich, please." }
+        options: ["Um sanduíche de queijo, por favor.", "Um bolo de queijo, por favor.", "Um queijo e um pão."]
+        solution: { index: 0 }
+        tags: [food, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu gostaria de um chá e um bolo." }
+        solution: { accepted: ["I'd like a tea and a cake.", "I would like a tea and a cake.", "I'd like a tea and a piece of cake.", "I would like a tea and a piece of cake."] }
+        commonErrorKeys: [i-want-polite]
+        tags: [can-i-have, food]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Complete: \"___ apple, please.\"" }
+        options: ["A", "An"]
+        solution: { index: 1 }
+        commonErrorKeys: [article-a-an]
+        tags: [a-an]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'd like a sandwich." }
+        solution: { accepted: ["I'd like a sandwich.", "I would like a sandwich."] }
+        tags: [food, listening]
+  - title: "Tamanho e temperatura"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["hot", "quente"], ["cold", "gelado"], ["small", "pequeno"], ["large", "grande"]]
+        tags: [adjectives]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Um café quente\"" }
+        options: ["A hot coffee", "A coffee hot", "A hots coffee"]
+        solution: { index: 0 }
+        commonErrorKeys: [adjective-order, adjective-plural]
+        tags: [word-order, adjectives]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Uma água gelada, por favor." }
+        solution: { accepted: ["A cold water, please.", "Cold water, please.", "A cold water please"] }
+        commonErrorKeys: [adjective-order]
+        tags: [word-order, adjectives, food]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Small or ___? (pequeno ou grande?)" }
+        options: ["large", "long", "hot"]
+        solution: { accepted: ["large"] }
+        tags: [adjectives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Pode me ver um chá grande?" }
+        distractors: ["big", "want"]
+        solution: { accepted: ["Can I have a large tea ?"] }
+        commonErrorKeys: [adjective-order]
+        tags: [can-i-have, word-order]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Small or large?" }
+        options: ["Pequeno ou grande?", "Quente ou gelado?", "Chá ou café?"]
+        solution: { index: 0 }
+        tags: [adjectives, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Dois cafés pequenos, por favor." }
+        solution: { accepted: ["Two small coffees, please.", "Two small coffees please"] }
+        commonErrorKeys: [adjective-plural, adjective-order]
+        explanation: "O adjetivo não vai para o plural: *small coffees*, nunca *smalls coffees*."
+        tags: [adjectives, plural]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "A large hot chocolate." }
+        solution: { accepted: ["A large hot chocolate."] }
+        tags: [adjectives, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "O que significa \"iced tea\"?" }
+        options: ["Chá gelado", "Chá quente", "Chá com leite"]
+        solution: { index: 0 }
+        tags: [food]
+  - title: "A conta, por favor"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"How much is it?\" significa…" }
+        options: ["Quanto é?", "O que é isso?", "Quantos são?"]
+        solution: { index: 0 }
+        tags: [how-much]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Quanto custa?" }
+        solution: { accepted: ["How much is it?", "How much does it cost?", "How much?"] }
+        commonErrorKeys: [how-much-is-cost]
+        tags: [how-much]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Pode me ver a conta, por favor?" }
+        distractors: ["count", "want"]
+        solution: { accepted: ["Can I have the bill , please ?"] }
+        explanation: "'Conta' de restaurante é *the bill* (no inglês americano também *the check*)."
+        tags: [can-i-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "How ___ is the cake?" }
+        options: ["much", "many", "more"]
+        solution: { accepted: ["much"] }
+        tags: [how-much]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "It's seven dollars." }
+        options: ["São sete dólares.", "São onze dólares.", "São setenta dólares."]
+        solution: { index: 0 }
+        tags: [how-much, numbers, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Posso ver o cardápio?" }
+        solution: { accepted: ["Can I see the menu?", "Can I have the menu?", "Could I see the menu?", "Could I have the menu?", "Can I see the menu, please?", "Can I have the menu, please?"] }
+        tags: [can-i-have]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase está correta?" }
+        options: ["How much is it cost?", "How much is it?", "How many is it?"]
+        solution: { index: 1 }
+        commonErrorKeys: [how-much-is-cost]
+        tags: [how-much]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Anything else?" }
+        solution: { accepted: ["Anything else?"] }
+        tags: [listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Não, obrigada. Quanto é?" }
+        solution: { accepted: ["No, thanks. How much is it?", "No, thank you. How much is it?", "No thanks. How much is it?"] }
+        tags: [how-much]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Garçom: \"Anything else?\" — O que ele perguntou?" }
+        options: ["Mais alguma coisa?", "Está tudo bem?", "Pode pagar?"]
+        solution: { index: 0 }
+        tags: [reading]

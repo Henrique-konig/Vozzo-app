@@ -1,0 +1,319 @@
+course: pt-en
+level: A1
+unit: 1
+status: reviewed
+title: "Olá!"
+goal: "Consigo cumprimentar e me apresentar"
+grammar:
+  - key: verb-be-i-you
+    note: "O verbo *to be* (ser/estar): *I am*, *you are*. Na fala usamos contrações: *I'm*, *you're*."
+    contrast: "Em português dá para dizer só 'Sou Ana'. Em inglês o sujeito é obrigatório: *I'm Ana*, nunca *Am Ana*."
+  - key: my-name-is
+    note: "Para dizer seu nome: *My name is Ana* ou *I'm Ana*. Para perguntar: *What's your name?*"
+    contrast: "'Eu me chamo' não se traduz palavra por palavra (*I call me* está errado)."
+items:
+  - { kind: word, term: "hello", translation: "olá", example: "Hello! I'm Ana." }
+  - { kind: word, term: "hi", translation: "oi", example: "Hi, Leo!" }
+  - { kind: word, term: "goodbye", translation: "tchau / adeus", example: "Goodbye, see you!" }
+  - { kind: word, term: "bye", translation: "tchau", example: "Bye! See you tomorrow." }
+  - { kind: phrase, term: "good morning", translation: "bom dia", example: "Good morning, Mr. Smith." }
+  - { kind: phrase, term: "good afternoon", translation: "boa tarde", example: "Good afternoon, everyone." }
+  - { kind: phrase, term: "good evening", translation: "boa noite (ao chegar)", example: "Good evening! Welcome." }
+  - { kind: phrase, term: "good night", translation: "boa noite (ao sair/dormir)", example: "Good night, sleep well." }
+  - { kind: word, term: "name", translation: "nome", example: "My name is Leo." }
+  - { kind: phrase, term: "nice to meet you", translation: "prazer em te conhecer", example: "Hi, Ana. Nice to meet you." }
+  - { kind: phrase, term: "how are you", translation: "como você está", example: "Hi! How are you?" }
+  - { kind: word, term: "fine", translation: "bem", example: "I'm fine, thanks." }
+  - { kind: word, term: "thanks", translation: "obrigado(a)", example: "Fine, thanks!" }
+  - { kind: phrase, term: "thank you", translation: "obrigado(a)", example: "Thank you very much!" }
+  - { kind: phrase, term: "see you", translation: "até mais", example: "See you later!" }
+  - { kind: word, term: "yes", translation: "sim", example: "Yes, I'm Ana." }
+  - { kind: word, term: "no", translation: "não", example: "No, I'm Leo." }
+  - { kind: word, term: "friend", translation: "amigo(a)", example: "This is my friend, Ana." }
+story:
+  title: "Primeiro dia"
+  lines:
+    - { speaker: "Leo", text: "Hi! I'm Leo.", translation: "Oi! Eu sou o Leo." }
+    - { speaker: "Ana", text: "Hello, Leo. My name is Ana.", translation: "Olá, Leo. Meu nome é Ana." }
+    - { speaker: "Leo", text: "Nice to meet you, Ana. How are you?", translation: "Prazer, Ana. Como você está?" }
+    - { speaker: "Ana", text: "I'm fine, thanks. And you?", translation: "Estou bem, obrigada. E você?" }
+    - { speaker: "Leo", text: "I'm good! See you later.", translation: "Estou bem! Até mais." }
+    - { speaker: "Ana", text: "Bye, Leo!", translation: "Tchau, Leo!" }
+lessons:
+  - title: "Cumprimentos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"olá\"?" }
+        options: ["hello", "goodbye", "thanks", "night"]
+        solution: { index: 0 }
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"tchau\"?" }
+        options: ["hi", "fine", "bye", "yes"]
+        solution: { index: 2 }
+        tags: [greetings]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "Good morning" }
+        options: ["Good night", "Good morning", "Good evening"]
+        solution: { index: 1 }
+        tags: [greetings, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["hello", "olá"], ["goodbye", "adeus"], ["yes", "sim"], ["no", "não"], ["thanks", "obrigado"]]
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Você está indo dormir. O que diz?" }
+        options: ["Good evening", "Good night", "Good afternoon"]
+        solution: { index: 1 }
+        explanation: "*Good evening* é para chegar à noite. *Good night* é para se despedir ou ir dormir."
+        tags: [greetings, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Bom dia!" }
+        solution: { accepted: ["Good morning!", "Morning!"] }
+        tags: [greetings]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Boa tarde." }
+        solution: { accepted: ["Good afternoon."] }
+        tags: [greetings]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Hello, see you later." }
+        solution: { accepted: ["Hello, see you later.", "Hello see you later"] }
+        tags: [greetings, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Oi! Até mais." }
+        distractors: ["night", "you're"]
+        solution: { accepted: ["Hi ! See you later ."] }
+        tags: [greetings]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Good ___! (bom dia)" }
+        options: ["morning", "night", "evening"]
+        solution: { accepted: ["morning"] }
+        tags: [greetings]
+  - title: "Meu nome é…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu sou a Ana.\"" }
+        options: ["I'm Ana.", "Am Ana.", "I Ana."]
+        solution: { index: 0 }
+        commonErrorKeys: [subject-omitted]
+        explanation: "Inglês sempre precisa do sujeito: *I'm Ana*."
+        tags: [verb-be-i-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Meu nome é Leo." }
+        solution: { accepted: ["My name is Leo.", "My name's Leo.", "I am Leo.", "I'm Leo."] }
+        commonErrorKeys: [name-is-called]
+        tags: [my-name-is]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o seu nome?" }
+        distractors: ["you", "am", "my"]
+        solution: { accepted: ["What is your name ?", "What's your name ?"] }
+        tags: [my-name-is]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "My ___ is Paula." }
+        options: ["name", "am", "you"]
+        solution: { accepted: ["name"] }
+        tags: [my-name-is]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I ___ Carlos.", hint: "verbo to be" }
+        options: ["am", "is", "are"]
+        solution: { accepted: ["am"] }
+        tags: [verb-be-i-you]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "What's your name?" }
+        options: ["Qual é o seu nome?", "Como você está?", "Onde você mora?"]
+        solution: { index: 0 }
+        tags: [my-name-is, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Oi, eu sou a Bia. Prazer em te conhecer." }
+        solution: { accepted: ["Hi, I'm Bia. Nice to meet you.", "Hi, I am Bia. Nice to meet you.", "Hello, I'm Bia. Nice to meet you.", "Hello, I am Bia. Nice to meet you.", "Hi, my name is Bia. Nice to meet you.", "Hello, my name is Bia. Nice to meet you."] }
+        commonErrorKeys: [subject-omitted, name-is-called]
+        tags: [verb-be-i-you, my-name-is]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Alguém diz \"Nice to meet you\". O que responder?" }
+        options: ["Nice to meet you too.", "Good night.", "I'm Brazil."]
+        solution: { index: 0 }
+        tags: [my-name-is, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My name is Ana." }
+        solution: { accepted: ["My name is Ana.", "My name's Ana."] }
+        tags: [my-name-is, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você é a Ana?" }
+        distractors: ["am", "is"]
+        solution: { accepted: ["Are you Ana ?"] }
+        explanation: "Para perguntar com *to be*, o verbo vai antes do sujeito: *Are you Ana?*"
+        tags: [verb-be-i-you]
+  - title: "Como você está?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"How are you?\" significa…" }
+        options: ["Como você está?", "Quem é você?", "Quantos anos você tem?"]
+        solution: { index: 0 }
+        tags: [how-are-you]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["fine", "bem"], ["thank you", "obrigado"], ["friend", "amigo"], ["see you", "até mais"]]
+        tags: [how-are-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Estou bem, obrigado." }
+        solution: { accepted: ["I'm fine, thanks.", "I am fine, thanks.", "I'm fine, thank you.", "I am fine, thank you.", "Fine, thanks.", "Fine, thank you.", "I'm good, thanks.", "I'm good, thank you."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [how-are-you]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como você está?" }
+        distractors: ["is", "am", "old"]
+        solution: { accepted: ["How are you ?"] }
+        tags: [how-are-you]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "How ___ you?" }
+        options: ["are", "is", "am"]
+        solution: { accepted: ["are"] }
+        tags: [how-are-you, verb-be-i-you]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I'm fine, thanks. And you?" }
+        options: ["Estou bem, obrigado. E você?", "Tchau, até amanhã.", "Bom dia, amigo."]
+        solution: { index: 0 }
+        tags: [how-are-you, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Esta é minha amiga, Carla." }
+        solution: { accepted: ["This is my friend, Carla.", "This is my friend Carla."] }
+        tags: [friends]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How are you?" }
+        solution: { accepted: ["How are you?"] }
+        tags: [how-are-you, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Qual resposta NÃO combina com \"How are you?\"" }
+        options: ["I'm fine, thanks.", "I'm good!", "I'm Ana."]
+        solution: { index: 2 }
+        tags: [how-are-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Obrigado! Até mais." }
+        solution: { accepted: ["Thanks! See you.", "Thank you! See you.", "Thanks! See you later.", "Thank you! See you later.", "Thanks! See you soon.", "Thank you! See you soon."] }
+        tags: [greetings]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["good morning", "bom dia"], ["good afternoon", "boa tarde"], ["good night", "boa noite"], ["nice to meet you", "prazer"]]
+        tags: [greetings]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Olá, eu sou o Pedro. Qual é o seu nome?" }
+        distractors: ["am", "my"]
+        solution: { accepted: ["Hello , I'm Pedro . What's your name ?", "Hello , I am Pedro . What is your name ?"] }
+        tags: [my-name-is, verb-be-i-you]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "You ___ my friend." }
+        options: ["are", "am", "is"]
+        solution: { accepted: ["are"] }
+        tags: [verb-be-i-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Sim, eu sou o Leo." }
+        solution: { accepted: ["Yes, I'm Leo.", "Yes, I am Leo."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [verb-be-i-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não, eu não sou a Ana." }
+        solution: { accepted: ["No, I'm not Ana.", "No, I am not Ana."] }
+        explanation: "Negativa com *to be*: coloque *not* depois do verbo — *I'm not*."
+        tags: [verb-be-i-you]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Nice to meet you." }
+        solution: { accepted: ["Nice to meet you."] }
+        tags: [my-name-is, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Leo: \"Hi! I'm Leo.\" Ana: \"Hello, Leo. My name is Ana.\" — Quem é a Ana?" }
+        options: ["A pessoa que respondeu", "A amiga do Leo que não está ali", "A professora"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Good evening! Welcome." }
+        options: ["Boa noite! Bem-vindo.", "Bom dia! Obrigado.", "Boa noite, durma bem."]
+        solution: { index: 0 }
+        tags: [greetings, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Boa noite, Ana! Até amanhã." }
+        solution: { accepted: ["Good night, Ana! See you tomorrow.", "Good night Ana! See you tomorrow."] }
+        tags: [greetings]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu estou bem. E você?" }
+        distractors: ["are", "is", "how"]
+        solution: { accepted: ["I'm fine . And you ?", "I am fine . And you ?"] }
+        tags: [how-are-you]

@@ -1,0 +1,13 @@
+course: pt-en
+level: A1
+unit: 1
+status: reviewed
+title: "x"
+goal: "x"
+items: [{ kind: word, term: "hi", translation: "oi" }]
+lessons:
+  - title: "x"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "?" }, options: ["a", "b"], solution: { index: 5 }, tags: [t] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 1, prompt: { text: "?" }, solution: { accepted: ["hi"] }, tags: [] }
+      - { type: FILL_BLANK, skill: WRITING, difficulty: 1, prompt: { text: "no blank" }, solution: { accepted: ["hi"] }, tags: [t] }
