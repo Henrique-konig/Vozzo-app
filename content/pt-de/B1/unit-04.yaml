@@ -194,7 +194,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 4
         prompt: { text: "São as pessoas em quem eu mais confio." }
-        distractors: ["den", "die"]
+        distractors: ["den", "dem"]
         solution: { accepted: ["Das sind die Leute , denen ich am meisten vertraue ."] }
         tags: [relativ-akk-dat]
       - type: LISTEN_SELECT

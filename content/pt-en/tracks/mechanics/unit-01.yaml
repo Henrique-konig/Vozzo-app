@@ -73,7 +73,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "Está na hora da troca de óleo." }
-        distractors: ["hour", "change"]
+        distractors: ["hour", "changing"]
         solution: { accepted: ["It's time for an oil change ."] }
         tags: [mechanics]
       - type: MULTIPLE_CHOICE
@@ -127,7 +127,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "Meu carro faz um chiado." }
-        distractors: ["do", "makes"]
+        distractors: ["do", "does"]
         solution: { accepted: ["My car makes a squeaking noise ."] }
         tags: [noise-verbs]
       - type: MULTIPLE_CHOICE

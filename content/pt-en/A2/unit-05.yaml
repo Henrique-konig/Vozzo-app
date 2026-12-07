@@ -144,7 +144,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 2
         prompt: { text: "Onde dói?" }
-        distractors: ["hurt", "pain"]
+        distractors: ["hurts", "pain"]
         solution: { accepted: ["Where does it hurt ?"] }
         commonErrorKeys: [make-do-question]
         tags: [body, do-does]
@@ -203,7 +203,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 2
         prompt: { text: "Eu deveria ir ao médico?" }
-        distractors: ["Do", "to"]
+        distractors: ["Do", "at"]
         solution: { accepted: ["Should I go to the doctor ?", "Should I see a doctor ?"] }
         tags: [should]
       - type: LISTEN_SELECT

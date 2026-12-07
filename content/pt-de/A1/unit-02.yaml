@@ -241,7 +241,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "Eu sou do Brasil, mas moro na Alemanha." }
-        distractors: ["aus", "der", "wohnt"]
+        distractors: ["von", "der", "wohnt"]
         solution: { accepted: ["Ich komme aus Brasilien , aber ich wohne in Deutschland ."] }
         commonErrorKeys: [country-article]
         tags: [countries, verb-conjugation]

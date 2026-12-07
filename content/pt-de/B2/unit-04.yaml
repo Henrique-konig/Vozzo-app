@@ -1,0 +1,266 @@
+course: pt-de
+level: B2
+unit: 4
+status: reviewed
+title: "Lernen fürs Leben"
+goal: "Consigo falar de estudos e objetivos usando construções com zu + infinitivo"
+grammar:
+  - key: um-zu
+    note: "*um … zu* + infinitivo no fim = 'para' (finalidade, mesmo sujeito): *Ich lerne Deutsch, **um** in Deutschland **zu** arbeiten.*"
+    contrast: "Sujeitos diferentes → *damit*: *Ich erkläre es langsam, damit du es verstehst.*"
+  - key: ohne-statt-zu
+    note: "*ohne … zu* (sem), *statt/anstatt … zu* (em vez de): *Er ging, ohne sich zu verabschieden.* *Statt zu lernen, spielt er.*"
+    contrast: "Em português 'sem se despedir' tem o verbo no infinitivo também — a diferença é que o *zu* + verbo vai para o fim."
+  - key: zu-infinitiv
+    note: "Muitas expressões pedem *zu*: *Es ist wichtig, … zu …*, *Ich habe keine Zeit, … zu …*, *Ich versuche, … zu …*, *Ich habe vor, … zu …* (pretendo). Em verbos separáveis, o *zu* vai no meio: *anzufangen, aufzuhören*."
+    contrast: "Modais NÃO levam *zu*: *Ich muss lernen* (não *zu lernen*)."
+items:
+  - { kind: phrase, term: "die Weiterbildung", translation: "a qualificação / curso de aperfeiçoamento", example: "Ich mache eine Weiterbildung." }
+  - { kind: phrase, term: "die Ausbildung", translation: "o curso técnico / formação profissional", example: "Sie macht eine Ausbildung als Elektrikerin." }
+  - { kind: phrase, term: "das Studium", translation: "a faculdade / os estudos", example: "Das Studium dauert drei Jahre." }
+  - { kind: phrase, term: "die Prüfung bestehen", translation: "passar na prova", example: "Ich will die Prüfung bestehen." }
+  - { kind: phrase, term: "das Zeugnis", translation: "o certificado / boletim", example: "Hier ist mein Zeugnis." }
+  - { kind: word, term: "Fachtexte", translation: "textos técnicos", example: "Ich lese Fachtexte." }
+  - { kind: word, term: "ohne", translation: "sem", example: "Er ging, ohne sich zu verabschieden." }
+  - { kind: word, term: "statt", translation: "em vez de", example: "Statt zu lernen, spielt er." }
+  - { kind: word, term: "damit", translation: "para que", example: "Ich spreche langsam, damit du mich verstehst." }
+  - { kind: word, term: "versuche", translation: "tento", example: "Ich versuche, jeden Tag zu lernen." }
+  - { kind: phrase, term: "habe vor", translation: "pretendo", example: "Ich habe vor, im Ausland zu studieren." }
+  - { kind: word, term: "anzufangen", translation: "começar (com zu)", example: "Es ist Zeit, anzufangen." }
+  - { kind: word, term: "aufzuhören", translation: "parar (com zu)", example: "Ich versuche, mit dem Rauchen aufzuhören." }
+  - { kind: word, term: "wichtig", translation: "importante", example: "Es ist wichtig, regelmäßig zu lernen." }
+  - { kind: word, term: "regelmäßig", translation: "regularmente", example: "Ich lerne regelmäßig." }
+  - { kind: word, term: "Abschluss", translation: "diploma / conclusão", example: "Ich habe einen Abschluss in Informatik." }
+story:
+  title: "Zweite Chance"
+  lines:
+    - { speaker: "Tiago", text: "Ich habe vor, eine Ausbildung als Elektriker anzufangen.", translation: "Pretendo começar um curso técnico de eletricista." }
+    - { speaker: "Sofie", text: "Super! Aber du hast doch schon einen Abschluss in Brasilien, oder?", translation: "Ótimo! Mas você já tem diploma no Brasil, né?" }
+    - { speaker: "Tiago", text: "Ja, aber er wird hier nicht ganz anerkannt. Um hier zu arbeiten, brauche ich ein deutsches Zeugnis.", translation: "Sim, mas aqui ele não é totalmente reconhecido. Para trabalhar aqui, preciso de um certificado alemão." }
+    - { speaker: "Sofie", text: "Und wie schaffst du das neben der Arbeit?", translation: "E como você dá conta disso junto com o trabalho?" }
+    - { speaker: "Tiago", text: "Ich versuche, jeden Abend eine Stunde zu lernen. Statt Serien zu schauen, lese ich Fachtexte.", translation: "Tento estudar uma hora toda noite. Em vez de ver séries, leio textos técnicos." }
+    - { speaker: "Sofie", text: "Respekt! Es ist wichtig, regelmäßig zu lernen.", translation: "Respeito! É importante estudar com regularidade." }
+    - { speaker: "Tiago", text: "Genau. Ich will die Prüfung bestehen, ohne sie wiederholen zu müssen.", translation: "Exato. Quero passar na prova sem ter que repeti-la." }
+lessons:
+  - title: "Formação"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["die Ausbildung", "o curso técnico"], ["das Studium", "a faculdade"], ["die Weiterbildung", "a qualificação"], ["das Zeugnis", "o certificado"]]
+        tags: [zu-infinitiv]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Alemanha, a *Ausbildung* é…" }
+        options: ["Formação profissional que combina escola e trabalho na empresa", "Um mestrado", "Um curso de idiomas"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tenho um diploma em informática." }
+        solution: { accepted: ["Ich habe einen Abschluss in Informatik."] }
+        tags: [zu-infinitiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Sie macht eine Ausbildung als Elektrikerin." }
+        options: ["Ela faz curso técnico de eletricista.", "Ela trabalha como eletricista há anos.", "Ela estuda engenharia elétrica."]
+        solution: { index: 0 }
+        tags: [zu-infinitiv, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quero passar na prova." }
+        distractors: ["zu", "passieren"]
+        solution: { accepted: ["Ich will die Prüfung bestehen ."] }
+        commonErrorKeys: [modal-zu]
+        tags: [zu-infinitiv]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Das Studium ___ drei Jahre." }
+        options: ["dauert", "braucht zu", "hat"]
+        solution: { accepted: ["dauert"] }
+        tags: [zu-infinitiv]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["wichtig", "importante"], ["regelmäßig", "regularmente"], ["Abschluss", "diploma"], ["versuche", "tento"]]
+        tags: [zu-infinitiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich mache eine Weiterbildung." }
+        solution: { accepted: ["Ich mache eine Weiterbildung."] }
+        tags: [zu-infinitiv, listening]
+  - title: "um … zu / damit"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Ich lerne Deutsch, um in Deutschland zu arbeiten.", "Ich lerne Deutsch, um zu arbeiten in Deutschland.", "Ich lerne Deutsch, für in Deutschland zu arbeiten."]
+        solution: { index: 0 }
+        tags: [um-zu]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich spreche langsam, ___ du mich verstehst." }
+        options: ["damit", "um", "ohne"]
+        solution: { accepted: ["damit"] }
+        explanation: "Sujeitos diferentes (eu falo, você entende) → *damit*."
+        tags: [um-zu]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich lerne, ___ die Prüfung zu bestehen." }
+        options: ["um", "damit", "für"]
+        solution: { accepted: ["um"] }
+        tags: [um-zu]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Para trabalhar aqui, preciso de um certificado alemão." }
+        solution: { accepted: ["Um hier zu arbeiten, brauche ich ein deutsches Zeugnis."] }
+        commonErrorKeys: [verb-second]
+        tags: [um-zu]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Estudo alemão para trabalhar na Alemanha." }
+        distractors: ["für", "arbeite"]
+        solution: { accepted: ["Ich lerne Deutsch , um in Deutschland zu arbeiten ."] }
+        tags: [um-zu]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich spreche langsam, damit du mich verstehst." }
+        options: ["Falo devagar para que você me entenda.", "Falo devagar porque não entendo.", "Você fala devagar comigo."]
+        solution: { index: 0 }
+        tags: [um-zu, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Onde vai o *zu* em *anfangen*?" }
+        options: ["anzufangen", "zu anfangen", "anfangenzu"]
+        solution: { index: 0 }
+        tags: [zu-infinitiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich lerne, um die Prüfung zu bestehen." }
+        solution: { accepted: ["Ich lerne, um die Prüfung zu bestehen."] }
+        tags: [um-zu, listening]
+  - title: "ohne, statt"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Er ging, ___ sich zu verabschieden." }
+        options: ["ohne", "statt", "um"]
+        solution: { accepted: ["ohne"] }
+        tags: [ohne-statt-zu]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ zu lernen, spielt er." }
+        options: ["Statt", "Ohne", "Um"]
+        solution: { accepted: ["Statt"] }
+        tags: [ohne-statt-zu]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Em vez de ver séries, eu leio textos técnicos." }
+        solution: { accepted: ["Statt Serien zu schauen, lese ich Fachtexte.", "Anstatt Serien zu schauen, lese ich Fachtexte.", "Statt Serien zu sehen, lese ich Fachtexte."] }
+        tags: [ohne-statt-zu]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ele saiu sem se despedir." }
+        distractors: ["verabschiedet", "um"]
+        solution: { accepted: ["Er ging , ohne sich zu verabschieden ."] }
+        tags: [ohne-statt-zu]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["um", "para"], ["ohne", "sem"], ["statt", "em vez de"], ["damit", "para que"]]
+        tags: [ohne-statt-zu]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Statt zu lernen, spielt er." }
+        options: ["Em vez de estudar, ele joga.", "Ele estuda e depois joga.", "Ele joga para aprender."]
+        solution: { index: 0 }
+        tags: [ohne-statt-zu, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Quero passar sem ter que repetir\":" }
+        options: ["Ich will bestehen, ohne wiederholen zu müssen.", "Ich will bestehen, ohne zu müssen wiederholen.", "Ich will bestehen, ohne wiederholen müssen."]
+        solution: { index: 0 }
+        tags: [ohne-statt-zu]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er ging, ohne sich zu verabschieden." }
+        solution: { accepted: ["Er ging, ohne sich zu verabschieden."] }
+        tags: [ohne-statt-zu, listening]
+  - title: "Objetivos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Er wird hier nicht ganz anerkannt.\" — O que acontece com o diploma do Tiago?" }
+        options: ["Não é totalmente reconhecido na Alemanha", "Foi perdido", "Vale mais que o alemão"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Pretendo estudar no exterior." }
+        solution: { accepted: ["Ich habe vor, im Ausland zu studieren."] }
+        tags: [zu-infinitiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich versuche, mit dem Rauchen ___." }
+        options: ["aufzuhören", "zu aufhören", "aufhören"]
+        solution: { accepted: ["aufzuhören"] }
+        tags: [zu-infinitiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está ERRADO?" }
+        options: ["Ich muss zu lernen.", "Ich habe keine Zeit zu lernen.", "Es ist wichtig, zu lernen."]
+        solution: { index: 0 }
+        explanation: "Modais (*müssen*, *können*…) não levam *zu*."
+        commonErrorKeys: [modal-zu]
+        tags: [zu-infinitiv]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "É importante estudar regularmente." }
+        distractors: ["lernt", "um"]
+        solution: { accepted: ["Es ist wichtig , regelmäßig zu lernen ."] }
+        tags: [zu-infinitiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich versuche, jeden Tag zu lernen." }
+        options: ["Tento estudar todo dia.", "Estudo todo dia sem tentar.", "Tentei estudar ontem."]
+        solution: { index: 0 }
+        tags: [zu-infinitiv, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Pretendo começar um curso técnico." }
+        solution: { accepted: ["Ich habe vor, eine Ausbildung anzufangen.", "Ich habe vor, eine Ausbildung zu beginnen."] }
+        tags: [zu-infinitiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Es ist Zeit, anzufangen." }
+        solution: { accepted: ["Es ist Zeit, anzufangen."] }
+        tags: [zu-infinitiv, listening]

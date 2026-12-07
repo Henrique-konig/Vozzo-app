@@ -1,0 +1,269 @@
+course: pt-de
+level: B2
+unit: 2
+status: reviewed
+title: "Neuanfang im Ausland"
+goal: "Consigo narrar uma mudança de vida ordenando acontecimentos no passado"
+grammar:
+  - key: plusquamperfekt
+    note: "Mais-que-perfeito = *hatte/war* + particípio. Indica o que aconteceu ANTES de outro passado: *Ich hatte schon Deutsch gelernt, als ich nach Berlin kam.*"
+    contrast: "Igual ao 'tinha feito' do português: *Ich war schon gegangen* = eu já tinha ido."
+  - key: nachdem-bevor
+    note: "*nachdem* (depois que) + mais-que-perfeito → principal no passado: *Nachdem ich das Visum bekommen hatte, buchte ich den Flug.* *bevor* (antes de) usa o mesmo tempo da principal."
+    contrast: "'Depois de comprar' não é *nach kaufen*: use *nachdem ich gekauft hatte* ou *nach dem Kauf*."
+  - key: migration-vocab
+    note: "*auswandern* (emigrar), *die Aufenthaltserlaubnis* (autorização de residência), *sich anmelden* (registrar endereço), *die Behörde* (repartição), *das Heimweh* (saudade de casa)."
+    contrast: "*Heimweh* é a saudade do lugar; saudade de pessoa é *jemanden vermissen*."
+items:
+  - { kind: word, term: "ausgewandert", translation: "emigrado", example: "Sie ist nach Kanada ausgewandert." }
+  - { kind: phrase, term: "die Aufenthaltserlaubnis", translation: "a autorização de residência", example: "Ich habe die Aufenthaltserlaubnis bekommen." }
+  - { kind: phrase, term: "die Behörde", translation: "a repartição pública", example: "Die Behörde ist montags geschlossen." }
+  - { kind: phrase, term: "das Heimweh", translation: "a saudade de casa", example: "Am Anfang hatte ich Heimweh." }
+  - { kind: phrase, term: "das Visum", translation: "o visto", example: "Nachdem ich das Visum bekommen hatte, buchte ich den Flug." }
+  - { kind: word, term: "nachdem", translation: "depois que", example: "Nachdem ich angekommen war, rief ich meine Mutter an." }
+  - { kind: word, term: "bevor", translation: "antes de / antes que", example: "Bevor ich auswanderte, verkaufte ich mein Auto." }
+  - { kind: word, term: "seitdem", translation: "desde então", example: "Seitdem wohne ich in Hamburg." }
+  - { kind: word, term: "abgefahren", translation: "partido (veículo)", example: "Der Zug war schon abgefahren." }
+  - { kind: phrase, term: "angekommen war", translation: "tinha chegado (fim da oração)", example: "Als ich angekommen war, regnete es." }
+  - { kind: word, term: "vermisse", translation: "sinto falta", example: "Ich vermisse meine Familie." }
+  - { kind: word, term: "Anfang", translation: "início", example: "Am Anfang war alles schwer." }
+  - { kind: word, term: "angemeldet", translation: "registrado (endereço)", example: "Hast du dich schon angemeldet?" }
+  - { kind: word, term: "Termin", translation: "horário marcado", example: "Ich brauche einen Termin beim Bürgeramt." }
+  - { kind: word, term: "gewöhnt", translation: "acostumado", example: "Ich habe mich an das Wetter gewöhnt." }
+  - { kind: word, term: "inzwischen", translation: "enquanto isso / a esta altura", example: "Inzwischen fühle ich mich wohl." }
+story:
+  title: "Wie alles anfing"
+  lines:
+    - { speaker: "Interviewer", text: "Wann sind Sie nach Deutschland gekommen?", translation: "Quando você veio para a Alemanha?" }
+    - { speaker: "Marina", text: "Vor vier Jahren. Ich hatte vorher zwei Jahre Deutsch gelernt.", translation: "Há quatro anos. Antes eu tinha estudado alemão por dois anos." }
+    - { speaker: "Marina", text: "Nachdem ich das Visum bekommen hatte, buchte ich sofort den Flug.", translation: "Depois que recebi o visto, reservei o voo na hora." }
+    - { speaker: "Interviewer", text: "Und wie war der Anfang?", translation: "E como foi o começo?" }
+    - { speaker: "Marina", text: "Schwer. Die Behörden, das Wetter … und ich hatte großes Heimweh.", translation: "Difícil. As repartições, o tempo… e eu tinha muita saudade de casa." }
+    - { speaker: "Marina", text: "Bevor ich mich angemeldet hatte, konnte ich nicht einmal ein Konto eröffnen.", translation: "Antes de me registrar, eu nem conseguia abrir uma conta." }
+    - { speaker: "Marina", text: "Inzwischen habe ich mich an alles gewöhnt. Seitdem fühle ich mich hier zu Hause.", translation: "Hoje já me acostumei com tudo. Desde então me sinto em casa aqui." }
+lessons:
+  - title: "Mudar de país"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["die Behörde", "a repartição"], ["das Heimweh", "a saudade de casa"], ["das Visum", "o visto"], ["die Aufenthaltserlaubnis", "a autorização de residência"]]
+        tags: [migration-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Sinto falta da minha família\":" }
+        options: ["Ich vermisse meine Familie.", "Ich habe Heimweh nach meiner Familie vermisst.", "Ich fehle meine Familie."]
+        solution: { index: 0 }
+        tags: [migration-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "No começo eu tinha saudade de casa." }
+        solution: { accepted: ["Am Anfang hatte ich Heimweh."] }
+        commonErrorKeys: [verb-second]
+        tags: [migration-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Sie ist nach Kanada ausgewandert." }
+        options: ["Ela emigrou para o Canadá.", "Ela viajou de férias para o Canadá.", "Ela voltou do Canadá."]
+        solution: { index: 0 }
+        tags: [migration-vocab, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Hast du dich schon ___?" }
+        options: ["angemeldet", "anmelden", "meldest an"]
+        solution: { accepted: ["angemeldet"] }
+        tags: [migration-vocab]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Preciso de um horário na repartição." }
+        distractors: ["eine", "Behörden"]
+        solution: { accepted: ["Ich brauche einen Termin bei der Behörde ."] }
+        tags: [migration-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Alemanha, ao mudar de endereço você deve se registrar (*sich anmelden*) no…" }
+        options: ["Bürgeramt", "Finanzamt só no fim do ano", "Supermarkt"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich vermisse meine Familie." }
+        solution: { accepted: ["Ich vermisse meine Familie."] }
+        tags: [migration-vocab, listening]
+  - title: "Tinha feito"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ___ schon gegessen, als er kam." }
+        options: ["hatte", "habe", "war"]
+        solution: { accepted: ["hatte"] }
+        tags: [plusquamperfekt]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Als ich angekommen ___, regnete es." }
+        options: ["war", "hatte", "bin"]
+        solution: { accepted: ["war"] }
+        explanation: "*ankommen* usa *sein* → *war angekommen*."
+        commonErrorKeys: [perfekt-sein]
+        tags: [plusquamperfekt]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Eu tinha estudado alemão antes\":" }
+        options: ["Ich hatte vorher Deutsch gelernt.", "Ich habe vorher Deutsch gelernt gehabt.", "Ich war vorher Deutsch gelernt."]
+        solution: { index: 0 }
+        tags: [plusquamperfekt]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O trem já tinha partido." }
+        solution: { accepted: ["Der Zug war schon abgefahren.", "Der Zug war bereits abgefahren."] }
+        commonErrorKeys: [perfekt-sein]
+        tags: [plusquamperfekt]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu já tinha comido." }
+        distractors: ["habe", "aß"]
+        solution: { accepted: ["Ich hatte schon gegessen ."] }
+        tags: [plusquamperfekt]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich hatte vorher zwei Jahre Deutsch gelernt." }
+        options: ["Antes eu tinha estudado alemão por dois anos.", "Vou estudar alemão por dois anos.", "Estudo alemão há dois anos."]
+        solution: { index: 0 }
+        tags: [plusquamperfekt, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual aconteceu PRIMEIRO? *Als wir ankamen, war der Film schon zu Ende gewesen.*" }
+        options: ["O filme terminar", "Nós chegarmos", "Os dois ao mesmo tempo"]
+        solution: { index: 0 }
+        tags: [plusquamperfekt]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich hatte schon gegessen." }
+        solution: { accepted: ["Ich hatte schon gegessen."] }
+        tags: [plusquamperfekt, listening]
+  - title: "nachdem, bevor, seitdem"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Nachdem ich das Visum bekommen hatte, buchte ich den Flug.", "Nachdem ich das Visum bekomme, buchte ich den Flug.", "Nachdem ich hatte das Visum bekommen, buchte ich den Flug."]
+        solution: { index: 0 }
+        tags: [nachdem-bevor]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ ich auswanderte, verkaufte ich mein Auto." }
+        options: ["Bevor", "Nachdem", "Seitdem"]
+        solution: { accepted: ["Bevor"] }
+        tags: [nachdem-bevor]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich bin 2021 umgezogen. ___ wohne ich in Hamburg." }
+        options: ["Seitdem", "Nachdem", "Bevor"]
+        solution: { accepted: ["Seitdem"] }
+        commonErrorKeys: [seit-present]
+        tags: [nachdem-bevor]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Depois que cheguei, liguei para minha mãe." }
+        solution: { accepted: ["Nachdem ich angekommen war, rief ich meine Mutter an.", "Nachdem ich angekommen war, habe ich meine Mutter angerufen."] }
+        tags: [nachdem-bevor]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Antes de emigrar, vendi meu carro." }
+        distractors: ["nachdem", "verkauft"]
+        solution: { accepted: ["Bevor ich auswanderte , verkaufte ich mein Auto ."] }
+        tags: [nachdem-bevor]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["nachdem", "depois que"], ["bevor", "antes que"], ["seitdem", "desde então"], ["inzwischen", "a esta altura"]]
+        tags: [nachdem-bevor]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Nachdem ich angekommen war, rief ich meine Mutter an." }
+        options: ["Depois que cheguei, liguei para minha mãe.", "Antes de chegar, liguei para minha mãe.", "Minha mãe me ligou quando cheguei."]
+        solution: { index: 0 }
+        tags: [nachdem-bevor, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Seitdem wohne ich in Hamburg." }
+        solution: { accepted: ["Seitdem wohne ich in Hamburg."] }
+        tags: [nachdem-bevor, listening]
+  - title: "A história da Marina"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Bevor ich mich angemeldet hatte, konnte ich nicht einmal ein Konto eröffnen.\" — Por que ela não conseguia abrir conta?" }
+        options: ["Ainda não tinha registrado o endereço", "Não falava alemão", "O banco estava fechado"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu me acostumei com o tempo." }
+        solution: { accepted: ["Ich habe mich an das Wetter gewöhnt.", "Ich habe mich ans Wetter gewöhnt."] }
+        tags: [migration-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ fühle ich mich wohl. (a esta altura)" }
+        options: ["Inzwischen", "Bevor", "Nachdem"]
+        solution: { accepted: ["Inzwischen"] }
+        tags: [migration-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Ich habe mich an das Wetter gewöhnt.* — *sich gewöhnen* pede…" }
+        options: ["an + acusativo", "mit + dativo", "für + acusativo"]
+        solution: { index: 0 }
+        tags: [migration-vocab]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "No começo tudo era difícil." }
+        distractors: ["ist", "Anfangs"]
+        solution: { accepted: ["Am Anfang war alles schwer ."] }
+        tags: [migration-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich habe die Aufenthaltserlaubnis bekommen." }
+        options: ["Recebi a autorização de residência.", "Perdi meu visto.", "Pedi a autorização de residência."]
+        solution: { index: 0 }
+        commonErrorKeys: [bekommen-false-friend]
+        tags: [migration-vocab, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A repartição fica fechada às segundas." }
+        solution: { accepted: ["Die Behörde ist montags geschlossen.", "Montags ist die Behörde geschlossen."] }
+        tags: [migration-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Am Anfang hatte ich Heimweh." }
+        solution: { accepted: ["Am Anfang hatte ich Heimweh."] }
+        tags: [migration-vocab, listening]

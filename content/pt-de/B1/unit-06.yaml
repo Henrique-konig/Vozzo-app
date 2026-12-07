@@ -234,7 +234,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 4
         prompt: { text: "Assim protegemos o meio ambiente." }
-        distractors: ["wir", "schützt"]
+        distractors: ["uns", "schützt"]
         solution: { accepted: ["So schützen wir die Umwelt ."] }
         tags: [umwelt-vocab]
       - type: MULTIPLE_CHOICE

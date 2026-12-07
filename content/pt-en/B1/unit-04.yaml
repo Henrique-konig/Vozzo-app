@@ -276,7 +276,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "Eu decidi aprender a cozinhar." }
-        distractors: ["learning", "cook"]
+        distractors: ["learning", "cooking"]
         solution: { accepted: ["I decided to learn to cook ."] }
         tags: [verb-to]
       - type: TRANSLATE_TYPE

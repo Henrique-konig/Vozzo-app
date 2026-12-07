@@ -1,0 +1,265 @@
+course: pt-de
+level: B2
+unit: 3
+status: reviewed
+title: "Pro und Contra"
+goal: "Consigo defender uma opinião, pesar prós e contras e discordar com educação"
+grammar:
+  - key: obwohl-trotzdem
+    note: "*obwohl* (embora) é subordinada → verbo no fim: *Obwohl ich müde bin, arbeite ich.* *trotzdem* (mesmo assim) é advérbio → ocupa a posição 1 e o verbo vem logo depois: *Ich bin müde. Trotzdem arbeite ich.*"
+    contrast: "Mesma ideia, ordem diferente. Erro típico: *Trotzdem ich arbeite* (errado) — depois de *trotzdem* vem o verbo."
+  - key: deshalb-deswegen
+    note: "*deshalb / deswegen / daher* (por isso) também são advérbios com inversão: *Ich spare Zeit, deshalb arbeite ich gern zu Hause.*"
+    contrast: "*weil* dá a causa (verbo no fim); *deshalb* dá a consequência (verbo em 2º)."
+  - key: argument-phrases
+    note: "*Einerseits …, andererseits …* (por um lado…, por outro…), *Meiner Meinung nach …* (na minha opinião), *Ich bin da anderer Meinung.* (discordo), *Das stimmt, aber …*"
+    contrast: "*Meiner Meinung nach* já ocupa a posição 1: *Meiner Meinung nach **ist** das falsch.* Nunca *Meiner Meinung nach das ist*."
+items:
+  - { kind: phrase, term: "das Homeoffice", translation: "o home office", example: "Ich arbeite zweimal pro Woche im Homeoffice." }
+  - { kind: word, term: "obwohl", translation: "embora", example: "Obwohl ich müde bin, arbeite ich." }
+  - { kind: word, term: "trotzdem", translation: "mesmo assim", example: "Es regnet. Trotzdem gehe ich joggen." }
+  - { kind: word, term: "deshalb", translation: "por isso", example: "Ich spare Zeit, deshalb arbeite ich gern zu Hause." }
+  - { kind: word, term: "einerseits", translation: "por um lado", example: "Einerseits ist es bequem, …" }
+  - { kind: word, term: "andererseits", translation: "por outro lado", example: "… andererseits fehlt der Kontakt." }
+  - { kind: phrase, term: "meiner Meinung nach", translation: "na minha opinião", example: "Meiner Meinung nach ist das sinnvoll." }
+  - { kind: phrase, term: "anderer Meinung", translation: "de outra opinião", example: "Da bin ich anderer Meinung." }
+  - { kind: word, term: "Vorteil", translation: "vantagem", example: "Der größte Vorteil ist die Flexibilität." }
+  - { kind: word, term: "Nachteil", translation: "desvantagem", example: "Ein Nachteil ist die Einsamkeit." }
+  - { kind: word, term: "sinnvoll", translation: "sensato / faz sentido", example: "Das ist nicht sinnvoll." }
+  - { kind: word, term: "überzeugt", translation: "convencido / convence", example: "Das Argument überzeugt mich nicht." }
+  - { kind: word, term: "stimmt", translation: "está certo / é verdade", example: "Das stimmt, aber …" }
+  - { kind: word, term: "Kontakt", translation: "contato", example: "Mir fehlt der Kontakt zu den Kollegen." }
+  - { kind: word, term: "bequem", translation: "confortável / cômodo", example: "Das Homeoffice ist bequem." }
+  - { kind: word, term: "Flexibilität", translation: "flexibilidade", example: "Ich schätze die Flexibilität." }
+story:
+  title: "Homeoffice: ja oder nein?"
+  lines:
+    - { speaker: "Moderatorin", text: "Sollen alle Mitarbeiter zurück ins Büro? Was meinen Sie?", translation: "Todos os funcionários devem voltar ao escritório? O que vocês acham?" }
+    - { speaker: "Herr Kaya", text: "Meiner Meinung nach ist das Homeoffice ein großer Vorteil. Ich spare zwei Stunden pro Tag, deshalb bin ich produktiver.", translation: "Na minha opinião o home office é uma grande vantagem. Economizo duas horas por dia, por isso sou mais produtivo." }
+    - { speaker: "Frau Lenz", text: "Da bin ich anderer Meinung. Einerseits ist es bequem, andererseits fehlt der Kontakt zu den Kollegen.", translation: "Discordo. Por um lado é confortável, por outro falta o contato com os colegas." }
+    - { speaker: "Herr Kaya", text: "Das stimmt, aber es gibt doch Videokonferenzen.", translation: "É verdade, mas existem videoconferências." }
+    - { speaker: "Frau Lenz", text: "Obwohl ich jeden Tag Videokonferenzen habe, fühle ich mich oft allein.", translation: "Embora eu tenha videoconferências todo dia, muitas vezes me sinto sozinha." }
+    - { speaker: "Herr Kaya", text: "Ich verstehe. Trotzdem finde ich die Flexibilität wichtiger.", translation: "Entendo. Mesmo assim acho a flexibilidade mais importante." }
+    - { speaker: "Moderatorin", text: "Vielleicht ist ein Mix aus beidem am sinnvollsten.", translation: "Talvez uma mistura dos dois seja o mais sensato." }
+lessons:
+  - title: "Prós e contras"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["Vorteil", "vantagem"], ["Nachteil", "desvantagem"], ["bequem", "confortável"], ["Flexibilität", "flexibilidade"]]
+        tags: [argument-phrases]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Na minha opinião, isso faz sentido\":" }
+        options: ["Meiner Meinung nach ist das sinnvoll.", "Meiner Meinung nach das ist sinnvoll.", "Nach meiner Meinung das sinnvoll ist."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-second]
+        tags: [argument-phrases]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A maior vantagem é a flexibilidade." }
+        solution: { accepted: ["Der größte Vorteil ist die Flexibilität."] }
+        tags: [argument-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ein Nachteil ist die Einsamkeit." }
+        options: ["Uma desvantagem é a solidão.", "Uma vantagem é o silêncio.", "A solidão não é problema."]
+        solution: { index: 0 }
+        tags: [argument-phrases, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sinto falta do contato com os colegas." }
+        distractors: ["mich", "vermisse"]
+        solution: { accepted: ["Mir fehlt der Kontakt zu den Kollegen ."] }
+        commonErrorKeys: [mir-ist-kalt]
+        tags: [argument-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Ich arbeite zweimal pro Woche im ___." }
+        options: ["Homeoffice", "Hausbüro", "Heimarbeit"]
+        solution: { accepted: ["Homeoffice"] }
+        tags: [argument-phrases]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["sinnvoll", "sensato"], ["stimmt", "é verdade"], ["überzeugt", "convence"], ["Kontakt", "contato"]]
+        tags: [argument-phrases]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Homeoffice ist bequem." }
+        solution: { accepted: ["Das Homeoffice ist bequem."] }
+        tags: [argument-phrases, listening]
+  - title: "obwohl × trotzdem"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Obwohl ich müde bin, arbeite ich.", "Obwohl ich bin müde, arbeite ich.", "Obwohl ich müde bin, ich arbeite."]
+        solution: { index: 0 }
+        tags: [obwohl-trotzdem]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Es regnet. Trotzdem gehe ich joggen.", "Es regnet. Trotzdem ich gehe joggen.", "Es regnet. Trotzdem ich joggen gehe."]
+        solution: { index: 0 }
+        tags: [obwohl-trotzdem]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ es teuer ist, kaufe ich es." }
+        options: ["Obwohl", "Trotzdem", "Deshalb"]
+        solution: { accepted: ["Obwohl"] }
+        tags: [obwohl-trotzdem]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Es ist teuer. ___ kaufe ich es." }
+        options: ["Trotzdem", "Obwohl", "Weil"]
+        solution: { accepted: ["Trotzdem"] }
+        tags: [obwohl-trotzdem]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Embora eu esteja cansado, eu trabalho." }
+        solution: { accepted: ["Obwohl ich müde bin, arbeite ich.", "Ich arbeite, obwohl ich müde bin."] }
+        tags: [obwohl-trotzdem]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Mesmo assim acho a flexibilidade mais importante." }
+        distractors: ["mich", "obwohl"]
+        solution: { accepted: ["Trotzdem finde ich die Flexibilität wichtiger ."] }
+        tags: [obwohl-trotzdem]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Es regnet. Trotzdem gehe ich joggen." }
+        options: ["Está chovendo. Mesmo assim vou correr.", "Está chovendo, por isso não vou correr.", "Vou correr quando parar de chover."]
+        solution: { index: 0 }
+        tags: [obwohl-trotzdem, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Obwohl ich müde bin, arbeite ich." }
+        solution: { accepted: ["Obwohl ich müde bin, arbeite ich."] }
+        tags: [obwohl-trotzdem, listening]
+  - title: "Por isso"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich spare Zeit, ___ arbeite ich gern zu Hause." }
+        options: ["deshalb", "weil", "obwohl"]
+        solution: { accepted: ["deshalb"] }
+        tags: [deshalb-deswegen]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Mesma ideia com *weil*:" }
+        options: ["Ich arbeite gern zu Hause, weil ich Zeit spare.", "Ich arbeite gern zu Hause, weil spare ich Zeit.", "Weil ich spare Zeit, arbeite ich gern zu Hause."]
+        solution: { index: 0 }
+        commonErrorKeys: [weil-verb-end]
+        tags: [deshalb-deswegen]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Moro longe, por isso trabalho de casa." }
+        solution: { accepted: ["Ich wohne weit weg, deshalb arbeite ich von zu Hause.", "Ich wohne weit weg, deswegen arbeite ich von zu Hause.", "Ich wohne weit weg, deshalb arbeite ich im Homeoffice."] }
+        tags: [deshalb-deswegen]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Economizo duas horas por dia, por isso sou mais produtivo." }
+        distractors: ["mir", "weil"]
+        solution: { accepted: ["Ich spare zwei Stunden pro Tag , deshalb bin ich produktiver ."] }
+        tags: [deshalb-deswegen]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["obwohl", "embora"], ["trotzdem", "mesmo assim"], ["deshalb", "por isso"], ["einerseits", "por um lado"]]
+        tags: [deshalb-deswegen]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich spare Zeit, deshalb arbeite ich gern zu Hause." }
+        options: ["Economizo tempo, por isso gosto de trabalhar em casa.", "Trabalho em casa, mas perco tempo.", "Não gosto de trabalhar em casa."]
+        solution: { index: 0 }
+        tags: [deshalb-deswegen, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual palavra NÃO causa inversão (verbo logo depois)?" }
+        options: ["weil", "deshalb", "trotzdem"]
+        solution: { index: 0 }
+        explanation: "*weil* é conjunção subordinada: manda o verbo para o fim."
+        tags: [deshalb-deswegen]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das Argument überzeugt mich nicht." }
+        solution: { accepted: ["Das Argument überzeugt mich nicht."] }
+        tags: [argument-phrases, listening]
+  - title: "O debate"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Einerseits ist es bequem, andererseits fehlt der Kontakt zu den Kollegen.\" — Qual é a opinião da Frau Lenz?" }
+        options: ["Vê vantagem, mas sente falta dos colegas", "Ama o home office sem ressalvas", "Odeia o escritório"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Discordo." }
+        solution: { accepted: ["Da bin ich anderer Meinung.", "Ich bin anderer Meinung.", "Ich bin da anderer Meinung."] }
+        tags: [argument-phrases]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Por um lado é confortável, por outro falta o contato." }
+        distractors: ["sie", "aber"]
+        solution: { accepted: ["Einerseits ist es bequem , andererseits fehlt der Kontakt ."] }
+        tags: [argument-phrases]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Concordando em parte, com educação:" }
+        options: ["Das stimmt, aber …", "Das ist Quatsch.", "Nein, falsch."]
+        solution: { index: 0 }
+        tags: [argument-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Ein Mix aus beidem ist am ___." }
+        options: ["sinnvollsten", "sinnvoll", "Sinn"]
+        solution: { accepted: ["sinnvollsten"] }
+        tags: [argument-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Meiner Meinung nach ist das Homeoffice ein großer Vorteil." }
+        options: ["Na minha opinião o home office é uma grande vantagem.", "Na opinião dele o home office é ruim.", "O home office não tem vantagens."]
+        solution: { index: 0 }
+        tags: [argument-phrases, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Embora eu tenha videoconferências todo dia, me sinto sozinho." }
+        solution: { accepted: ["Obwohl ich jeden Tag Videokonferenzen habe, fühle ich mich allein.", "Obwohl ich jeden Tag Videokonferenzen habe, fühle ich mich einsam."] }
+        tags: [obwohl-trotzdem]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Da bin ich anderer Meinung." }
+        solution: { accepted: ["Da bin ich anderer Meinung."] }
+        tags: [argument-phrases, listening]

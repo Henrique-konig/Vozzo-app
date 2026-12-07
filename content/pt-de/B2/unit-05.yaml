@@ -1,0 +1,262 @@
+course: pt-de
+level: B2
+unit: 5
+status: reviewed
+title: "Er sagte, er sei …"
+goal: "Consigo relatar o que outras pessoas disseram, como nas notícias (discurso indireto)"
+grammar:
+  - key: konjunktiv-1
+    note: "Notícias relatam falas com o Konjunktiv I: radical + *-e*. *er sagt → er sage*, *er hat → er habe*, *er kann → er könne*, *er wird → er werde*. *sein* é especial: *er sei, sie seien*."
+    contrast: "O Konjunktiv I mostra 'isso é o que ELE disse', sem o jornalista afirmar que é verdade."
+  - key: indirekte-rede-k2
+    note: "Quando o Konjunktiv I é igual ao presente (*sie haben → sie haben*), usa-se o Konjunktiv II: *Sie sagten, sie hätten keine Zeit.* Na fala, muita gente usa só o indicativo ou *würde*."
+    contrast: "Conversando, *Er hat gesagt, dass er krank ist* é normal. O *sei/habe* é típico de jornal e textos formais."
+  - key: politik-vocab
+    note: "*die Wahl* (eleição), *die Partei* (partido), *der Minister / die Ministerin*, *die Steuern* (impostos), *versprechen* (prometer), *betonen* (enfatizar), *erklären* (declarar)."
+    contrast: "*die Wahl* também é 'escolha': *Ich hatte keine Wahl* = não tive escolha."
+items:
+  - { kind: word, term: "sei", translation: "seja / é (Konj. I de sein)", example: "Er sagte, er sei krank." }
+  - { kind: word, term: "habe", translation: "tenha / tem (Konj. I)", example: "Sie sagt, sie habe keine Zeit." }
+  - { kind: word, term: "könne", translation: "possa / pode (Konj. I)", example: "Er meint, er könne das schaffen." }
+  - { kind: word, term: "werde", translation: "vá (Konj. I de werden)", example: "Die Ministerin erklärte, sie werde handeln." }
+  - { kind: word, term: "seien", translation: "sejam (Konj. I plural)", example: "Die Preise seien zu hoch." }
+  - { kind: phrase, term: "die Wahl", translation: "a eleição / a escolha", example: "Die Wahl findet im September statt." }
+  - { kind: phrase, term: "die Partei", translation: "o partido", example: "Welche Partei wählst du?" }
+  - { kind: phrase, term: "die Ministerin", translation: "a ministra", example: "Die Ministerin gab ein Interview." }
+  - { kind: phrase, term: "die Steuern", translation: "os impostos", example: "Die Steuern sollen sinken." }
+  - { kind: word, term: "versprach", translation: "prometeu", example: "Er versprach mehr Jobs." }
+  - { kind: word, term: "betonte", translation: "enfatizou", example: "Sie betonte, das sei wichtig." }
+  - { kind: word, term: "erklärte", translation: "declarou", example: "Der Sprecher erklärte, es gebe keine Probleme." }
+  - { kind: word, term: "gebe", translation: "haja (es gibt → es gebe)", example: "Es gebe keine Alternative." }
+  - { kind: word, term: "Sprecher", translation: "porta-voz", example: "Der Sprecher der Regierung." }
+  - { kind: word, term: "angeblich", translation: "supostamente", example: "Angeblich ist er krank." }
+  - { kind: word, term: "wählen", translation: "votar / escolher", example: "Ich gehe wählen." }
+story:
+  title: "Das Interview"
+  lines:
+    - { speaker: "Sprecherin", text: "Die Ministerin gab heute Morgen ein Interview im Radio.", translation: "A ministra deu hoje de manhã uma entrevista no rádio." }
+    - { speaker: "Sprecherin", text: "Sie erklärte, die Regierung werde die Steuern für Familien senken.", translation: "Ela declarou que o governo vai baixar os impostos para famílias." }
+    - { speaker: "Sprecherin", text: "Außerdem betonte sie, es gebe genug Geld für neue Schulen.", translation: "Além disso, enfatizou que há dinheiro suficiente para novas escolas." }
+    - { speaker: "Sprecherin", text: "Die Opposition sagte dagegen, die Pläne seien unrealistisch.", translation: "A oposição, por outro lado, disse que os planos são irreais." }
+    - { speaker: "Sprecherin", text: "Ein Sprecher der Partei meinte, die Ministerin habe keine Lösung für die hohen Mieten.", translation: "Um porta-voz do partido disse que a ministra não tem solução para os aluguéis altos." }
+    - { speaker: "Sprecherin", text: "Die Ministerin versprach, sie könne bis Ende des Jahres einen Plan vorlegen.", translation: "A ministra prometeu que pode apresentar um plano até o fim do ano." }
+    - { speaker: "Sprecherin", text: "Die Wahl findet im September statt.", translation: "A eleição acontece em setembro." }
+lessons:
+  - title: "Política"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["die Wahl", "a eleição"], ["die Partei", "o partido"], ["die Steuern", "os impostos"], ["die Ministerin", "a ministra"]]
+        tags: [politik-vocab]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["versprach", "prometeu"], ["betonte", "enfatizou"], ["erklärte", "declarou"], ["Sprecher", "porta-voz"]]
+        tags: [politik-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "*Ich hatte keine Wahl.* Significa…" }
+        options: ["Não tive escolha.", "Não votei.", "Não tive eleição."]
+        solution: { index: 0 }
+        tags: [politik-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A eleição acontece em setembro." }
+        solution: { accepted: ["Die Wahl findet im September statt.", "Die Wahl ist im September."] }
+        tags: [politik-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Steuern sollen sinken." }
+        options: ["Os impostos devem cair.", "Os impostos vão subir.", "Os impostos são altos."]
+        solution: { index: 0 }
+        tags: [politik-vocab, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Vou votar." }
+        distractors: ["zu", "wähle"]
+        solution: { accepted: ["Ich gehe wählen ."] }
+        tags: [politik-vocab]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "___ ist er krank. (supostamente)" }
+        options: ["Angeblich", "Eigentlich", "Endlich"]
+        solution: { accepted: ["Angeblich"] }
+        tags: [politik-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Welche Partei wählst du?" }
+        solution: { accepted: ["Welche Partei wählst du?"] }
+        tags: [politik-vocab, listening]
+  - title: "Konjunktiv I"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Er sagte, er ___ krank." }
+        options: ["sei", "ist gewesen", "wäre gewesen"]
+        solution: { accepted: ["sei"] }
+        tags: [konjunktiv-1]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Sie sagt, sie ___ keine Zeit." }
+        options: ["habe", "hat gehabt", "haben"]
+        solution: { accepted: ["habe"] }
+        tags: [konjunktiv-1]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["sei", "ist (relatado)"], ["habe", "tem (relatado)"], ["könne", "pode (relatado)"], ["werde", "vai (relatado)"]]
+        tags: [konjunktiv-1]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Discurso direto: *„Ich kann das schaffen.“* Indireto (jornal):" }
+        options: ["Er meint, er könne das schaffen.", "Er meint, er kann das schaffen gewesen.", "Er meint, ich könne das schaffen."]
+        solution: { index: 0 }
+        tags: [konjunktiv-1]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ela declarou que o governo vai agir. (estilo jornal)" }
+        solution: { accepted: ["Sie erklärte, die Regierung werde handeln.", "Sie erklärte, dass die Regierung handeln werde."] }
+        tags: [konjunktiv-1]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Os preços seriam altos demais, disseram." }
+        distractors: ["sind", "sei"]
+        solution: { accepted: ["Die Preise seien zu hoch ."] }
+        tags: [konjunktiv-1]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der Sprecher erklärte, es gebe keine Probleme." }
+        options: ["O porta-voz declarou que não há problemas.", "O porta-voz admitiu muitos problemas.", "Não houve porta-voz."]
+        solution: { index: 0 }
+        tags: [konjunktiv-1, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er sagte, er sei krank." }
+        solution: { accepted: ["Er sagte, er sei krank."] }
+        tags: [konjunktiv-1, listening]
+  - title: "Na fala × no jornal"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*sie haben* no Konjunktiv I é igual ao presente. No discurso indireto usa-se…" }
+        options: ["Sie sagten, sie hätten keine Zeit.", "Sie sagten, sie haben gehabt keine Zeit.", "Sie sagten, sie seien keine Zeit."]
+        solution: { index: 0 }
+        tags: [indirekte-rede-k2]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Contando a um amigo, o mais natural é:" }
+        options: ["Er hat gesagt, dass er krank ist.", "Er hat gesagt, er sei krank gewesen sein.", "Er sagte, er seie krank."]
+        solution: { index: 0 }
+        tags: [indirekte-rede-k2]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Die Opposition sagte, die Pläne ___ unrealistisch." }
+        options: ["seien", "sei", "sind gewesen"]
+        solution: { accepted: ["seien"] }
+        tags: [konjunktiv-1]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele disse que está doente. (conversa)" }
+        solution: { accepted: ["Er hat gesagt, dass er krank ist.", "Er sagte, dass er krank ist.", "Er hat gesagt, er ist krank."] }
+        tags: [indirekte-rede-k2]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ela enfatizou que isso é importante. (jornal)" }
+        distractors: ["ist", "dass"]
+        solution: { accepted: ["Sie betonte , das sei wichtig ."] }
+        tags: [konjunktiv-1]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Opposition sagte dagegen, die Pläne seien unrealistisch." }
+        options: ["A oposição disse que os planos são irreais.", "A oposição apoiou os planos.", "Os planos foram aprovados."]
+        solution: { index: 0 }
+        tags: [konjunktiv-1, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Por que o jornal escreve *er sei krank* e não *er ist krank*?" }
+        options: ["Para mostrar que é a fala dele, sem confirmar", "Porque é passado", "Porque é pergunta"]
+        solution: { index: 0 }
+        tags: [konjunktiv-1]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er versprach mehr Jobs." }
+        solution: { accepted: ["Er versprach mehr Jobs."] }
+        tags: [politik-vocab, listening]
+  - title: "O noticiário"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Ein Sprecher der Partei meinte, die Ministerin habe keine Lösung für die hohen Mieten.\" — O que o porta-voz critica?" }
+        options: ["Falta de solução para os aluguéis altos", "Os impostos baixos", "As escolas novas"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A ministra deu uma entrevista." }
+        solution: { accepted: ["Die Ministerin gab ein Interview.", "Die Ministerin hat ein Interview gegeben."] }
+        tags: [politik-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Sie betonte, es ___ genug Geld für neue Schulen." }
+        options: ["gebe", "gibt es", "gab"]
+        solution: { accepted: ["gebe"] }
+        tags: [konjunktiv-1]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ela disse que não tem tempo. (jornal)" }
+        distractors: ["hat", "dass"]
+        solution: { accepted: ["Sie sagt , sie habe keine Zeit ."] }
+        tags: [konjunktiv-1]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Na Alemanha, quem governa o país no dia a dia é…" }
+        options: ["O chanceler (Bundeskanzler/in)", "O presidente (Bundespräsident/in)", "O rei"]
+        solution: { index: 0 }
+        explanation: "O *Bundespräsident* tem papel mais cerimonial; quem governa é o *Bundeskanzler*."
+        tags: [culture]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Ministerin versprach, sie könne bis Ende des Jahres einen Plan vorlegen." }
+        options: ["A ministra prometeu apresentar um plano até o fim do ano.", "A ministra apresentou um plano hoje.", "A ministra não tem plano."]
+        solution: { index: 0 }
+        tags: [konjunktiv-1, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele prometeu mais empregos." }
+        solution: { accepted: ["Er versprach mehr Jobs.", "Er versprach mehr Arbeitsplätze.", "Er hat mehr Jobs versprochen."] }
+        tags: [politik-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Ministerin gab ein Interview." }
+        solution: { accepted: ["Die Ministerin gab ein Interview."] }
+        tags: [politik-vocab, listening]

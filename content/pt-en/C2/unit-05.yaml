@@ -202,7 +202,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 4
         prompt: { text: "Você tem que ler nas entrelinhas." }
-        distractors: ["inside", "lines of"]
+        distractors: ["inside", "behind"]
         solution: { accepted: ["You have to read between the lines ."] }
         tags: [idioms-perspective]
       - type: TRANSLATE_TYPE

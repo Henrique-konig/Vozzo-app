@@ -73,7 +73,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "O concreto precisa secar." }
-        distractors: ["dry", "need"]
+        distractors: ["drying", "need"]
         solution: { accepted: ["The concrete needs to dry ."] }
         tags: [construction]
       - type: MULTIPLE_CHOICE
