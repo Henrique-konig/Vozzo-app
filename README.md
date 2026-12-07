@@ -38,3 +38,8 @@ Unidades em `content/<curso>/<nível>/unit-XX.yaml`, erros de brasileiro em `con
 - `src/server/actions` — server actions (Zod + sessão)
 - `content/` — curso (YAML), conquistas, erros comuns
 - `docs/` — guias (setup, conteúdo)
+
+## Deploy (Vercel + Neon)
+- Integração Neon na Vercel, região São Paulo, **sem** "Managed Better Auth" (o app já tem o seu).
+- Funções em `gru1` (`vercel.json`), perto do banco.
+- Crie `DIRECT_URL` com o valor de `DATABASE_URL_UNPOOLED` (migrations não passam pelo pooler).
