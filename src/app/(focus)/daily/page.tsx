@@ -10,7 +10,7 @@ export default async function DailyPage({ searchParams }: { searchParams: Promis
   const { min } = await searchParams;
   const v = await getViewer();
   const minutes = SIZES.find((s) => String(s) === min);
-  if (minutes) return <LessonPlayer start={{ kind: "daily", minutes }} accent={v.user.accent} soundOn={v.user.soundOn} />;
+  if (minutes) return <LessonPlayer start={{ kind: "daily", minutes }} accent={v.accent} soundOn={v.user.soundOn} />;
 
   return (
     <div className="mx-auto grid min-h-dvh max-w-md content-center gap-6 px-5">

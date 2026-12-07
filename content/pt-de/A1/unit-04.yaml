@@ -1,0 +1,288 @@
+course: pt-de
+level: A1
+unit: 4
+status: reviewed
+title: "Zahlen und Uhrzeit"
+goal: "Consigo dizer números, horas e dias da semana"
+grammar:
+  - key: numbers-inverted
+    note: "De 21 a 99 o alemão fala a unidade primeiro: 21 = *einundzwanzig* (um-e-vinte), 35 = *fünfunddreißig*."
+    contrast: "Em português é 'vinte e um'. Em alemão é 'um e vinte'. Treine ouvindo números de telefone e preços."
+  - key: time-halb
+    note: "*halb drei* = 2h30 (meia hora ANTES das três). *Viertel nach zwei* = 2h15. *Viertel vor drei* = 2h45. Formal: *14:30 Uhr* = *vierzehn Uhr dreißig*."
+    contrast: "Brasileiro lê *halb drei* como '3h30'. Errado: é 2h30. É o erro que faz perder o trem."
+  - key: um-am
+    note: "Hora usa *um*: *um acht Uhr* (às 8h). Dia da semana usa *am*: *am Montag* (na segunda)."
+    contrast: "'Às 8' não é *in 8* nem *an 8*: é *um 8*."
+items:
+  - { kind: word, term: "eins", translation: "um (1)", example: "Eins, zwei, drei!" }
+  - { kind: word, term: "zwei", translation: "dois", example: "Ich habe zwei Kinder." }
+  - { kind: word, term: "drei", translation: "três", example: "Es ist drei Uhr." }
+  - { kind: word, term: "zehn", translation: "dez", example: "Zehn Euro, bitte." }
+  - { kind: word, term: "zwanzig", translation: "vinte", example: "Sie ist zwanzig." }
+  - { kind: word, term: "hundert", translation: "cem", example: "Das kostet hundert Euro." }
+  - { kind: word, term: "Uhr", translation: "hora / relógio", example: "Es ist acht Uhr." }
+  - { kind: phrase, term: "Wie spät ist es", translation: "que horas são?", example: "Entschuldigung, wie spät ist es?" }
+  - { kind: word, term: "halb", translation: "meia (hora antes)", example: "Es ist halb drei." }
+  - { kind: word, term: "Viertel", translation: "quarto (15 min)", example: "Es ist Viertel nach zwei." }
+  - { kind: word, term: "um", translation: "às (hora)", example: "Der Kurs ist um neun Uhr." }
+  - { kind: word, term: "heute", translation: "hoje", example: "Heute ist Montag." }
+  - { kind: word, term: "morgen", translation: "amanhã", example: "Bis morgen!" }
+  - { kind: phrase, term: "der Tag", translation: "o dia", example: "Der Tag ist lang." }
+  - { kind: phrase, term: "die Woche", translation: "a semana", example: "Die Woche hat sieben Tage." }
+  - { kind: word, term: "Montag", translation: "segunda-feira", example: "Am Montag arbeite ich." }
+story:
+  title: "Am Bahnhof"
+  lines:
+    - { speaker: "Lia", text: "Entschuldigung, wie spät ist es?", translation: "Com licença, que horas são?" }
+    - { speaker: "Mann", text: "Es ist halb drei.", translation: "São duas e meia." }
+    - { speaker: "Lia", text: "Halb drei? Mein Zug fährt um Viertel vor drei!", translation: "Duas e meia? Meu trem sai às quinze para as três!" }
+    - { speaker: "Mann", text: "Dann haben Sie noch fünfzehn Minuten.", translation: "Então a senhora ainda tem quinze minutos." }
+    - { speaker: "Lia", text: "Super. Welches Gleis ist das?", translation: "Ótimo. Que plataforma é essa?" }
+    - { speaker: "Mann", text: "Gleis zweiundzwanzig.", translation: "Plataforma vinte e dois." }
+    - { speaker: "Lia", text: "Vielen Dank! Schönen Tag noch!", translation: "Muito obrigada! Tenha um bom dia!" }
+lessons:
+  - title: "Números"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["eins", "1"], ["zwei", "2"], ["drei", "3"], ["zehn", "10"], ["zwanzig", "20"]]
+        tags: [numbers]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz 21?" }
+        options: ["einundzwanzig", "zwanzigeins", "zwanzigundeins"]
+        solution: { index: 0 }
+        tags: [numbers-inverted]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*fünfunddreißig* é…" }
+        options: ["35", "53", "305"]
+        solution: { index: 0 }
+        explanation: "Unidade primeiro: *fünf-und-dreißig* = cinco e trinta = 35."
+        tags: [numbers-inverted]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "zweiundvierzig" }
+        options: ["42", "24", "402"]
+        solution: { index: 0 }
+        tags: [numbers-inverted, listening]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Das kostet ___ Euro. (100)" }
+        options: ["hundert", "zehn", "zwanzig"]
+        solution: { accepted: ["hundert"] }
+        tags: [numbers]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Dez euros, por favor." }
+        solution: { accepted: ["Zehn Euro, bitte.", "10 Euro, bitte."] }
+        explanation: "Preço fica no singular: *zehn Euro*, não *Euros*."
+        tags: [numbers]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "siebenundsechzig" }
+        options: ["67", "76", "57"]
+        solution: { index: 0 }
+        tags: [numbers-inverted, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Eins, zwei, drei!" }
+        solution: { accepted: ["Eins, zwei, drei!", "1, 2, 3"] }
+        tags: [numbers, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Telefone: *null-eins-fünf-sieben*. Qual o número?" }
+        options: ["0157", "0175", "1057"]
+        solution: { index: 0 }
+        tags: [numbers]
+  - title: "Wie spät ist es?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como perguntar as horas?" }
+        options: ["Wie spät ist es?", "Wie alt bist du?", "Wo ist die Uhr?"]
+        solution: { index: 0 }
+        tags: [time]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "*Es ist halb drei.* Que horas são?" }
+        options: ["2h30", "3h30", "3h15"]
+        solution: { index: 0 }
+        explanation: "*halb drei* = meia hora para as três = 2h30."
+        tags: [time-halb]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como se diz 2h15?" }
+        options: ["Viertel nach zwei", "Viertel vor zwei", "halb zwei"]
+        solution: { index: 0 }
+        tags: [time-halb]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["halb", "meia"], ["Viertel", "quarto de hora"], ["Uhr", "hora"], ["um", "às"]]
+        tags: [time-halb, um-am]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Der Kurs ist ___ neun Uhr." }
+        options: ["um", "am", "in"]
+        solution: { accepted: ["um"] }
+        tags: [um-am]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Es ist Viertel vor acht." }
+        options: ["7h45", "8h15", "8h45"]
+        solution: { index: 0 }
+        tags: [time-halb, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "São três horas." }
+        solution: { accepted: ["Es ist drei Uhr.", "Es ist drei.", "Es ist 3 Uhr."] }
+        tags: [time]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Com licença, que horas são?" }
+        distractors: ["alt", "Uhr"]
+        solution: { accepted: ["Entschuldigung , wie spät ist es ?"] }
+        tags: [time]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Es ist halb drei." }
+        solution: { accepted: ["Es ist halb drei."] }
+        tags: [time-halb, listening]
+  - title: "Dias e semana"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["heute", "hoje"], ["morgen", "amanhã"], ["der Tag", "o dia"], ["die Woche", "a semana"], ["Montag", "segunda"]]
+        tags: [days]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ Montag arbeite ich." }
+        options: ["Am", "Um", "Im"]
+        solution: { accepted: ["Am"] }
+        tags: [um-am]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Qual é o dia depois de *Montag*?" }
+        options: ["Dienstag", "Sonntag", "Freitag"]
+        solution: { index: 0 }
+        tags: [days]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Hoje eu trabalho.\"" }
+        options: ["Heute arbeite ich.", "Heute ich arbeite.", "Ich heute arbeite."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-second]
+        explanation: "Começou com *heute*? O verbo vem logo em seguida, e o sujeito depois dele."
+        tags: [days, word-order]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Hoje é segunda-feira." }
+        solution: { accepted: ["Heute ist Montag."] }
+        tags: [days]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Bis morgen!" }
+        options: ["Até amanhã!", "Bom dia!", "Até segunda!"]
+        solution: { index: 0 }
+        tags: [days, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Amanhã eu tenho tempo." }
+        distractors: ["hat", "Ich"]
+        solution: { accepted: ["Morgen habe ich Zeit ."] }
+        commonErrorKeys: [verb-second]
+        tags: [word-order]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A semana tem sete dias." }
+        solution: { accepted: ["Die Woche hat sieben Tage.", "Eine Woche hat sieben Tage."] }
+        tags: [days]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Tag ist lang." }
+        solution: { accepted: ["Der Tag ist lang."] }
+        tags: [days, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Lia: \"Mein Zug fährt um Viertel vor drei!\" — A que horas sai o trem?" }
+        options: ["2h45", "3h15", "3h45"]
+        solution: { index: 0 }
+        tags: [reading, time-halb]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Na segunda às oito horas." }
+        solution: { accepted: ["Am Montag um acht Uhr.", "Montag um acht Uhr.", "Am Montag um 8 Uhr."] }
+        tags: [um-am]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Es ist ___ nach zehn. (10h15)" }
+        options: ["Viertel", "halb", "Uhr"]
+        solution: { accepted: ["Viertel"] }
+        tags: [time-halb]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Hoje às 9 horas eu tenho aula." }
+        distractors: ["am", "hat"]
+        solution: { accepted: ["Heute um neun Uhr habe ich Kurs ."] }
+        commonErrorKeys: [verb-second]
+        tags: [um-am, word-order]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Gleis zweiundzwanzig." }
+        options: ["Plataforma 22", "Plataforma 12", "Plataforma 2"]
+        solution: { index: 0 }
+        tags: [numbers-inverted, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Seu amigo diz: \"Wir treffen uns um halb acht.\" Quando você chega?" }
+        options: ["7h30", "8h30", "8h"]
+        solution: { index: 0 }
+        tags: [time-halb]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Até amanhã! Às dez horas." }
+        solution: { accepted: ["Bis morgen! Um zehn Uhr.", "Bis morgen! Um 10 Uhr.", "Bis morgen um zehn Uhr!"] }
+        tags: [um-am]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das kostet hundert Euro." }
+        solution: { accepted: ["Das kostet hundert Euro.", "Das kostet 100 Euro."] }
+        tags: [numbers, listening]

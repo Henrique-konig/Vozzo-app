@@ -1,0 +1,282 @@
+course: pt-de
+level: A1
+unit: 6
+status: reviewed
+title: "Mein Alltag"
+goal: "Consigo contar minha rotina do dia"
+grammar:
+  - key: separable-verbs
+    note: "Verbos separáveis: o prefixo vai para o FIM da frase. *aufstehen* → *Ich stehe um sieben Uhr auf.* Outros: *einkaufen*, *anrufen*, *fernsehen*, *anfangen*."
+    contrast: "Em português o verbo é uma peça só. Em alemão ele 'abraça' a frase: *Ich rufe meine Mutter an*."
+  - key: verb-second
+    note: "O verbo conjugado é sempre a 2ª peça da frase. Se a frase começa com hora ou lugar, o sujeito vem depois do verbo: *Um sieben Uhr stehe ich auf.*"
+    contrast: "Em português 'Às sete eu levanto' é natural. Em alemão *Um sieben ich stehe auf* está errado."
+  - key: gern
+    note: "Para dizer que gosta de fazer algo: verbo + *gern*. *Ich lese gern* (gosto de ler). Negativa: *nicht gern*."
+    contrast: "Não traduza 'gosto de' por *mag zu*. O natural é *Ich koche gern*."
+items:
+  - { kind: word, term: "aufstehen", translation: "levantar-se", example: "Ich stehe um sechs auf." }
+  - { kind: word, term: "frühstücken", translation: "tomar café da manhã", example: "Wir frühstücken zusammen." }
+  - { kind: word, term: "arbeiten", translation: "trabalhar", example: "Er arbeitet in Berlin." }
+  - { kind: word, term: "einkaufen", translation: "fazer compras", example: "Am Samstag kaufe ich ein." }
+  - { kind: word, term: "anrufen", translation: "ligar (telefonar)", example: "Ich rufe dich an." }
+  - { kind: word, term: "fernsehen", translation: "ver TV", example: "Abends sehe ich fern." }
+  - { kind: word, term: "schlafen", translation: "dormir", example: "Das Baby schläft." }
+  - { kind: word, term: "kochen", translation: "cozinhar", example: "Ich koche gern." }
+  - { kind: word, term: "lesen", translation: "ler", example: "Sie liest ein Buch." }
+  - { kind: word, term: "gern", translation: "com gosto (gostar de)", example: "Ich lese gern." }
+  - { kind: word, term: "morgens", translation: "de manhã", example: "Morgens trinke ich Kaffee." }
+  - { kind: word, term: "abends", translation: "à noite", example: "Abends bin ich müde." }
+  - { kind: word, term: "dann", translation: "depois / então", example: "Dann gehe ich zur Arbeit." }
+  - { kind: word, term: "müde", translation: "cansado", example: "Ich bin so müde!" }
+  - { kind: phrase, term: "die Arbeit", translation: "o trabalho", example: "Die Arbeit beginnt um neun." }
+  - { kind: phrase, term: "das Wochenende", translation: "o fim de semana", example: "Schönes Wochenende!" }
+story:
+  title: "Ein normaler Tag"
+  lines:
+    - { speaker: "Paula", text: "Morgens stehe ich um sechs Uhr auf.", translation: "De manhã eu levanto às seis." }
+    - { speaker: "Paula", text: "Dann frühstücke ich und trinke einen Kaffee.", translation: "Depois tomo café da manhã e bebo um café." }
+    - { speaker: "Paula", text: "Um acht Uhr fange ich mit der Arbeit an.", translation: "Às oito começo a trabalhar." }
+    - { speaker: "Paula", text: "Nach der Arbeit kaufe ich ein.", translation: "Depois do trabalho faço compras." }
+    - { speaker: "Paula", text: "Abends koche ich gern.", translation: "À noite eu gosto de cozinhar." }
+    - { speaker: "Paula", text: "Dann rufe ich meine Mutter in Brasilien an.", translation: "Depois ligo para a minha mãe no Brasil." }
+    - { speaker: "Paula", text: "Um elf Uhr bin ich müde und schlafe.", translation: "Às onze estou cansada e durmo." }
+lessons:
+  - title: "Manhã"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["aufstehen", "levantar"], ["frühstücken", "tomar café"], ["arbeiten", "trabalhar"], ["morgens", "de manhã"]]
+        tags: [routine]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu levanto às sete.\"" }
+        options: ["Ich stehe um sieben Uhr auf.", "Ich aufstehe um sieben Uhr.", "Ich stehe auf um sieben Uhr."]
+        solution: { index: 0 }
+        explanation: "O prefixo *auf* vai para o final da frase."
+        tags: [separable-verbs]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Er steht um sechs Uhr ___." }
+        options: ["auf", "an", "ein"]
+        solution: { accepted: ["auf"] }
+        tags: [separable-verbs]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "De manhã eu bebo café." }
+        distractors: ["trinkt", "Ich"]
+        solution: { accepted: ["Morgens trinke ich Kaffee ."] }
+        commonErrorKeys: [verb-second]
+        tags: [verb-second]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Nós tomamos café da manhã juntos." }
+        solution: { accepted: ["Wir frühstücken zusammen.", "Wir frühstücken gemeinsam."] }
+        tags: [routine]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Morgens stehe ich um sechs Uhr auf." }
+        options: ["De manhã eu levanto às seis.", "De manhã eu durmo até as seis.", "À noite eu deito às seis."]
+        solution: { index: 0 }
+        tags: [separable-verbs, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Mein Vater ___ in einer Bank." }
+        options: ["arbeitet", "arbeitest", "arbeite"]
+        solution: { accepted: ["arbeitet"] }
+        explanation: "Radical terminado em *-t*: põe um *e* antes: *er arbeitet*, *du arbeitest*."
+        tags: [verb-conjugation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Dann gehe ich zur Arbeit." }
+        solution: { accepted: ["Dann gehe ich zur Arbeit."] }
+        tags: [verb-second, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase está certa?" }
+        options: ["Dann gehe ich nach Hause.", "Dann ich gehe nach Hause.", "Dann gehe nach Hause ich."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-second]
+        tags: [verb-second]
+  - title: "Tarde e noite"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["einkaufen", "fazer compras"], ["anrufen", "ligar"], ["fernsehen", "ver TV"], ["schlafen", "dormir"]]
+        tags: [routine]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich rufe meine Mutter ___." }
+        options: ["an", "auf", "ein"]
+        solution: { accepted: ["an"] }
+        tags: [separable-verbs]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "No sábado eu faço compras." }
+        distractors: ["einkaufe", "an"]
+        solution: { accepted: ["Am Samstag kaufe ich ein ."] }
+        tags: [separable-verbs, verb-second]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "À noite eu vejo TV." }
+        solution: { accepted: ["Abends sehe ich fern.", "Am Abend sehe ich fern."] }
+        commonErrorKeys: [verb-second]
+        tags: [separable-verbs, verb-second]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Abends bin ich müde." }
+        options: ["À noite estou cansado.", "De manhã estou feliz.", "À tarde estou com fome."]
+        solution: { index: 0 }
+        tags: [routine, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das Baby ___. (dormir)" }
+        options: ["schläft", "schlaft", "schlafe"]
+        solution: { accepted: ["schläft"] }
+        explanation: "*schlafen* ganha trema com *du* e *er/sie*: *du schläfst*, *er schläft*."
+        tags: [verb-conjugation]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["abends", "à noite"], ["dann", "depois"], ["müde", "cansado"], ["die Arbeit", "o trabalho"]]
+        tags: [routine]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich rufe dich an." }
+        solution: { accepted: ["Ich rufe dich an."] }
+        tags: [separable-verbs, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela liga para o irmão." }
+        solution: { accepted: ["Sie ruft ihren Bruder an.", "Sie ruft den Bruder an."] }
+        tags: [separable-verbs]
+  - title: "Ich koche gern"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu gosto de cozinhar.\"" }
+        options: ["Ich koche gern.", "Ich mag zu kochen.", "Ich gern koche."]
+        solution: { index: 0 }
+        commonErrorKeys: [gern-like]
+        tags: [gern]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["kochen", "cozinhar"], ["lesen", "ler"], ["gern", "com gosto"], ["das Wochenende", "o fim de semana"]]
+        tags: [gern]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Sie ___ gern Bücher." }
+        options: ["liest", "lest", "lese"]
+        solution: { accepted: ["liest"] }
+        tags: [gern, verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu gosto de ler." }
+        solution: { accepted: ["Ich lese gern.", "Ich lese gerne."] }
+        commonErrorKeys: [gern-like]
+        tags: [gern]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu não gosto de trabalhar no fim de semana." }
+        distractors: ["kein", "mag"]
+        solution: { accepted: ["Ich arbeite nicht gern am Wochenende ."] }
+        tags: [gern]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Schönes Wochenende!" }
+        options: ["Bom fim de semana!", "Boa semana!", "Bom dia!"]
+        solution: { index: 0 }
+        tags: [routine, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você gosta de cozinhar? (informal)" }
+        solution: { accepted: ["Kochst du gern?", "Kochst du gerne?"] }
+        tags: [gern]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Abends koche ich gern." }
+        solution: { accepted: ["Abends koche ich gern.", "Abends koche ich gerne."] }
+        tags: [gern, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Paula: \"Um acht Uhr fange ich mit der Arbeit an.\" — A que horas ela começa a trabalhar?" }
+        options: ["8h", "6h", "11h"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Às sete eu levanto, depois eu tomo café da manhã." }
+        distractors: ["steht", "an"]
+        solution: { accepted: ["Um sieben Uhr stehe ich auf , dann frühstücke ich ."] }
+        commonErrorKeys: [verb-second]
+        tags: [separable-verbs, verb-second]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wann fängt der Kurs ___?" }
+        options: ["an", "auf", "ein"]
+        solution: { accepted: ["an"] }
+        tags: [separable-verbs]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Hoje estou muito cansado." }
+        solution: { accepted: ["Heute bin ich sehr müde.", "Ich bin heute sehr müde."] }
+        commonErrorKeys: [verb-second]
+        tags: [verb-second]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Nach der Arbeit kaufe ich ein." }
+        options: ["Depois do trabalho faço compras.", "Antes do trabalho faço compras.", "Depois do trabalho durmo."]
+        solution: { index: 0 }
+        tags: [separable-verbs, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "No fim de semana eu durmo muito." }
+        solution: { accepted: ["Am Wochenende schlafe ich viel.", "Am Wochenende schlafe ich lange."] }
+        commonErrorKeys: [verb-second]
+        tags: [verb-second]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Er arbeitet in Berlin." }
+        solution: { accepted: ["Er arbeitet in Berlin."] }
+        tags: [verb-conjugation, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "À noite eu ligo para a minha mãe." }
+        distractors: ["auf", "ruft"]
+        solution: { accepted: ["Abends rufe ich meine Mutter an ."] }
+        tags: [separable-verbs, verb-second]

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { DEFAULT_COURSE } from "@/server/content";
 import { memoryMap } from "@/server/services/review";
 import { getViewer } from "@/server/services/user";
 import { MemoryMap } from "./memory-map";
@@ -8,7 +7,7 @@ export const metadata: Metadata = { title: "Mapa da memória" };
 
 export default async function MemoryPage() {
   const v = await getViewer();
-  const mem = await memoryMap(v.user.id, DEFAULT_COURSE);
+  const mem = await memoryMap(v.user.id, v.courseId);
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <div>
@@ -23,7 +22,7 @@ export default async function MemoryPage() {
         ))}
         {mem.forgettingTomorrow > 0 && <span className="rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">amanhã: {mem.forgettingTomorrow} começam a enfraquecer</span>}
       </div>
-      <MemoryMap items={mem.items.map((i) => ({ ...i, due: i.due.toISOString() }))} />
+      <MemoryMap lang={v.course.lang} items={mem.items.map((i) => ({ ...i, due: i.due.toISOString() }))} />
     </div>
   );
 }

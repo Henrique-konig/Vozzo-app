@@ -1,0 +1,288 @@
+course: pt-de
+level: A1
+unit: 5
+status: reviewed
+title: "Essen und Trinken"
+goal: "Consigo pedir comida e bebida num café ou restaurante"
+grammar:
+  - key: moechte
+    note: "*ich möchte* (eu gostaria) é o jeito educado de pedir: *Ich möchte einen Kaffee, bitte.* Formas: ich möchte, du möchtest, er/sie möchte, wir/Sie möchten."
+    contrast: "Em português 'eu quero' é normal no balcão. Em alemão *Ich will* soa mandão. Use *Ich möchte* ou *Ich hätte gern*."
+  - key: akkusativ
+    note: "O objeto direto vai para o acusativo. Só o masculino muda: *der* → *den*, *ein* → *einen*, *kein* → *keinen*. Feminino e neutro ficam iguais: *eine Suppe*, *ein Wasser*."
+    contrast: "Português não muda o artigo do objeto. Em alemão: *Der Kaffee ist heiß*, mas *Ich trinke einen Kaffee*."
+  - key: kein
+    note: "Para negar um substantivo use *kein*: *Ich habe keinen Hunger*, *Ich trinke keine Milch*, *Das ist kein Wasser*."
+    contrast: "'Não tenho fome' NÃO é *Ich habe nicht Hunger*. Substantivo sem artigo ou com *ein* nega com *kein*."
+items:
+  - { kind: phrase, term: "der Kaffee", translation: "o café", example: "Der Kaffee ist heiß." }
+  - { kind: phrase, term: "der Tee", translation: "o chá", example: "Ich trinke gern Tee." }
+  - { kind: phrase, term: "das Wasser", translation: "a água", example: "Ein Wasser, bitte." }
+  - { kind: phrase, term: "die Milch", translation: "o leite", example: "Mit Milch, bitte." }
+  - { kind: phrase, term: "das Brot", translation: "o pão", example: "Das Brot ist frisch." }
+  - { kind: phrase, term: "der Kuchen", translation: "o bolo", example: "Der Kuchen ist lecker." }
+  - { kind: phrase, term: "die Suppe", translation: "a sopa", example: "Ich nehme die Suppe." }
+  - { kind: phrase, term: "das Bier", translation: "a cerveja", example: "Ein Bier, bitte!" }
+  - { kind: phrase, term: "ich möchte", translation: "eu gostaria", example: "Ich möchte einen Tee." }
+  - { kind: word, term: "trinken", translation: "beber", example: "Was trinkst du?" }
+  - { kind: word, term: "essen", translation: "comer", example: "Wir essen um zwölf." }
+  - { kind: word, term: "lecker", translation: "gostoso", example: "Das ist lecker!" }
+  - { kind: word, term: "kein", translation: "nenhum / não (um)", example: "Das ist kein Tee." }
+  - { kind: word, term: "Hunger", translation: "fome", example: "Ich habe Hunger." }
+  - { kind: phrase, term: "die Rechnung", translation: "a conta", example: "Die Rechnung, bitte!" }
+  - { kind: phrase, term: "zusammen oder getrennt", translation: "junto ou separado?", example: "Zahlen Sie zusammen oder getrennt?" }
+story:
+  title: "Im Café"
+  lines:
+    - { speaker: "Kellner", text: "Guten Tag! Was möchten Sie?", translation: "Boa tarde! O que o senhor deseja?" }
+    - { speaker: "Marcos", text: "Ich möchte einen Kaffee mit Milch, bitte.", translation: "Eu gostaria de um café com leite, por favor." }
+    - { speaker: "Kellner", text: "Und etwas zu essen?", translation: "E algo para comer?" }
+    - { speaker: "Marcos", text: "Ja, ein Stück Kuchen. Der Apfelkuchen ist lecker, oder?", translation: "Sim, um pedaço de bolo. A torta de maçã é gostosa, né?" }
+    - { speaker: "Kellner", text: "Sehr lecker! Sonst noch etwas?", translation: "Muito! Mais alguma coisa?" }
+    - { speaker: "Marcos", text: "Nein, danke. Die Rechnung, bitte.", translation: "Não, obrigado. A conta, por favor." }
+    - { speaker: "Kellner", text: "Das macht sieben Euro fünfzig.", translation: "Dá sete euros e cinquenta." }
+lessons:
+  - title: "No café"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["der Kaffee", "o café"], ["der Tee", "o chá"], ["das Wasser", "a água"], ["die Milch", "o leite"]]
+        tags: [food]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o jeito educado de pedir?" }
+        options: ["Ich möchte einen Kaffee, bitte.", "Ich will Kaffee.", "Kaffee!"]
+        solution: { index: 0 }
+        tags: [moechte, culture]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich ___ einen Tee, bitte." }
+        options: ["möchte", "möchtest", "möchten"]
+        solution: { accepted: ["möchte"] }
+        tags: [moechte]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich trinke ___ Kaffee." }
+        options: ["einen", "ein", "eine"]
+        solution: { accepted: ["einen"] }
+        explanation: "*Kaffee* é masculino (*der*). Como objeto, *ein* vira *einen*."
+        tags: [akkusativ]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Uma água, por favor." }
+        solution: { accepted: ["Ein Wasser, bitte.", "Ein Wasser bitte."] }
+        tags: [food]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Was möchten Sie trinken?" }
+        options: ["O que o senhor quer beber?", "O que o senhor quer comer?", "Quanto custa?"]
+        solution: { index: 0 }
+        tags: [moechte, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu gostaria de um café com leite." }
+        distractors: ["ein", "der", "will"]
+        solution: { accepted: ["Ich möchte einen Kaffee mit Milch ."] }
+        tags: [moechte, akkusativ]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich möchte einen Tee." }
+        solution: { accepted: ["Ich möchte einen Tee."] }
+        tags: [moechte, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Garçom: \"Sonst noch etwas?\" Significa…" }
+        options: ["Mais alguma coisa?", "Está gostoso?", "Já pagou?"]
+        solution: { index: 0 }
+        tags: [food, culture]
+  - title: "Comer"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["das Brot", "o pão"], ["der Kuchen", "o bolo"], ["die Suppe", "a sopa"], ["das Bier", "a cerveja"]]
+        tags: [food]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich nehme ___ Suppe." }
+        options: ["eine", "einen", "einer"]
+        solution: { accepted: ["eine"] }
+        explanation: "Feminino não muda no acusativo: *eine Suppe*."
+        tags: [akkusativ]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Du ___ Brot. (comer)" }
+        options: ["isst", "esst", "esse"]
+        solution: { accepted: ["isst"] }
+        explanation: "*essen* é irregular: *du isst*, *er isst*."
+        tags: [verb-conjugation]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["trinken", "beber"], ["essen", "comer"], ["lecker", "gostoso"], ["Hunger", "fome"]]
+        tags: [food]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "O bolo está gostoso!" }
+        solution: { accepted: ["Der Kuchen ist lecker!", "Der Kuchen schmeckt gut!"] }
+        tags: [food]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós comemos ao meio-dia." }
+        distractors: ["isst", "am"]
+        solution: { accepted: ["Wir essen um zwölf Uhr ."] }
+        tags: [verb-conjugation, um-am]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Ich habe Hunger." }
+        options: ["Estou com fome.", "Estou com sede.", "Estou cansado."]
+        solution: { index: 0 }
+        tags: [food, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das Brot ist frisch." }
+        solution: { accepted: ["Das Brot ist frisch."] }
+        tags: [food, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você bebe cerveja? (informal)" }
+        solution: { accepted: ["Trinkst du Bier?"] }
+        tags: [verb-conjugation]
+  - title: "kein"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Não estou com fome.\"" }
+        options: ["Ich habe keinen Hunger.", "Ich habe nicht Hunger.", "Ich bin nicht Hunger."]
+        solution: { index: 0 }
+        tags: [kein]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das ist ___ Tee, das ist Kaffee." }
+        options: ["kein", "nicht", "keine"]
+        solution: { accepted: ["kein"] }
+        tags: [kein]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich trinke ___ Milch." }
+        options: ["keine", "keinen", "nicht ein"]
+        solution: { accepted: ["keine"] }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [kein]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu não tenho cachorro." }
+        solution: { accepted: ["Ich habe keinen Hund."] }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [kein, akkusativ]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Nós não bebemos cerveja." }
+        distractors: ["nicht", "keinen"]
+        solution: { accepted: ["Wir trinken kein Bier ."] }
+        tags: [kein]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Das ist kein Wasser." }
+        options: ["Isso não é água.", "Isso é água.", "Não tem água."]
+        solution: { index: 0 }
+        tags: [kein, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está CERTO?" }
+        options: ["Ich habe keine Zeit.", "Ich habe nicht eine Zeit.", "Ich habe nicht Zeit."]
+        solution: { index: 0 }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [kein]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich habe keinen Hunger." }
+        solution: { accepted: ["Ich habe keinen Hunger."] }
+        tags: [kein, listening]
+  - title: "A conta"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como pedir a conta?" }
+        options: ["Die Rechnung, bitte!", "Das Brot, bitte!", "Guten Appetit!"]
+        solution: { index: 0 }
+        tags: [restaurant]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "O garçom pergunta *Zusammen oder getrennt?* Ele quer saber…" }
+        options: ["se vocês pagam junto ou separado", "se vocês querem sobremesa", "se vocês querem sentar juntos"]
+        solution: { index: 0 }
+        explanation: "Na Alemanha é comum cada um pagar o seu. O garçom divide a conta na mesa."
+        tags: [restaurant, culture]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Zusammen oder getrennt?" }
+        options: ["Junto ou separado?", "Com ou sem gelo?", "Aqui ou para levar?"]
+        solution: { index: 0 }
+        tags: [restaurant, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "A conta, por favor." }
+        solution: { accepted: ["Die Rechnung, bitte.", "Die Rechnung bitte.", "Zahlen, bitte."] }
+        tags: [restaurant]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das macht sieben Euro fünfzig." }
+        options: ["7,50 €", "17,50 €", "5,70 €"]
+        solution: { index: 0 }
+        tags: [numbers, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Marcos: \"Ich möchte einen Kaffee mit Milch und ein Stück Kuchen.\" — O que ele NÃO pediu?" }
+        options: ["Cerveja", "Café", "Bolo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu gostaria de uma sopa e um pão." }
+        distractors: ["einen", "keine"]
+        solution: { accepted: ["Ich möchte eine Suppe und ein Brot ."] }
+        tags: [moechte, akkusativ]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Não, obrigado. Não quero bolo." }
+        solution: { accepted: ["Nein, danke. Ich möchte keinen Kuchen.", "Nein danke. Ich möchte keinen Kuchen."] }
+        tags: [kein, moechte]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Rechnung, bitte!" }
+        solution: { accepted: ["Die Rechnung, bitte!", "Die Rechnung bitte"] }
+        tags: [restaurant, listening]

@@ -7,11 +7,11 @@ import { writeJournalAction } from "@/server/actions/practice";
 type Result = Extract<Awaited<ReturnType<typeof writeJournalAction>>, { ok: true }>["data"];
 
 /** Browser-side check: each learner uses their own LanguageTool quota (the API allows CORS). */
-async function checkInBrowser(url: string, text: string): Promise<unknown> {
+async function checkInBrowser(url: string, text: string, language: string): Promise<unknown> {
   try {
     const res = await fetch(url, {
       method: "POST",
-      body: new URLSearchParams({ text, language: "en-US", motherTongue: "pt-BR" }),
+      body: new URLSearchParams({ text, language, motherTongue: "pt-BR" }),
       signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
@@ -21,7 +21,7 @@ async function checkInBrowser(url: string, text: string): Promise<unknown> {
   }
 }
 
-export function JournalForm({ checkerUrl }: { checkerUrl: string }) {
+export function JournalForm({ checkerUrl, language, lang, placeholder }: { checkerUrl: string; language: string; lang: string; placeholder: string }) {
   const [text, setText] = useState("");
   const [res, setRes] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +31,7 @@ export function JournalForm({ checkerUrl }: { checkerUrl: string }) {
     e.preventDefault();
     start(async () => {
       const t = text.trim();
-      const r = await writeJournalAction(t, await checkInBrowser(checkerUrl, t));
+      const r = await writeJournalAction(t, await checkInBrowser(checkerUrl, t, language));
       setError(r.ok ? null : r.error);
       if (r.ok) setRes(r.data);
     });
@@ -42,7 +42,7 @@ export function JournalForm({ checkerUrl }: { checkerUrl: string }) {
       <label htmlFor="journal" className="font-semibold">
         Hoje eu…
       </label>
-      <Textarea id="journal" rows={5} maxLength={1500} lang="en" spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} placeholder="Today I woke up early and drank a coffee…" />
+      <Textarea id="journal" rows={5} maxLength={1500} lang={lang} spellCheck={false} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} />
       <p className="text-xs text-muted">O texto é enviado ao LanguageTool (serviço gratuito) só para correção.</p>
       <Button type="submit" disabled={pending || text.trim().length < 10}>
         {pending ? "Corrigindo…" : "Corrigir"}

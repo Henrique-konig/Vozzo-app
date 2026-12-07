@@ -1,0 +1,114 @@
+course: pt-de
+errors:
+  - key: age-haben
+    category: literal-translation
+    title: "Idade usa *sein*, não *haben*"
+    explanation: "Em português você *tem* 25 anos. Em alemão você *é* 25 anos velho: *Ich bin 25 Jahre alt*."
+    wrong: ["Ich habe 25 Jahre."]
+    right: ["Ich bin 25 Jahre alt."]
+    patterns: ["\\b(ich habe|du hast|er hat|sie hat|wir haben|sie haben) (\\d+|zwanzig|dreissig|vierzig|achtzehn|neunzehn) jahre\\b"]
+  - key: verb-second
+    category: grammar
+    title: "O verbo é sempre a 2ª peça da frase"
+    explanation: "Se a frase começa com *heute*, *morgen*, *dann*…, o verbo vem logo depois e o sujeito vai para depois dele: *Heute gehe ich*, não *Heute ich gehe*."
+    wrong: ["Heute ich gehe ins Kino."]
+    right: ["Heute gehe ich ins Kino."]
+    patterns: ["^(heute|morgen|gestern|dann|jetzt|am wochenende|abends|morgens|danach|leider|vielleicht) (ich|du|er|sie|es|wir|ihr) \\w+"]
+  - key: kein-nicht-ein
+    category: grammar
+    title: "*nicht ein* vira *kein*"
+    explanation: "Para negar um substantivo com artigo indefinido (ou sem artigo), o alemão usa *kein/keine/keinen*: *Ich habe keinen Hund*."
+    wrong: ["Ich habe nicht einen Hund."]
+    right: ["Ich habe keinen Hund."]
+    patterns: ["\\bnicht (ein|eine|einen|einem|einer)\\b"]
+  - key: modal-zu
+    category: grammar
+    title: "Depois de verbo modal não tem *zu*"
+    explanation: "*können*, *müssen*, *wollen*, *dürfen*, *sollen*, *möchten* vêm com o infinitivo puro, no fim da frase: *Ich muss arbeiten*."
+    wrong: ["Ich muss zu arbeiten."]
+    right: ["Ich muss arbeiten."]
+    patterns: ["\\b(muss|musst|müssen|kann|kannst|können|will|willst|wollen|darf|darfst|dürfen|soll|sollst|sollen|möchte|möchtest|möchten) zu \\w+en\\b"]
+  - key: weil-verb-end
+    category: grammar
+    title: "Com *weil*, *dass*, *wenn*, o verbo vai para o fim"
+    explanation: "Em frase subordinada o verbo conjugado fica no final: *…, weil ich müde bin*, não *weil ich bin müde*."
+    wrong: ["Ich bleibe zu Hause, weil ich bin müde."]
+    right: ["Ich bleibe zu Hause, weil ich müde bin."]
+    patterns: ["\\b(weil|dass|wenn|ob|obwohl) (ich|du|er|sie|es|wir|ihr|man) (bin|bist|ist|sind|seid|habe|hast|hat|haben|habt|kann|kannst|muss|musst|will|willst|darf|soll|möchte|werde|wirst|wird)\\b"]
+  - key: perfekt-sein
+    category: grammar
+    title: "Verbos de movimento usam *sein* no passado"
+    explanation: "*gehen*, *fahren*, *kommen*, *fliegen*, *bleiben*, *sein* formam o Perfekt com *sein*: *Ich bin gefahren*."
+    wrong: ["Ich habe nach Berlin gefahren."]
+    right: ["Ich bin nach Berlin gefahren."]
+    patterns: ["\\b(habe|hast|hat|haben|habt) (\\w+ ){0,4}(gegangen|gefahren|gekommen|geflogen|gelaufen|geblieben|gewesen|aufgestanden|angekommen|gestorben|geworden)\\b"]
+  - key: mit-dativ
+    category: grammar
+    title: "*mit* pede dativo"
+    explanation: "Depois de *mit*, *bei*, *nach*, *von*, *zu*, *aus* o artigo vai para o dativo: *mit meinem Bruder*, *mit dem Bus*."
+    wrong: ["Ich fahre mit den Bus."]
+    right: ["Ich fahre mit dem Bus."]
+    patterns: ["\\b(mit|bei|von|zu|aus|nach) (einen|meinen|deinen|seinen|ihren|unseren|den (bus|zug|freund|bruder|vater|mann|arzt|chef))\\b"]
+  - key: country-article
+    category: preposition
+    title: "Países sem artigo"
+    explanation: "A maioria dos países não leva artigo: *aus Brasilien*, *nach Deutschland*, *in Portugal*. Exceções: *die Schweiz*, *die Türkei*, *die USA*."
+    wrong: ["Ich komme aus der Brasilien."]
+    right: ["Ich komme aus Brasilien."]
+    patterns: ["\\b(aus|nach|in) (der|dem|die|das) (brasilien|deutschland|portugal|spanien|italien|frankreich|österreich|argentinien)\\b"]
+  - key: mir-ist-kalt
+    category: literal-translation
+    title: "*Mir ist kalt*, não *Ich bin kalt*"
+    explanation: "Para sensação de frio/calor o alemão usa dativo: *Mir ist kalt*. *Ich bin kalt* soa como 'sou uma pessoa fria'."
+    wrong: ["Ich bin kalt."]
+    right: ["Mir ist kalt."]
+    patterns: ["\\bich bin (kalt|warm|heiss)\\b"]
+  - key: als-wenn
+    category: grammar
+    title: "*als* para um fato único no passado"
+    explanation: "'Quando eu era criança' é um período único: *Als ich ein Kind war*. *Wenn* é para coisas repetidas ou futuras."
+    wrong: ["Wenn ich ein Kind war, …"]
+    right: ["Als ich ein Kind war, …"]
+    patterns: ["\\bwenn (ich|du|er|sie|wir) (ein |eine )?(kind|klein|jung|student|studentin) (war|warst|waren)\\b"]
+  - key: gymnasium-false-friend
+    category: false-friend
+    title: "*Gymnasium* é escola, não academia"
+    explanation: "*das Gymnasium* é o ensino médio. Academia de ginástica é *das Fitnessstudio*."
+    wrong: ["Ich gehe ins Gymnasium, um zu trainieren."]
+    right: ["Ich gehe ins Fitnessstudio, um zu trainieren."]
+    patterns: ["\\bgymnasium\\b.*\\b(trainieren|training|sport|muskeln)\\b"]
+  - key: chef-false-friend
+    category: false-friend
+    title: "*Chef* é o chefe, não o cozinheiro"
+    explanation: "*der Chef* / *die Chefin* é quem manda no trabalho. O cozinheiro é *der Koch* / *die Köchin*."
+    wrong: ["Der Chef kocht sehr gut im Restaurant."]
+    right: ["Der Koch kocht sehr gut im Restaurant."]
+    patterns: ["\\bchef(in)? (kocht|kochte|hat gekocht)\\b"]
+  - key: bekommen-false-friend
+    category: false-friend
+    title: "*bekommen* = receber"
+    explanation: "*bekommen* significa receber/ganhar. 'Ficar/tornar-se' é *werden*: *Ich werde müde*."
+    wrong: ["Ich bekomme müde."]
+    right: ["Ich werde müde."]
+    patterns: ["\\b(bekomme|bekommst|bekommt|bekommen) (müde|krank|alt|nervös|wütend|traurig|reich)\\b"]
+  - key: sie-formal
+    category: grammar
+    title: "*Sie* formal conjuga como plural"
+    explanation: "O *Sie* de cortesia usa o verbo do plural: *Sind Sie Frau Müller?*, *Haben Sie Zeit?*."
+    wrong: ["Ist Sie Frau Müller?"]
+    right: ["Sind Sie Frau Müller?"]
+    patterns: ["^(ist|hat|kommt|wohnt|spricht|kann) sie (frau|herr)\\b"]
+  - key: seit-present
+    category: grammar
+    title: "*seit* + presente"
+    explanation: "Para algo que começou no passado e continua, o alemão usa o presente: *Ich wohne seit zwei Jahren hier*."
+    wrong: ["Ich habe seit zwei Jahren hier gewohnt."]
+    right: ["Ich wohne seit zwei Jahren hier."]
+    patterns: ["\\b(habe|hast|hat|haben) seit \\w+ \\w+ (hier )?(gewohnt|gearbeitet|gelernt)\\b"]
+  - key: gern-like
+    category: literal-translation
+    title: "'Gosto de fazer' = verbo + *gern*"
+    explanation: "Para atividades o alemão usa *gern*: *Ich schwimme gern*. *Ich mag schwimmen* é possível, mas *gern* é o natural."
+    wrong: ["Ich mag zu schwimmen."]
+    right: ["Ich schwimme gern."]
+    patterns: ["\\b(mag|magst|mögen) zu \\w+en\\b"]

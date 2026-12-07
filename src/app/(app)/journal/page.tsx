@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
 import { Md } from "@/lib/md";
-import { DEFAULT_COURSE, commonErrorsFor } from "@/server/content";
+import { commonErrorsFor } from "@/server/content";
 import type { Correction } from "@/server/domain/journal";
 import { journalEntries } from "@/server/services/practice";
 import { env } from "@/server/env";
@@ -14,15 +14,15 @@ type Feedback = { fixes?: Correction[]; brErrors?: string[] };
 
 export default async function JournalPage() {
   const v = await getViewer();
-  const entries = await journalEntries(v.user.id, DEFAULT_COURSE);
-  const errors = new Map(commonErrorsFor(DEFAULT_COURSE).map((e) => [e.key, e]));
+  const entries = await journalEntries(v.user.id, v.courseId);
+  const errors = new Map(commonErrorsFor(v.courseId).map((e) => [e.key, e]));
   return (
     <div className="mx-auto grid max-w-2xl gap-6">
       <header>
         <h1 className="text-3xl font-bold">Diário</h1>
-        <p className="text-muted">Escreva 2–3 frases em inglês sobre o seu dia. Corrigimos e explicamos cada ajuste. A primeira entrada do dia vale XP e conta para a sequência.</p>
+        <p className="text-muted">Escreva 2–3 frases em {v.course.name.toLowerCase()} sobre o seu dia. Corrigimos e explicamos cada ajuste. A primeira entrada do dia vale XP e conta para a sequência.</p>
       </header>
-      <JournalForm checkerUrl={env.LANGUAGETOOL_URL} />
+      <JournalForm checkerUrl={env.LANGUAGETOOL_URL} language={v.course.languageTool} lang={v.course.lang} placeholder={v.course.journalPlaceholder} />
       <section aria-labelledby="hist" className="grid gap-4">
         <h2 id="hist" className="text-xl font-bold">Entradas anteriores</h2>
         {!entries.length && <p className="text-muted">Nenhuma entrada ainda.</p>}

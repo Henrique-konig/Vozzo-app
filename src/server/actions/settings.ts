@@ -11,9 +11,12 @@ import { USERNAME_RE } from "../domain/username";
 import { LessonError } from "../services/lesson";
 import { enforce } from "../services/rate-limit";
 import { ensureEnrollment } from "../services/user";
+import { content } from "../content";
+import { ALL_ACCENTS, accentFor, isCourseId, type CourseId } from "@/lib/courses";
 import { run } from "./result";
 
-const ACCENTS = ["en-US", "en-GB", "en-AU"] as const;
+const accentSchema = z.string().refine((a) => ALL_ACCENTS.includes(a), "Sotaque inválido");
+const courseSchema = z.string().refine((c): c is CourseId => isCourseId(c) && !!content.courses[c], "Curso indisponível");
 
 const profileSchema = z.object({
   name: z.string().trim().min(1).max(50),
@@ -23,7 +26,7 @@ const profileSchema = z.object({
   isPublic: z.boolean(),
   dailyXpGoal: z.number().int().min(10).max(200),
   goal: z.enum(TRACKS).nullable(),
-  accent: z.enum(ACCENTS),
+  accent: accentSchema,
   soundOn: z.boolean(),
   reminderHour: z.number().int().min(0).max(23).nullable(),
 });
@@ -42,15 +45,29 @@ export async function updateProfileAction(input: ProfileInput) {
   });
 }
 
-export async function completeOnboardingAction(input: { goal: string | null; dailyXpGoal: number; timezone: string; accent: string }) {
+export async function completeOnboardingAction(input: { courseId: string; goal: string | null; dailyXpGoal: number; timezone: string; accent: string }) {
   return run(async () => {
     const userId = await requireUserId();
     const d = z
-      .object({ goal: z.enum(TRACKS).nullable(), dailyXpGoal: z.number().int().min(10).max(200), timezone: z.string().refine(isValidTimeZone), accent: z.enum(ACCENTS) })
+      .object({ courseId: courseSchema, goal: z.enum(TRACKS).nullable(), dailyXpGoal: z.number().int().min(10).max(200), timezone: z.string().refine(isValidTimeZone), accent: accentSchema })
       .parse(input);
-    await db.user.update({ where: { id: userId }, data: { ...d, onboarded: true } });
-    await ensureEnrollment(userId);
+    await db.user.update({ where: { id: userId }, data: { ...d, accent: accentFor(d.courseId, d.accent), onboarded: true } });
+    await ensureEnrollment(userId, d.courseId);
     return null;
+  });
+}
+
+/** Switches the active course; progress of every course is kept (Enrollment per course). */
+export async function switchCourseAction(courseId: string) {
+  return run(async () => {
+    const userId = await requireUserId();
+    const c = courseSchema.parse(courseId);
+    const u = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { accent: true } });
+    await db.user.update({ where: { id: userId }, data: { courseId: c, accent: accentFor(c, u.accent) } });
+    const enrollment = await db.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: c } }, select: { placementDone: true } });
+    await ensureEnrollment(userId, c);
+    revalidatePath("/", "layout");
+    return { firstTime: !enrollment };
   });
 }
 

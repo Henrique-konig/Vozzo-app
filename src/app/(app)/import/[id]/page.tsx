@@ -30,7 +30,7 @@ export default async function ImportedPage({ params }: { params: Promise<{ id: s
       {!!a.topNew.length && (
         <Card>
           <h2 className="mb-2 font-bold">Palavras novas mais frequentes</h2>
-          <ul className="flex flex-wrap gap-2" lang="en">
+          <ul className="flex flex-wrap gap-2" lang={v.course.lang}>
             {a.topNew.map((w) => (
               <li key={w.word} className="rounded-full bg-surface-2 px-3 py-1 text-sm">
                 {w.word} <span className="text-muted">×{w.count}</span>
@@ -39,7 +39,7 @@ export default async function ImportedPage({ params }: { params: Promise<{ id: s
           </ul>
         </Card>
       )}
-      <ol className="grid gap-3" lang="en">
+      <ol className="grid gap-3" lang={v.course.lang}>
         {a.sentences.map((s, k) => {
           const unknown = new Set(s.unknown);
           return (

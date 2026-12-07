@@ -1,0 +1,322 @@
+course: pt-de
+level: A1
+unit: 1
+status: reviewed
+title: "Hallo!"
+goal: "Consigo cumprimentar e me apresentar em alemão"
+grammar:
+  - key: sein-ich-du
+    note: "O verbo *sein* (ser/estar): *ich bin*, *du bist*, *Sie sind*. É irregular, decore as três formas."
+    contrast: "Em português dá para dizer só 'Sou a Ana'. Em alemão o sujeito é obrigatório: *Ich bin Ana*."
+  - key: heissen
+    note: "Para dizer o nome: *Ich heiße Ana* (eu me chamo Ana). Para perguntar: *Wie heißt du?* (informal) ou *Wie heißen Sie?* (formal)."
+    contrast: "'Eu me chamo' em alemão não leva 'me': *Ich heiße*, nunca *Ich mich heiße*."
+  - key: du-sie
+    note: "*du* é 'você' para amigos, família e crianças. *Sie* (sempre com S maiúsculo) é 'o senhor/a senhora' para desconhecidos e no trabalho."
+    contrast: "No Brasil 'você' serve para quase tudo. Na Alemanha, com um adulto desconhecido, comece com *Sie* e espere ele oferecer o *du*."
+items:
+  - { kind: word, term: "Hallo", translation: "olá / oi", example: "Hallo! Ich bin Ana." }
+  - { kind: phrase, term: "Guten Morgen", translation: "bom dia", example: "Guten Morgen, Herr Weber!" }
+  - { kind: phrase, term: "Guten Tag", translation: "bom dia / boa tarde (formal)", example: "Guten Tag, Frau Schmidt." }
+  - { kind: phrase, term: "Guten Abend", translation: "boa noite (ao chegar)", example: "Guten Abend! Willkommen." }
+  - { kind: phrase, term: "Gute Nacht", translation: "boa noite (ao dormir)", example: "Gute Nacht, schlaf gut!" }
+  - { kind: word, term: "Tschüss", translation: "tchau", example: "Tschüss, bis morgen!" }
+  - { kind: phrase, term: "Auf Wiedersehen", translation: "até logo (formal)", example: "Auf Wiedersehen, Frau Schmidt." }
+  - { kind: phrase, term: "ich heiße", translation: "eu me chamo", example: "Ich heiße Leo." }
+  - { kind: phrase, term: "Wie geht's", translation: "como vai?", example: "Hallo Ana! Wie geht's?" }
+  - { kind: word, term: "gut", translation: "bem / bom", example: "Mir geht es gut." }
+  - { kind: word, term: "danke", translation: "obrigado(a)", example: "Gut, danke!" }
+  - { kind: word, term: "bitte", translation: "por favor / de nada", example: "Danke! — Bitte!" }
+  - { kind: word, term: "ja", translation: "sim", example: "Ja, ich bin Ana." }
+  - { kind: word, term: "nein", translation: "não", example: "Nein, ich bin Leo." }
+  - { kind: phrase, term: "freut mich", translation: "prazer", example: "Ich bin Ana. — Freut mich!" }
+  - { kind: phrase, term: "bis später", translation: "até mais tarde", example: "Tschüss, bis später!" }
+story:
+  title: "Erster Tag"
+  lines:
+    - { speaker: "Leo", text: "Hallo! Ich bin Leo.", translation: "Oi! Eu sou o Leo." }
+    - { speaker: "Ana", text: "Hallo, Leo. Ich heiße Ana.", translation: "Oi, Leo. Eu me chamo Ana." }
+    - { speaker: "Leo", text: "Freut mich, Ana! Wie geht's?", translation: "Prazer, Ana! Como vai?" }
+    - { speaker: "Ana", text: "Gut, danke. Und dir?", translation: "Bem, obrigada. E você?" }
+    - { speaker: "Leo", text: "Auch gut! Bist du neu hier?", translation: "Bem também! Você é nova aqui?" }
+    - { speaker: "Ana", text: "Ja, ich bin neu.", translation: "Sim, eu sou nova." }
+    - { speaker: "Leo", text: "Super! Bis später, Ana!", translation: "Legal! Até mais, Ana!" }
+lessons:
+  - title: "Cumprimentos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"olá\"?" }
+        options: ["Hallo", "Tschüss", "danke", "nein"]
+        solution: { index: 0 }
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"tchau\" para um amigo?" }
+        options: ["Guten Tag", "Tschüss", "bitte", "ja"]
+        solution: { index: 1 }
+        tags: [greetings]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "Guten Morgen" }
+        options: ["Gute Nacht", "Guten Morgen", "Guten Abend"]
+        solution: { index: 1 }
+        tags: [greetings, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["Hallo", "olá"], ["Tschüss", "tchau"], ["ja", "sim"], ["nein", "não"], ["danke", "obrigado"]]
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Você vai dormir. O que diz?" }
+        options: ["Guten Abend", "Gute Nacht", "Guten Tag"]
+        solution: { index: 1 }
+        explanation: "*Guten Abend* é para chegar à noite. *Gute Nacht* é para ir dormir."
+        tags: [greetings, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Bom dia! (de manhã)" }
+        solution: { accepted: ["Guten Morgen!", "Morgen!"] }
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Você sai de uma reunião com o chefe. Como se despede?" }
+        options: ["Auf Wiedersehen", "Tschüss", "Hallo"]
+        solution: { index: 0 }
+        explanation: "*Auf Wiedersehen* é a despedida formal. *Tschüss* é para amigos e colegas próximos."
+        tags: [greetings, du-sie]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Hallo, bis später!" }
+        solution: { accepted: ["Hallo, bis später!", "Hallo bis später"] }
+        tags: [greetings, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Boa tarde, senhora Schmidt." }
+        distractors: ["Nacht", "Morgen"]
+        solution: { accepted: ["Guten Tag , Frau Schmidt ."] }
+        tags: [greetings]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Guten ___! (boa noite, ao chegar)" }
+        options: ["Abend", "Morgen", "Tag"]
+        solution: { accepted: ["Abend"] }
+        tags: [greetings]
+  - title: "Ich heiße…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu sou a Ana.\"" }
+        options: ["Ich bin Ana.", "Bin Ana.", "Ich bist Ana."]
+        solution: { index: 0 }
+        explanation: "O sujeito é obrigatório e *sein* com *ich* vira *bin*."
+        tags: [sein-ich-du]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu me chamo Leo." }
+        solution: { accepted: ["Ich heiße Leo.", "Ich bin Leo.", "Mein Name ist Leo."] }
+        tags: [heissen]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como você se chama? (informal)" }
+        distractors: ["heiße", "Sie", "bin"]
+        solution: { accepted: ["Wie heißt du ?"] }
+        tags: [heissen, du-sie]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich ___ Paula." }
+        options: ["heiße", "heißt", "heißen"]
+        solution: { accepted: ["heiße"] }
+        tags: [heissen]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Du ___ Carlos, oder?", hint: "verbo sein" }
+        options: ["bist", "bin", "sind"]
+        solution: { accepted: ["bist"] }
+        tags: [sein-ich-du]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Wie heißen Sie?" }
+        options: ["Como o senhor se chama?", "Como vai você?", "De onde você é?"]
+        solution: { index: 0 }
+        tags: [heissen, du-sie, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Oi, eu sou a Bia. Prazer!" }
+        solution: { accepted: ["Hallo, ich bin Bia. Freut mich!", "Hallo, ich heiße Bia. Freut mich!", "Hi, ich bin Bia. Freut mich!", "Hallo, mein Name ist Bia. Freut mich!"] }
+        tags: [sein-ich-du, heissen]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Alguém diz \"Freut mich!\". O que responder?" }
+        options: ["Mich auch!", "Gute Nacht!", "Ich bin Brasilien."]
+        solution: { index: 0 }
+        tags: [heissen, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich heiße Ana." }
+        solution: { accepted: ["Ich heiße Ana.", "Ich heisse Ana."] }
+        tags: [heissen, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você é a Ana?" }
+        distractors: ["bin", "ist"]
+        solution: { accepted: ["Bist du Ana ?"] }
+        explanation: "Na pergunta de sim/não, o verbo vai para o começo: *Bist du Ana?*"
+        tags: [sein-ich-du]
+  - title: "Wie geht's?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Wie geht's?\" significa…" }
+        options: ["Como vai?", "Quem é você?", "Quantos anos você tem?"]
+        solution: { index: 0 }
+        tags: [how-are-you]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["gut", "bem"], ["bitte", "por favor"], ["freut mich", "prazer"], ["bis später", "até mais"]]
+        tags: [how-are-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Bem, obrigado." }
+        solution: { accepted: ["Gut, danke.", "Danke, gut.", "Mir geht es gut, danke.", "Mir geht's gut, danke."] }
+        tags: [how-are-you]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como vai o senhor?" }
+        distractors: ["dir", "bist", "du"]
+        solution: { accepted: ["Wie geht es Ihnen ?"] }
+        explanation: "Formal: *Wie geht es Ihnen?* Informal: *Wie geht's?* ou *Wie geht es dir?*"
+        tags: [how-are-you, du-sie]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Gut, danke. Und ___? (e você, informal)" }
+        options: ["dir", "Ihnen", "ich"]
+        solution: { accepted: ["dir"] }
+        tags: [how-are-you, du-sie]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Gut, danke. Und dir?" }
+        options: ["Bem, obrigado. E você?", "Tchau, até amanhã.", "Bom dia, amigo."]
+        solution: { index: 0 }
+        tags: [how-are-you, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Alguém diz \"Danke!\". Você responde…" }
+        options: ["Bitte!", "Nein!", "Tschüss!"]
+        solution: { index: 0 }
+        explanation: "*Bitte* serve para 'por favor' e também para 'de nada'."
+        tags: [how-are-you, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wie geht's?" }
+        solution: { accepted: ["Wie geht's?", "Wie gehts?", "Wie geht es?"] }
+        tags: [how-are-you, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Qual resposta NÃO combina com \"Wie geht's?\"" }
+        options: ["Gut, danke!", "Sehr gut!", "Ich heiße Ana."]
+        solution: { index: 2 }
+        tags: [how-are-you]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Obrigado! Até mais tarde." }
+        solution: { accepted: ["Danke! Bis später.", "Danke schön! Bis später.", "Vielen Dank! Bis später."] }
+        tags: [greetings]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["Guten Morgen", "bom dia"], ["Guten Tag", "boa tarde"], ["Gute Nacht", "boa noite"], ["Auf Wiedersehen", "até logo"]]
+        tags: [greetings]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Olá, eu sou o Pedro. Como você se chama?" }
+        distractors: ["bist", "heiße"]
+        solution: { accepted: ["Hallo , ich bin Pedro . Wie heißt du ?"] }
+        tags: [heissen, sein-ich-du]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sind ___ Frau Weber? (a senhora)" }
+        options: ["Sie", "du", "ich"]
+        solution: { accepted: ["Sie"] }
+        commonErrorKeys: [sie-formal]
+        tags: [du-sie]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Sim, eu sou o Leo." }
+        solution: { accepted: ["Ja, ich bin Leo.", "Ja, ich heiße Leo."] }
+        tags: [sein-ich-du]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não, eu não sou a Ana." }
+        solution: { accepted: ["Nein, ich bin nicht Ana.", "Nein, ich bin nicht die Ana."] }
+        explanation: "Negativa com *sein*: *nicht* vem depois do verbo — *ich bin nicht*."
+        tags: [sein-ich-du]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Freut mich!" }
+        solution: { accepted: ["Freut mich!", "Freut mich"] }
+        tags: [heissen, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Leo: \"Hallo! Ich bin Leo.\" Ana: \"Hallo, Leo. Ich heiße Ana.\" — Quem é a Ana?" }
+        options: ["A pessoa que respondeu", "Uma amiga que não está ali", "A professora do Leo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Guten Abend! Willkommen." }
+        options: ["Boa noite! Bem-vindo.", "Bom dia! Obrigado.", "Boa noite, durma bem."]
+        solution: { index: 0 }
+        tags: [greetings, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Boa noite, Ana! Tchau!" }
+        solution: { accepted: ["Gute Nacht, Ana! Tschüss!", "Gute Nacht Ana! Tschüss!", "Gute Nacht, Ana! Tschüs!"] }
+        tags: [greetings]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Estou bem. E você?" }
+        distractors: ["bist", "Ihnen", "wie"]
+        solution: { accepted: ["Mir geht es gut . Und dir ?"] }
+        tags: [how-are-you]

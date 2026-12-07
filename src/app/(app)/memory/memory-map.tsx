@@ -22,7 +22,7 @@ type Item = {
 
 const fmt = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
 
-export function MemoryMap({ items }: { items: Item[] }) {
+export function MemoryMap({ items, lang }: { items: Item[]; lang: string }) {
   const [open, setOpen] = useState<Item | null>(null);
   const [pending, start] = useTransition();
   if (!items.length) return <p className="text-muted">Faça sua primeira lição para ver sua memória aparecer aqui.</p>;
@@ -53,7 +53,7 @@ export function MemoryMap({ items }: { items: Item[] }) {
                   opacity: 0.35 + i.strength / 155,
                 }}
               />
-              <span className="line-clamp-1" lang="en">{i.term}</span>
+              <span className="line-clamp-1" lang={lang}>{i.term}</span>
             </button>
           </li>
         ))}
@@ -61,9 +61,9 @@ export function MemoryMap({ items }: { items: Item[] }) {
       <aside className="h-fit rounded-2xl border border-border bg-surface p-5 shadow-card" aria-live="polite">
         {open ? (
           <div className="grid gap-2">
-            <p className="font-display text-2xl font-bold" lang="en">{open.term}</p>
+            <p className="font-display text-2xl font-bold" lang={lang}>{open.term}</p>
             <p className="text-muted">{open.translation}</p>
-            {open.example && <p className="text-sm italic" lang="en">“{open.example}”</p>}
+            {open.example && <p className="text-sm italic" lang={lang}>“{open.example}”</p>}
             <dl className="mt-2 grid grid-cols-2 gap-1 text-sm">
               <dt className="text-muted">Força</dt><dd className="font-semibold">{open.strength}%</dd>
               <dt className="text-muted">Revisões</dt><dd className="font-semibold">{open.reps}</dd>

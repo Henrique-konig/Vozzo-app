@@ -52,13 +52,24 @@ async function finishLesson(page: Page, { makeOneMistake = false } = {}) {
   }
 }
 
-async function signUp(page: Page) {
+/** Picks the course, a goal and the defaults, up to the "already know some?" step. */
+async function onboard(page: Page, course = "Inglês") {
+  await expect(page.getByRole("heading", { name: /Que idioma você quer aprender/ })).toBeVisible();
+  await page.getByRole("button", { name: course }).click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("heading", { name: /Por que você quer aprender/ })).toBeVisible();
+  await page.getByRole("button", { name: "Trabalho em TI" }).click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  if (course === "Inglês") await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("button", { name: "Começar do zero" })).toBeVisible();
+}
+
+async function signUp(page: Page, course = "Inglês") {
   await page.goto("/login");
   await page.getByLabel("E-mail de teste").fill(`e2e-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@teste.dev`);
   await page.getByRole("button", { name: "Entrar (teste)" }).click();
-  await expect(page.getByRole("heading", { name: /Por que você quer aprender/ })).toBeVisible();
-  await page.getByRole("button", { name: "Trabalho em TI" }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuar" }).click();
+  await onboard(page, course);
   await page.getByRole("button", { name: "Começar do zero" }).click();
   await expect(page).toHaveURL(/\/learn/);
 }
@@ -166,8 +177,7 @@ test("perfect placement → C2 path opens right away, lower levels stay free", a
   await page.goto("/login");
   await page.getByLabel("E-mail de teste").fill(`e2e-pl-${Date.now()}@teste.dev`);
   await page.getByRole("button", { name: "Entrar (teste)" }).click();
-  await page.getByRole("button", { name: "Trabalho em TI" }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuar" }).click();
+  await onboard(page);
   await page.getByRole("button", { name: "Fazer teste de nivelamento" }).click();
   for (let i = 0; i < 40; i++) {
     const btn = page.getByRole("button", { name: "Responder" });
@@ -187,4 +197,23 @@ test("perfect placement → C2 path opens right away, lower levels stay free", a
   await expect(page.getByRole("link", { name: "Cumprimentos", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Caso precise...", exact: true }).click();
   await expect(page.locator('section[data-state="open"]')).toHaveCount(1);
+});
+
+test("German course: lesson graded in German, switching back keeps each course's progress", async ({ page }) => {
+  await signUp(page, "Alemão");
+  await expect(page.getByRole("heading", { name: "Hallo!" })).toBeVisible();
+  await page.getByRole("link", { name: "Cumprimentos" }).click();
+  await finishLesson(page);
+  await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
+  await page.getByRole("link", { name: "Continuar" }).click();
+  await expect(page.getByRole("link", { name: "Cumprimentos (concluída)" })).toBeVisible();
+
+  await page.goto("/courses");
+  await page.getByRole("button", { name: /Estudar inglês/i }).click();
+  await expect(page).toHaveURL(/\/learn/);
+  await expect(page.getByRole("link", { name: "Cumprimentos", exact: true })).toBeVisible();
+
+  await page.goto("/courses");
+  await page.getByRole("button", { name: /Estudar alemão/i }).click();
+  await expect(page.getByRole("link", { name: "Cumprimentos (concluída)" })).toBeVisible();
 });

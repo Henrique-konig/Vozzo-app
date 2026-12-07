@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vozzo — inglês do zero ao avançado",
+    name: "Vozzo — idiomas do zero ao avançado",
     short_name: "Vozzo",
     description: "Lições diárias, revisão inteligente e prova semanal com nível CEFR.",
     start_url: "/learn",

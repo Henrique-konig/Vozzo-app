@@ -1,10 +1,9 @@
 "use server";
 import { z } from "zod";
 import { requireUserId } from "../auth";
-import { DEFAULT_COURSE } from "../content";
 import { answerExam, finishExam, placementStep, startWeeklyExam } from "../services/exam";
 import { enforce } from "../services/rate-limit";
-import { ensureEnrollment } from "../services/user";
+import { activeCourse, ensureEnrollment } from "../services/user";
 import { run } from "./result";
 
 const answer = z.object({
@@ -17,8 +16,9 @@ const answer = z.object({
 export async function startExamAction() {
   return run(async () => {
     const userId = await requireUserId();
-    await ensureEnrollment(userId);
-    return startWeeklyExam(userId, DEFAULT_COURSE);
+    const { courseId } = await activeCourse(userId);
+    await ensureEnrollment(userId, courseId);
+    return startWeeklyExam(userId, courseId);
   });
 }
 
@@ -41,9 +41,10 @@ export async function finishExamAction(examId: string) {
 export async function placementAction(last?: { exerciseId: string; answer: unknown }) {
   return run(async () => {
     const userId = await requireUserId();
-    await ensureEnrollment(userId);
+    const { courseId } = await activeCourse(userId);
+    await ensureEnrollment(userId, courseId);
     await enforce(`placement:${userId}`, 60, 60);
     const parsed = last ? z.object({ exerciseId: z.string().max(80), answer }).parse(last) : undefined;
-    return placementStep(userId, DEFAULT_COURSE, parsed);
+    return placementStep(userId, courseId, parsed);
   });
 }

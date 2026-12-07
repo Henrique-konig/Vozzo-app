@@ -7,18 +7,18 @@ export type ImportAnalysis = { sentences: { text: string; unknown: string[] }[];
 export function splitSentences(text: string): string[] {
   return text
     .replace(/\s+/g, " ")
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“'])/)
+    .split(/(?<=[.!?])\s+(?=[\p{Lu}0-9"“„'])/u)
     .map((s) => s.trim())
     .filter((s) => s.length > 1);
 }
 
-export function analyzeImport(text: string, known: Set<string>, course: Set<string>, maxSentences = 200): ImportAnalysis {
+export function analyzeImport(text: string, known: Set<string>, course: Set<string>, maxSentences = 200, lang = "en"): ImportAnalysis {
   const sentences = splitSentences(text).slice(0, maxSentences);
   const counts = new Map<string, number>();
   let total = 0;
   let knownCount = 0;
   const out = sentences.map((s) => {
-    const words = normalize(s).split(" ").filter((w) => /[a-z]/.test(w));
+    const words = normalize(s, lang).split(" ").filter((w) => /\p{L}/u.test(w));
     const unknown: string[] = [];
     for (const w of words) {
       total++;

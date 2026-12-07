@@ -4,6 +4,7 @@ import { env } from "../env";
 import { content, commonErrorsFor } from "../content";
 import { normalize } from "../domain/answer-check";
 import { applyCorrections, type LtMatch } from "../domain/journal";
+import { courseInfo, courseLang } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
 import { scorePronunciation } from "../domain/pronunciation";
 import { applyActivity } from "./progress";
@@ -16,11 +17,11 @@ export const JOURNAL_XP = 10;
  * D5 — free grammar check (LanguageTool public API: no key, ~20 req/min/IP).
  * The browser calls it first (CORS is open, so each user has their own quota); this is the fallback.
  */
-async function languageTool(text: string): Promise<LtMatch[] | null> {
+async function languageTool(text: string, language: string): Promise<LtMatch[] | null> {
   const res = await fetch(env.LANGUAGETOOL_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
-    body: new URLSearchParams({ text, language: "en-US", motherTongue: "pt-BR" }),
+    body: new URLSearchParams({ text, language, motherTongue: "pt-BR" }),
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);
   if (!res?.ok) return null;
@@ -30,12 +31,12 @@ async function languageTool(text: string): Promise<LtMatch[] | null> {
 
 /** `clientMatches` = LanguageTool result fetched by the browser. Only affects the learner's own feedback, never XP. */
 export async function writeJournal(userId: string, courseId: string, text: string, clientMatches: LtMatch[] | null) {
-  const matches = clientMatches ?? (await languageTool(text));
+  const matches = clientMatches ?? (await languageTool(text, courseInfo(courseId).languageTool));
   const grammarChecked = matches !== null;
   const { feedback: fixes, corrected } = applyCorrections(text, matches ?? []);
   // D2 — flag Brazilian-specific mistakes too (LanguageTool misses most of them).
   const catalog = commonErrorsFor(courseId);
-  const plain = normalize(text);
+  const plain = normalize(text, courseLang(courseId));
   const brErrors = catalog.filter((e) => e.patterns.some((p) => new RegExp(p, "i").test(plain))).map((e) => e.key);
 
   const { today, timezone } = await todayFor(userId);
@@ -73,13 +74,13 @@ export async function speakingSentences(userId: string, courseId: string, limit 
 }
 
 export async function savePronunciation(userId: string, input: { text: string; heard: string; accent: string; itemId?: string }) {
-  const r = scorePronunciation(input.text, input.heard);
+  const r = scorePronunciation(input.text, input.heard, input.accent.slice(0, 2));
   await db.pronunciationAttempt.create({ data: { userId, itemId: input.itemId ?? null, text: input.text, accent: input.accent, overall: r.overall, wordScores: r.words } });
   return r;
 }
 
-function wordsOf(terms: string[]) {
-  return new Set(terms.flatMap((t) => normalize(t).split(" ")).filter(Boolean));
+function wordsOf(terms: string[], lang: string) {
+  return new Set(terms.flatMap((t) => normalize(t, lang).split(" ")).filter(Boolean));
 }
 
 export const MAX_IMPORTS = 30;
@@ -89,7 +90,8 @@ export async function importText(userId: string, courseId: string, input: { titl
   const items = Object.values(content.items).filter((i) => i.id.startsWith(`${courseId}.`));
   const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true } });
   const studied = new Set(cards.map((c) => c.itemId));
-  const a = analyzeImport(input.text, wordsOf(items.filter((i) => studied.has(i.id)).map((i) => i.term)), wordsOf(items.map((i) => i.term)));
+  const lang = courseLang(courseId);
+  const a = analyzeImport(input.text, wordsOf(items.filter((i) => studied.has(i.id)).map((i) => i.term), lang), wordsOf(items.map((i) => i.term), lang), 200, lang);
   if (!a.sentences.length) throw new LessonError("Não encontrei frases nesse texto.");
   const src = await db.importedSource.create({
     data: { userId, courseId, title: input.title, kind: "text", rawText: input.text, sentences: { sentences: a.sentences, topNew: a.topNew }, knownRatio: a.knownRatio },

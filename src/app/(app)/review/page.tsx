@@ -4,7 +4,7 @@ import { Brain, FileText, Mic, NotebookPen } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Md } from "@/lib/md";
-import { DEFAULT_COURSE, commonErrorsFor } from "@/server/content";
+import { commonErrorsFor } from "@/server/content";
 import { memoryMap, mistakeNotebook } from "@/server/services/review";
 import { getViewer } from "@/server/services/user";
 
@@ -12,10 +12,10 @@ export const metadata: Metadata = { title: "Revisão" };
 
 export default async function ReviewPage() {
   const v = await getViewer();
-  const [mem, notebook] = await Promise.all([memoryMap(v.user.id, DEFAULT_COURSE), mistakeNotebook(v.user.id, DEFAULT_COURSE)]);
+  const [mem, notebook] = await Promise.all([memoryMap(v.user.id, v.courseId), mistakeNotebook(v.user.id, v.courseId)]);
   const mastered = mem.items.filter((i) => i.mastered).length;
   const weakening = mem.items.filter((i) => !i.suspended && i.strength < 70).length;
-  const errors = new Map(commonErrorsFor(DEFAULT_COURSE).map((e) => [e.key, e]));
+  const errors = new Map(commonErrorsFor(v.courseId).map((e) => [e.key, e]));
 
   return (
     <div className="mx-auto grid max-w-2xl gap-6">
@@ -63,8 +63,8 @@ export default async function ReviewPage() {
                 {g.entries.map((e) => (
                   <li key={e.exerciseId} className="rounded-lg bg-surface-2 p-3 text-sm">
                     <p className="text-muted">{e.prompt}</p>
-                    {e.given && <p className="text-danger line-through" lang="en">{e.given}</p>}
-                    <p className="font-semibold" lang="en">{e.correct}</p>
+                    {e.given && <p className="text-danger line-through" lang={v.course.lang}>{e.given}</p>}
+                    <p className="font-semibold" lang={v.course.lang}>{e.correct}</p>
                     {e.errorKey && errors.get(e.errorKey) && <p className="mt-1 text-xs text-muted"><Md text={errors.get(e.errorKey)!.title} /></p>}
                   </li>
                 ))}

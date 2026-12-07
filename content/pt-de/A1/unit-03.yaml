@@ -1,0 +1,285 @@
+course: pt-de
+level: A1
+unit: 3
+status: reviewed
+title: "Meine Familie"
+goal: "Consigo falar da minha família, idade e artigos der/die/das"
+grammar:
+  - key: articles-gender
+    note: "Todo substantivo tem gênero: *der* (masculino), *die* (feminino), *das* (neutro). No plural é sempre *die*. Aprenda cada palavra junto com o artigo: *der Vater*, *die Mutter*, *das Kind*."
+    contrast: "O gênero não bate com o português: *das Mädchen* (a menina) é neutro, *die Sonne* (o sol) é feminino. Não traduza o gênero, decore."
+  - key: haben
+    note: "*haben* (ter): ich habe, du hast, er/sie hat, wir haben, ihr habt, sie/Sie haben."
+    contrast: "Idade NÃO usa *haben*: 'tenho 25 anos' = *Ich bin 25 Jahre alt*."
+  - key: possessive-mein
+    note: "*mein* (meu) e *dein* (teu/seu) seguem o artigo: *der Vater* → *mein Vater*; *die Mutter* → *meine Mutter*; *das Kind* → *mein Kind*; plural → *meine Eltern*."
+    contrast: "Em português 'meu/minha' concordam com o sexo. Em alemão concordam com o gênero da palavra: *meine Schwester*, mas também *meine Familie*."
+items:
+  - { kind: phrase, term: "die Familie", translation: "a família", example: "Meine Familie ist groß." }
+  - { kind: phrase, term: "die Mutter", translation: "a mãe", example: "Meine Mutter heißt Rosa." }
+  - { kind: phrase, term: "der Vater", translation: "o pai", example: "Mein Vater ist Lehrer." }
+  - { kind: phrase, term: "der Bruder", translation: "o irmão", example: "Ich habe einen Bruder." }
+  - { kind: phrase, term: "die Schwester", translation: "a irmã", example: "Meine Schwester wohnt in Rio." }
+  - { kind: phrase, term: "das Kind", translation: "a criança / o filho", example: "Das Kind ist drei Jahre alt." }
+  - { kind: phrase, term: "die Kinder", translation: "as crianças / os filhos", example: "Wir haben zwei Kinder." }
+  - { kind: phrase, term: "der Sohn", translation: "o filho", example: "Mein Sohn heißt Tom." }
+  - { kind: phrase, term: "die Tochter", translation: "a filha", example: "Ihre Tochter ist klein." }
+  - { kind: phrase, term: "die Eltern", translation: "os pais", example: "Meine Eltern wohnen in Brasilien." }
+  - { kind: word, term: "haben", translation: "ter", example: "Wir haben einen Hund." }
+  - { kind: word, term: "mein", translation: "meu", example: "Das ist mein Bruder." }
+  - { kind: word, term: "dein", translation: "teu / seu (informal)", example: "Ist das dein Vater?" }
+  - { kind: word, term: "verheiratet", translation: "casado(a)", example: "Ich bin verheiratet." }
+  - { kind: phrase, term: "Jahre alt", translation: "anos de idade", example: "Ich bin 30 Jahre alt." }
+  - { kind: phrase, term: "der Hund", translation: "o cachorro", example: "Der Hund heißt Bello." }
+story:
+  title: "Das Familienfoto"
+  lines:
+    - { speaker: "Jonas", text: "Ist das deine Familie?", translation: "Essa é a sua família?" }
+    - { speaker: "Bia", text: "Ja! Das ist meine Mutter, und das ist mein Vater.", translation: "Sim! Essa é minha mãe, e esse é meu pai." }
+    - { speaker: "Jonas", text: "Und wer ist das Kind?", translation: "E quem é a criança?" }
+    - { speaker: "Bia", text: "Das ist mein Bruder Tiago. Er ist zehn Jahre alt.", translation: "É meu irmão Tiago. Ele tem dez anos." }
+    - { speaker: "Jonas", text: "Hast du auch eine Schwester?", translation: "Você também tem uma irmã?" }
+    - { speaker: "Bia", text: "Nein, aber wir haben einen Hund!", translation: "Não, mas temos um cachorro!" }
+    - { speaker: "Jonas", text: "Süß! Wie heißt der Hund?", translation: "Fofo! Como se chama o cachorro?" }
+lessons:
+  - title: "der, die, das"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Mutter", "a mãe"], ["der Vater", "o pai"], ["der Bruder", "o irmão"], ["die Schwester", "a irmã"]]
+        tags: [family, articles-gender]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "___ Kind ist klein." }
+        options: ["Das", "Der", "Die"]
+        solution: { accepted: ["Das"] }
+        tags: [articles-gender]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ Familie ist groß." }
+        options: ["Die", "Der", "Das"]
+        solution: { accepted: ["Die"] }
+        tags: [articles-gender]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o artigo de *Hund* (cachorro)?" }
+        options: ["der Hund", "die Hund", "das Hund"]
+        solution: { index: 0 }
+        tags: [articles-gender]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "No plural, o artigo é sempre…" }
+        options: ["die", "der", "das"]
+        solution: { index: 0 }
+        explanation: "Plural = *die* para todos os gêneros: *die Kinder*, *die Eltern*."
+        tags: [articles-gender]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Die Kinder sind laut." }
+        options: ["As crianças estão barulhentas.", "A criança está quieta.", "Os pais estão em casa."]
+        solution: { index: 0 }
+        tags: [articles-gender, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Sohn", "o filho"], ["die Tochter", "a filha"], ["die Eltern", "os pais"], ["die Kinder", "as crianças"]]
+        tags: [family]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "O pai e a mãe." }
+        solution: { accepted: ["Der Vater und die Mutter.", "Vater und Mutter."] }
+        tags: [articles-gender]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das Kind heißt Tom." }
+        solution: { accepted: ["Das Kind heißt Tom."] }
+        tags: [articles-gender, listening]
+  - title: "Ich habe…"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Ich ___ eine Schwester." }
+        options: ["habe", "hast", "hat"]
+        solution: { accepted: ["habe"] }
+        tags: [haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Du ___ zwei Brüder." }
+        options: ["hast", "habe", "habt"]
+        solution: { accepted: ["hast"] }
+        tags: [haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Maria ___ einen Sohn." }
+        options: ["hat", "habe", "haben"]
+        solution: { accepted: ["hat"] }
+        tags: [haben]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu tenho 25 anos.\"" }
+        options: ["Ich bin 25 Jahre alt.", "Ich habe 25 Jahre.", "Ich habe 25 Jahre alt."]
+        solution: { index: 0 }
+        commonErrorKeys: [age-haben]
+        tags: [haben, age]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Ela tem 30 anos." }
+        solution: { accepted: ["Sie ist 30 Jahre alt.", "Sie ist dreißig Jahre alt.", "Sie ist 30."] }
+        commonErrorKeys: [age-haben]
+        tags: [age]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós temos um cachorro." }
+        distractors: ["hat", "die"]
+        solution: { accepted: ["Wir haben einen Hund ."] }
+        tags: [haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Hast du Kinder?" }
+        options: ["Você tem filhos?", "Você é criança?", "Você tem irmãos?"]
+        solution: { index: 0 }
+        tags: [haben, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu sou casado e tenho dois filhos." }
+        solution: { accepted: ["Ich bin verheiratet und habe zwei Kinder.", "Ich bin verheiratet und ich habe zwei Kinder."] }
+        tags: [haben, family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Er ist zehn Jahre alt." }
+        solution: { accepted: ["Er ist zehn Jahre alt.", "Er ist 10 Jahre alt."] }
+        tags: [age, listening]
+  - title: "mein, dein"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Das ist ___ Mutter." }
+        options: ["meine", "mein"]
+        solution: { accepted: ["meine"] }
+        tags: [possessive-mein]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das ist ___ Vater." }
+        options: ["mein", "meine"]
+        solution: { accepted: ["mein"] }
+        tags: [possessive-mein]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Esses são meus pais.\"" }
+        options: ["Das sind meine Eltern.", "Das sind mein Eltern.", "Das ist meine Eltern."]
+        solution: { index: 0 }
+        tags: [possessive-mein]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Esse é seu irmão? (informal)" }
+        distractors: ["deine", "mein"]
+        solution: { accepted: ["Ist das dein Bruder ?"] }
+        tags: [possessive-mein]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["mein", "meu"], ["dein", "teu"], ["haben", "ter"], ["verheiratet", "casado"]]
+        tags: [possessive-mein]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Minha família é grande." }
+        solution: { accepted: ["Meine Familie ist groß."] }
+        tags: [possessive-mein]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Meine Schwester wohnt in Rio." }
+        options: ["Minha irmã mora no Rio.", "Meu irmão mora no Rio.", "Minha mãe é do Rio."]
+        solution: { index: 0 }
+        tags: [possessive-mein, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Seu filho é pequeno. (informal)" }
+        solution: { accepted: ["Dein Sohn ist klein."] }
+        tags: [possessive-mein]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Meine Tochter ist fünf." }
+        solution: { accepted: ["Meine Tochter ist fünf.", "Meine Tochter ist 5."] }
+        tags: [possessive-mein, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Bia: \"Das ist mein Bruder Tiago. Er ist zehn Jahre alt.\" — Quantos anos tem Tiago?" }
+        options: ["10", "12", "2"]
+        solution: { index: 0 }
+        tags: [reading, age]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Meus pais moram no Brasil." }
+        distractors: ["mein", "wohnt", "aus"]
+        solution: { accepted: ["Meine Eltern wohnen in Brasilien ."] }
+        tags: [possessive-mein, verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wir ___ keine Kinder." }
+        options: ["haben", "habt", "hat"]
+        solution: { accepted: ["haben"] }
+        tags: [haben]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O cachorro tem dois anos." }
+        solution: { accepted: ["Der Hund ist zwei Jahre alt.", "Der Hund ist 2 Jahre alt."] }
+        commonErrorKeys: [age-haben]
+        tags: [age, articles-gender]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich habe einen Bruder und eine Schwester." }
+        options: ["Tenho um irmão e uma irmã.", "Tenho dois irmãos.", "Tenho uma irmã e um filho."]
+        solution: { index: 0 }
+        tags: [haben, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você é casada? (informal)" }
+        solution: { accepted: ["Bist du verheiratet?"] }
+        tags: [family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Meine Eltern haben einen Hund." }
+        solution: { accepted: ["Meine Eltern haben einen Hund."] }
+        tags: [haben, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Quantos anos você tem? (informal)" }
+        distractors: ["hast", "Jahre", "bin"]
+        solution: { accepted: ["Wie alt bist du ?"] }
+        explanation: "Pergunta de idade: *Wie alt bist du?* — literalmente 'quão velho você é?'"
+        tags: [age]

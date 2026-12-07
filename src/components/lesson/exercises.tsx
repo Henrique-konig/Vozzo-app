@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { AudioButton } from "./audio-button";
 import type { ExerciseProps } from "./types";
+import { langName } from "@/lib/courses";
 
 const optionClass = (selected: boolean, locked: boolean) =>
   cn(
@@ -78,12 +79,12 @@ export function TypeExercise({ exercise, value, onChange, locked, accent }: Exer
           autoFocus
           disabled={locked}
           rows={3}
-          lang="en"
+          lang={accent.slice(0, 2)}
           autoCapitalize="sentences"
           autoCorrect="off"
           spellCheck={false}
-          aria-label={listen ? "Escreva o que ouviu" : "Sua resposta em inglês"}
-          placeholder={listen ? "Escreva em inglês…" : "Digite em inglês…"}
+          aria-label={listen ? "Escreva o que ouviu" : `Sua resposta em ${langName(accent)}`}
+          placeholder={`${listen ? "Escreva" : "Digite"} em ${langName(accent)}…`}
           value={value?.text ?? ""}
           onChange={(e) => onChange(e.target.value.trim() ? { text: e.target.value } : null)}
           onKeyDown={(e) => {
@@ -130,7 +131,7 @@ export function WordBankExercise({ exercise, onChange, locked }: ExerciseProps) 
   );
 }
 
-export function MatchPairsExercise({ exercise, onChange, locked }: ExerciseProps) {
+export function MatchPairsExercise({ exercise, onChange, locked, accent }: ExerciseProps) {
   const left = exercise.left ?? [];
   const right = exercise.right ?? [];
   const [sel, setSel] = useState<{ side: "l" | "r"; v: string } | null>(null);
@@ -168,7 +169,7 @@ export function MatchPairsExercise({ exercise, onChange, locked }: ExerciseProps
       <div className="grid grid-cols-2 gap-3">
         <div className="grid gap-3">
           {left.map((v) => (
-            <button key={v} type="button" lang="en" className={cls(pairedL.has(v), sel?.side === "l" && sel.v === v)} onClick={() => pick("l", v)}>
+            <button key={v} type="button" lang={accent.slice(0, 2)} className={cls(pairedL.has(v), sel?.side === "l" && sel.v === v)} onClick={() => pick("l", v)}>
               {v}
             </button>
           ))}

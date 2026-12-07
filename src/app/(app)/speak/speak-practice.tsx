@@ -62,7 +62,7 @@ function RecordCompare({ sentence, accent }: { sentence: Sentence; accent: strin
         pronúncia modelo. A gravação fica só no seu aparelho.
       </p>
       <div className="grid gap-3 rounded-2xl border-2 border-border p-5">
-        <p lang="en" className="font-display text-2xl font-bold">
+        <p lang={accent.slice(0, 2)} className="font-display text-2xl font-bold">
           {sentence.text}
         </p>
         {sentence.translation && <p className="text-muted">{sentence.translation}</p>}
@@ -153,7 +153,7 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
   return (
     <div className="grid gap-5">
       <div className="grid gap-3 rounded-2xl border-2 border-border p-5">
-        <p lang="en" className="font-display text-2xl font-bold">
+        <p lang={accent.slice(0, 2)} className="font-display text-2xl font-bold">
           {result
             ? result.words.map((w, k) => (
                 <span
@@ -180,7 +180,7 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
         {result && (
           <p className="text-lg">
             <strong className="font-display text-3xl">{Math.round(result.overall * 100)}%</strong> · entendi:{" "}
-            <q lang="en">{result.heard || "…"}</q>
+            <q lang={accent.slice(0, 2)}>{result.heard || "…"}</q>
           </p>
         )}
       </div>

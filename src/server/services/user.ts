@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "../db";
-import { DEFAULT_COURSE } from "../content";
+import { content } from "../content";
+import { DEFAULT_COURSE, accentFor, courseInfo, isCourseId, type CourseId } from "@/lib/courses";
 import { localDate } from "../domain/dates";
 import { cache } from "react";
 import { redirect } from "next/navigation";
@@ -20,6 +21,17 @@ export async function ensureEnrollment(userId: string, courseId = DEFAULT_COURSE
   });
 }
 
+/** Active course of a user: their choice if it has content, else the default. */
+export function activeCourseOf(user: { courseId: string }): CourseId {
+  return isCourseId(user.courseId) && content.courses[user.courseId] ? user.courseId : DEFAULT_COURSE;
+}
+
+export async function activeCourse(userId: string) {
+  const u = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { courseId: true, accent: true } });
+  const courseId = activeCourseOf(u);
+  return { courseId, accent: accentFor(courseId, u.accent) };
+}
+
 export async function todayFor(userId: string, at = new Date()) {
   const u = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true } });
   return { today: localDate(at, u.timezone), timezone: u.timezone };
@@ -36,9 +48,13 @@ export const getViewer = cache(async () => {
   if (!user) redirect("/login");
   const today = localDate(new Date(), user.timezone);
   const day = await db.dailyActivity.findUnique({ where: { userId_localDate: { userId, localDate: today } } });
-  const enrollment = user.enrollments.find((e) => e.courseId === DEFAULT_COURSE) ?? null;
+  const courseId = activeCourseOf(user);
+  const enrollment = user.enrollments.find((e) => e.courseId === courseId) ?? null;
   return {
     user,
+    courseId,
+    course: courseInfo(courseId),
+    accent: accentFor(courseId, user.accent),
     today,
     enrollment,
     streak: { ...streakStatus(user.streak ?? { current: 0, longest: 0, lastActiveDate: null, freezes: 0 }, today), freezes: user.streak?.freezes ?? 0, longest: user.streak?.longest ?? 0 },

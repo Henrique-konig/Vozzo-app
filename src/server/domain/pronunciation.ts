@@ -3,9 +3,9 @@ import { levenshtein, normalize } from "./answer-check";
 /** D6 — scores a speech-recognition transcript against the target sentence. Pure. */
 export type WordScore = { word: string; status: "ok" | "close" | "miss" };
 
-export function scorePronunciation(target: string, heard: string): { overall: number; words: WordScore[] } {
-  const want = normalize(target).split(" ").filter(Boolean);
-  const got = normalize(heard).split(" ").filter(Boolean);
+export function scorePronunciation(target: string, heard: string, lang = "en"): { overall: number; words: WordScore[] } {
+  const want = normalize(target, lang).split(" ").filter(Boolean);
+  const got = normalize(heard, lang).split(" ").filter(Boolean);
   let j = 0;
   const words = want.map((word): WordScore => {
     // Look a few words ahead so one inserted/dropped word does not cascade into misses.
