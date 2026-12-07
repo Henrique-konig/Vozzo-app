@@ -44,3 +44,5 @@ next-env.d.ts
 # allow example env
 !.env.example
 voices/
+/test-results
+/playwright-report

@@ -18,6 +18,7 @@ const github =
     ? { github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET } }
     : {};
 
+export const e2eAuth = process.env.E2E_AUTH === "true" && process.env.VERCEL !== "1";
 export const enabledProviders = [...Object.keys(google), ...Object.keys(github)] as ("google" | "github")[];
 
 async function uniqueUsername(source: string) {
@@ -34,6 +35,8 @@ export const auth = betterAuth({
   baseURL: env.BETTER_AUTH_URL,
   database: prismaAdapter(db, { provider: "postgresql" }),
   socialProviders: { ...google, ...github },
+  // Only for local/CI end-to-end tests. Never set E2E_AUTH in production (MVP = OAuth only).
+  emailAndPassword: { enabled: process.env.E2E_AUTH === "true" && process.env.VERCEL !== "1" },
   session: { cookieCache: { enabled: true, maxAge: 5 * 60 } }, // fewer DB hits (Neon compute)
   rateLimit: { enabled: true, window: 60, max: 30 },
   user: {

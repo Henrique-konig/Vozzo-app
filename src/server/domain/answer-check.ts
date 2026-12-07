@@ -74,13 +74,11 @@ export function compareText(user: string, accepted: string, lang = "en"): Match 
   if (uw.length !== aw.length) return { result: "wrong" };
 
   let typos = 0;
-  let accents = 0;
   const highlight: HighlightToken[] = [];
   for (let i = 0; i < aw.length; i++) {
     if (uw[i] === aw[i]) {
       highlight.push({ word: aw[i], status: "ok" });
     } else if (stripAccents(uw[i]) === stripAccents(aw[i])) {
-      accents++;
       highlight.push({ word: aw[i], status: "accent" });
     } else if (aw[i].length >= 4 && levenshtein(stripAccents(uw[i]), stripAccents(aw[i])) <= 1) {
       typos++;
