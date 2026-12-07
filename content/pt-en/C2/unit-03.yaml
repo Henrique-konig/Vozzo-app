@@ -1,0 +1,289 @@
+course: pt-en
+level: C2
+unit: 3
+status: reviewed
+title: "Não obstante"
+goal: "Consigo ler e escrever textos acadêmicos e relatórios com conectores formais precisos"
+grammar:
+  - key: formal-contrast
+    note: "Contraste formal: *nevertheless / nonetheless* (ainda assim), *notwithstanding* (não obstante), *albeit* (ainda que, + adjetivo/advérbio), *whilst* (britânico, = *while*), *by contrast*."
+    contrast: "*albeit* vem antes de uma palavra ou expressão curta, não de frase completa: *a slow, albeit steady, recovery*."
+  - key: formal-cause-result
+    note: "Causa e resultado: *hence* (daí), *thus* (assim), *consequently*, *thereby* (com isso, + *-ing*), *in light of* (à luz de), *in turn* (por sua vez)."
+    contrast: "*thereby* vem seguido de *-ing*: *The company cut costs, thereby increasing profits*."
+  - key: formal-reference
+    note: "Precisão: *whereby* (pelo qual), *insofar as* (na medida em que), *with regard to* (com relação a), *furthermore* (além disso)."
+items:
+  - { kind: word, term: "nevertheless", translation: "ainda assim / contudo", example: "The plan was risky. Nevertheless, it worked." }
+  - { kind: word, term: "nonetheless", translation: "mesmo assim", example: "It was raining; nonetheless, the event went ahead." }
+  - { kind: word, term: "notwithstanding", translation: "não obstante", example: "Notwithstanding the crisis, sales grew." }
+  - { kind: word, term: "albeit", translation: "ainda que / embora", example: "We saw a recovery, albeit a slow one." }
+  - { kind: word, term: "whilst", translation: "enquanto (britânico)", example: "Whilst some agree, others do not." }
+  - { kind: phrase, term: "by contrast", translation: "em contrapartida", example: "By contrast, exports fell." }
+  - { kind: word, term: "hence", translation: "daí / por isso", example: "Costs rose; hence the new prices." }
+  - { kind: word, term: "thus", translation: "assim / desse modo", example: "The data is incomplete; thus, no conclusion can be drawn." }
+  - { kind: word, term: "consequently", translation: "consequentemente", example: "Demand fell. Consequently, prices dropped." }
+  - { kind: word, term: "thereby", translation: "com isso / desse modo", example: "They cut costs, thereby increasing profits." }
+  - { kind: phrase, term: "in light of", translation: "à luz de / tendo em vista", example: "In light of recent events, the meeting was cancelled." }
+  - { kind: phrase, term: "in turn", translation: "por sua vez", example: "Prices rose, which in turn reduced demand." }
+  - { kind: word, term: "whereby", translation: "pelo qual / segundo o qual", example: "They signed an agreement whereby both sides share the costs." }
+  - { kind: phrase, term: "insofar as", translation: "na medida em que", example: "The study is useful insofar as it shows a trend." }
+  - { kind: phrase, term: "with regard to", translation: "com relação a", example: "With regard to your question, the answer is no." }
+  - { kind: word, term: "furthermore", translation: "além disso (formal)", example: "Furthermore, the sample was too small." }
+story:
+  title: "Relatório anual"
+  lines:
+    - { speaker: "Relatório", text: "Notwithstanding the economic crisis, revenue grew by 8%.", translation: "Não obstante a crise econômica, a receita cresceu 8%." }
+    - { speaker: "Relatório", text: "Costs, by contrast, rose sharply; hence the new pricing policy.", translation: "Os custos, em contrapartida, subiram muito; daí a nova política de preços." }
+    - { speaker: "Relatório", text: "The company automated its warehouses, thereby reducing errors.", translation: "A empresa automatizou seus armazéns, reduzindo com isso os erros." }
+    - { speaker: "Relatório", text: "This, in turn, improved customer satisfaction, albeit slowly.", translation: "Isso, por sua vez, melhorou a satisfação dos clientes, ainda que devagar." }
+    - { speaker: "Relatório", text: "In light of these results, the board approved a new agreement whereby managers share the profits.", translation: "À luz desses resultados, o conselho aprovou um acordo pelo qual os gestores dividem os lucros." }
+    - { speaker: "Relatório", text: "Nevertheless, risks remain with regard to exchange rates.", translation: "Ainda assim, há riscos com relação ao câmbio." }
+    - { speaker: "Relatório", text: "Furthermore, the forecast is reliable only insofar as the market remains stable.", translation: "Além disso, a previsão só é confiável na medida em que o mercado continuar estável." }
+lessons:
+  - title: "Ainda assim, não obstante"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["nevertheless", "ainda assim"], ["notwithstanding", "não obstante"], ["albeit", "ainda que"], ["hence", "daí"], ["whereby", "pelo qual"]]
+        tags: [formal-contrast]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"O plano era arriscado. Ainda assim, funcionou.\"" }
+        options: ["The plan was risky. Nevertheless, it worked.", "The plan was risky. Hence, it worked.", "The plan was risky. Furthermore, it worked."]
+        solution: { index: 0 }
+        tags: [formal-contrast]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "We saw a recovery, ___ a slow one." }
+        options: ["albeit", "although", "despite"]
+        solution: { accepted: ["albeit"] }
+        tags: [formal-contrast]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Exports grew. By ___, imports fell." }
+        options: ["contrast", "contrary", "opposite"]
+        solution: { accepted: ["contrast"] }
+        tags: [formal-contrast]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Notwithstanding the crisis, sales grew." }
+        options: ["Apesar da crise, as vendas cresceram.", "Por causa da crise, as vendas caíram.", "Sem a crise, as vendas teriam crescido."]
+        solution: { index: 0 }
+        tags: [formal-contrast, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Enquanto alguns concordam, outros não." }
+        distractors: ["During", "albeit"]
+        solution: { accepted: ["Whilst some agree , others do not ."] }
+        tags: [formal-contrast]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual uso de *albeit* está correto?" }
+        options: ["It was a success, albeit a modest one.", "Albeit it rained, we went out.", "It was cheap, albeit I didn't buy it."]
+        solution: { index: 0 }
+        tags: [formal-contrast]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The plan was risky. Nevertheless, it worked." }
+        solution: { accepted: ["The plan was risky. Nevertheless, it worked.", "The plan was risky. Nevertheless it worked."] }
+        tags: [formal-contrast, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Estava chovendo; mesmo assim, o evento aconteceu." }
+        solution: { accepted: ["It was raining; nonetheless, the event went ahead.", "It was raining; nevertheless, the event went ahead.", "It was raining. Nonetheless, the event went ahead.", "It was raining. Nevertheless, the event took place.", "It was raining; nonetheless, the event took place.", "It was raining, but the event went ahead anyway."] }
+        tags: [formal-contrast]
+  - title: "Daí, com isso"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Cortaram custos, aumentando com isso os lucros.\"" }
+        options: ["They cut costs, thereby increasing profits.", "They cut costs, thereby increased profits.", "They cut costs, whereby increasing profits."]
+        solution: { index: 0 }
+        tags: [formal-cause-result]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Costs rose; ___ the new prices." }
+        options: ["hence", "albeit", "whilst"]
+        solution: { accepted: ["hence"] }
+        tags: [formal-cause-result]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Prices rose, which in ___ reduced demand." }
+        options: ["turn", "return", "time"]
+        solution: { accepted: ["turn"] }
+        tags: [formal-cause-result]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"The data is incomplete; thus, no conclusion can be drawn.\" O que o autor diz?" }
+        options: ["Não dá para concluir nada porque os dados estão incompletos.", "Os dados provam a conclusão.", "A conclusão já foi desenhada."]
+        solution: { index: 0 }
+        tags: [formal-cause-result]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "In light of recent events, the meeting was cancelled." }
+        options: ["Tendo em vista os acontecimentos recentes, a reunião foi cancelada.", "Com a luz dos eventos, a reunião começou.", "Apesar dos eventos recentes, a reunião aconteceu."]
+        solution: { index: 0 }
+        tags: [formal-cause-result, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A demanda caiu. Consequentemente, os preços baixaram." }
+        distractors: ["Albeit", "Whereby"]
+        solution: { accepted: ["Demand fell . Consequently , prices dropped ."] }
+        tags: [formal-cause-result]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Os preços subiram, o que por sua vez reduziu a demanda." }
+        solution: { accepted: ["Prices rose, which in turn reduced demand.", "Prices went up, which in turn reduced demand.", "Prices rose, which in turn reduced the demand.", "Prices increased, which in turn reduced demand."] }
+        tags: [formal-cause-result]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "They cut costs, thereby increasing profits." }
+        solution: { accepted: ["They cut costs, thereby increasing profits.", "They cut costs thereby increasing profits."] }
+        tags: [formal-cause-result, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "À luz desses resultados, o projeto foi aprovado." }
+        solution: { accepted: ["In light of these results, the project was approved.", "In the light of these results, the project was approved.", "In light of these results, the project has been approved.", "Given these results, the project was approved."] }
+        tags: [formal-cause-result]
+  - title: "Pelo qual, na medida em que"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"um acordo pelo qual os dois lados dividem os custos\"" }
+        options: ["an agreement whereby both sides share the costs", "an agreement whereas both sides share the costs", "an agreement hence both sides share the costs"]
+        solution: { index: 0 }
+        tags: [formal-reference]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "The study is useful ___ as it shows a trend." }
+        options: ["insofar", "inasmuch of", "in so"]
+        solution: { accepted: ["insofar"] }
+        tags: [formal-reference]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "With ___ to your question, the answer is no." }
+        options: ["regard", "regards", "regarding"]
+        solution: { accepted: ["regard"] }
+        explanation: "*with regard to* (singular). *regards* é de despedida (*Kind regards*)."
+        tags: [formal-reference]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["thereby", "com isso"], ["in turn", "por sua vez"], ["insofar as", "na medida em que"], ["with regard to", "com relação a"]]
+        tags: [formal-reference]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Furthermore, the sample was too small." }
+        options: ["Além disso, a amostra era pequena demais.", "Mais longe, a amostra era pequena.", "Portanto, a amostra foi suficiente."]
+        solution: { index: 0 }
+        tags: [formal-reference, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Com relação ao câmbio, há riscos." }
+        distractors: ["regards", "of"]
+        solution: { accepted: ["With regard to exchange rates , there are risks ."] }
+        tags: [formal-reference]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"The forecast is reliable only insofar as the market remains stable.\" Quando a previsão vale?" }
+        options: ["Só se o mercado continuar estável.", "Sempre, mesmo com instabilidade.", "Nunca."]
+        solution: { index: 0 }
+        tags: [formal-reference]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "With regard to your question, the answer is no." }
+        solution: { accepted: ["With regard to your question, the answer is no.", "With regard to your question the answer is no."] }
+        tags: [formal-reference, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Além disso, a amostra era pequena demais." }
+        solution: { accepted: ["Furthermore, the sample was too small.", "Moreover, the sample was too small.", "In addition, the sample was too small.", "Besides, the sample was too small.", "Furthermore the sample was too small."] }
+        tags: [formal-reference]
+  - title: "O relatório"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Segundo o relatório, o que aconteceu com a receita?" }
+        options: ["Cresceu 8%, apesar da crise.", "Caiu 8% por causa da crise.", "Ficou estável."]
+        solution: { index: 0 }
+        tags: [formal-contrast]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Qual foi a consequência da automação, segundo o relatório?" }
+        options: ["Menos erros e, por sua vez, clientes mais satisfeitos.", "Mais custos e menos lucro.", "Demissão de gestores."]
+        solution: { index: 0 }
+        tags: [formal-cause-result]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Demand fell. ___, prices dropped." }
+        options: ["Consequently", "Nevertheless", "Albeit"]
+        solution: { accepted: ["Consequently"] }
+        tags: [formal-cause-result]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Costs, by contrast, rose sharply." }
+        options: ["Os custos, em contrapartida, subiram muito.", "Os custos caíram bastante.", "Os custos, por contrato, ficaram iguais."]
+        solution: { index: 0 }
+        tags: [formal-contrast, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Não obstante a crise, a receita cresceu." }
+        distractors: ["Albeit", "of"]
+        solution: { accepted: ["Notwithstanding the crisis , revenue grew ."] }
+        tags: [formal-contrast]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Os custos subiram; daí os novos preços." }
+        solution: { accepted: ["Costs rose; hence the new prices.", "Costs rose, hence the new prices.", "Costs went up; hence the new prices.", "Costs increased; hence the new prices."] }
+        tags: [formal-cause-result]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Demand fell. Consequently, prices dropped." }
+        solution: { accepted: ["Demand fell. Consequently, prices dropped.", "Demand fell. Consequently prices dropped."] }
+        tags: [formal-cause-result, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Houve uma recuperação, ainda que lenta." }
+        solution: { accepted: ["There was a recovery, albeit a slow one.", "There was a recovery, albeit slow.", "There was a recovery, although a slow one.", "There was a recovery, albeit slowly.", "There was a slow recovery."] }
+        tags: [formal-contrast]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Os dados estão incompletos; assim, nenhuma conclusão pode ser tirada." }
+        solution: { accepted: ["The data is incomplete; thus, no conclusion can be drawn.", "The data are incomplete; thus, no conclusion can be drawn.", "The data is incomplete; therefore, no conclusion can be drawn.", "The data is incomplete, so no conclusion can be drawn.", "The data is incomplete; thus no conclusion can be drawn."] }
+        tags: [formal-cause-result]

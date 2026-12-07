@@ -1,0 +1,298 @@
+course: pt-en
+level: C2
+unit: 2
+status: reviewed
+title: "Nem precisava"
+goal: "Consigo expressar nuances de necessidade, preferência e expectativa com modais"
+grammar:
+  - key: neednt-have
+    note: "*needn't have* + particípio = fiz, mas não era necessário: *You needn't have brought a gift* (você trouxe, mas não precisava). *didn't need to* + verbo = não era necessário (e geralmente não fiz): *I didn't need to wait*."
+    contrast: "'Não precisava ter se incomodado' é *You needn't have bothered*. E nunca *needn't to*."
+  - key: preference-advice
+    note: "*would rather* + verbo (preferiria): *I'd rather stay home*. *had better* + verbo (é melhor, senão...): *You'd better hurry*. *might as well* (já que é assim, melhor...): *We might as well walk*."
+    contrast: "Sem *to*: *I'd rather go*, *You'd better go*. *I'd rather you didn't* usa passado para falar de outra pessoa."
+  - key: expectation
+    note: "*be bound to* (com certeza vai): *It's bound to rain*. *be supposed to* (era pra / deveria, por regra ou combinado): *You're supposed to wear a tie*. *ought to* (deveria, conselho moral). *could have* + particípio (poderia ter, crítica): *You could have told me!*"
+items:
+  - { kind: phrase, term: "needn't have", translation: "não precisava ter", example: "You needn't have brought a gift." }
+  - { kind: phrase, term: "didn't need to", translation: "não precisei / não foi necessário", example: "I didn't need to wait." }
+  - { kind: phrase, term: "would rather", translation: "preferiria", example: "I'd rather stay home tonight." }
+  - { kind: phrase, term: "had better", translation: "é melhor (senão...)", example: "You'd better hurry, or you'll miss the train." }
+  - { kind: phrase, term: "might as well", translation: "dá no mesmo / melhor então", example: "The bus isn't coming. We might as well walk." }
+  - { kind: phrase, term: "bound to", translation: "com certeza vai / fadado a", example: "It's bound to rain this afternoon." }
+  - { kind: phrase, term: "supposed to", translation: "era pra / deveria (combinado)", example: "You're supposed to wear a tie." }
+  - { kind: phrase, term: "ought to", translation: "deveria", example: "You ought to apologize." }
+  - { kind: phrase, term: "could have", translation: "poderia ter", example: "You could have told me!" }
+  - { kind: word, term: "bother", translation: "incomodar-se / se dar ao trabalho", example: "You needn't have bothered." }
+  - { kind: word, term: "fuss", translation: "alvoroço / estardalhaço", example: "Don't make a fuss." }
+  - { kind: word, term: "refund", translation: "reembolso", example: "I'd rather have a refund." }
+  - { kind: phrase, term: "worth it", translation: "vale a pena", example: "It was expensive, but worth it." }
+  - { kind: word, term: "hindsight", translation: "olhando para trás / em retrospecto", example: "In hindsight, we could have done better." }
+  - { kind: phrase, term: "in vain", translation: "em vão", example: "All our efforts were in vain." }
+  - { kind: word, term: "reservation", translation: "reserva", example: "We needn't have made a reservation." }
+story:
+  title: "O jantar de aniversário"
+  lines:
+    - { speaker: "Nina", text: "You needn't have brought a gift! Thank you.", translation: "Não precisava ter trazido presente! Obrigada." }
+    - { speaker: "Raul", text: "It's nothing. By the way, we were supposed to meet at seven, right?", translation: "Não é nada. Aliás, era pra gente se encontrar às sete, né?" }
+    - { speaker: "Nina", text: "Yes, but the others are bound to be late. They always are.", translation: "Sim, mas os outros com certeza vão se atrasar. Sempre se atrasam." }
+    - { speaker: "Raul", text: "Then we might as well order a drink.", translation: "Então melhor já pedirmos uma bebida." }
+    - { speaker: "Nina", text: "Good idea. We needn't have made a reservation, though. The place is empty.", translation: "Boa ideia. Mas nem precisava ter reservado. O lugar está vazio." }
+    - { speaker: "Raul", text: "In hindsight, we could have gone to my place.", translation: "Olhando agora, a gente podia ter ido pra minha casa." }
+    - { speaker: "Nina", text: "No, I'd rather be here. It's my birthday, it's worth it!", translation: "Não, prefiro estar aqui. É meu aniversário, vale a pena!" }
+lessons:
+  - title: "Não precisava ter..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["bother", "se dar ao trabalho"], ["fuss", "alvoroço"], ["refund", "reembolso"], ["hindsight", "retrospecto"], ["reservation", "reserva"]]
+        tags: [neednt-have]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Não precisava ter trazido presente!\" (mas trouxe)" }
+        options: ["You needn't have brought a gift!", "You didn't need to bring a gift!", "You needn't to bring a gift!"]
+        solution: { index: 0 }
+        explanation: "*needn't have done* = fez, mas não precisava."
+        commonErrorKeys: [modal-to]
+        tags: [neednt-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "We needn't have ___ a reservation. The place is empty." }
+        options: ["made", "make", "to make"]
+        solution: { accepted: ["made"] }
+        tags: [neednt-have]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"I didn't need to wait.\" Qual é a leitura mais provável?" }
+        options: ["Não era necessário esperar (e provavelmente não esperei).", "Esperei, mas não precisava.", "Eu precisava esperar."]
+        solution: { index: 0 }
+        tags: [neednt-have]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "You needn't have bothered." }
+        options: ["Não precisava ter se incomodado.", "Você não me incomodou.", "Não precisa se preocupar agora."]
+        solution: { index: 0 }
+        tags: [neednt-have, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Não faça estardalhaço." }
+        distractors: ["do", "fussy"]
+        solution: { accepted: ["Don't make a fuss ."] }
+        tags: [neednt-have]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Foi caro, mas valeu a pena." }
+        solution: { accepted: ["It was expensive, but worth it.", "It was expensive, but it was worth it.", "It was expensive but worth it.", "It was expensive but it was worth it."] }
+        tags: [neednt-have]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "You needn't have brought a gift." }
+        solution: { accepted: ["You needn't have brought a gift.", "You need not have brought a gift."] }
+        tags: [neednt-have, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Todos os nossos esforços foram em vão." }
+        solution: { accepted: ["All our efforts were in vain.", "All of our efforts were in vain.", "All our efforts were for nothing.", "All our efforts were wasted."] }
+        tags: [neednt-have]
+  - title: "Prefiro, é melhor"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Prefiro ficar em casa hoje.\"" }
+        options: ["I'd rather stay home tonight.", "I'd rather to stay home tonight.", "I'd rather staying home tonight."]
+        solution: { index: 0 }
+        commonErrorKeys: [modal-to]
+        tags: [preference-advice]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "You'd better ___, or you'll miss the train." }
+        options: ["hurry", "to hurry", "hurrying"]
+        solution: { accepted: ["hurry"] }
+        commonErrorKeys: [modal-to]
+        tags: [preference-advice]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "The bus isn't coming. We might as ___ walk." }
+        options: ["well", "good", "better"]
+        solution: { accepted: ["well"] }
+        tags: [preference-advice]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Eu preferiria que você não fumasse aqui.\"" }
+        options: ["I'd rather you didn't smoke here.", "I'd rather you don't smoke here.", "I'd rather you not to smoke here."]
+        solution: { index: 0 }
+        explanation: "*would rather* + outra pessoa pede o passado: *I'd rather you didn't*."
+        tags: [preference-advice]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "We might as well order a drink." }
+        options: ["Melhor já pedirmos uma bebida.", "Talvez a gente peça uma bebida depois.", "Não devemos pedir bebida."]
+        solution: { index: 0 }
+        tags: [preference-advice, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu preferiria um reembolso." }
+        distractors: ["to", "prefer"]
+        solution: { accepted: ["I would rather have a refund ."] }
+        commonErrorKeys: [modal-to]
+        tags: [preference-advice]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "É melhor você ir agora." }
+        solution: { accepted: ["You'd better go now.", "You had better go now.", "You'd better leave now.", "You had better leave now."] }
+        commonErrorKeys: [modal-to]
+        tags: [preference-advice]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "I'd rather stay home tonight." }
+        solution: { accepted: ["I'd rather stay home tonight.", "I would rather stay home tonight.", "I'd rather stay at home tonight."] }
+        tags: [preference-advice, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Já que está chovendo, melhor ficarmos em casa." }
+        solution: { accepted: ["Since it's raining, we might as well stay home.", "Since it's raining, we might as well stay at home.", "As it's raining, we might as well stay home.", "It's raining, so we might as well stay home.", "Since it is raining, we might as well stay home."] }
+        tags: [preference-advice]
+  - title: "Era pra..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Era pra gente se encontrar às sete.\"" }
+        options: ["We were supposed to meet at seven.", "We supposed to meet at seven.", "We were suppose meeting at seven."]
+        solution: { index: 0 }
+        tags: [expectation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Take an umbrella. It's ___ to rain this afternoon." }
+        options: ["bound", "supposed", "ought"]
+        solution: { accepted: ["bound"] }
+        tags: [expectation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "You ___ to apologize. You were rude." }
+        options: ["ought", "should", "must"]
+        solution: { accepted: ["ought"] }
+        explanation: "*ought* pede *to*; *should* e *must*, não."
+        tags: [expectation]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["bound to", "com certeza vai"], ["supposed to", "era pra"], ["might as well", "melhor então"], ["worth it", "vale a pena"]]
+        tags: [expectation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "You could have told me!" }
+        options: ["Você podia ter me contado!", "Você pode me contar agora.", "Você me contou tudo."]
+        solution: { index: 0 }
+        tags: [expectation, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Você deveria usar gravata." }
+        distractors: ["suppose", "should"]
+        solution: { accepted: ["You are supposed to wear a tie ."] }
+        tags: [expectation]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"The others are bound to be late.\" O que a Nina acha?" }
+        options: ["Tem certeza de que vão se atrasar.", "Acha que talvez cheguem cedo.", "Sabe que eles não vêm."]
+        solution: { index: 0 }
+        tags: [expectation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "In hindsight, we could have done better." }
+        solution: { accepted: ["In hindsight, we could have done better.", "In hindsight we could have done better."] }
+        tags: [expectation, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você podia ter me avisado!" }
+        solution: { accepted: ["You could have told me!", "You could have warned me!", "You could've told me!", "You could have let me know!", "You could've warned me!"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [expectation]
+  - title: "O jantar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Por que a reserva não era necessária?" }
+        options: ["O restaurante estava vazio.", "Eles desistiram do jantar.", "O restaurante estava fechado."]
+        solution: { index: 0 }
+        tags: [neednt-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "I'd rather you ___ tell anyone." }
+        options: ["didn't", "don't", "not to"]
+        solution: { accepted: ["didn't"] }
+        tags: [preference-advice]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está ERRADA?" }
+        options: ["You'd better to call her.", "You'd better call her.", "You ought to call her."]
+        solution: { index: 0 }
+        commonErrorKeys: [modal-to]
+        tags: [preference-advice]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "It's my birthday, it's worth it!" }
+        options: ["É meu aniversário, vale a pena!", "É meu aniversário, não vale nada!", "Seu aniversário vale muito."]
+        solution: { index: 0 }
+        tags: [neednt-have, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Não precisava ter se incomodado." }
+        distractors: ["to", "bother"]
+        solution: { accepted: ["You needn't have bothered ."] }
+        commonErrorKeys: [modal-to]
+        tags: [neednt-have]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você deveria pedir desculpas." }
+        solution: { accepted: ["You ought to apologize.", "You should apologize.", "You ought to apologise.", "You should apologise.", "You ought to say sorry.", "You should say sorry."] }
+        tags: [expectation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "It's bound to rain this afternoon." }
+        solution: { accepted: ["It's bound to rain this afternoon.", "It is bound to rain this afternoon."] }
+        tags: [expectation, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Nem precisava ter reservado." }
+        solution: { accepted: ["We needn't have made a reservation.", "We need not have made a reservation.", "We needn't have booked.", "We didn't need to book.", "We didn't need to make a reservation.", "We needn't have booked a table."] }
+        tags: [neednt-have]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Eles com certeza vão se atrasar." }
+        solution: { accepted: ["They're bound to be late.", "They are bound to be late.", "They're sure to be late.", "They will definitely be late.", "They'll definitely be late."] }
+        tags: [expectation]

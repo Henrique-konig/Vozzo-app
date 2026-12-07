@@ -1,0 +1,288 @@
+course: pt-en
+level: C2
+unit: 6
+status: reviewed
+title: "Nas entrelinhas"
+goal: "Consigo perceber ironia, eufemismo e o que um nativo quer dizer de verdade"
+grammar:
+  - key: understatement
+    note: "O inglês (principalmente o britânico) diz menos do que quer dizer: *That's not ideal* = isso é péssimo; *It's a bit of a problem* = é um problemão; *Not bad at all* = muito bom; *quite good* (britânico) = razoável."
+    contrast: "Em português somos mais diretos. Se um britânico diz *I'll bear it in mind*, muitas vezes significa 'não vou fazer'."
+  - key: sarcasm
+    note: "Ironia: *Oh, brilliant* (quando algo dá errado), *Yeah, right* (duvido), *Thanks a lot* (com tom irritado). O contexto e a entonação mostram o contrário do que as palavras dizem."
+  - key: softeners
+    note: "Suavizadores: *No offense, but...*, *to put it mildly* (para dizer o mínimo), *sort of* (meio que), *so-called* (o tal / o suposto), *fair enough* (justo / tá bom)."
+    contrast: "*I couldn't care less* = não ligo nem um pouco. No inglês americano informal também se ouve *I could care less* com o mesmo sentido."
+items:
+  - { kind: phrase, term: "not bad at all", translation: "nada mal / muito bom", example: "Your presentation was not bad at all." }
+  - { kind: phrase, term: "fair enough", translation: "justo / tá certo", example: "You need more time? Fair enough." }
+  - { kind: phrase, term: "yeah right", translation: "até parece / sei...", example: "He'll be on time? Yeah, right." }
+  - { kind: phrase, term: "to put it mildly", translation: "para dizer o mínimo", example: "The meeting was tense, to put it mildly." }
+  - { kind: phrase, term: "no offense", translation: "sem ofensa", example: "No offense, but your idea won't work." }
+  - { kind: phrase, term: "tongue in cheek", translation: "de brincadeira / irônico", example: "His comment was tongue in cheek." }
+  - { kind: word, term: "understatement", translation: "eufemismo / dizer de menos", example: "Saying it was cold is an understatement." }
+  - { kind: word, term: "sarcasm", translation: "sarcasmo", example: "I didn't notice the sarcasm." }
+  - { kind: phrase, term: "rhetorical question", translation: "pergunta retórica", example: "Don't answer, it was a rhetorical question." }
+  - { kind: phrase, term: "bear in mind", translation: "levar em conta / ter em mente", example: "I'll bear it in mind." }
+  - { kind: phrase, term: "not ideal", translation: "não ideal (= bem ruim)", example: "Losing the client is not ideal." }
+  - { kind: phrase, term: "I couldn't care less", translation: "não ligo nem um pouco", example: "Honestly, I couldn't care less about football." }
+  - { kind: phrase, term: "sort of", translation: "meio que / mais ou menos", example: "I sort of agree." }
+  - { kind: word, term: "so-called", translation: "o tal / o suposto", example: "The so-called expert didn't know the answer." }
+  - { kind: phrase, term: "a bit of a", translation: "um pouco de (eufemismo)", example: "We have a bit of a problem." }
+  - { kind: word, term: "lukewarm", translation: "morno / sem entusiasmo", example: "The response was lukewarm." }
+story:
+  title: "O feedback britânico"
+  lines:
+    - { speaker: "Mia", text: "How did the presentation go with the London client?", translation: "Como foi a apresentação com o cliente de Londres?" }
+    - { speaker: "Davi", text: "They said it was 'quite interesting' and they'd 'bear it in mind'.", translation: "Disseram que foi 'bem interessante' e que iam 'levar em conta'." }
+    - { speaker: "Mia", text: "Oh. In British English, that's lukewarm, to put it mildly.", translation: "Ih. No inglês britânico, isso é morno, para dizer o mínimo." }
+    - { speaker: "Davi", text: "Really? I thought it was a compliment!", translation: "Sério? Achei que era um elogio!" }
+    - { speaker: "Mia", text: "No offense, but you missed the understatement. 'Not ideal' would mean disaster.", translation: "Sem ofensa, mas você não pegou o eufemismo. 'Not ideal' significaria desastre." }
+    - { speaker: "Davi", text: "Oh, brilliant. So we have a bit of a problem.", translation: "Ah, que maravilha. Então temos um probleminha." }
+    - { speaker: "Mia", text: "Was that sarcasm? Fair enough. Let's fix the proposal.", translation: "Isso foi sarcasmo? Justo. Vamos arrumar a proposta." }
+lessons:
+  - title: "Dizer de menos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["understatement", "eufemismo"], ["sarcasm", "sarcasmo"], ["lukewarm", "morno"], ["so-called", "o tal"], ["fair enough", "justo"]]
+        tags: [understatement]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Um gerente britânico diz: \"Losing the client is not ideal.\" O que ele quer dizer?" }
+        options: ["Que é uma situação bem ruim.", "Que é um detalhe sem importância.", "Que é uma boa notícia."]
+        solution: { index: 0 }
+        tags: [understatement]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Your presentation was not bad at all.\" É elogio?" }
+        options: ["Sim, quer dizer que foi bem boa.", "Não, quer dizer que foi ruim.", "É neutro, sem opinião."]
+        solution: { index: 0 }
+        tags: [understatement]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "We have a ___ of a problem: the server is down." }
+        options: ["bit", "piece", "lot"]
+        solution: { accepted: ["bit"] }
+        tags: [understatement]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The response was lukewarm." }
+        options: ["A reação foi morna, sem entusiasmo.", "A reação foi muito calorosa.", "Não houve reação."]
+        solution: { index: 0 }
+        tags: [understatement, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Dizer que estava frio é pouco." }
+        distractors: ["little", "under"]
+        solution: { accepted: ["Saying it was cold is an understatement ."] }
+        tags: [understatement]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Um cliente diz: \"I'll bear it in mind.\" Qual é a leitura mais segura?" }
+        options: ["Talvez não faça nada com a sugestão.", "Vai implementar amanhã.", "Ficou ofendido."]
+        solution: { index: 0 }
+        tags: [understatement]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "We have a bit of a problem." }
+        solution: { accepted: ["We have a bit of a problem.", "We've got a bit of a problem."] }
+        tags: [understatement, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Vou levar isso em conta." }
+        solution: { accepted: ["I'll bear it in mind.", "I will bear it in mind.", "I'll bear that in mind.", "I'll keep it in mind.", "I'll keep that in mind.", "I will keep it in mind."] }
+        tags: [understatement]
+  - title: "Até parece"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"He'll be on time? Yeah, right.\" O que a pessoa pensa?" }
+        options: ["Que ele com certeza vai se atrasar.", "Que ele vai chegar na hora.", "Que ele já chegou."]
+        solution: { index: 0 }
+        tags: [sarcasm]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "O computador trava antes de salvar o arquivo, e a pessoa diz: \"Oh, brilliant.\" O tom é..." }
+        options: ["Sarcástico: está irritada.", "Sincero: está feliz.", "Neutro."]
+        solution: { index: 0 }
+        tags: [sarcasm]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Don't answer, it was a ___ question." }
+        options: ["rhetorical", "rhetoric", "retorical"]
+        solution: { accepted: ["rhetorical"] }
+        tags: [sarcasm]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "His comment was tongue in ___. Don't take it seriously." }
+        options: ["cheek", "mouth", "face"]
+        solution: { accepted: ["cheek"] }
+        tags: [sarcasm]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "I didn't notice the sarcasm." }
+        options: ["Não percebi o sarcasmo.", "Não gostei do sarcasmo.", "Não fui sarcástico."]
+        solution: { index: 0 }
+        tags: [sarcasm, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "O comentário dele era de brincadeira." }
+        distractors: ["joke", "mouth"]
+        solution: { accepted: ["His comment was tongue in cheek ."] }
+        tags: [sarcasm]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["yeah right", "até parece"], ["tongue in cheek", "de brincadeira"], ["rhetorical question", "pergunta retórica"], ["bear in mind", "levar em conta"]]
+        tags: [sarcasm]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Don't answer, it was a rhetorical question." }
+        solution: { accepted: ["Don't answer, it was a rhetorical question.", "Do not answer, it was a rhetorical question.", "Don't answer. It was a rhetorical question."] }
+        tags: [sarcasm, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele vai chegar na hora? Até parece." }
+        solution: { accepted: ["He'll be on time? Yeah, right.", "He will be on time? Yeah, right.", "He'll be on time? Yeah right.", "He's going to be on time? Yeah, right.", "Will he be on time? Yeah, right."] }
+        tags: [sarcasm]
+  - title: "Sem ofensa, mas..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Sem ofensa, mas sua ideia não vai funcionar.\"" }
+        options: ["No offense, but your idea won't work.", "Without offend, but your idea won't work.", "No offended, your idea won't work."]
+        solution: { index: 0 }
+        tags: [softeners]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "The meeting was tense, to put it ___." }
+        options: ["mildly", "softly", "lightly"]
+        solution: { accepted: ["mildly"] }
+        tags: [softeners]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "The ___ expert didn't know the answer." }
+        options: ["so-called", "so-named", "such-called"]
+        solution: { accepted: ["so-called"] }
+        tags: [softeners]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Honestly, I couldn't care less about football.\" O que a pessoa sente?" }
+        options: ["Não liga nem um pouco para futebol.", "Liga um pouco para futebol.", "Adora futebol."]
+        solution: { index: 0 }
+        tags: [softeners]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "You need more time? Fair enough." }
+        options: ["Precisa de mais tempo? Tudo bem, é justo.", "Precisa de mais tempo? Nem pensar.", "Você já teve tempo suficiente."]
+        solution: { index: 0 }
+        tags: [softeners, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu meio que concordo." }
+        distractors: ["kind", "half"]
+        solution: { accepted: ["I sort of agree ."] }
+        tags: [softeners]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Sinceramente, não ligo nem um pouco." }
+        solution: { accepted: ["Honestly, I couldn't care less.", "Honestly, I could not care less.", "Honestly I couldn't care less.", "To be honest, I couldn't care less.", "Honestly, I don't care at all."] }
+        tags: [softeners]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The meeting was tense, to put it mildly." }
+        solution: { accepted: ["The meeting was tense, to put it mildly.", "The meeting was tense to put it mildly."] }
+        tags: [softeners, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O tal especialista não sabia a resposta." }
+        solution: { accepted: ["The so-called expert didn't know the answer.", "The so-called expert did not know the answer.", "The so called expert didn't know the answer.", "The so-called expert didn't know the answer"] }
+        tags: [softeners]
+  - title: "O feedback britânico"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Na história, o cliente achou a apresentação \"quite interesting\". O que a Mia entende?" }
+        options: ["Que a reação foi morna, sem entusiasmo.", "Que o cliente adorou.", "Que o cliente vai fechar o contrato."]
+        solution: { index: 0 }
+        tags: [understatement]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Quando o Davi diz \"Oh, brilliant\", ele está..." }
+        options: ["Sendo sarcástico.", "Elogiando a Mia.", "Comemorando o resultado."]
+        solution: { index: 0 }
+        tags: [sarcasm]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "No ___, but you missed the understatement." }
+        options: ["offense", "offend", "offensive"]
+        solution: { accepted: ["offense"] }
+        tags: [softeners]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "In British English, that's lukewarm, to put it mildly." }
+        options: ["No inglês britânico, isso é morno, para dizer o mínimo.", "No inglês britânico, isso é um ótimo elogio.", "Os britânicos falam baixinho."]
+        solution: { index: 0 }
+        tags: [understatement, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Perder o cliente não é o ideal." }
+        distractors: ["perfect", "good"]
+        solution: { accepted: ["Losing the client is not ideal ."] }
+        tags: [understatement]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Isso foi sarcasmo?" }
+        solution: { accepted: ["Was that sarcasm?", "Was that sarcastic?", "Were you being sarcastic?", "Was that sarcasm"] }
+        tags: [sarcasm]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "No offense, but your idea won't work." }
+        solution: { accepted: ["No offense, but your idea won't work.", "No offence, but your idea won't work.", "No offense, but your idea will not work."] }
+        tags: [softeners, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A reunião foi tensa, para dizer o mínimo." }
+        solution: { accepted: ["The meeting was tense, to put it mildly.", "The meeting was tense, to say the least.", "The meeting was tense to put it mildly.", "The meeting was tense, to say the least"] }
+        tags: [softeners]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Sua apresentação foi muito boa." }
+        solution: { accepted: ["Your presentation was not bad at all.", "Your presentation was very good.", "Your presentation was really good.", "Your presentation was great.", "Your presentation was excellent."] }
+        tags: [understatement]

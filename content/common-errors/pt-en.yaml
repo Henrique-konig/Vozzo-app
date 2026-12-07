@@ -120,7 +120,7 @@ errors:
     explanation: "'Você gosta de café?' vira *Do you like coffee?*. Não dá para só subir a entonação como em português."
     wrong: ["You like coffee?"]
     right: ["Do you like coffee?"]
-    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|thought|lost|met|sent|found|paid|never|already|ever|just|to)\\b)|speak|live|work|need)\\b"]
+    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|thought|lost|met|sent|found|paid|never|already|ever|just|to|a bit)\\b)|speak|live|work|need(?! (not|to)\\b))\\b"]
   - key: how-much-is-cost
     category: grammar
     title: "*How much is it?* — sem *cost* junto de *is*"
@@ -317,3 +317,10 @@ errors:
     wrong: ["Can I make a question?", "I did a mistake", "Let me make a photo", "a strong rain"]
     right: ["Can I ask a question?", "I made a mistake", "Let me take a photo", "heavy rain"]
     patterns: ["\\bmake (a |the |some |many |any |one )?questions?\\b", "\\b(do|does|did|doing|done) (a |many |some |a lot of |the same )?mistakes?\\b", "\\b(make|makes|made|making) (my |your |his |her |our |their |the )?homework\\b", "\\bstrong rain\\b", "\\b(make|makes|made|making) (a |some )?(photo|photos|picture|pictures)\\b"]
+  - key: modal-to
+    category: grammar
+    title: "*needn't, would rather, had better* + verbo sem *to*"
+    explanation: "Esses funcionam como modais e pedem o verbo direto: *You needn't come*, *I'd rather stay*, *You'd better go*. Nada de *to* depois deles."
+    wrong: ["You needn't to come", "I'd rather to stay", "You'd better to go"]
+    right: ["You needn't come", "I'd rather stay", "You'd better go"]
+    patterns: ["\\bneed(n't|nt| not) to\\b", "\\b(would|had) rather to\\b", "\\b(had|would) better to\\b"]
