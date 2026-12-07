@@ -12,21 +12,27 @@ import { todayFor } from "./user";
 
 export const JOURNAL_XP = 10;
 
-/** D5 — free grammar check (LanguageTool public API: no key, ~20 req/min/IP). */
-async function languageTool(text: string): Promise<LtMatch[]> {
+/**
+ * D5 — free grammar check (LanguageTool public API: no key, ~20 req/min/IP).
+ * The browser calls it first (CORS is open, so each user has their own quota); this is the fallback.
+ */
+async function languageTool(text: string): Promise<LtMatch[] | null> {
   const res = await fetch(env.LANGUAGETOOL_URL, {
     method: "POST",
     headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json" },
     body: new URLSearchParams({ text, language: "en-US", motherTongue: "pt-BR" }),
     signal: AbortSignal.timeout(8000),
   }).catch(() => null);
-  if (!res?.ok) throw new LessonError("O corretor está indisponível agora. Seu texto não foi perdido: tente de novo em 1 minuto.");
-  const body = (await res.json()) as { matches?: LtMatch[] };
-  return body.matches ?? [];
+  if (!res?.ok) return null;
+  const body = (await res.json().catch(() => null)) as { matches?: LtMatch[] } | null;
+  return body?.matches ?? null;
 }
 
-export async function writeJournal(userId: string, courseId: string, text: string) {
-  const { feedback: fixes, corrected } = applyCorrections(text, await languageTool(text));
+/** `clientMatches` = LanguageTool result fetched by the browser. Only affects the learner's own feedback, never XP. */
+export async function writeJournal(userId: string, courseId: string, text: string, clientMatches: LtMatch[] | null) {
+  const matches = clientMatches ?? (await languageTool(text));
+  const grammarChecked = matches !== null;
+  const { feedback: fixes, corrected } = applyCorrections(text, matches ?? []);
   // D2 — flag Brazilian-specific mistakes too (LanguageTool misses most of them).
   const catalog = commonErrorsFor(courseId);
   const plain = normalize(text);
@@ -37,12 +43,12 @@ export async function writeJournal(userId: string, courseId: string, text: strin
     const existing = await tx.journalEntry.findUnique({ where: { userId_courseId_localDate: { userId, courseId, localDate: today } }, select: { id: true } });
     const entry = await tx.journalEntry.upsert({
       where: { userId_courseId_localDate: { userId, courseId, localDate: today } },
-      create: { userId, courseId, localDate: today, original: text, corrected, feedback: { fixes, brErrors } },
-      update: { original: text, corrected, feedback: { fixes, brErrors }, rewrittenAt: new Date() },
+      create: { userId, courseId, localDate: today, original: text, corrected, feedback: { fixes, brErrors, grammarChecked } },
+      update: { original: text, corrected, feedback: { fixes, brErrors, grammarChecked }, rewrittenAt: new Date() },
     });
     // XP + streak only for the first entry of the day; rewrites are free practice.
     const activity = existing ? null : await applyActivity(tx, { userId, courseId, xp: JOURNAL_XP, minutes: 5, countsForStreak: true, at: new Date(), timezone, today });
-    return { id: entry.id, corrected, fixes, brErrors, xp: existing ? 0 : JOURNAL_XP, newAchievements: activity?.newAchievements ?? [] };
+    return { id: entry.id, corrected, fixes, brErrors, grammarChecked, xp: existing ? 0 : JOURNAL_XP, newAchievements: activity?.newAchievements ?? [] };
   });
 }
 
