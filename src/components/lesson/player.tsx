@@ -158,7 +158,10 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
         {feedback && (
           <motion.div initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-4 grid gap-1" role="status">
             <p className={cn("flex items-center gap-2 text-xl font-bold", ok ? "text-success" : "text-danger")}>
-              {ok ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
+              <motion.span className="relative" initial={{ scale: 0, rotate: ok ? -90 : 0 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 500, damping: 15 }}>
+                {ok ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
+                {ok && <Burst />}
+              </motion.span>
               {feedback.result === "correct" ? pickPraise() : feedback.result === "almost" ? (feedback.note === "accent" ? "Quase! Atenção ao acento." : feedback.note === "case" ? "Quase! Em alemão, todo substantivo começa com letra maiúscula." : "Quase! Cuidado com a digitação.") : "Resposta correta:"}
             </p>
             {feedback.result !== "correct" && (
@@ -186,6 +189,26 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
         </Button>
       </div>
     </div>
+  );
+}
+
+/** Eight dots flying out of the check icon; decorative only. */
+function Burst() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0">
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i / 8) * Math.PI * 2;
+        return (
+          <motion.span
+            key={i}
+            className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-success"
+            initial={{ x: "-50%", y: "-50%", opacity: 1, scale: 1 }}
+            animate={{ x: Math.cos(a) * 26, y: Math.sin(a) * 26, opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+          />
+        );
+      })}
+    </span>
   );
 }
 

@@ -37,10 +37,21 @@ export function ChoiceExercise({ exercise, value, onChange, locked, accent }: Ex
       )}
       <div role="radiogroup" className="grid gap-3">
         {options.map((o, i) => (
-          <button key={i} type="button" role="radio" aria-checked={value?.index === i} className={optionClass(value?.index === i, locked)} onClick={() => onChange({ index: i })}>
+          <motion.button
+            key={i}
+            type="button"
+            role="radio"
+            aria-checked={value?.index === i}
+            className={optionClass(value?.index === i, locked)}
+            onClick={() => onChange({ index: i })}
+            initial={{ opacity: 0, x: -24 }}
+            animate={{ opacity: 1, x: 0, scale: value?.index === i ? [1, 1.03, 1] : 1 }}
+            transition={{ delay: i * 0.05, type: "spring", stiffness: 400, damping: 28 }}
+            whileTap={{ scale: 0.97 }}
+          >
             <kbd className="grid size-7 shrink-0 place-items-center rounded-md border border-border text-sm text-muted">{i + 1}</kbd>
             {o}
-          </button>
+          </motion.button>
         ))}
       </div>
     </div>
@@ -68,10 +79,20 @@ export function TypeExercise({ exercise, value, onChange, locked, accent }: Exer
       {exercise.hint && <p className="text-sm text-muted">Dica: {exercise.hint}</p>}
       {exercise.type === "FILL_BLANK" && exercise.options ? (
         <div className="flex flex-wrap gap-3">
-          {exercise.options.map((o) => (
-            <button key={o} type="button" aria-pressed={value?.text === o} className={cn(optionClass(value?.text === o, locked), "w-auto")} onClick={() => onChange({ text: o })}>
+          {exercise.options.map((o, i) => (
+            <motion.button
+              key={o}
+              type="button"
+              aria-pressed={value?.text === o}
+              className={cn(optionClass(value?.text === o, locked), "w-auto")}
+              onClick={() => onChange({ text: o })}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
               {o}
-            </button>
+            </motion.button>
           ))}
         </div>
       ) : (
@@ -168,17 +189,35 @@ export function MatchPairsExercise({ exercise, onChange, locked, accent }: Exerc
       <p className="text-muted">Toque em uma palavra e depois no par dela. Toque num par feito para desfazer.</p>
       <div className="grid grid-cols-2 gap-3">
         <div className="grid gap-3">
-          {left.map((v) => (
-            <button key={v} type="button" lang={accent.slice(0, 2)} className={cls(pairedL.has(v), sel?.side === "l" && sel.v === v)} onClick={() => pick("l", v)}>
+          {left.map((v, i) => (
+            <motion.button
+              key={v}
+              type="button" lang={accent.slice(0, 2)}
+              className={cls(pairedL.has(v), sel?.side === "l" && sel.v === v)}
+              onClick={() => pick("l", v)}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0, scale: pairedL.has(v) ? [1, 1.08, 1] : 1 }}
+              transition={{ delay: i * 0.04 }}
+              whileTap={{ scale: 0.95 }}
+            >
               {v}
-            </button>
+            </motion.button>
           ))}
         </div>
         <div className="grid gap-3">
-          {right.map((v) => (
-            <button key={v} type="button" className={cls(pairedR.has(v), sel?.side === "r" && sel.v === v)} onClick={() => pick("r", v)}>
+          {right.map((v, i) => (
+            <motion.button
+              key={v}
+              type="button"
+              className={cls(pairedR.has(v), sel?.side === "r" && sel.v === v)}
+              onClick={() => pick("r", v)}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0, scale: pairedR.has(v) ? [1, 1.08, 1] : 1 }}
+              transition={{ delay: i * 0.04 }}
+              whileTap={{ scale: 0.95 }}
+            >
               {v}
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>
