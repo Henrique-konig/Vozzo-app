@@ -1,0 +1,298 @@
+course: pt-en
+level: B1
+unit: 6
+status: reviewed
+title: "Ele disse que..."
+goal: "Consigo contar o que outra pessoa disse, pediu ou perguntou"
+grammar:
+  - key: say-tell
+    note: "*tell* + pessoa: *She told me the news*. *say* sem pessoa direta: *She said (that) she was tired*. Para incluir a pessoa com *say*: *said to me*."
+    contrast: "'Ele me disse' é *He told me*, não *He said me*. E *told* sem pessoa (*She told that...*) também está errado."
+  - key: reported-speech
+    note: "Ao contar o que alguém disse, o verbo costuma recuar um tempo: *\"I'm tired\"* vira *She said she was tired*. *\"I will call\"* vira *He said he would call*."
+    contrast: "Igual ao português falado com cuidado: 'Ela disse que estava cansada'. O *that* é opcional."
+  - key: reported-requests
+    note: "Pedido: *ask/tell* + pessoa + *to* + verbo. *She asked me to wait*, *He told us not to worry*. Pergunta: *She asked if I was OK*, *He asked where I lived* (sem inversão)."
+    contrast: "Na pergunta indireta não tem *did* nem inversão: *He asked where I lived*, não *where did I live*."
+items:
+  - { kind: word, term: "told", translation: "disse (a alguém) / contou", example: "She told me the news." }
+  - { kind: word, term: "said", translation: "disse", example: "He said he was tired." }
+  - { kind: word, term: "asked", translation: "perguntou / pediu", example: "She asked me to wait." }
+  - { kind: word, term: "news", translation: "notícia(s)", example: "Have you heard the news?" }
+  - { kind: word, term: "truth", translation: "verdade", example: "Tell me the truth." }
+  - { kind: word, term: "lie", translation: "mentira", example: "That's a lie!" }
+  - { kind: word, term: "promised", translation: "prometeu", example: "He promised he would call." }
+  - { kind: word, term: "worry", translation: "se preocupar", example: "He told us not to worry." }
+  - { kind: word, term: "message", translation: "mensagem", example: "I got a message from Paula." }
+  - { kind: word, term: "complain", translation: "reclamar", example: "Customers often complain about the noise." }
+  - { kind: word, term: "apologize", translation: "pedir desculpas", example: "He apologized for being late." }
+  - { kind: phrase, term: "according to", translation: "de acordo com / segundo", example: "According to Paula, the party is on Friday." }
+  - { kind: word, term: "whether", translation: "se (em pergunta indireta)", example: "She asked whether I was OK." }
+  - { kind: word, term: "secret", translation: "segredo", example: "Can you keep a secret?" }
+  - { kind: word, term: "engaged", translation: "noivo(a)", example: "They're engaged!" }
+  - { kind: phrase, term: "by the way", translation: "aliás / a propósito", example: "By the way, Paula called." }
+story:
+  title: "A notícia da Paula"
+  lines:
+    - { speaker: "Bruna", text: "Have you heard the news? Paula and Leo are engaged!", translation: "Você ouviu a notícia? A Paula e o Leo estão noivos!" }
+    - { speaker: "Igor", text: "Really? Who told you?", translation: "Sério? Quem te contou?" }
+    - { speaker: "Bruna", text: "Paula told me. She said they were very happy.", translation: "A Paula me contou. Ela disse que eles estavam muito felizes." }
+    - { speaker: "Igor", text: "But Leo said he didn't want to get married!", translation: "Mas o Leo disse que não queria casar!" }
+    - { speaker: "Bruna", text: "He changed his mind. By the way, she asked me to keep it a secret.", translation: "Ele mudou de ideia. Aliás, ela me pediu pra guardar segredo." }
+    - { speaker: "Igor", text: "Ha! According to you, that's a secret?", translation: "Rá! Segundo você, isso é segredo?" }
+    - { speaker: "Bruna", text: "Oops. Don't tell anyone!", translation: "Opa. Não conta pra ninguém!" }
+lessons:
+  - title: "Say ou tell?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["truth", "verdade"], ["lie", "mentira"], ["news", "notícia"], ["secret", "segredo"], ["message", "mensagem"]]
+        tags: [say-tell]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela me contou a notícia.\"" }
+        options: ["She told me the news.", "She said me the news.", "She told the news me."]
+        solution: { index: 0 }
+        commonErrorKeys: [say-tell]
+        tags: [say-tell]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "He ___ he was tired." }
+        options: ["said", "told", "say me"]
+        solution: { accepted: ["said"] }
+        commonErrorKeys: [say-tell]
+        tags: [say-tell]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Tell ___ the truth." }
+        options: ["me", "to me", "that"]
+        solution: { accepted: ["me"] }
+        commonErrorKeys: [say-tell]
+        tags: [say-tell]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Have you heard the news?" }
+        options: ["Você ouviu a notícia?", "Você leu o jornal?", "Você tem novidades?"]
+        solution: { index: 0 }
+        tags: [say-tell, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Quem te contou?" }
+        distractors: ["said", "to"]
+        solution: { accepted: ["Who told you ?"] }
+        commonErrorKeys: [say-tell]
+        tags: [say-tell]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Isso é mentira!" }
+        solution: { accepted: ["That's a lie!", "That is a lie!", "That's a lie", "It's a lie!", "This is a lie!"] }
+        tags: [say-tell]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I got a message from Paula." }
+        solution: { accepted: ["I got a message from Paula."] }
+        tags: [say-tell, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você sabe guardar segredo?" }
+        solution: { accepted: ["Can you keep a secret?", "Can you keep a secret", "Do you know how to keep a secret?"] }
+        tags: [say-tell]
+  - title: "Ela disse que estava..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Paula: \"I'm very happy.\" Como contar isso depois?" }
+        options: ["Paula said she was very happy.", "Paula said me she is very happy.", "Paula told that she was very happy."]
+        solution: { index: 0 }
+        commonErrorKeys: [say-tell]
+        tags: [reported-speech]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Leo: \"I will call you.\" → Leo said he ___ call me." }
+        options: ["would", "will", "was"]
+        solution: { accepted: ["would"] }
+        tags: [reported-speech]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Leo: \"I don't want to get married.\" → Leo said he ___ want to get married." }
+        options: ["didn't", "doesn't", "won't"]
+        solution: { accepted: ["didn't"] }
+        tags: [reported-speech]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "He promised he would call." }
+        options: ["Ele prometeu que ia ligar.", "Ele ligou como prometido.", "Ele promete que liga."]
+        solution: { index: 0 }
+        tags: [reported-speech, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"According to Paula, the party is on Friday.\" Quem deu a informação?" }
+        options: ["A Paula.", "A pessoa que está falando.", "Ninguém sabe."]
+        solution: { index: 0 }
+        tags: [reported-speech]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela disse que eles estavam muito felizes." }
+        distractors: ["told", "are"]
+        solution: { accepted: ["She said they were very happy ."] }
+        commonErrorKeys: [say-tell]
+        tags: [reported-speech]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele pediu desculpas pelo atraso." }
+        solution: { accepted: ["He apologized for being late.", "He apologised for being late.", "He apologized for the delay.", "He said sorry for being late."] }
+        tags: [reported-speech]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "According to Paula, the party is on Friday." }
+        solution: { accepted: ["According to Paula, the party is on Friday.", "According to Paula the party is on Friday."] }
+        tags: [reported-speech, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele disse que estava cansado." }
+        solution: { accepted: ["He said he was tired.", "He said that he was tired.", "He told me he was tired.", "He told me that he was tired."] }
+        commonErrorKeys: [say-tell]
+        tags: [reported-speech]
+  - title: "Ela me pediu pra..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela me pediu pra esperar.\"" }
+        options: ["She asked me to wait.", "She asked me wait.", "She asked that I wait me."]
+        solution: { index: 0 }
+        tags: [reported-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "He told us not ___ worry." }
+        options: ["to", "for", "that"]
+        solution: { accepted: ["to"] }
+        tags: [reported-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "She asked me ___ I was OK." }
+        options: ["if", "that", "what"]
+        solution: { accepted: ["if"] }
+        tags: [reported-requests]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["complain", "reclamar"], ["apologize", "pedir desculpas"], ["worry", "se preocupar"], ["engaged", "noivo"]]
+        tags: [reported-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "She asked me to keep it a secret." }
+        options: ["Ela me pediu pra guardar segredo.", "Ela me contou um segredo.", "Ela perguntou qual era o segredo."]
+        solution: { index: 0 }
+        tags: [reported-requests, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele nos disse pra não se preocupar." }
+        distractors: ["said", "worried"]
+        solution: { accepted: ["He told us not to worry ."] }
+        commonErrorKeys: [say-tell]
+        tags: [reported-requests]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Os clientes reclamam do barulho." }
+        solution: { accepted: ["Customers complain about the noise.", "The customers complain about the noise.", "Clients complain about the noise.", "The clients complain about the noise."] }
+        tags: [reported-requests]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She asked whether I was OK." }
+        solution: { accepted: ["She asked whether I was OK.", "She asked whether I was okay.", "She asked if I was OK."] }
+        tags: [reported-requests, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O chefe me pediu pra chegar cedo." }
+        solution: { accepted: ["The boss asked me to arrive early.", "The boss asked me to come early.", "My boss asked me to arrive early.", "My boss asked me to come early.", "The boss asked me to get there early.", "My boss asked me to be early."] }
+        tags: [reported-requests]
+  - title: "Ele perguntou onde..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ele perguntou onde eu morava.\"" }
+        options: ["He asked where I lived.", "He asked where did I live.", "He asked me where do I live."]
+        solution: { index: 0 }
+        explanation: "Pergunta indireta tem ordem de frase normal: sujeito + verbo, sem *did*."
+        tags: [reported-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She asked what time the class ___." }
+        options: ["started", "did start", "does start"]
+        solution: { accepted: ["started"] }
+        tags: [reported-requests]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Bruna asked me to keep it a secret, but she told everyone.\" O que a Bruna fez?" }
+        options: ["Pediu segredo e contou pra todo mundo.", "Guardou o segredo.", "Não contou pra ninguém."]
+        solution: { index: 0 }
+        tags: [say-tell]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "By the way, Paula called." }
+        options: ["Aliás, a Paula ligou.", "No caminho, a Paula ligou.", "A Paula ligou do caminho."]
+        solution: { index: 0 }
+        tags: [say-tell, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela perguntou se eu estava bem." }
+        distractors: ["did", "that"]
+        solution: { accepted: ["She asked if I was OK ."] }
+        tags: [reported-requests]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Me conta a verdade." }
+        solution: { accepted: ["Tell me the truth.", "Tell me the truth", "Tell me the truth, please.", "Please tell me the truth."] }
+        commonErrorKeys: [say-tell]
+        tags: [say-tell]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "They're engaged!" }
+        solution: { accepted: ["They're engaged!", "They are engaged!", "They're engaged"] }
+        tags: [say-tell, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele perguntou onde eu trabalhava." }
+        solution: { accepted: ["He asked where I worked.", "He asked me where I worked.", "He asked where I was working.", "He asked me where I was working."] }
+        tags: [reported-requests]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela me disse que ia se atrasar." }
+        solution: { accepted: ["She told me she would be late.", "She told me that she would be late.", "She told me she was going to be late.", "She told me that she was going to be late.", "She said she would be late.", "She said that she would be late.", "She said she was going to be late."] }
+        commonErrorKeys: [say-tell]
+        tags: [reported-speech]

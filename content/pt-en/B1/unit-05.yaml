@@ -1,0 +1,297 @@
+course: pt-en
+level: B1
+unit: 5
+status: reviewed
+title: "Feito por quem?"
+goal: "Consigo dizer o que foi feito, construído ou roubado, sem precisar dizer quem fez"
+grammar:
+  - key: passive-present
+    note: "Quando o foco é o que acontece, não quem faz: *be* + particípio. *Coffee is grown in Brazil*, *English is spoken here*."
+    contrast: "Equivale ao nosso 'é cultivado' ou ao 'se' ('aqui se fala inglês'). Não traduza o 'se' como *self*: *English is spoken here*."
+  - key: passive-past
+    note: "No passado: *was/were* + particípio. *The bridge was built in 1974*, *My wallet was stolen*. Para dizer quem fez, use *by*: *written by Machado de Assis*."
+    contrast: "Use o particípio, não o passado: *was built* (não *builded*), *was written* (não *wrote*)."
+  - key: participles
+    note: "Particípios irregulares mais usados na passiva: *built, made, written, stolen, found, sold, grown, spoken, taken, given*."
+items:
+  - { kind: word, term: "built", translation: "construído", example: "The bridge was built in 1974." }
+  - { kind: word, term: "written", translation: "escrito", example: "This book was written by Machado de Assis." }
+  - { kind: word, term: "stolen", translation: "roubado", example: "My wallet was stolen on the bus." }
+  - { kind: word, term: "found", translation: "encontrado", example: "The keys were found under the sofa." }
+  - { kind: word, term: "sold", translation: "vendido", example: "The house was sold last month." }
+  - { kind: word, term: "grown", translation: "cultivado", example: "Coffee is grown in Minas Gerais." }
+  - { kind: word, term: "spoken", translation: "falado", example: "English is spoken here." }
+  - { kind: word, term: "invented", translation: "inventado", example: "The telephone was invented in the 19th century." }
+  - { kind: word, term: "painted", translation: "pintado", example: "This picture was painted by my grandfather." }
+  - { kind: word, term: "by", translation: "por (autor da ação)", example: "It was made by hand." }
+  - { kind: word, term: "century", translation: "século", example: "It was built in the 18th century." }
+  - { kind: word, term: "bridge", translation: "ponte", example: "The bridge was closed for repairs." }
+  - { kind: word, term: "wallet", translation: "carteira", example: "I lost my wallet." }
+  - { kind: word, term: "police", translation: "polícia", example: "The police were called." }
+  - { kind: phrase, term: "made in", translation: "fabricado em", example: "This phone was made in China." }
+  - { kind: word, term: "translated", translation: "traduzido", example: "The book was translated into twenty languages." }
+story:
+  title: "A carteira perdida"
+  lines:
+    - { speaker: "Ana", text: "My wallet was stolen on the bus yesterday!", translation: "Minha carteira foi roubada no ônibus ontem!" }
+    - { speaker: "Luís", text: "Oh no! Were the police called?", translation: "Ah não! Chamaram a polícia?" }
+    - { speaker: "Ana", text: "Yes. And this morning it was found near the station.", translation: "Sim. E hoje de manhã ela foi encontrada perto da estação." }
+    - { speaker: "Luís", text: "Great! Was anything taken?", translation: "Que bom! Levaram alguma coisa?" }
+    - { speaker: "Ana", text: "Only the cash. My documents were left inside.", translation: "Só o dinheiro. Os documentos foram deixados dentro." }
+    - { speaker: "Luís", text: "You were lucky. It's an old wallet, right?", translation: "Você teve sorte. É uma carteira antiga, né?" }
+    - { speaker: "Ana", text: "Yes, it was made by my grandmother. It was a gift.", translation: "É, foi feita pela minha avó. Foi um presente." }
+lessons:
+  - title: "Aqui se fala inglês"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["bridge", "ponte"], ["wallet", "carteira"], ["century", "século"], ["police", "polícia"], ["grown", "cultivado"]]
+        tags: [passive-present]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Aqui se fala inglês.\"" }
+        options: ["English is spoken here.", "English speaks itself here.", "English is speak here."]
+        solution: { index: 0 }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-present]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Coffee is ___ in Minas Gerais." }
+        options: ["grown", "grew", "grow"]
+        solution: { accepted: ["grown"] }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-present]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "These shoes ___ made in Italy." }
+        options: ["are", "is", "were made"]
+        solution: { accepted: ["are"] }
+        tags: [passive-present]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "This phone was made in China." }
+        options: ["Este celular foi fabricado na China.", "Este celular vai para a China.", "Eu comprei este celular na China."]
+        solution: { index: 0 }
+        tags: [passive-present, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O café é cultivado no Brasil." }
+        distractors: ["grows", "grew"]
+        solution: { accepted: ["Coffee is grown in Brazil ."] }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-present]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Português é falado no Brasil." }
+        solution: { accepted: ["Portuguese is spoken in Brazil.", "Portuguese is spoken in Brazil"] }
+        tags: [passive-present]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "It was made by hand." }
+        solution: { accepted: ["It was made by hand."] }
+        tags: [passive-present, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Esses sapatos são feitos na Itália." }
+        solution: { accepted: ["These shoes are made in Italy.", "Those shoes are made in Italy.", "These shoes are made in Italy"] }
+        tags: [passive-present]
+  - title: "Foi construído em..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"A ponte foi construída em 1974.\"" }
+        options: ["The bridge was built in 1974.", "The bridge was builded in 1974.", "The bridge built in 1974."]
+        solution: { index: 0 }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "The telephone was ___ in the 19th century." }
+        options: ["invented", "invent", "inventing"]
+        solution: { accepted: ["invented"] }
+        tags: [passive-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "The keys ___ found under the sofa." }
+        options: ["were", "was", "are found"]
+        solution: { accepted: ["were"] }
+        tags: [passive-past]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "It was built in the 18th century." }
+        options: ["Foi construído no século 18.", "Vai ser construído no século 18.", "Foi destruído no século 18."]
+        solution: { index: 0 }
+        tags: [passive-past, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The house was sold last month.\" O que aconteceu com a casa?" }
+        options: ["Alguém comprou a casa.", "A casa foi construída.", "A casa ainda está à venda."]
+        solution: { index: 0 }
+        tags: [passive-past]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A ponte foi fechada para reformas." }
+        distractors: ["closing", "is"]
+        solution: { accepted: ["The bridge was closed for repairs ."] }
+        tags: [passive-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A casa foi vendida mês passado." }
+        solution: { accepted: ["The house was sold last month.", "The house was sold last month"] }
+        tags: [passive-past]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The keys were found under the sofa." }
+        solution: { accepted: ["The keys were found under the sofa.", "The keys were found under the couch."] }
+        tags: [passive-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O telefone foi inventado no século 19." }
+        solution: { accepted: ["The telephone was invented in the 19th century.", "The phone was invented in the 19th century.", "The telephone was invented in the nineteenth century.", "The phone was invented in the nineteenth century."] }
+        tags: [passive-past]
+  - title: "Escrito por..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Este livro foi escrito por Machado de Assis.\"" }
+        options: ["This book was written by Machado de Assis.", "This book was wrote by Machado de Assis.", "This book wrote Machado de Assis."]
+        solution: { index: 0 }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "This picture was painted ___ my grandfather." }
+        options: ["by", "for", "of"]
+        solution: { accepted: ["by"] }
+        tags: [passive-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The book was ___ into twenty languages." }
+        options: ["translated", "translate", "translating"]
+        solution: { accepted: ["translated"] }
+        tags: [passive-past]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["written", "escrito"], ["painted", "pintado"], ["invented", "inventado"], ["translated", "traduzido"]]
+        tags: [participles]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "This picture was painted by my grandfather." }
+        options: ["Este quadro foi pintado pelo meu avô.", "Meu avô comprou este quadro.", "Este quadro é para o meu avô."]
+        solution: { index: 0 }
+        tags: [passive-past, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Foi feita pela minha avó." }
+        distractors: ["for", "did"]
+        solution: { accepted: ["It was made by my grandmother ."] }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Essa música foi escrita por ela." }
+        solution: { accepted: ["This song was written by her.", "That song was written by her.", "This song was written by her"] }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The book was translated into twenty languages." }
+        solution: { accepted: ["The book was translated into twenty languages.", "The book was translated into 20 languages."] }
+        tags: [passive-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O quadro foi pintado por um artista famoso." }
+        solution: { accepted: ["The picture was painted by a famous artist.", "The painting was painted by a famous artist.", "The painting was made by a famous artist.", "The picture was painted by a famous painter."] }
+        tags: [passive-past]
+  - title: "Fui roubado!"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Minha carteira foi roubada.\"" }
+        options: ["My wallet was stolen.", "My wallet was stole.", "My wallet stole."]
+        solution: { index: 0 }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Was anything ___?" }
+        options: ["taken", "took", "take"]
+        solution: { accepted: ["taken"] }
+        commonErrorKeys: [passive-participle]
+        tags: [participles]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"My documents were left inside.\" O que aconteceu com os documentos?" }
+        options: ["Ficaram dentro da carteira.", "Foram levados.", "Foram jogados fora."]
+        solution: { index: 0 }
+        tags: [passive-past]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The police were called." }
+        options: ["Chamaram a polícia.", "A polícia ligou.", "A polícia não veio."]
+        solution: { index: 0 }
+        tags: [passive-past, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela foi encontrada perto da estação." }
+        distractors: ["find", "is"]
+        solution: { accepted: ["It was found near the station ."] }
+        explanation: "Carteira é *it* em inglês, mesmo sendo 'ela' em português."
+        tags: [passive-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu perdi minha carteira." }
+        solution: { accepted: ["I lost my wallet.", "I've lost my wallet.", "I have lost my wallet."] }
+        tags: [passive-past]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My wallet was stolen on the bus." }
+        solution: { accepted: ["My wallet was stolen on the bus."] }
+        tags: [passive-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meu celular foi roubado ontem." }
+        solution: { accepted: ["My phone was stolen yesterday.", "My cell phone was stolen yesterday.", "My cellphone was stolen yesterday.", "My mobile phone was stolen yesterday.", "Yesterday my phone was stolen."] }
+        commonErrorKeys: [passive-participle]
+        tags: [passive-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "As chaves foram encontradas embaixo do sofá." }
+        solution: { accepted: ["The keys were found under the sofa.", "The keys were found under the couch.", "The keys were found underneath the sofa."] }
+        tags: [participles]

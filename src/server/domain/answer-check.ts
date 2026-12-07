@@ -140,7 +140,9 @@ export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[]
       // Picked (not typed) answers are exact: word bank tokens and fill-blank chips. A near-miss there is a real mistake.
       const picked = ex.type === "WORD_BANK" || (ex.type === "FILL_BLANK" && !!ex.options?.length);
       if (picked && best.result === "almost") best = { result: "wrong", accepted: correctAnswer };
-      const errorKey = best.result === "wrong" ? detectCommonError(typed, catalog, ex.commonErrorKeys, lang) : undefined;
+      // Catalog patterns describe sentences, so a fill-blank answer is checked inside its sentence.
+      const sentence = ex.type === "FILL_BLANK" ? ex.prompt.text.replace("___", typed) : typed;
+      const errorKey = best.result === "wrong" ? detectCommonError(sentence, catalog, ex.commonErrorKeys, lang) : undefined;
       return { result: best.result, correctAnswer: best.accepted, highlight: best.highlight, note: best.note, errorKey };
     }
   }

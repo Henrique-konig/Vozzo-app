@@ -1,0 +1,301 @@
+course: pt-en
+level: B1
+unit: 4
+status: reviewed
+title: "Gosto de fazer"
+goal: "Consigo falar do que gosto, evito ou pretendo fazer, usando a forma certa do verbo depois de outro verbo"
+grammar:
+  - key: verb-ing
+    note: "Depois de *enjoy, avoid, finish, mind, keep, can't stand, give up* vem *-ing*: *I enjoy cooking*, *She keeps calling me*."
+    contrast: "Em português usamos o infinitivo ('gosto de cozinhar'), por isso sai *I enjoy to cook*. O certo é *I enjoy cooking*."
+  - key: verb-to
+    note: "Depois de *want, need, hope, decide, promise, learn, forget* vem *to* + verbo: *I hope to see you*, *Don't forget to call*."
+    contrast: "'Quero que você venha' não é *I want that you come*. A forma é *want* + pessoa + *to*: *I want you to come*."
+  - key: preposition-ing
+    note: "Depois de preposição (*at, in, of, about, to* de *look forward to*), o verbo vai com *-ing*: *good at cooking*, *interested in learning*, *I look forward to meeting you*."
+items:
+  - { kind: word, term: "enjoy", translation: "curtir / gostar de", example: "I enjoy cooking on weekends." }
+  - { kind: word, term: "avoid", translation: "evitar", example: "She avoids eating meat." }
+  - { kind: phrase, term: "would you mind", translation: "você se importaria", example: "Would you mind closing the door?" }
+  - { kind: word, term: "keep", translation: "continuar (fazendo)", example: "He keeps calling me." }
+  - { kind: word, term: "forget", translation: "esquecer", example: "Don't forget to call your mother." }
+  - { kind: word, term: "hope", translation: "esperar (ter esperança)", example: "I hope to see you soon." }
+  - { kind: word, term: "promise", translation: "prometer", example: "I promise to be on time." }
+  - { kind: phrase, term: "give up", translation: "desistir / largar", example: "He gave up smoking last year." }
+  - { kind: phrase, term: "can't stand", translation: "não suportar", example: "I can't stand waiting in line." }
+  - { kind: phrase, term: "look forward to", translation: "estar ansioso por (no bom sentido)", example: "I look forward to meeting you." }
+  - { kind: phrase, term: "good at", translation: "bom em", example: "She's good at drawing." }
+  - { kind: phrase, term: "interested in", translation: "interessado em", example: "I'm interested in learning Spanish." }
+  - { kind: word, term: "cooking", translation: "cozinhar (o ato)", example: "Cooking is my favorite hobby." }
+  - { kind: word, term: "smoking", translation: "fumar (o hábito)", example: "Smoking is not allowed here." }
+  - { kind: word, term: "line", translation: "fila", example: "There's a long line at the bank." }
+  - { kind: word, term: "learn", translation: "aprender", example: "I want to learn to swim." }
+story:
+  title: "Novo colega de apartamento"
+  lines:
+    - { speaker: "Gabi", text: "So, what do you enjoy doing in your free time?", translation: "E aí, o que você gosta de fazer no tempo livre?" }
+    - { speaker: "Tom", text: "I enjoy cooking. I'm good at making pasta.", translation: "Gosto de cozinhar. Sou bom em fazer massa." }
+    - { speaker: "Gabi", text: "Great! I can't stand cooking. Would you mind teaching me?", translation: "Ótimo! Eu não suporto cozinhar. Você se importaria de me ensinar?" }
+    - { speaker: "Tom", text: "Not at all. But I want you to wash the dishes!", translation: "De jeito nenhum. Mas quero que você lave a louça!" }
+    - { speaker: "Gabi", text: "Deal. I promise to do it every time.", translation: "Fechado. Prometo lavar toda vez." }
+    - { speaker: "Tom", text: "And please, don't forget to buy coffee.", translation: "E por favor, não esquece de comprar café." }
+    - { speaker: "Gabi", text: "I won't. I look forward to living here!", translation: "Não vou esquecer. Estou animada pra morar aqui!" }
+lessons:
+  - title: "Gosto de cozinhar"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["enjoy", "curtir"], ["avoid", "evitar"], ["keep", "continuar"], ["line", "fila"], ["learn", "aprender"]]
+        tags: [verb-ing]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu gosto de cozinhar nos fins de semana.\"" }
+        options: ["I enjoy cooking on weekends.", "I enjoy to cook on weekends.", "I enjoy cook on weekends."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She avoids ___ meat." }
+        options: ["eating", "to eat", "eat"]
+        solution: { accepted: ["eating"] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "He keeps ___ me at night." }
+        options: ["calling", "to call", "call"]
+        solution: { accepted: ["calling"] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I can't stand waiting in line." }
+        options: ["Não suporto esperar na fila.", "Não posso esperar na fila.", "Não consigo ficar em pé na fila."]
+        solution: { index: 0 }
+        explanation: "*can't stand* = não suportar. Não tem nada a ver com 'ficar em pé'."
+        tags: [verb-ing, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você se importaria de fechar a porta?" }
+        distractors: ["to", "close"]
+        solution: { accepted: ["Would you mind closing the door ?"] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele largou o cigarro ano passado." }
+        solution: { accepted: ["He gave up smoking last year.", "He quit smoking last year.", "He stopped smoking last year.", "He gave up smoking last year"] }
+        tags: [verb-ing]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Smoking is not allowed here." }
+        solution: { accepted: ["Smoking is not allowed here.", "Smoking isn't allowed here."] }
+        tags: [verb-ing, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Cozinhar é meu passatempo favorito." }
+        solution: { accepted: ["Cooking is my favorite hobby.", "Cooking is my favourite hobby.", "Cooking is my favorite pastime."] }
+        explanation: "Verbo como sujeito da frase também vai com *-ing*: *Cooking is...*"
+        tags: [verb-ing]
+  - title: "Quero, preciso, espero"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Espero te ver logo.\"" }
+        options: ["I hope to see you soon.", "I hope seeing you soon.", "I hope see you soon."]
+        solution: { index: 0 }
+        tags: [verb-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Don't forget ___ your mother." }
+        options: ["to call", "calling", "call"]
+        solution: { accepted: ["to call"] }
+        tags: [verb-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I promise ___ on time." }
+        options: ["to be", "being", "be"]
+        solution: { accepted: ["to be"] }
+        tags: [verb-to]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Quero que você venha.\"" }
+        options: ["I want you to come.", "I want that you come.", "I want you come."]
+        solution: { index: 0 }
+        commonErrorKeys: [want-that]
+        tags: [verb-to]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I want to learn to swim." }
+        options: ["Quero aprender a nadar.", "Quero ensinar a nadar.", "Aprendi a nadar."]
+        solution: { index: 0 }
+        tags: [verb-to, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela quer que eu estude mais." }
+        distractors: ["that", "I"]
+        solution: { accepted: ["She wants me to study more ."] }
+        commonErrorKeys: [want-that]
+        tags: [verb-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Prometo chegar na hora." }
+        solution: { accepted: ["I promise to be on time.", "I promise to arrive on time.", "I promise to get there on time.", "I promise I'll be on time.", "I promise I will be on time."] }
+        tags: [verb-to]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Don't forget to buy coffee." }
+        solution: { accepted: ["Don't forget to buy coffee.", "Do not forget to buy coffee."] }
+        tags: [verb-to, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quero que você lave a louça." }
+        solution: { accepted: ["I want you to wash the dishes.", "I want you to do the dishes.", "I'd like you to wash the dishes.", "I would like you to wash the dishes."] }
+        commonErrorKeys: [want-that]
+        tags: [verb-to]
+  - title: "Bom em, interessado em"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela é boa em desenhar.\"" }
+        options: ["She's good at drawing.", "She's good in draw.", "She's good at to draw."]
+        solution: { index: 0 }
+        tags: [preposition-ing]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I'm interested ___ learning Spanish." }
+        options: ["in", "on", "at"]
+        solution: { accepted: ["in"] }
+        tags: [preposition-ing]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I look forward to ___ you." }
+        options: ["meeting", "meet", "met"]
+        solution: { accepted: ["meeting"] }
+        explanation: "Em *look forward to*, o *to* é preposição, então vem *-ing*."
+        tags: [preposition-ing]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["good at", "bom em"], ["interested in", "interessado em"], ["give up", "desistir"], ["can't stand", "não suportar"]]
+        tags: [preposition-ing]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I look forward to meeting you." }
+        options: ["Estou ansioso para te conhecer.", "Olhei para frente e te vi.", "Vou te encontrar lá na frente."]
+        solution: { index: 0 }
+        tags: [preposition-ing, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sou bom em fazer massa." }
+        distractors: ["in", "make"]
+        solution: { accepted: ["I am good at making pasta ."] }
+        tags: [preposition-ing]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tenho interesse em aprender espanhol." }
+        solution: { accepted: ["I'm interested in learning Spanish.", "I am interested in learning Spanish.", "I'm interested in learning Spanish"] }
+        tags: [preposition-ing]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "There's a long line at the bank." }
+        solution: { accepted: ["There's a long line at the bank.", "There is a long line at the bank."] }
+        tags: [preposition-ing, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estou animado pra morar aqui." }
+        solution: { accepted: ["I look forward to living here.", "I'm looking forward to living here.", "I am looking forward to living here.", "I'm excited to live here.", "I am excited to live here.", "I'm excited about living here."] }
+        tags: [preposition-ing]
+  - title: "-ing ou to?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual frase está certa?" }
+        options: ["I decided to stay home.", "I decided staying home.", "I enjoy to stay home."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Have you finished ___ the report?" }
+        options: ["writing", "to write", "write"]
+        solution: { accepted: ["writing"] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We need ___ more water." }
+        options: ["to buy", "buying", "buy"]
+        solution: { accepted: ["to buy"] }
+        tags: [verb-to]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Gabi can't stand cooking, but Tom enjoys it.\" Quem gosta de cozinhar?" }
+        options: ["O Tom.", "A Gabi.", "Os dois."]
+        solution: { index: 0 }
+        tags: [verb-ing]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "She avoids eating meat." }
+        options: ["Ela evita comer carne.", "Ela adora comer carne.", "Ela parou de vender carne."]
+        solution: { index: 0 }
+        tags: [verb-ing, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu decidi aprender a cozinhar." }
+        distractors: ["learning", "cook"]
+        solution: { accepted: ["I decided to learn to cook ."] }
+        tags: [verb-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você terminou de ler o livro?" }
+        solution: { accepted: ["Did you finish reading the book?", "Have you finished reading the book?", "Did you finish reading the book", "Have you finished reading the book"] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "He keeps calling me." }
+        solution: { accepted: ["He keeps calling me."] }
+        tags: [verb-ing, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu não suporto acordar cedo." }
+        solution: { accepted: ["I can't stand waking up early.", "I cannot stand waking up early.", "I can't stand getting up early.", "I cannot stand getting up early.", "I hate waking up early.", "I hate getting up early."] }
+        commonErrorKeys: [verb-ing]
+        tags: [verb-ing]
