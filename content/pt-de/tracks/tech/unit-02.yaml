@@ -1,0 +1,67 @@
+course: pt-de
+track: tech
+level: B1
+unit: 2
+status: reviewed
+title: "Code Review"
+goal: "Consigo comentar código, pedir mudança com educação e responder a uma revisão"
+grammar:
+  - key: konjunktiv-hoeflich
+    note: "Revisão educada usa Konjunktiv II: *Könnten wir die Funktion umbenennen?*, *Wäre es nicht besser, …?*, *Ich würde hier einen Test ergänzen*."
+    contrast: "Imperativo seco (*Benenn das um!*) soa agressivo em review. Como no inglês *could we*, o alemão suaviza com *könnten / würde / wäre*."
+  - key: perfekt-erledigt
+    note: "O que já foi feito no PR: *Ich habe alle Kommentare umgesetzt*, *Ich habe einen Test hinzugefügt*."
+    contrast: "'Já fiz' = *Ich habe … gemacht/umgesetzt*: o particípio vai para o fim da frase."
+items:
+  - { kind: word, term: "mergen", translation: "fazer merge", example: "Kannst du den Branch nach dem Mittagessen mergen?" }
+  - { kind: phrase, term: "der Merge-Konflikt", translation: "o conflito de merge", example: "Ich habe einen Merge-Konflikt in der Konfiguration." }
+  - { kind: phrase, term: "der Branch", translation: "a branch", example: "Erstell einen neuen Branch für das Feature." }
+  - { kind: word, term: "freigeben", translation: "aprovar", example: "Kannst du meinen Pull Request freigeben?" }
+  - { kind: word, term: "umbenennen", translation: "renomear", example: "Könnten wir die Funktion umbenennen?" }
+  - { kind: phrase, term: "der Randfall", translation: "o caso de borda", example: "Der Randfall mit der leeren Liste fehlt." }
+  - { kind: phrase, term: "der Unit-Test", translation: "o teste unitário", example: "Ich habe einen Unit-Test hinzugefügt." }
+  - { kind: word, term: "umgesetzt", translation: "implementado / resolvido", example: "Ich habe alle Kommentare umgesetzt." }
+  - { kind: word, term: "refaktorieren", translation: "refatorar", example: "Lass uns das in einem eigenen PR refaktorieren." }
+  - { kind: word, term: "Kleinigkeit", translation: "detalhe pequeno (nit)", example: "Nur eine Kleinigkeit: der Name ist etwas lang." }
+  - { kind: word, term: "hinzugefügt", translation: "adicionado", example: "Ich habe einen Test hinzugefügt." }
+  - { kind: phrase, term: "der Kommentar", translation: "o comentário", example: "Danke für den Kommentar!" }
+story:
+  title: "Die erste Review"
+  lines:
+    - { speaker: "Anna", text: "Ich habe ein paar Kommentare in deinem Pull Request hinterlassen.", translation: "Deixei uns comentários no seu PR." }
+    - { speaker: "Léo", text: "Danke! Blockiert etwas?", translation: "Valeu! Tem algo bloqueante?" }
+    - { speaker: "Anna", text: "Nur eins: der Randfall mit der leeren Liste fehlt. Der Rest sind Kleinigkeiten.", translation: "Só uma coisa: falta o caso da lista vazia. O resto são detalhes." }
+    - { speaker: "Léo", text: "Verstehe. Könnten wir den Parser in einem eigenen PR refaktorieren?", translation: "Entendi. Podemos refatorar o parser em outro PR?" }
+    - { speaker: "Anna", text: "Klar. Füg einen Unit-Test für den Randfall hinzu, dann gebe ich frei.", translation: "Claro. Adiciona um teste unitário pro caso de borda que eu aprovo." }
+    - { speaker: "Léo", text: "Erledigt. Ich habe alle Kommentare umgesetzt.", translation: "Feito. Resolvi todos os comentários." }
+lessons:
+  - title: "Fluxo do PR"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["mergen", "fazer merge"], ["der Branch", "a branch"], ["freigeben", "aprovar"], ["umbenennen", "renomear"]], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Dois PRs mexeram na mesma linha:" }, options: ["der Merge-Konflikt", "der Randfall", "der Kommentar"], solution: { index: 0 }, tags: [tech] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Erstell einen neuen ___ für das Feature." }, options: ["Branch", "Kommentar", "Randfall"], solution: { accepted: ["Branch"] }, items: ["der Branch"], tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Kannst du meinen Pull Request freigeben?" }, options: ["Você pode aprovar meu pull request?", "Você pode abrir um pull request?", "Você fechou meu pull request?"], solution: { index: 0 }, tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho um conflito de merge na configuração." }, solution: { accepted: ["Ich habe einen Merge-Konflikt in der Konfiguration."] }, items: ["der Merge-Konflikt"], tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você pode fazer o merge da branch depois do almoço?" }, distractors: ["gemergt", "vor"], solution: { accepted: ["Kannst du den Branch nach dem Mittagessen mergen ?"] }, tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Comentário: \"Sieht gut aus, ich gebe frei!\" — O que aconteceu?" }, options: ["O PR foi aprovado.", "Pediram mais testes.", "Há um conflito."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Erstell einen neuen Branch für das Feature." }, solution: { accepted: ["Erstell einen neuen Branch für das Feature.", "Erstelle einen neuen Branch für das Feature."] }, tags: [tech, listening] }
+  - title: "Comentando com educação"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual comentário soa educado?" }, options: ["Könnten wir die Funktion umbenennen?", "Benenn die Funktion um!", "Der Name ist falsch."], solution: { index: 0 }, tags: [konjunktiv-hoeflich] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich ___ hier einen Test ergänzen." }, options: ["würde", "werde", "wurde"], solution: { accepted: ["würde"] }, tags: [konjunktiv-hoeflich] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Randfall", "o caso de borda"], ["der Unit-Test", "o teste unitário"], ["refaktorieren", "refatorar"], ["Kleinigkeit", "detalhe"]], tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Randfall mit der leeren Liste fehlt." }, options: ["Falta o caso da lista vazia.", "A lista está vazia de propósito.", "Esse caso já foi testado."], solution: { index: 0 }, tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Podemos renomear a função?" }, solution: { accepted: ["Könnten wir die Funktion umbenennen?", "Können wir die Funktion umbenennen?"] }, tags: [konjunktiv-hoeflich] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vamos refatorar isso em um PR próprio." }, distractors: ["refaktoriert", "mit"], solution: { accepted: ["Lass uns das in einem eigenen PR refaktorieren ."] }, tags: [konjunktiv-hoeflich] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Der Rest sind Kleinigkeiten.\" — O que Léo precisa fazer com o resto?" }, options: ["Nada urgente: são detalhes.", "Reescrever tudo.", "Abrir um incidente."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Könnten wir die Funktion umbenennen?" }, solution: { accepted: ["Könnten wir die Funktion umbenennen?"] }, tags: [konjunktiv-hoeflich, listening] }
+  - title: "Respondendo à revisão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Resolvi todos os comentários.\"" }, options: ["Ich habe alle Kommentare umgesetzt.", "Ich habe umgesetzt alle Kommentare.", "Ich setze alle Kommentare gestern um."], solution: { index: 0 }, tags: [perfekt-erledigt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ich habe einen Unit-Test ___." }, options: ["hinzugefügt", "hinzufügen", "hinzugefügen"], solution: { accepted: ["hinzugefügt"] }, items: ["der Unit-Test"], tags: [perfekt-erledigt] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Agradecer o comentário:" }, options: ["Danke für den Kommentar!", "Danke für der Kommentar!", "Danke mit dem Kommentar!"], solution: { index: 0 }, items: ["der Kommentar"], tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Adicionei um teste." }, distractors: ["hinzufügen", "bin"], solution: { accepted: ["Ich habe einen Test hinzugefügt ."] }, tags: [perfekt-erledigt] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich habe alle Kommentare umgesetzt." }, options: ["Resolvi todos os comentários.", "Ainda vou ler os comentários.", "Apaguei os comentários."], solution: { index: 0 }, tags: [perfekt-erledigt, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Adicionei um teste unitário." }, solution: { accepted: ["Ich habe einen Unit-Test hinzugefügt."] }, tags: [perfekt-erledigt] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Anna: \"Füg einen Unit-Test hinzu, dann gebe ich frei.\" — Qual a condição para aprovar?" }, options: ["Ter um teste unitário", "Renomear tudo", "Fazer merge antes"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Lass uns das in einem eigenen PR refaktorieren." }, solution: { accepted: ["Lass uns das in einem eigenen PR refaktorieren."] }, tags: [konjunktiv-hoeflich, listening] }

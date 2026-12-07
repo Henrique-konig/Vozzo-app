@@ -1,0 +1,67 @@
+course: pt-de
+track: hospitality
+level: A2
+unit: 2
+status: reviewed
+title: "In der Profiküche"
+goal: "Consigo entender e responder às ordens da cozinha, falar de preparo e ponto da carne"
+grammar:
+  - key: kuechenrufe
+    note: "Cozinha profissional é curta: *Zwei Steaks medium!*, *Tisch sechs abrufen!*, *Ja, Chef!*, *Vorsicht, hinter dir!*"
+    contrast: "Em português responde-se 'sim, chef'. Em alemão também: *Ja, Chef!* (ou *Jawohl!*). Na cozinha todo mundo se trata por *du*."
+  - key: lassen
+    note: "Deixar acontecer: *Lass das Steak fünf Minuten ruhen*, *Lass die Soße köcheln*."
+    contrast: "'Deixa descansar' = *ruhen lassen* (o infinitivo vai para o fim): *Lass das Steak ruhen*."
+items:
+  - { kind: phrase, term: "Ja, Chef", translation: "Sim, chef (entendido)", example: "Zwei Salate, Tisch vier! — Ja, Chef!" }
+  - { kind: word, term: "abrufen", translation: "soltar / chamar o prato", example: "Tisch sechs abrufen!" }
+  - { kind: word, term: "medium", translation: "ao ponto", example: "Ein Steak medium, bitte." }
+  - { kind: word, term: "durchgebraten", translation: "bem passado", example: "Er möchte es durchgebraten." }
+  - { kind: phrase, term: "der Grill", translation: "a grelha", example: "Leg das Hähnchen auf den Grill." }
+  - { kind: word, term: "köcheln", translation: "cozinhar em fogo baixo", example: "Lass die Soße köcheln." }
+  - { kind: word, term: "ruhen", translation: "descansar (carne)", example: "Lass das Steak fünf Minuten ruhen." }
+  - { kind: phrase, term: "die Vorbereitung", translation: "o pré-preparo / mise en place", example: "Mach deine Vorbereitung vor dem Service fertig." }
+  - { kind: phrase, term: "das Kühlhaus", translation: "a câmara fria", example: "Hol die Butter aus dem Kühlhaus." }
+  - { kind: phrase, term: "die Garnitur", translation: "a guarnição / decoração", example: "Mach die Garnitur drauf und schick es raus." }
+  - { kind: word, term: "aus", translation: "acabou (item)", example: "Der Lachs ist aus!" }
+  - { kind: word, term: "verbrannt", translation: "queimado", example: "Das ist verbrannt. Nochmal." }
+story:
+  title: "Freitagabend"
+  lines:
+    - { speaker: "Chef", text: "Tisch sechs abrufen! Zwei Steaks, eins medium, eins durchgebraten.", translation: "Solta a mesa seis! Dois bifes, um ao ponto, um bem passado." }
+    - { speaker: "Duda", text: "Ja, Chef!", translation: "Sim, chef!" }
+    - { speaker: "Chef", text: "Und der Lachs ist aus. Sag es dem Service.", translation: "E o salmão acabou. Avisa o salão." }
+    - { speaker: "Duda", text: "Chef, das Steak ist verbrannt.", translation: "Chef, o bife queimou." }
+    - { speaker: "Chef", text: "Nochmal. Und lass das neue fünf Minuten ruhen, bevor du es schneidest.", translation: "De novo. E deixa o novo descansar cinco minutos antes de cortar." }
+    - { speaker: "Duda", text: "Ja, Chef. Kann jemand Butter aus dem Kühlhaus holen?", translation: "Sim, chef. Alguém pega manteiga na câmara fria?" }
+lessons:
+  - title: "Ordens da cozinha"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["das Kühlhaus", "a câmara fria"], ["die Vorbereitung", "o pré-preparo"], ["die Garnitur", "a guarnição"], ["abrufen", "soltar o prato"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O chef dá uma ordem. Resposta padrão:" }, options: ["Ja, Chef!", "Vielleicht, Chef.", "Was?"], solution: { index: 0 }, items: ["Ja, Chef"], tags: [kuechenrufe] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Der Lachs ist aus!\" quer dizer…" }, options: ["O salmão acabou.", "O salmão saiu para a mesa.", "O salmão está pronto."], solution: { index: 0 }, items: ["aus"], tags: [kuechenrufe] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Tisch sechs ___!" }, options: ["abrufen", "anrufen", "aufrufen"], solution: { accepted: ["abrufen"] }, tags: [kuechenrufe] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Hol die Butter aus dem Kühlhaus." }, options: ["Pega a manteiga na câmara fria.", "Leva a manteiga para o salão.", "Derrete a manteiga."], solution: { index: 0 }, items: ["das Kühlhaus"], tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O salmão acabou!" }, solution: { accepted: ["Der Lachs ist aus!", "Der Lachs ist aus."] }, tags: [kuechenrufe] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Põe a guarnição e manda." }, distractors: ["macht", "rein"], solution: { accepted: ["Mach die Garnitur drauf und schick es raus ."] }, items: ["die Garnitur"], tags: [hospitality] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tisch sechs abrufen!" }, solution: { accepted: ["Tisch sechs abrufen!", "Tisch 6 abrufen!"] }, tags: [kuechenrufe, listening] }
+  - title: "Ponto e preparo"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["medium", "ao ponto"], ["durchgebraten", "bem passado"], ["verbrannt", "queimado"], ["der Grill", "a grelha"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Cliente quer a carne bem passada:" }, options: ["durchgebraten", "medium", "roh"], solution: { index: 0 }, tags: [hospitality] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Lass die Soße ___." }, options: ["köcheln", "kochen lassen", "kühlen"], solution: { accepted: ["köcheln"] }, tags: [lassen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ein Steak medium, bitte." }, options: ["Um bife ao ponto, por favor.", "Um bife bem passado.", "Um bife médio de tamanho."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Põe o frango na grelha." }, solution: { accepted: ["Leg das Hähnchen auf den Grill.", "Leg das Hähnchen auf den Grill!"] }, items: ["der Grill"], tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Isso queimou. De novo." }, distractors: ["brennt", "wird"], solution: { accepted: ["Das ist verbrannt . Nochmal ."] }, tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Zwei Steaks, eins medium, eins durchgebraten.\" — Quantos bem passados?" }, options: ["Um", "Dois", "Nenhum"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Er möchte es durchgebraten." }, solution: { accepted: ["Er möchte es durchgebraten."] }, tags: [hospitality, listening] }
+  - title: "Tempo e serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Deixa o bife descansar cinco minutos.\"" }, options: ["Lass das Steak fünf Minuten ruhen.", "Lass ruhen das Steak fünf Minuten.", "Das Steak lässt fünf Minuten schlafen."], solution: { index: 0 }, tags: [lassen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Lass das Steak fünf Minuten ___." }, options: ["ruhen", "ruht", "geruht"], solution: { accepted: ["ruhen"] }, tags: [lassen] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Mach deine ___ vor dem Service fertig." }, options: ["Vorbereitung", "Garnitur", "Grill"], solution: { accepted: ["Vorbereitung"] }, items: ["die Vorbereitung"], tags: [hospitality] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lass das Steak fünf Minuten ruhen." }, options: ["Deixa o bife descansar cinco minutos.", "Corta o bife em cinco pedaços.", "Serve o bife em cinco minutos."], solution: { index: 0 }, tags: [lassen, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Deixa o molho cozinhar em fogo baixo." }, solution: { accepted: ["Lass die Soße köcheln.", "Lass die Sauce köcheln."] }, tags: [lassen] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Deixa o molho em fogo baixo." }, distractors: ["lässt", "kocht"], solution: { accepted: ["Lass die Soße köcheln ."] }, tags: [lassen] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Chef: \"Lass das neue ruhen, bevor du es schneidest.\" — O que vem primeiro?" }, options: ["Descansar", "Cortar", "Servir"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Lass die Soße köcheln." }, solution: { accepted: ["Lass die Soße köcheln.", "Lass die Sauce köcheln."] }, tags: [lassen, listening] }

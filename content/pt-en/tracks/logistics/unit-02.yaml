@@ -1,0 +1,67 @@
+course: pt-en
+track: logistics
+level: A2
+unit: 2
+status: reviewed
+title: "Picking and packing"
+goal: "Consigo separar pedido, embalar, conferir e despachar"
+grammar:
+  - key: where-is
+    note: "Localização no armazém: *It's in aisle 5, on the top shelf*, *on the second level*, *next to the dock*."
+    contrast: "'Na prateleira de cima' = *on the top shelf* (*on*, não *in*). 'No corredor 5' = *in aisle 5*."
+  - key: have-you-checked
+    note: "Conferência: *Have you checked the quantity?* — *Yes, I have* / *Not yet*."
+    contrast: "'Já conferiu?' = *Have you checked it yet?* A resposta curta repete o auxiliar: *Yes, I have*."
+items:
+  - { kind: word, term: "aisle", translation: "corredor", example: "It's in aisle five." }
+  - { kind: word, term: "shelf", translation: "prateleira", example: "Put it on the top shelf." }
+  - { kind: phrase, term: "pick list", translation: "lista de separação", example: "Print the pick list." }
+  - { kind: word, term: "picking", translation: "separação (de pedidos)", example: "I'm on picking today." }
+  - { kind: word, term: "packing", translation: "embalagem", example: "Send it to packing." }
+  - { kind: phrase, term: "packing slip", translation: "romaneio / nota de conteúdo", example: "Put the packing slip in the box." }
+  - { kind: phrase, term: "bubble wrap", translation: "plástico bolha", example: "Use bubble wrap for the glasses." }
+  - { kind: word, term: "fragile", translation: "frágil", example: "This box is fragile." }
+  - { kind: word, term: "quantity", translation: "quantidade", example: "Have you checked the quantity?" }
+  - { kind: phrase, term: "tracking number", translation: "código de rastreio", example: "Here is the tracking number." }
+  - { kind: word, term: "carrier", translation: "transportadora", example: "The carrier picks up at four." }
+  - { kind: word, term: "seal", translation: "lacrar", example: "Seal the box with tape." }
+story:
+  title: "A rush order"
+  lines:
+    - { speaker: "Supervisor", text: "We have a rush order. The carrier picks up at four.", translation: "Temos um pedido urgente. A transportadora coleta às quatro." }
+    - { speaker: "Nina", text: "OK. Where are the glasses?", translation: "Certo. Onde estão os copos?" }
+    - { speaker: "Supervisor", text: "Aisle five, on the top shelf. They're fragile, so use bubble wrap.", translation: "Corredor cinco, na prateleira de cima. São frágeis, usa plástico bolha." }
+    - { speaker: "Nina", text: "Got them. Twelve boxes, right?", translation: "Peguei. Doze caixas, né?" }
+    - { speaker: "Supervisor", text: "Have you checked the quantity on the pick list?", translation: "Você conferiu a quantidade na lista de separação?" }
+    - { speaker: "Nina", text: "Yes, I have. Packing slip is in the box, and I'll seal it now.", translation: "Conferi. O romaneio está na caixa e vou lacrar agora." }
+lessons:
+  - title: "Separação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["aisle", "corredor"], ["shelf", "prateleira"], ["picking", "separação"], ["packing", "embalagem"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Na prateleira de cima\"" }, options: ["on the top shelf", "in the up shelf", "at shelf of top"], solution: { index: 0 }, tags: [where-is] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "It's ___ aisle five." }, options: ["in", "on", "at"], solution: { accepted: ["in"] }, tags: [where-is] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Print the pick list." }, options: ["Imprime a lista de separação.", "Escolhe uma lista.", "Joga a lista fora."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Está no corredor cinco." }, solution: { accepted: ["It's in aisle five.", "It is in aisle five.", "It's in aisle 5."] }, tags: [where-is] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Coloca na prateleira de cima." }, distractors: ["in", "up"], solution: { accepted: ["Put it on the top shelf ."] }, tags: [where-is] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"I'm on picking today.\" — Qual é a função dela hoje?" }, options: ["Separar pedidos", "Dirigir a empilhadeira", "Fazer inventário"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Put it on the top shelf." }, solution: { accepted: ["Put it on the top shelf."] }, tags: [where-is, listening] }
+  - title: "Embalagem"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["bubble wrap", "plástico bolha"], ["fragile", "frágil"], ["packing slip", "romaneio"], ["seal", "lacrar"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Para proteger copos de vidro, use…" }, options: ["bubble wrap", "a pallet", "a forklift"], solution: { index: 0 }, tags: [logistics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "___ the box with tape." }, options: ["Seal", "Sail", "Sell"], solution: { accepted: ["Seal"] }, tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "This box is fragile." }, options: ["Esta caixa é frágil.", "Esta caixa está vazia.", "Esta caixa é pesada."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloca o romaneio na caixa." }, solution: { accepted: ["Put the packing slip in the box.", "Put the packing slip inside the box."] }, tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Manda para a embalagem." }, distractors: ["at", "packs"], solution: { accepted: ["Send it to packing ."] }, tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"They're fragile, so use bubble wrap.\" — Por que o plástico bolha?" }, options: ["Porque os itens são frágeis", "Porque é mais barato", "Porque está chovendo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Use bubble wrap for the glasses." }, solution: { accepted: ["Use bubble wrap for the glasses."] }, tags: [logistics, listening] }
+  - title: "Conferência e despacho"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Você conferiu a quantidade?\"" }, options: ["Have you checked the quantity?", "Did you checked the quantity?", "You have check the quantity?"], solution: { index: 0 }, tags: [have-you-checked] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Resposta curta: \"Have you sealed the box?\" — Sim." }, options: ["Yes, I have.", "Yes, I did sealed.", "Yes, I am."], solution: { index: 0 }, items: ["seal"], tags: [have-you-checked] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The ___ picks up at four." }, options: ["carrier", "career", "carry"], solution: { accepted: ["carrier"] }, tags: [logistics] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["tracking number", "código de rastreio"], ["carrier", "transportadora"], ["quantity", "quantidade"], ["pick list", "lista de separação"]], tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Here is the tracking number." }, options: ["Aqui está o código de rastreio.", "Aqui está a nota fiscal.", "Aqui está o número da doca."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você já conferiu a quantidade?" }, solution: { accepted: ["Have you checked the quantity yet?", "Have you checked the quantity?", "Have you already checked the quantity?"] }, tags: [have-you-checked] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A transportadora coleta às quatro." }, distractors: ["pick", "in"], solution: { accepted: ["The carrier picks up at four ."] }, tags: [logistics] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Have you checked the quantity?" }, solution: { accepted: ["Have you checked the quantity?"] }, tags: [have-you-checked, listening] }

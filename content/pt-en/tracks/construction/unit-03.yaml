@@ -1,0 +1,67 @@
+course: pt-en
+track: construction
+level: B2
+unit: 3
+status: reviewed
+title: "Schedule, delays and change orders"
+goal: "Consigo explicar atraso, negociar mudança no projeto e falar com subempreiteiro"
+grammar:
+  - key: due-to
+    note: "Justificar atraso: *We're behind schedule due to the rain*, *because of a late delivery*. Previsão: *We should be done by Friday*."
+    contrast: "'Por causa da chuva' = *due to / because of the rain*. Não use *because the rain* sem *of*."
+  - key: would-need
+    note: "Mudança pedida pelo cliente: *If you move the wall, we'd need a change order*, *That would add two days*."
+    contrast: "Em português 'isso vai custar mais' soa definitivo. *That would cost more* deixa claro que é hipótese até o cliente aprovar."
+items:
+  - { kind: phrase, term: "behind schedule", translation: "atrasado (no cronograma)", example: "We're two days behind schedule." }
+  - { kind: phrase, term: "ahead of schedule", translation: "adiantado", example: "The roofers are ahead of schedule." }
+  - { kind: phrase, term: "change order", translation: "aditivo / ordem de mudança", example: "We'd need a change order for that." }
+  - { kind: word, term: "subcontractor", translation: "subempreiteiro", example: "The plumbing subcontractor is late." }
+  - { kind: word, term: "deadline", translation: "prazo", example: "The deadline is the end of the month." }
+  - { kind: phrase, term: "due to", translation: "devido a", example: "We stopped due to the rain." }
+  - { kind: word, term: "delivery", translation: "entrega", example: "The delivery of windows is late." }
+  - { kind: word, term: "load-bearing", translation: "estrutural (que suporta carga)", example: "You can't remove a load-bearing wall." }
+  - { kind: word, term: "punch list", translation: "lista de pendências finais", example: "Send me the punch list." }
+  - { kind: word, term: "roofers", translation: "telhadistas", example: "The roofers start on Monday." }
+  - { kind: word, term: "budget", translation: "orçamento (verba)", example: "We're over budget." }
+  - { kind: phrase, term: "sign off", translation: "aprovar / assinar", example: "The client needs to sign off on it." }
+story:
+  title: "The client wants changes"
+  lines:
+    - { speaker: "Client", text: "Are we still on track for the end of the month?", translation: "Ainda estamos dentro do prazo para o fim do mês?" }
+    - { speaker: "Foreman", text: "We're two days behind schedule due to the rain and a late delivery of windows.", translation: "Estamos dois dias atrasados por causa da chuva e de uma entrega de janelas atrasada." }
+    - { speaker: "Client", text: "I'd like to remove the wall between the kitchen and the living room.", translation: "Quero tirar a parede entre a cozinha e a sala." }
+    - { speaker: "Foreman", text: "That one is load-bearing. We'd need a beam and a change order.", translation: "Essa é estrutural. Precisaríamos de uma viga e de um aditivo." }
+    - { speaker: "Client", text: "How much would that add?", translation: "Quanto isso acrescentaria?" }
+    - { speaker: "Foreman", text: "About a week and five thousand dollars. You'd need to sign off on it first.", translation: "Mais ou menos uma semana e cinco mil dólares. Você precisaria aprovar antes." }
+lessons:
+  - title: "Cronograma"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["behind schedule", "atrasado"], ["ahead of schedule", "adiantado"], ["deadline", "prazo"], ["delivery", "entrega"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Paramos por causa da chuva.\"" }, options: ["We stopped due to the rain.", "We stopped because the rain.", "We stopped for cause of rain."], solution: { index: 0 }, tags: [due-to] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "We're two days ___ schedule." }, options: ["behind", "after", "late of"], solution: { accepted: ["behind"] }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The roofers are ahead of schedule." }, options: ["Os telhadistas estão adiantados.", "Os telhadistas estão atrasados.", "Os telhadistas faltaram."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O prazo é o fim do mês." }, solution: { accepted: ["The deadline is the end of the month.", "The deadline is at the end of the month."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A entrega das janelas está atrasada." }, distractors: ["delay", "from"], solution: { accepted: ["The delivery of windows is late ."] }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Mestre de obras: \"We're two days behind schedule due to the rain and a late delivery.\" — Quantos motivos ele deu?" }, options: ["Dois", "Um", "Nenhum"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We're two days behind schedule." }, solution: { accepted: ["We're two days behind schedule.", "We are two days behind schedule."] }, tags: [due-to, listening] }
+  - title: "Mudanças no projeto"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Parede que segura a estrutura:" }, options: ["load-bearing wall", "heavy wall", "strong wall carrying"], solution: { index: 0 }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hipótese até o cliente aprovar: \"Isso acrescentaria dois dias.\"" }, options: ["That would add two days.", "That adds two days for sure.", "That will adding two days."], solution: { index: 0 }, tags: [would-need] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "We'd need a change ___ for that." }, options: ["order", "paper", "request form"], solution: { accepted: ["order"] }, tags: [would-need] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["change order", "aditivo"], ["load-bearing", "estrutural"], ["sign off", "aprovar"], ["budget", "verba"]], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "You can't remove a load-bearing wall." }, options: ["Você não pode tirar uma parede estrutural.", "Você pode tirar qualquer parede.", "A parede está pesada demais."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O cliente precisa aprovar isso." }, solution: { accepted: ["The client needs to sign off on it.", "The client needs to sign off on this.", "The client has to sign off on it."] }, tags: [would-need] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Se você mover a parede, precisaríamos de um aditivo." }, distractors: ["will", "moved"], solution: { accepted: ["If you move the wall , we'd need a change order ."] }, tags: [would-need] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We're over budget." }, solution: { accepted: ["We're over budget.", "We are over budget."] }, tags: [construction, listening] }
+  - title: "Equipe e entrega final"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Empresa contratada para fazer só o encanamento:" }, options: ["subcontractor", "underworker", "subemployee"], solution: { index: 0 }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Lista de pequenos acertos antes da entrega:" }, options: ["punch list", "fix paper", "end list check"], solution: { index: 0 }, tags: [construction] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "We should be done ___ Friday." }, options: ["by", "until", "in"], solution: { accepted: ["by"] }, explanation: "Prazo final = *by*. *Until* é duração ('trabalhamos até sexta').", tags: [due-to] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The plumbing subcontractor is late." }, options: ["O subempreiteiro de encanamento está atrasado.", "O encanador chegou cedo.", "O encanamento está pronto."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Me manda a lista de pendências." }, solution: { accepted: ["Send me the punch list.", "Please send me the punch list."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Os telhadistas começam na segunda." }, distractors: ["in", "starts"], solution: { accepted: ["The roofers start on Monday ."] }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "\"About a week and five thousand dollars. You'd need to sign off on it first.\" — O que acontece antes da obra?" }, options: ["O cliente aprova o aditivo", "A equipe derruba a parede", "O cliente paga a obra toda"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We should be done by Friday." }, solution: { accepted: ["We should be done by Friday."] }, tags: [due-to, listening] }

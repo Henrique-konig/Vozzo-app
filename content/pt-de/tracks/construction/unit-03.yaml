@@ -1,0 +1,67 @@
+course: pt-de
+track: construction
+level: B2
+unit: 3
+status: reviewed
+title: "Bauzeit, Verzug und Nachtrag"
+goal: "Consigo explicar atraso, negociar mudança no projeto e falar com subempreiteiro"
+grammar:
+  - key: wegen-genitiv
+    note: "Justificar atraso: *Wegen des Regens sind wir im Verzug*, *aufgrund einer verspäteten Lieferung*. Prazo: *Bis Freitag sind wir fertig*."
+    contrast: "'Por causa da chuva' = *wegen des Regens* (genitivo). Na obra se ouve *wegen dem Regen*, mas por escrito use genitivo."
+  - key: wuerde-kosten
+    note: "Mudança como hipótese: *Wenn Sie die Wand versetzen, bräuchten wir einen Nachtrag*. *Das würde zwei Tage dauern*."
+    contrast: "*Würde / bräuchte* deixa claro que é hipótese até o cliente aprovar, como o *would* em inglês."
+items:
+  - { kind: phrase, term: "im Verzug", translation: "atrasado (no cronograma)", example: "Wir sind zwei Tage im Verzug." }
+  - { kind: phrase, term: "der Zeitplan", translation: "o cronograma", example: "Wir liegen vor dem Zeitplan." }
+  - { kind: phrase, term: "der Nachtrag", translation: "o aditivo", example: "Dafür bräuchten wir einen Nachtrag." }
+  - { kind: phrase, term: "der Subunternehmer", translation: "o subempreiteiro", example: "Der Subunternehmer für Sanitär ist zu spät." }
+  - { kind: phrase, term: "die Frist", translation: "o prazo", example: "Die Frist ist Ende des Monats." }
+  - { kind: word, term: "wegen", translation: "por causa de", example: "Wegen des Regens haben wir aufgehört." }
+  - { kind: phrase, term: "die Lieferung", translation: "a entrega", example: "Die Lieferung der Fenster ist verspätet." }
+  - { kind: word, term: "tragend", translation: "estrutural (que suporta carga)", example: "Diese Wand ist tragend." }
+  - { kind: phrase, term: "die Mängelliste", translation: "a lista de pendências", example: "Schicken Sie mir die Mängelliste." }
+  - { kind: phrase, term: "der Dachdecker", translation: "o telhadista", example: "Der Dachdecker fängt am Montag an." }
+  - { kind: phrase, term: "das Budget", translation: "o orçamento (verba)", example: "Wir sind über dem Budget." }
+  - { kind: word, term: "genehmigen", translation: "aprovar", example: "Der Kunde muss das genehmigen." }
+story:
+  title: "Der Kunde will Änderungen"
+  lines:
+    - { speaker: "Kunde", text: "Halten wir die Frist zum Monatsende noch ein?", translation: "Ainda cumprimos o prazo de fim de mês?" }
+    - { speaker: "Polier", text: "Wir sind zwei Tage im Verzug, wegen des Regens und einer verspäteten Lieferung.", translation: "Estamos dois dias atrasados, por causa da chuva e de uma entrega atrasada." }
+    - { speaker: "Kunde", text: "Ich möchte die Wand zwischen Küche und Wohnzimmer entfernen.", translation: "Quero tirar a parede entre a cozinha e a sala." }
+    - { speaker: "Polier", text: "Die ist tragend. Wir bräuchten einen Träger und einen Nachtrag.", translation: "Essa é estrutural. Precisaríamos de uma viga e de um aditivo." }
+    - { speaker: "Kunde", text: "Wie viel würde das kosten?", translation: "Quanto isso custaria?" }
+    - { speaker: "Polier", text: "Etwa eine Woche und fünftausend Euro. Sie müssten das vorher genehmigen.", translation: "Mais ou menos uma semana e cinco mil euros. O senhor teria que aprovar antes." }
+lessons:
+  - title: "Cronograma"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["im Verzug", "atrasado"], ["der Zeitplan", "o cronograma"], ["die Frist", "o prazo"], ["die Lieferung", "a entrega"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Paramos por causa da chuva.\" (escrito)" }, options: ["Wegen des Regens haben wir aufgehört.", "Wegen der Regen haben wir aufgehört.", "Weil der Regen haben wir aufgehört."], solution: { index: 0 }, tags: [wegen-genitiv] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wir sind zwei Tage im ___." }, options: ["Verzug", "Zeitplan", "Nachtrag"], solution: { accepted: ["Verzug"] }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir liegen vor dem Zeitplan." }, options: ["Estamos adiantados no cronograma.", "Estamos atrasados.", "Perdemos o cronograma."], solution: { index: 0 }, items: ["der Zeitplan"], tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O prazo é o fim do mês." }, solution: { accepted: ["Die Frist ist Ende des Monats.", "Die Frist ist das Ende des Monats.", "Die Frist ist Monatsende."] }, items: ["die Frist"], tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A entrega das janelas está atrasada." }, distractors: ["den", "spät"], solution: { accepted: ["Die Lieferung der Fenster ist verspätet ."] }, items: ["die Lieferung"], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Wir sind zwei Tage im Verzug, wegen des Regens und einer verspäteten Lieferung.\" — Quantos motivos?" }, options: ["Dois", "Um", "Nenhum"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wir sind zwei Tage im Verzug." }, solution: { accepted: ["Wir sind zwei Tage im Verzug."] }, tags: [wegen-genitiv, listening] }
+  - title: "Mudanças no projeto"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Parede que segura a estrutura:" }, options: ["tragend", "schwer", "dick"], solution: { index: 0 }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hipótese: \"Isso levaria dois dias.\"" }, options: ["Das würde zwei Tage dauern.", "Das dauert sicher zwei Tage.", "Das wird dauern zwei Tage."], solution: { index: 0 }, tags: [wuerde-kosten] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Dafür bräuchten wir einen ___." }, options: ["Nachtrag", "Verzug", "Dachdecker"], solution: { accepted: ["Nachtrag"] }, items: ["der Nachtrag"], tags: [wuerde-kosten] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Nachtrag", "o aditivo"], ["tragend", "estrutural"], ["genehmigen", "aprovar"], ["das Budget", "a verba"]], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Diese Wand ist tragend." }, options: ["Esta parede é estrutural.", "Esta parede é fina.", "Esta parede pode sair."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O cliente precisa aprovar isso." }, solution: { accepted: ["Der Kunde muss das genehmigen.", "Der Kunde muss es genehmigen."] }, tags: [wuerde-kosten] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Se o senhor mover a parede, precisaríamos de um aditivo." }, distractors: ["brauchen", "versetzt"], solution: { accepted: ["Wenn Sie die Wand versetzen , bräuchten wir einen Nachtrag ."] }, tags: [wuerde-kosten] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wir sind über dem Budget." }, solution: { accepted: ["Wir sind über dem Budget."] }, items: ["das Budget"], tags: [construction, listening] }
+  - title: "Equipe e entrega final"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Empresa contratada só para o encanamento:" }, options: ["der Subunternehmer", "der Unterarbeiter", "der Nebenchef"], solution: { index: 0 }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Lista de defeitos e acertos antes da entrega:" }, options: ["die Mängelliste", "die Einkaufsliste", "der Zeitplan"], solution: { index: 0 }, tags: [construction] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ Freitag sind wir fertig." }, options: ["Bis", "Seit", "Um"], solution: { accepted: ["Bis"] }, tags: [wegen-genitiv] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Subunternehmer für Sanitär ist zu spät." }, options: ["O subempreiteiro de encanamento está atrasado.", "O encanador chegou cedo.", "O banheiro está pronto."], solution: { index: 0 }, items: ["der Subunternehmer"], tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Me envie a lista de pendências." }, solution: { accepted: ["Schicken Sie mir die Mängelliste.", "Schick mir die Mängelliste.", "Senden Sie mir die Mängelliste."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O telhadista começa na segunda." }, distractors: ["im", "anfangen"], solution: { accepted: ["Der Dachdecker fängt am Montag an ."] }, items: ["der Dachdecker"], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "\"Sie müssten das vorher genehmigen.\" — O que acontece antes da obra?" }, options: ["O cliente aprova", "A equipe derruba a parede", "O cliente paga tudo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Bis Freitag sind wir fertig." }, solution: { accepted: ["Bis Freitag sind wir fertig."] }, tags: [wegen-genitiv, listening] }

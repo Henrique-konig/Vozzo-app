@@ -1,0 +1,67 @@
+course: pt-de
+track: hospitality
+level: B1
+unit: 3
+status: reviewed
+title: "Reklamationen und Wünsche"
+goal: "Consigo lidar com reclamação de hóspede, oferecer solução e fazer upgrade com educação"
+grammar:
+  - key: entschuldigen-anbieten
+    note: "Reclamação: desculpa + ação + oferta: *Das tut mir sehr leid. Ich schicke sofort jemanden. Darf ich Ihnen ein Frühstück anbieten?*"
+    contrast: "'Vou ver o que dá pra fazer' soa vago. Diga a ação concreta: *Ich schicke sofort…*, *Ich habe Sie in ein anderes Zimmer umgebucht*."
+  - key: moechten-dass
+    note: "Oferecer opção: *Hätten Sie lieber ein ruhigeres Zimmer?*, *Soll ich Ihnen ein Taxi rufen?*"
+    contrast: "'Quer que eu chame um táxi?' = *Soll ich Ihnen ein Taxi rufen?* — com *sollen*, não *wollen*."
+items:
+  - { kind: phrase, term: "die Hausdame", translation: "a governanta", example: "Ich rufe sofort die Hausdame an." }
+  - { kind: word, term: "kostenlos", translation: "grátis / cortesia", example: "Das Frühstück ist kostenlos." }
+  - { kind: phrase, term: "das Upgrade", translation: "o upgrade", example: "Wir können Ihnen ein Upgrade anbieten." }
+  - { kind: phrase, term: "der späte Check-out", translation: "a saída mais tarde", example: "Kann ich einen späten Check-out haben?" }
+  - { kind: phrase, term: "der Weckruf", translation: "o serviço de despertar", example: "Ich hätte gern einen Weckruf um sechs." }
+  - { kind: word, term: "laut", translation: "barulhento", example: "Mein Zimmer ist zu laut." }
+  - { kind: phrase, term: "die Klimaanlage", translation: "o ar-condicionado", example: "Die Klimaanlage funktioniert nicht." }
+  - { kind: word, term: "sofort", translation: "imediatamente", example: "Ich schicke sofort jemanden." }
+  - { kind: phrase, term: "die Unannehmlichkeiten", translation: "o transtorno", example: "Entschuldigen Sie die Unannehmlichkeiten." }
+  - { kind: phrase, term: "der Zimmerservice", translation: "o serviço de quarto", example: "Der Zimmerservice ist bis Mitternacht geöffnet." }
+  - { kind: word, term: "ruhiger", translation: "mais silencioso", example: "Hätten Sie lieber ein ruhigeres Zimmer?" }
+  - { kind: phrase, term: "die Erstattung", translation: "o reembolso", example: "Kann ich eine Erstattung bekommen?" }
+story:
+  title: "Zimmer 304"
+  lines:
+    - { speaker: "Gast", text: "Hallo, Zimmer 304. Die Klimaanlage funktioniert nicht, und das Zimmer ist sehr laut.", translation: "Olá, quarto 304. O ar-condicionado não funciona e o quarto é muito barulhento." }
+    - { speaker: "Lia", text: "Das tut mir sehr leid. Ich schicke sofort die Haustechnik.", translation: "Sinto muito. Vou mandar a manutenção imediatamente." }
+    - { speaker: "Gast", text: "Ich habe morgen früh ein Meeting. Ich muss wirklich schlafen.", translation: "Tenho reunião cedo amanhã. Preciso mesmo dormir." }
+    - { speaker: "Lia", text: "Verstehe. Hätten Sie lieber ein ruhigeres Zimmer? Wir können Ihnen ein Upgrade anbieten.", translation: "Entendo. Prefere um quarto mais silencioso? Podemos oferecer um upgrade." }
+    - { speaker: "Gast", text: "Das wäre super. Und ich hätte gern einen Weckruf um sechs.", translation: "Seria ótimo. E queria um despertar às seis." }
+    - { speaker: "Lia", text: "Gern. Das Frühstück ist morgen kostenlos. Entschuldigen Sie die Unannehmlichkeiten.", translation: "Claro. O café amanhã é cortesia. Desculpe o transtorno." }
+lessons:
+  - title: "Pedidos do hóspede"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["die Hausdame", "a governanta"], ["der Zimmerservice", "o serviço de quarto"], ["der Weckruf", "o despertar"], ["der späte Check-out", "a saída mais tarde"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Hóspede quer ser acordado às 6h. Ele pede…" }, options: ["einen Weckruf", "einen Wecker kaufen", "eine Erstattung"], solution: { index: 0 }, items: ["der Weckruf"], tags: [hospitality] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der Zimmerservice ist ___ Mitternacht geöffnet." }, options: ["bis", "seit", "um"], solution: { accepted: ["bis"] }, items: ["der Zimmerservice"], tags: [hospitality] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Kann ich einen späten Check-out haben?" }, options: ["Posso sair do quarto mais tarde?", "Posso fazer o check-in antes?", "Posso pagar depois?"], solution: { index: 0 }, items: ["der späte Check-out"], tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu queria um despertar às seis." }, solution: { accepted: ["Ich hätte gern einen Weckruf um sechs.", "Ich hätte gerne einen Weckruf um sechs.", "Ich hätte gern einen Weckruf um 6."] }, items: ["der Weckruf"], tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ligo agora mesmo para a governanta." }, distractors: ["der", "rufen"], solution: { accepted: ["Ich rufe sofort die Hausdame an ."] }, items: ["die Hausdame"], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Das Frühstück ist kostenlos.\" — O hóspede paga o café?" }, options: ["Não, é cortesia.", "Sim, à parte.", "Só no fim de semana."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das Frühstück ist kostenlos." }, solution: { accepted: ["Das Frühstück ist kostenlos."] }, tags: [hospitality, listening] }
+  - title: "Reclamações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["laut", "barulhento"], ["die Klimaanlage", "o ar-condicionado"], ["die Erstattung", "o reembolso"], ["die Unannehmlichkeiten", "o transtorno"]], tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Melhor resposta a uma reclamação:" }, options: ["Das tut mir sehr leid. Ich schicke sofort jemanden.", "Nicht mein Problem.", "Vielleicht morgen."], solution: { index: 0 }, tags: [entschuldigen-anbieten] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Entschuldigen Sie die ___." }, options: ["Unannehmlichkeiten", "Unannehmlich", "Probleme machen"], solution: { accepted: ["Unannehmlichkeiten"] }, items: ["die Unannehmlichkeiten"], tags: [entschuldigen-anbieten] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Klimaanlage funktioniert nicht." }, options: ["O ar-condicionado não funciona.", "O aquecedor está ligado.", "A janela não abre."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu quarto é barulhento demais." }, solution: { accepted: ["Mein Zimmer ist zu laut."] }, tags: [hospitality] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mando alguém imediatamente." }, distractors: ["schickst", "später"], solution: { accepted: ["Ich schicke sofort jemanden ."] }, tags: [entschuldigen-anbieten] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Gast: \"Kann ich eine Erstattung bekommen?\" — O que ele quer?" }, options: ["O dinheiro de volta", "Outro quarto", "Uma toalha"], solution: { index: 0 }, items: ["die Erstattung"], tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Das tut mir sehr leid." }, solution: { accepted: ["Das tut mir sehr leid."] }, tags: [entschuldigen-anbieten, listening] }
+  - title: "Oferecendo soluções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Quer que eu chame um táxi?\"" }, options: ["Soll ich Ihnen ein Taxi rufen?", "Wollen Sie, ich rufe ein Taxi?", "Möchten Sie ich rufe Taxi?"], solution: { index: 0 }, tags: [moechten-dass] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Hätten Sie lieber ein ___ Zimmer?" }, options: ["ruhigeres", "ruhiger", "ruhig"], solution: { accepted: ["ruhigeres"] }, items: ["ruhiger"], tags: [moechten-dass] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Passar o hóspede para uma categoria melhor:" }, options: ["das Upgrade", "die Erstattung", "der Weckruf"], solution: { index: 0 }, tags: [hospitality] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir können Ihnen ein Upgrade anbieten." }, options: ["Podemos lhe oferecer um upgrade.", "O upgrade custa mais.", "Não temos upgrade."], solution: { index: 0 }, items: ["das Upgrade"], tags: [moechten-dass, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O senhor preferiria um quarto mais silencioso?" }, solution: { accepted: ["Hätten Sie lieber ein ruhigeres Zimmer?", "Möchten Sie lieber ein ruhigeres Zimmer?"] }, items: ["ruhiger"], tags: [moechten-dass] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Quer que eu chame um táxi para o senhor?" }, distractors: ["Willst", "dich"], solution: { accepted: ["Soll ich Ihnen ein Taxi rufen ?"] }, tags: [moechten-dass] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Lia ofereceu três coisas. Qual NÃO foi oferecida?" }, options: ["Reembolso", "Upgrade", "Café cortesia"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ich schicke sofort jemanden." }, solution: { accepted: ["Ich schicke sofort jemanden."] }, tags: [entschuldigen-anbieten, listening] }

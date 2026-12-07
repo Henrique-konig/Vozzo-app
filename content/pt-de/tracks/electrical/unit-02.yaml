@@ -1,0 +1,67 @@
+course: pt-de
+track: electrical
+level: B1
+unit: 2
+status: reviewed
+title: "Neue Installation"
+goal: "Consigo planejar uma instalação nova: eletroduto, caixa, condutores, bitola e circuito"
+grammar:
+  - key: werden-plan
+    note: "Plano da obra: *Wir werden die Leitung in der Wand verlegen*. No dia a dia o presente basta com marcador de tempo: *Morgen verlegen wir die Leitung*."
+    contrast: "Em português 'vamos passar o cabo amanhã'. Em alemão o presente + *morgen* já é futuro, e o verbo fica na 2ª posição: *Morgen verlegen wir…*"
+  - key: ausgelegt-fuer
+    note: "Capacidade: *Der Automat ist für 16 Ampere ausgelegt*. Pergunta: *Wofür ist das ausgelegt?*"
+    contrast: "'É de 16 ampères' não é *ist von 16 Ampere*: o termo técnico é *für … ausgelegt*."
+items:
+  - { kind: phrase, term: "das Leerrohr", translation: "o eletroduto", example: "Das Kabel kommt ins Leerrohr." }
+  - { kind: phrase, term: "die Abzweigdose", translation: "a caixa de passagem / derivação", example: "Die Abzweigdose ist über der Tür." }
+  - { kind: phrase, term: "der Neutralleiter", translation: "o condutor neutro", example: "Der Neutralleiter ist blau." }
+  - { kind: phrase, term: "der Schutzleiter", translation: "o condutor de proteção (terra)", example: "Der Schutzleiter ist grün-gelb." }
+  - { kind: phrase, term: "die Klemme", translation: "o borne / conector", example: "Nimm eine Klemme für die drei Adern." }
+  - { kind: word, term: "abisolieren", translation: "desencapar", example: "Isolier die Adern zehn Millimeter ab." }
+  - { kind: phrase, term: "der Querschnitt", translation: "a seção / bitola (mm²)", example: "Der Querschnitt ist 2,5 Quadratmillimeter." }
+  - { kind: word, term: "verlegen", translation: "passar / instalar (cabo)", example: "Wir verlegen die Leitung in der Wand." }
+  - { kind: phrase, term: "die Leuchte", translation: "a luminária", example: "Die Leuchte kommt an die Decke." }
+  - { kind: word, term: "ausgelegt", translation: "dimensionado (para)", example: "Der Automat ist für 16 Ampere ausgelegt." }
+  - { kind: phrase, term: "eigener Stromkreis", translation: "circuito exclusivo", example: "Der Herd braucht einen eigenen Stromkreis." }
+  - { kind: phrase, term: "die Leitung", translation: "a linha / o cabo instalado", example: "Die Leitung ist zu dünn." }
+story:
+  title: "Das neue Büro"
+  lines:
+    - { speaker: "Kundin", text: "Wir brauchen sechs Steckdosen und zwei Leuchten in diesem Raum.", translation: "Precisamos de seis tomadas e duas luminárias nesta sala." }
+    - { speaker: "Rafa", text: "Gut. Morgen verlegen wir die Leitung im Leerrohr an dieser Wand.", translation: "Certo. Amanhã passamos o cabo no eletroduto nesta parede." }
+    - { speaker: "Kundin", text: "Kann die Kaffeemaschine am selben Stromkreis wie die Computer hängen?", translation: "A máquina de café pode ficar no mesmo circuito dos computadores?" }
+    - { speaker: "Rafa", text: "Besser nicht. Sie braucht einen eigenen Stromkreis.", translation: "Melhor não. Ela precisa de um circuito exclusivo." }
+    - { speaker: "Kundin", text: "Welchen Querschnitt nehmen Sie?", translation: "Que bitola vocês usam?" }
+    - { speaker: "Rafa", text: "2,5 Quadratmillimeter. Der Automat ist für 16 Ampere ausgelegt, das passt.", translation: "2,5 mm². O disjuntor é de 16 A, então bate." }
+lessons:
+  - title: "Material"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["das Leerrohr", "o eletroduto"], ["die Abzweigdose", "a caixa de passagem"], ["die Klemme", "o borne"], ["die Leuchte", "a luminária"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Na Alemanha, o condutor azul é…" }, options: ["der Neutralleiter", "der Schutzleiter", "die Leuchte"], solution: { index: 0 }, explanation: "Azul = neutro (N); verde-amarelo = proteção (PE); marrom/preto/cinza = fase.", tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "E o verde-amarelo?" }, options: ["der Schutzleiter", "der Neutralleiter", "das Leerrohr"], solution: { index: 0 }, tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Die Abzweigdose ist über der Tür." }, options: ["A caixa de passagem está em cima da porta.", "A tomada está atrás da porta.", "A porta não fecha."], solution: { index: 0 }, items: ["die Abzweigdose"], tags: [electrical, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Das Kabel kommt ins ___." }, options: ["Leerrohr", "Leuchte", "Klemme"], solution: { accepted: ["Leerrohr"] }, items: ["das Leerrohr"], tags: [electrical] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O neutro é azul." }, solution: { accepted: ["Der Neutralleiter ist blau."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A luminária vai no teto." }, distractors: ["der", "auf"], solution: { accepted: ["Die Leuchte kommt an die Decke ."] }, items: ["die Leuchte"], tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Schutzleiter ist grün-gelb." }, solution: { accepted: ["Der Schutzleiter ist grün-gelb.", "Der Schutzleiter ist grüngelb."] }, tags: [electrical, listening] }
+  - title: "Bitola e capacidade"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"O disjuntor é de 16 A.\"" }, options: ["Der Automat ist für 16 Ampere ausgelegt.", "Der Automat ist von 16 Ampere.", "Der Automat hat 16 Ampere aus."], solution: { index: 0 }, tags: [ausgelegt-fuer] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Die Steckdose ist ___ 16 Ampere ausgelegt." }, options: ["für", "von", "mit"], solution: { accepted: ["für"] }, tags: [ausgelegt-fuer] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Querschnitt", "a bitola"], ["abisolieren", "desencapar"], ["verlegen", "passar o cabo"], ["die Leitung", "a linha"]], tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Herd braucht einen eigenen Stromkreis." }, options: ["O fogão precisa de um circuito exclusivo.", "O fogão está no circuito errado.", "O fogão desarmou o disjuntor."], solution: { index: 0 }, items: ["eigener Stromkreis"], tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O cabo é fino demais." }, solution: { accepted: ["Die Leitung ist zu dünn.", "Das Kabel ist zu dünn."] }, items: ["die Leitung"], tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desencapa os fios dez milímetros." }, distractors: ["Isolierst", "aus"], solution: { accepted: ["Isolier die Adern zehn Millimeter ab ."] }, items: ["abisolieren"], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Rafa: \"Der Automat ist für 16 Ampere ausgelegt, das passt.\" — O que combina?" }, options: ["O disjuntor com a bitola do cabo", "A cor do cabo com a tomada", "O preço com o orçamento"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Automat ist für 16 Ampere ausgelegt." }, solution: { accepted: ["Der Automat ist für 16 Ampere ausgelegt.", "Der Automat ist für sechzehn Ampere ausgelegt."] }, tags: [ausgelegt-fuer, listening] }
+  - title: "Combinando o serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Amanhã passamos o cabo.\" Ordem correta:" }, options: ["Morgen verlegen wir die Leitung.", "Morgen wir verlegen die Leitung.", "Morgen wir die Leitung verlegen."], solution: { index: 0 }, explanation: "Verbo na 2ª posição: *Morgen* (1) *verlegen* (2) *wir*…", tags: [werden-plan] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Wir ___ die Leitung in der Wand verlegen." }, options: ["werden", "wird", "worden"], solution: { accepted: ["werden"] }, tags: [werden-plan] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Amanhã passamos o cabo no eletroduto." }, distractors: ["werdet", "in"], solution: { accepted: ["Morgen verlegen wir das Kabel im Leerrohr ."] }, tags: [werden-plan] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir verlegen die Leitung in der Wand." }, options: ["Passamos o cabo dentro da parede.", "Tiramos o cabo da parede.", "Pintamos a parede."], solution: { index: 0 }, tags: [werden-plan, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Amanhã passamos o cabo." }, solution: { accepted: ["Morgen verlegen wir das Kabel.", "Morgen verlegen wir die Leitung.", "Wir verlegen morgen das Kabel.", "Wir verlegen morgen die Leitung."] }, tags: [werden-plan] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Kundin: \"Kann die Kaffeemaschine am selben Stromkreis hängen?\" — Melhor resposta:" }, options: ["Sie braucht einen eigenen Stromkreis.", "Sie braucht eine neue Leuchte.", "Sie braucht ein Leerrohr."], solution: { index: 0 }, tags: [reading] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Peça para unir três fios sem torcer:" }, options: ["die Klemme", "die Leuchte", "der Querschnitt"], solution: { index: 0 }, tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Morgen verlegen wir die Leitung." }, solution: { accepted: ["Morgen verlegen wir die Leitung."] }, tags: [werden-plan, listening] }

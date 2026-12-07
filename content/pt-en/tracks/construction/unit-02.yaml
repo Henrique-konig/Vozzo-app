@@ -1,0 +1,67 @@
+course: pt-en
+track: construction
+level: B1
+unit: 2
+status: reviewed
+title: "Foundation and framing"
+goal: "Consigo ler a planta, falar de fundação, estrutura e quantidade de material"
+grammar:
+  - key: quantities
+    note: "Material contável vs incontável: *How many studs?* / *How much concrete?* — *a bag of cement*, *a sheet of drywall*, *a yard of concrete*."
+    contrast: "'Quantos de concreto' não existe: concreto é incontável (*how much*). Para contar, use a embalagem: *three bags of cement*."
+  - key: has-to-be
+    note: "Especificação da planta: *The wall has to be plumb*, *The slab needs to cure for a week*."
+    contrast: "'Tem que estar no prumo' = *has to be plumb*. Não use *have to stay* para estado: é *be*."
+items:
+  - { kind: word, term: "blueprint", translation: "planta / projeto", example: "Check the blueprint before you cut." }
+  - { kind: word, term: "foundation", translation: "fundação", example: "The foundation is ready." }
+  - { kind: word, term: "slab", translation: "laje / radier", example: "The slab needs to cure for a week." }
+  - { kind: word, term: "cure", translation: "curar (concreto)", example: "Let the concrete cure." }
+  - { kind: word, term: "stud", translation: "montante (madeira/metal)", example: "Put a stud every sixteen inches." }
+  - { kind: word, term: "drywall", translation: "gesso acartonado / drywall", example: "We need ten sheets of drywall." }
+  - { kind: word, term: "plumb", translation: "no prumo", example: "The wall has to be plumb." }
+  - { kind: word, term: "rebar", translation: "vergalhão", example: "Tie the rebar before the pour." }
+  - { kind: word, term: "pour", translation: "concretagem / despejar", example: "The pour is tomorrow at seven." }
+  - { kind: word, term: "cement", translation: "cimento", example: "Bring three bags of cement." }
+  - { kind: word, term: "nail gun", translation: "pinador / pregadeira", example: "Pass me the nail gun." }
+  - { kind: word, term: "framing", translation: "estrutura / armação", example: "The framing is almost done." }
+story:
+  title: "Before the pour"
+  lines:
+    - { speaker: "Foreman", text: "The pour is tomorrow at seven. Is the rebar tied?", translation: "A concretagem é amanhã às sete. O vergalhão está amarrado?" }
+    - { speaker: "Caio", text: "Almost. How much concrete did we order?", translation: "Quase. Quanto concreto pedimos?" }
+    - { speaker: "Foreman", text: "Twelve yards. After the pour, the slab needs to cure for a week.", translation: "Doze jardas cúbicas. Depois, a laje precisa curar uma semana." }
+    - { speaker: "Caio", text: "And the framing for the garage?", translation: "E a estrutura da garagem?" }
+    - { speaker: "Foreman", text: "Check the blueprint. One stud every sixteen inches, and the walls have to be plumb.", translation: "Olha a planta. Um montante a cada dezesseis polegadas, e as paredes têm que estar no prumo." }
+    - { speaker: "Caio", text: "Got it. How many sheets of drywall do we need?", translation: "Entendi. Quantas placas de drywall precisamos?" }
+lessons:
+  - title: "Fundação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["blueprint", "planta"], ["foundation", "fundação"], ["rebar", "vergalhão"], ["cement", "cimento"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O dia de despejar o concreto é o dia da…" }, options: ["pour", "rain", "pool"], solution: { index: 0 }, tags: [construction] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Let the concrete ___." }, options: ["cure", "heal", "dry out"], solution: { accepted: ["cure"] }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tie the rebar before the pour." }, options: ["Amarre o vergalhão antes da concretagem.", "Corte o vergalhão depois.", "Compre mais vergalhão."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A fundação está pronta." }, solution: { accepted: ["The foundation is ready.", "The foundation's ready."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A laje precisa curar por uma semana." }, distractors: ["during", "cures"], solution: { accepted: ["The slab needs to cure for a week ."] }, tags: [has-to-be] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"The pour is tomorrow at seven. Is the rebar tied?\" — O que precisa estar pronto antes?" }, options: ["O vergalhão amarrado", "O drywall instalado", "A pintura"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Check the blueprint before you cut." }, solution: { accepted: ["Check the blueprint before you cut."] }, tags: [construction, listening] }
+  - title: "Quantidades"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Concreto é incontável. Pergunte a quantidade:" }, options: ["How much concrete did we order?", "How many concrete did we order?", "How many concretes we order?"], solution: { index: 0 }, tags: [quantities] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "How ___ studs do we need?" }, options: ["many", "much", "lot"], solution: { accepted: ["many"] }, items: ["stud"], tags: [quantities] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Bring three ___ of cement." }, options: ["bags", "cements", "pieces"], solution: { accepted: ["bags"] }, tags: [quantities] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["drywall", "gesso acartonado"], ["stud", "montante"], ["slab", "laje"], ["nail gun", "pinador"]], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "We need ten sheets of drywall." }, options: ["Precisamos de dez placas de drywall.", "Temos dez folhas de papel.", "Faltam dez montantes."], solution: { index: 0 }, tags: [quantities, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Traga três sacos de cimento." }, solution: { accepted: ["Bring three bags of cement.", "Bring 3 bags of cement."] }, tags: [quantities] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quantas placas de drywall precisamos?" }, distractors: ["much", "are"], solution: { accepted: ["How many sheets of drywall do we need ?"] }, tags: [quantities] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Bring three bags of cement." }, solution: { accepted: ["Bring three bags of cement.", "Bring 3 bags of cement."] }, tags: [quantities, listening] }
+  - title: "Estrutura"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"No prumo\" (perfeitamente vertical)" }, options: ["plumb", "plump", "plum"], solution: { index: 0 }, explanation: "*Plumb* (o 'b' é mudo). *Plump* = gordinho, *plum* = ameixa.", tags: [construction] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "The wall has to ___ plumb." }, options: ["be", "stay to", "is"], solution: { accepted: ["be"] }, tags: [has-to-be] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "The ___ is almost done." }, options: ["framing", "frame up", "framed"], solution: { accepted: ["framing"] }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Put a stud every sixteen inches." }, options: ["Coloque um montante a cada dezesseis polegadas.", "Corte dezesseis montantes.", "O montante tem dezesseis pés."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Me passa o pinador." }, solution: { accepted: ["Pass me the nail gun.", "Hand me the nail gun.", "Give me the nail gun."] }, tags: [construction] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "As paredes têm que estar no prumo." }, distractors: ["has", "stay"], solution: { accepted: ["The walls have to be plumb ."] }, tags: [has-to-be] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"One stud every sixteen inches\" ≈ quantos centímetros entre montantes?" }, options: ["cerca de 40 cm", "cerca de 16 cm", "cerca de 1,6 m"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The wall has to be plumb." }, solution: { accepted: ["The wall has to be plumb."] }, tags: [has-to-be, listening] }

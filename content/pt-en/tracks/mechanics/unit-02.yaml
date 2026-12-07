@@ -1,0 +1,67 @@
+course: pt-en
+track: mechanics
+level: B1
+unit: 2
+status: reviewed
+title: "Under the hood"
+goal: "Consigo descrever ruídos e vazamentos e explicar o reparo ao cliente"
+grammar:
+  - key: sound-like
+    note: "Descrever sintoma: *It sounds like a belt*, *It smells like burning oil*, *It feels like the brakes are grabbing*."
+    contrast: "'Parece ser a correia' pelo som = *It sounds like the belt*. Em inglês o verbo muda conforme o sentido (*sounds / smells / feels / looks like*)."
+  - key: need-replacing
+    note: "O que precisa de troca: *The belt needs replacing* / *needs to be replaced*."
+    contrast: "'Precisa trocar a correia' (sem sujeito) vira *The belt needs replacing*: a peça é o sujeito."
+items:
+  - { kind: word, term: "leak", translation: "vazamento / vazar", example: "There's an oil leak under the car." }
+  - { kind: phrase, term: "timing belt", translation: "correia dentada", example: "The timing belt needs replacing." }
+  - { kind: word, term: "coolant", translation: "líquido de arrefecimento", example: "The coolant is low." }
+  - { kind: word, term: "radiator", translation: "radiador", example: "The radiator is leaking." }
+  - { kind: phrase, term: "spark plugs", translation: "velas de ignição", example: "We changed the spark plugs." }
+  - { kind: word, term: "rattle", translation: "barulho de chocalho / chacoalhar", example: "There's a rattle when I go over bumps." }
+  - { kind: word, term: "grinding", translation: "rangendo / raspando (metal)", example: "I hear a grinding noise when I brake." }
+  - { kind: phrase, term: "shock absorbers", translation: "amortecedores", example: "The shock absorbers are worn." }
+  - { kind: word, term: "alignment", translation: "alinhamento", example: "The car needs an alignment." }
+  - { kind: word, term: "transmission", translation: "câmbio / transmissão", example: "The transmission is slipping." }
+  - { kind: word, term: "hose", translation: "mangueira", example: "This hose is cracked." }
+  - { kind: word, term: "cracked", translation: "rachado", example: "The windshield is cracked." }
+story:
+  title: "A strange noise"
+  lines:
+    - { speaker: "Customer", text: "I hear a grinding noise when I brake, and there's a rattle over bumps.", translation: "Ouço um barulho de raspar quando freio e um chacoalhar nas lombadas." }
+    - { speaker: "Gui", text: "The grinding sounds like the pads are gone. Let me lift the car.", translation: "Esse raspar parece pastilha no fim. Deixa eu levantar o carro." }
+    - { speaker: "Gui", text: "Yes, metal on metal. And your shock absorbers are worn, that's the rattle.", translation: "Isso, metal com metal. E seus amortecedores estão gastos, é o chacoalhar." }
+    - { speaker: "Customer", text: "Anything else?", translation: "Mais alguma coisa?" }
+    - { speaker: "Gui", text: "There's a small coolant leak. This hose is cracked.", translation: "Tem um pequeno vazamento de arrefecimento. Esta mangueira está rachada." }
+    - { speaker: "Gui", text: "The hose needs replacing today. The shocks can wait a month.", translation: "A mangueira precisa ser trocada hoje. Os amortecedores aguentam um mês." }
+lessons:
+  - title: "Motor e fluidos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["coolant", "arrefecimento"], ["radiator", "radiador"], ["hose", "mangueira"], ["spark plugs", "velas de ignição"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Correia dentada\"" }, options: ["timing belt", "teeth belt", "time strip"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "There's an oil ___ under the car." }, options: ["leak", "lake", "drop out"], solution: { accepted: ["leak"] }, tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "The radiator is leaking." }, options: ["O radiador está vazando.", "O radiador está novo.", "O rádio não funciona."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O líquido de arrefecimento está baixo." }, solution: { accepted: ["The coolant is low.", "The coolant level is low.", "Coolant is low."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Esta mangueira está rachada." }, distractors: ["crack", "These"], solution: { accepted: ["This hose is cracked ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"There's a small coolant leak.\" — Que risco isso traz?" }, options: ["Superaquecer o motor", "Furar o pneu", "Descarregar a bateria"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "We changed the spark plugs." }, solution: { accepted: ["We changed the spark plugs.", "We replaced the spark plugs."] }, tags: [mechanics, listening] }
+  - title: "Ruídos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["rattle", "chacoalhar"], ["grinding", "raspando"], ["shock absorbers", "amortecedores"], ["cracked", "rachado"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Você ouviu o barulho. \"Parece ser a correia.\"" }, options: ["It sounds like the belt.", "It looks like the belt by sound.", "It sounds the belt."], solution: { index: 0 }, tags: [sound-like] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "It ___ like burning oil." }, options: ["smells", "sounds", "feels"], solution: { accepted: ["smells"] }, tags: [sound-like] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I hear a grinding noise when I brake." }, options: ["Ouço um barulho de raspar quando freio.", "O freio está duro.", "O carro não freia."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os amortecedores estão gastos." }, solution: { accepted: ["The shock absorbers are worn.", "The shock absorbers are worn out.", "The shocks are worn."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tem um chacoalhar quando passo em lombadas." }, distractors: ["at", "rattles"], solution: { accepted: ["There's a rattle when I go over bumps ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Metal on metal\" num freio significa…" }, options: ["a pastilha acabou", "o freio é novo", "falta óleo no motor"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "It sounds like the belt." }, solution: { accepted: ["It sounds like the belt."] }, tags: [sound-like, listening] }
+  - title: "Explicando o reparo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"A correia dentada precisa ser trocada.\"" }, options: ["The timing belt needs replacing.", "The timing belt needs replace.", "Need to change timing belt is."], solution: { index: 0 }, tags: [need-replacing] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "The hose needs to be ___." }, options: ["replaced", "replace", "replacing"], solution: { accepted: ["replaced"] }, tags: [need-replacing] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O carro puxa para um lado. Precisa de…" }, options: ["an alignment", "a radiator", "spark plugs"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The transmission is slipping." }, options: ["O câmbio está patinando.", "O câmbio é automático.", "A transmissão foi trocada."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O carro precisa de um alinhamento." }, solution: { accepted: ["The car needs an alignment.", "The car needs a wheel alignment."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "A mangueira precisa ser trocada hoje." }, distractors: ["need", "replace"], solution: { accepted: ["The hose needs replacing today ."] }, tags: [need-replacing] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Gui: \"The hose needs replacing today. The shocks can wait a month.\" — O que é urgente?" }, options: ["A mangueira", "Os amortecedores", "Os dois"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "The timing belt needs replacing." }, solution: { accepted: ["The timing belt needs replacing.", "The timing belt needs to be replaced."] }, tags: [need-replacing, listening] }

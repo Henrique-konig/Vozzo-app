@@ -1,0 +1,67 @@
+course: pt-de
+track: mechanics
+level: B1
+unit: 2
+status: reviewed
+title: "Unter der Motorhaube"
+goal: "Consigo descrever ruídos e vazamentos e explicar o reparo ao cliente"
+grammar:
+  - key: klingt-wie
+    note: "Descrever sintoma: *Das klingt nach dem Keilriemen*, *Es riecht nach verbranntem Öl*, *Es fühlt sich an, als ob die Bremse greift*."
+    contrast: "'Parece ser a correia' pelo som = *Das klingt nach…* (com *nach* + dativo). Cada sentido tem seu verbo: *klingt / riecht / sieht … aus*."
+  - key: muss-gewechselt
+    note: "O que precisa de troca: *Der Zahnriemen muss gewechselt werden*. Na fala: *Der Schlauch muss neu*."
+    contrast: "'Precisa trocar a correia' vira passiva com a peça como sujeito: *Der Riemen muss gewechselt werden*."
+items:
+  - { kind: word, term: "undicht", translation: "vazando / com vazamento", example: "Der Kühler ist undicht." }
+  - { kind: phrase, term: "der Zahnriemen", translation: "a correia dentada", example: "Der Zahnriemen muss gewechselt werden." }
+  - { kind: phrase, term: "das Kühlmittel", translation: "o líquido de arrefecimento", example: "Das Kühlmittel ist zu niedrig." }
+  - { kind: phrase, term: "der Kühler", translation: "o radiador", example: "Der Kühler ist undicht." }
+  - { kind: phrase, term: "die Zündkerzen", translation: "as velas de ignição", example: "Wir haben die Zündkerzen gewechselt." }
+  - { kind: word, term: "klappert", translation: "chacoalha / bate", example: "Es klappert, wenn ich über Bodenwellen fahre." }
+  - { kind: word, term: "schleift", translation: "raspa / arrasta", example: "Beim Bremsen schleift etwas." }
+  - { kind: phrase, term: "die Stoßdämpfer", translation: "os amortecedores", example: "Die Stoßdämpfer sind verschlissen." }
+  - { kind: phrase, term: "die Achsvermessung", translation: "o alinhamento", example: "Das Auto braucht eine Achsvermessung." }
+  - { kind: phrase, term: "das Getriebe", translation: "o câmbio", example: "Das Getriebe rutscht." }
+  - { kind: phrase, term: "der Schlauch", translation: "a mangueira", example: "Der Schlauch ist gerissen." }
+  - { kind: word, term: "gerissen", translation: "rachado / rompido", example: "Der Schlauch ist gerissen." }
+story:
+  title: "Ein komisches Geräusch"
+  lines:
+    - { speaker: "Kundin", text: "Beim Bremsen schleift etwas, und es klappert über Bodenwellen.", translation: "Ao frear algo raspa, e chacoalha nas lombadas." }
+    - { speaker: "Gui", text: "Das Schleifen klingt nach den Bremsbelägen. Ich hebe das Auto mal an.", translation: "Esse raspar parece ser as pastilhas. Vou levantar o carro." }
+    - { speaker: "Gui", text: "Ja, Metall auf Metall. Und die Stoßdämpfer sind verschlissen, das ist das Klappern.", translation: "Sim, metal com metal. E os amortecedores estão gastos, é o chacoalhar." }
+    - { speaker: "Kundin", text: "Sonst noch etwas?", translation: "Mais alguma coisa?" }
+    - { speaker: "Gui", text: "Ein bisschen Kühlmittel läuft aus. Der Schlauch ist gerissen.", translation: "Está vazando um pouco de arrefecimento. A mangueira está rachada." }
+    - { speaker: "Gui", text: "Der Schlauch muss heute gewechselt werden. Die Stoßdämpfer haben noch einen Monat Zeit.", translation: "A mangueira precisa ser trocada hoje. Os amortecedores aguentam um mês." }
+lessons:
+  - title: "Motor e fluidos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["das Kühlmittel", "o arrefecimento"], ["der Kühler", "o radiador"], ["der Schlauch", "a mangueira"], ["die Zündkerzen", "as velas"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"A correia dentada\"" }, options: ["der Zahnriemen", "der Zahnarzt", "der Gürtel"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der Kühler ist ___." }, options: ["undicht", "gerissen aus", "laut"], solution: { accepted: ["undicht"] }, items: ["der Kühler"], tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Der Kühler ist undicht." }, options: ["O radiador está vazando.", "O radiador é novo.", "O rádio não funciona."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O líquido de arrefecimento está baixo demais." }, solution: { accepted: ["Das Kühlmittel ist zu niedrig."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A mangueira está rachada." }, distractors: ["reißt", "Die"], solution: { accepted: ["Der Schlauch ist gerissen ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Ein bisschen Kühlmittel läuft aus.\" — Que risco isso traz?" }, options: ["Superaquecer o motor", "Furar o pneu", "Descarregar a bateria"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir haben die Zündkerzen gewechselt." }, solution: { accepted: ["Wir haben die Zündkerzen gewechselt."] }, tags: [mechanics, listening] }
+  - title: "Ruídos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["klappert", "chacoalha"], ["schleift", "raspa"], ["die Stoßdämpfer", "os amortecedores"], ["gerissen", "rachado"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Você ouviu o barulho: \"Parece ser a correia.\"" }, options: ["Das klingt nach dem Riemen.", "Das sieht nach dem Riemen.", "Das klingt den Riemen."], solution: { index: 0 }, tags: [klingt-wie] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Es ___ nach verbranntem Öl." }, options: ["riecht", "klingt", "fühlt"], solution: { accepted: ["riecht"] }, tags: [klingt-wie] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Beim Bremsen schleift etwas." }, options: ["Ao frear algo raspa.", "O freio está duro.", "O carro não freia."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os amortecedores estão gastos." }, solution: { accepted: ["Die Stoßdämpfer sind verschlissen.", "Die Stoßdämpfer sind abgenutzt."] }, tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Chacoalha quando passo em lombadas." }, distractors: ["klappern", "ob"], solution: { accepted: ["Es klappert , wenn ich über Bodenwellen fahre ."] }, tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Metall auf Metall\" num freio significa…" }, options: ["a pastilha acabou", "o freio é novo", "falta óleo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Es riecht nach verbranntem Öl." }, solution: { accepted: ["Es riecht nach verbranntem Öl."] }, tags: [klingt-wie, listening] }
+  - title: "Explicando o reparo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"A correia dentada precisa ser trocada.\"" }, options: ["Der Zahnriemen muss gewechselt werden.", "Der Zahnriemen muss wechseln werden.", "Der Zahnriemen wird müssen gewechselt."], solution: { index: 0 }, tags: [muss-gewechselt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Der Schlauch muss gewechselt ___." }, options: ["werden", "worden", "wird"], solution: { accepted: ["werden"] }, items: ["der Schlauch"], tags: [muss-gewechselt] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O carro puxa para um lado. Precisa de…" }, options: ["die Achsvermessung", "die Zündkerzen", "das Kühlmittel"], solution: { index: 0 }, tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das Getriebe rutscht." }, options: ["O câmbio está patinando.", "O câmbio é automático.", "O câmbio foi trocado."], solution: { index: 0 }, items: ["das Getriebe"], tags: [mechanics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O carro precisa de um alinhamento." }, solution: { accepted: ["Das Auto braucht eine Achsvermessung."] }, items: ["die Achsvermessung"], tags: [mechanics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "A mangueira precisa ser trocada hoje." }, distractors: ["wechselt", "wird"], solution: { accepted: ["Der Schlauch muss heute gewechselt werden ."] }, tags: [muss-gewechselt] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Gui: \"Der Schlauch muss heute gewechselt werden. Die Stoßdämpfer haben noch einen Monat Zeit.\" — O que é urgente?" }, options: ["A mangueira", "Os amortecedores", "Os dois"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Zahnriemen muss gewechselt werden." }, solution: { accepted: ["Der Zahnriemen muss gewechselt werden."] }, tags: [muss-gewechselt, listening] }

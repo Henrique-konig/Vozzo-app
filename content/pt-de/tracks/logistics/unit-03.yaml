@@ -1,0 +1,67 @@
+course: pt-de
+track: logistics
+level: B1
+unit: 3
+status: reviewed
+title: "Sicherheit, Verspätung, Retouren"
+goal: "Consigo seguir regras de segurança, avisar atraso de carga e tratar devolução"
+grammar:
+  - key: duerfen-muessen
+    note: "Regra: *Sie müssen eine Warnweste tragen*, *Man darf nicht unter der Last stehen*, *Sie müssen keine Handschuhe tragen* (não é obrigatório)."
+    contrast: "*Nicht dürfen* = proibido. *Nicht müssen* = não precisa. Em português os dois podem virar 'não precisa', mas o sentido é oposto."
+  - key: sollte-eigentlich
+    note: "O que era para ter acontecido: *Der Lkw sollte eigentlich um neun ankommen*. *Eigentlich* marca o plano que não deu certo."
+    contrast: "'Era pra chegar às nove' = *sollte eigentlich um neun ankommen* (Präteritum de *sollen*)."
+items:
+  - { kind: phrase, term: "die Warnweste", translation: "o colete refletivo", example: "Sie müssen eine Warnweste tragen." }
+  - { kind: phrase, term: "die Sicherheitsschuhe", translation: "os calçados de segurança", example: "Sicherheitsschuhe sind Pflicht." }
+  - { kind: phrase, term: "die Last", translation: "a carga (suspensa)", example: "Nie unter der Last stehen!" }
+  - { kind: word, term: "ausgelaufen", translation: "derramado / vazado", example: "In Gang drei ist etwas ausgelaufen." }
+  - { kind: phrase, term: "der Lkw", translation: "o caminhão", example: "Der Lkw steht im Stau." }
+  - { kind: word, term: "verspätet", translation: "atrasado", example: "Die Sendung ist verspätet." }
+  - { kind: word, term: "eigentlich", translation: "na verdade / era para", example: "Er sollte eigentlich um neun ankommen." }
+  - { kind: phrase, term: "die Retoure", translation: "a devolução", example: "Wir haben heute eine Retoure bekommen." }
+  - { kind: word, term: "einlagern", translation: "repor / armazenar", example: "Prüf die Ware und lager sie wieder ein." }
+  - { kind: word, term: "verweigert", translation: "recusado", example: "Der Kunde hat die Annahme verweigert." }
+  - { kind: phrase, term: "der Zoll", translation: "a alfândega", example: "Der Container hängt beim Zoll fest." }
+  - { kind: word, term: "Pflicht", translation: "obrigatório", example: "Die Warnweste ist Pflicht." }
+story:
+  title: "Ein schlechter Morgen"
+  lines:
+    - { speaker: "Schichtleiter", text: "Nina, in Gang drei ist Öl ausgelaufen. Niemand geht da rein, bis es sauber ist.", translation: "Nina, vazou óleo no corredor três. Ninguém entra lá até limpar." }
+    - { speaker: "Nina", text: "Verstanden. Der Lkw aus Hamburg sollte eigentlich um neun ankommen.", translation: "Entendido. O caminhão de Hamburgo era pra ter chegado às nove." }
+    - { speaker: "Schichtleiter", text: "Er ist verspätet. Der Fahrer steht im Stau.", translation: "Está atrasado. O motorista está no trânsito." }
+    - { speaker: "Nina", text: "Und der Container aus China?", translation: "E o contêiner da China?" }
+    - { speaker: "Schichtleiter", text: "Hängt beim Zoll fest. Außerdem hat ein Kunde die Annahme verweigert. Prüf die Retoure und lager sie wieder ein.", translation: "Está preso na alfândega. E um cliente recusou a entrega. Confere a devolução e repõe." }
+    - { speaker: "Nina", text: "Mach ich. Und Leo, man darf nicht unter der Last stehen!", translation: "Pode deixar. E Leo, não pode ficar embaixo da carga!" }
+lessons:
+  - title: "Segurança"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["die Warnweste", "o colete refletivo"], ["die Sicherheitsschuhe", "os calçados de segurança"], ["die Last", "a carga"], ["Pflicht", "obrigatório"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Proibido ficar embaixo da carga:" }, options: ["Man darf nicht unter der Last stehen.", "Man muss nicht unter der Last stehen.", "Man muss unter der Last stehen."], solution: { index: 0 }, tags: [duerfen-muessen] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Sie müssen hier keine Handschuhe tragen.\" significa…" }, options: ["Luva não é obrigatória aqui.", "É proibido usar luva aqui.", "Você precisa usar luva aqui."], solution: { index: 0 }, tags: [duerfen-muessen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Sie ___ eine Warnweste tragen." }, options: ["müssen", "dürfen nicht", "müssen nicht"], solution: { accepted: ["müssen"] }, items: ["die Warnweste"], tags: [duerfen-muessen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "In Gang drei ist etwas ausgelaufen." }, options: ["Vazou algo no corredor três.", "Tem uma caixa no corredor três.", "O corredor três está livre."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Calçado de segurança é obrigatório." }, solution: { accepted: ["Sicherheitsschuhe sind Pflicht."] }, items: ["die Sicherheitsschuhe"], tags: [duerfen-muessen] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Nunca fique embaixo da carga!" }, distractors: ["die", "auf"], solution: { accepted: ["Nie unter der Last stehen !"] }, items: ["die Last"], tags: [duerfen-muessen] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Warnweste ist Pflicht." }, solution: { accepted: ["Die Warnweste ist Pflicht."] }, tags: [duerfen-muessen, listening] }
+  - title: "Atrasos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Lkw", "o caminhão"], ["verspätet", "atrasado"], ["der Zoll", "a alfândega"], ["eigentlich", "era para / na verdade"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Era pra ter chegado às nove.\"" }, options: ["Er sollte eigentlich um neun ankommen.", "Er soll eigentlich um neun angekommen.", "Er war eigentlich um neun zu ankommen."], solution: { index: 0 }, tags: [sollte-eigentlich] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Der Lkw ___ eigentlich um neun ankommen." }, options: ["sollte", "soll", "solltet"], solution: { accepted: ["sollte"] }, items: ["der Lkw"], tags: [sollte-eigentlich] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Der Container hängt beim Zoll fest." }, options: ["O contêiner está preso na alfândega.", "O contêiner já foi liberado.", "O contêiner está vazio."], solution: { index: 0 }, items: ["der Zoll"], tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A remessa está atrasada." }, solution: { accepted: ["Die Sendung ist verspätet.", "Die Lieferung ist verspätet."] }, tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O caminhão está no trânsito." }, distractors: ["in", "stehen"], solution: { accepted: ["Der Lkw steht im Stau ."] }, items: ["der Lkw"], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Der Container kommt am Montag, wenn der Zoll ihn freigibt.\" — Do que depende?" }, options: ["Da liberação na alfândega", "Do clima", "Do turno da noite"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Er sollte eigentlich um neun ankommen." }, solution: { accepted: ["Er sollte eigentlich um neun ankommen.", "Er sollte eigentlich um 9 ankommen."] }, tags: [sollte-eigentlich, listening] }
+  - title: "Devoluções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O cliente não aceitou a entrega. Ele…" }, options: ["hat die Annahme verweigert", "hat die Retoure eingelagert", "hat den Lkw gefahren"], solution: { index: 0 }, tags: [logistics] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wir haben heute eine ___ bekommen." }, options: ["Retoure", "Warnweste", "Last"], solution: { accepted: ["Retoure"] }, items: ["die Retoure"], tags: [logistics] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Retoure", "a devolução"], ["einlagern", "repor no estoque"], ["verweigert", "recusado"], ["ausgelaufen", "vazado"]], tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir haben heute eine Retoure bekommen." }, options: ["Recebemos uma devolução hoje.", "Mandamos uma entrega hoje.", "Voltamos hoje."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O cliente recusou a entrega." }, solution: { accepted: ["Der Kunde hat die Annahme verweigert.", "Der Kunde hat die Lieferung verweigert."] }, tags: [logistics] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Confere a mercadoria e repõe no estoque." }, distractors: ["lagert", "aus"], solution: { accepted: ["Prüf die Ware und lager sie wieder ein ."] }, items: ["einlagern"], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "A devolução chegou quebrada. Faz sentido repor no estoque?" }, options: ["Não, separa como avaria.", "Sim, direto no Regal.", "Sim, e manda de novo."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Kunde hat die Annahme verweigert." }, solution: { accepted: ["Der Kunde hat die Annahme verweigert."] }, tags: [logistics, listening] }

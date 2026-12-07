@@ -1,0 +1,67 @@
+course: pt-de
+track: electrical
+level: B2
+unit: 3
+status: reviewed
+title: "Fehlersuche und Abnahme"
+goal: "Consigo diagnosticar defeito, explicar a causa ao cliente e entender norma e vistoria"
+grammar:
+  - key: vermutung-perfekt
+    note: "Dedução sobre o passado: *Das muss ein Wackelkontakt gewesen sein* (com certeza foi), *Das könnte der Dimmer gewesen sein* (pode ter sido)."
+    contrast: "'Deve ter sido' = modal + particípio + *sein/haben* no fim: *muss … gewesen sein*. Não é *musste sein*."
+  - key: passiv-muss
+    note: "Norma na passiva com modal: *Jeder Stromkreis muss beschriftet werden*, *Im Bad muss ein FI-Schalter eingebaut werden*."
+    contrast: "'É obrigatório identificar' vira *muss beschriftet werden*: particípio + *werden* no fim."
+items:
+  - { kind: word, term: "flackert", translation: "pisca (luz)", example: "Das Licht im Flur flackert." }
+  - { kind: phrase, term: "der Wackelkontakt", translation: "o mau contato", example: "Das muss ein Wackelkontakt gewesen sein." }
+  - { kind: word, term: "überlastet", translation: "sobrecarregado", example: "Der Stromkreis ist überlastet." }
+  - { kind: phrase, term: "der FI-Schalter", translation: "o DR (interruptor diferencial)", example: "Im Bad muss ein FI-Schalter eingebaut werden." }
+  - { kind: phrase, term: "die Norm", translation: "a norma", example: "Das entspricht nicht der Norm." }
+  - { kind: phrase, term: "die Abnahme", translation: "a vistoria / aceite", example: "Die Abnahme ist am Freitag." }
+  - { kind: word, term: "verschmort", translation: "chamuscado / derretido", example: "Die Steckdose ist verschmort." }
+  - { kind: word, term: "beschriftet", translation: "identificado / etiquetado", example: "Jeder Stromkreis muss beschriftet werden." }
+  - { kind: word, term: "erneuern", translation: "renovar / trocar", example: "Sie müssen den Sicherungskasten erneuern." }
+  - { kind: phrase, term: "das Prüfprotokoll", translation: "o relatório de ensaio", example: "Ich schicke Ihnen das Prüfprotokoll." }
+  - { kind: phrase, term: "der Dimmer", translation: "o dimmer", example: "Der Dimmer brummt." }
+  - { kind: word, term: "brummt", translation: "zumbe", example: "Der Dimmer brummt." }
+story:
+  title: "Das flackernde Licht"
+  lines:
+    - { speaker: "Kunde", text: "Das Licht im Flur flackert ständig. Ist das gefährlich?", translation: "A luz do corredor pisca o tempo todo. É perigoso?" }
+    - { speaker: "Rafa", text: "Kann sein. Schauen Sie, die Steckdose ist verschmort. Das muss ein Wackelkontakt gewesen sein.", translation: "Pode ser. Olha, a tomada está chamuscada. Deve ter sido mau contato." }
+    - { speaker: "Kunde", text: "Können Sie nur die eine reparieren?", translation: "Dá pra consertar só essa?" }
+    - { speaker: "Rafa", text: "Ja, aber der Stromkreis ist überlastet und nichts ist beschriftet.", translation: "Dá, mas o circuito está sobrecarregado e nada está identificado." }
+    - { speaker: "Rafa", text: "Ehrlich gesagt entspricht das nicht der Norm. Sie müssen den Sicherungskasten erneuern.", translation: "Sinceramente, isso não está na norma. O senhor precisa trocar o quadro." }
+    - { speaker: "Kunde", text: "Und danach gibt es eine Abnahme?", translation: "E depois tem vistoria?" }
+lessons:
+  - title: "Sintomas"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["flackert", "pisca"], ["verschmort", "chamuscado"], ["überlastet", "sobrecarregado"], ["brummt", "zumbe"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Mau contato\" em alemão:" }, options: ["der Wackelkontakt", "der schlechte Kontakt", "die Kontaktlinse"], solution: { index: 0 }, tags: [electrical] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Das Licht im Flur ___." }, options: ["flackert", "brummt", "erneuert"], solution: { accepted: ["flackert"] }, tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Steckdose ist verschmort." }, options: ["A tomada está chamuscada.", "A tomada está solta.", "A tomada é nova."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O circuito está sobrecarregado." }, solution: { accepted: ["Der Stromkreis ist überlastet."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O dimmer está zumbindo." }, distractors: ["brummen", "die"], solution: { accepted: ["Der Dimmer brummt ."] }, tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Der Stromkreis ist überlastet.\" — O que costuma acontecer?" }, options: ["O disjuntor desarma", "A tomada muda de cor sozinha", "O cabo fica mais fino"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Das Licht im Flur flackert." }, solution: { accepted: ["Das Licht im Flur flackert."] }, tags: [electrical, listening] }
+  - title: "Deduzindo a causa"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Deve ter sido mau contato.\"" }, options: ["Das muss ein Wackelkontakt gewesen sein.", "Das musste ein Wackelkontakt sein.", "Das muss ein Wackelkontakt sein gewesen."], solution: { index: 0 }, tags: [vermutung-perfekt] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Das könnte der Dimmer gewesen ___." }, options: ["sein", "haben", "werden"], solution: { accepted: ["sein"] }, items: ["der Dimmer"], tags: [vermutung-perfekt] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quase certeza vs. possibilidade: qual expressa QUASE CERTEZA?" }, options: ["Das muss der Dimmer gewesen sein.", "Das könnte der Dimmer gewesen sein.", "Vielleicht der Dimmer."], solution: { index: 0 }, tags: [vermutung-perfekt] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Deve ter sido mau contato." }, distractors: ["musste", "hat"], solution: { accepted: ["Das muss ein Wackelkontakt gewesen sein ."] }, items: ["der Wackelkontakt"], tags: [vermutung-perfekt] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das muss ein Wackelkontakt gewesen sein." }, options: ["Deve ter sido mau contato.", "Amanhã vai dar mau contato.", "Precisa trocar o contato."], solution: { index: 0 }, tags: [vermutung-perfekt, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Pode ter sido o dimmer." }, solution: { accepted: ["Das könnte der Dimmer gewesen sein.", "Es könnte der Dimmer gewesen sein."] }, tags: [vermutung-perfekt] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Rafa: \"Die Steckdose ist verschmort. Das muss ein Wackelkontakt gewesen sein.\" — Qual é a pista?" }, options: ["A tomada chamuscada", "O preço", "O disjuntor novo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Das könnte der Dimmer gewesen sein." }, solution: { accepted: ["Das könnte der Dimmer gewesen sein."] }, tags: [vermutung-perfekt, listening] }
+  - title: "Norma e vistoria"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Norm", "a norma"], ["die Abnahme", "a vistoria"], ["das Prüfprotokoll", "o relatório de ensaio"], ["der FI-Schalter", "o DR"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"No banheiro é obrigatório instalar DR.\"" }, options: ["Im Bad muss ein FI-Schalter eingebaut werden.", "Im Bad muss ein FI-Schalter einbauen werden.", "Im Bad wird ein FI-Schalter müssen eingebaut."], solution: { index: 0 }, tags: [passiv-muss] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Jeder Stromkreis muss ___ werden." }, options: ["beschriftet", "beschriften", "beschriftete"], solution: { accepted: ["beschriftet"] }, tags: [passiv-muss] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Das entspricht nicht der ___." }, options: ["Norm", "Normal", "Regel"], solution: { accepted: ["Norm"] }, items: ["die Norm"], tags: [electrical] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sie müssen den Sicherungskasten erneuern." }, options: ["O senhor precisa trocar o quadro.", "O senhor precisa pintar o quadro.", "O senhor precisa desligar o quadro agora."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "A vistoria é na sexta." }, solution: { accepted: ["Die Abnahme ist am Freitag."] }, tags: [electrical] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Eu lhe envio o relatório de ensaio." }, distractors: ["dich", "den"], solution: { accepted: ["Ich schicke Ihnen das Prüfprotokoll ."] }, items: ["das Prüfprotokoll"], tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Jeder Stromkreis muss beschriftet werden." }, solution: { accepted: ["Jeder Stromkreis muss beschriftet werden."] }, tags: [passiv-muss, listening] }

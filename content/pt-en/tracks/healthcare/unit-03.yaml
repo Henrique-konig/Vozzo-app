@@ -1,0 +1,67 @@
+course: pt-en
+track: healthcare
+level: B2
+unit: 3
+status: reviewed
+title: "Emergencies and discharge"
+goal: "Consigo agir numa emergência, reportar ao médico e orientar a alta do paciente"
+grammar:
+  - key: sbar-report
+    note: "Passagem ao médico no formato SBAR: *Situation* (o que está acontecendo), *Background*, *Assessment*, *Recommendation*: *I think he needs to be seen now*."
+    contrast: "Em português a gente conta a história em ordem. Em inglês clínico, comece pelo problema: *I'm calling about Mr. Lee, his oxygen is dropping*."
+  - key: should-advice
+    note: "Orientação de alta: *You should rest*, *You shouldn't lift anything heavy*, *Make sure you take it with food*."
+    contrast: "'Não pode pegar peso' fica *You shouldn't lift anything heavy* ou *Avoid lifting*: *can't* soa como proibição física."
+items:
+  - { kind: word, term: "unresponsive", translation: "sem resposta / não responsivo", example: "The patient is unresponsive." }
+  - { kind: phrase, term: "call a code", translation: "chamar o código (parada)", example: "Call a code, room 12!" }
+  - { kind: phrase, term: "oxygen saturation", translation: "saturação de oxigênio", example: "His oxygen saturation is dropping." }
+  - { kind: word, term: "dropping", translation: "caindo", example: "Her blood pressure is dropping." }
+  - { kind: phrase, term: "crash cart", translation: "carrinho de emergência", example: "Bring the crash cart!" }
+  - { kind: word, term: "discharge", translation: "alta hospitalar", example: "She's ready for discharge." }
+  - { kind: word, term: "prescription", translation: "receita", example: "Here is your prescription." }
+  - { kind: phrase, term: "follow-up appointment", translation: "consulta de retorno", example: "Your follow-up appointment is next week." }
+  - { kind: word, term: "stitches", translation: "pontos (sutura)", example: "Keep the stitches dry." }
+  - { kind: word, term: "dressing", translation: "curativo", example: "Change the dressing every day." }
+  - { kind: phrase, term: "side effects", translation: "efeitos colaterais", example: "Call us if you have any side effects." }
+  - { kind: word, term: "heavy", translation: "pesado", example: "Don't lift anything heavy." }
+story:
+  title: "Night shift"
+  lines:
+    - { speaker: "Nurse Bia", text: "Dr. Smith, I'm calling about Mr. Lee in room 12. His oxygen saturation is dropping.", translation: "Dr. Smith, estou ligando sobre o Sr. Lee do quarto 12. A saturação dele está caindo." }
+    - { speaker: "Dr. Smith", text: "What is it now?", translation: "Quanto está agora?" }
+    - { speaker: "Nurse Bia", text: "Eighty-eight percent. I think he needs to be seen now.", translation: "Oitenta e oito por cento. Acho que ele precisa ser avaliado agora." }
+    - { speaker: "Dr. Smith", text: "I'm on my way. Bring the crash cart, just in case.", translation: "Estou indo. Leva o carrinho de emergência, por precaução." }
+    - { speaker: "Nurse Bia", text: "Three days later: you're ready for discharge, Mr. Lee. Here is your prescription.", translation: "Três dias depois: o senhor está de alta, Sr. Lee. Aqui está sua receita." }
+    - { speaker: "Nurse Bia", text: "Keep the stitches dry and don't lift anything heavy.", translation: "Mantenha os pontos secos e não pegue peso." }
+lessons:
+  - title: "Emergência"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["unresponsive", "não responsivo"], ["crash cart", "carrinho de emergência"], ["dropping", "caindo"], ["oxygen saturation", "saturação de oxigênio"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Paciente em parada. Você grita:" }, options: ["Call a code!", "Call a doctor code number!", "Make a code!"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Bring the crash ___!" }, options: ["cart", "car", "box"], solution: { accepted: ["cart"] }, tags: [healthcare] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "The patient is unresponsive." }, options: ["O paciente não responde.", "O paciente não quer responder perguntas.", "O paciente teve alta."], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A pressão dela está caindo." }, solution: { accepted: ["Her blood pressure is dropping.", "Her BP is dropping.", "Her blood pressure is falling."] }, tags: [healthcare] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Chamem o código, quarto 12!" }, distractors: ["Make", "at"], solution: { accepted: ["Call a code , room 12 !"] }, tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"His oxygen saturation is 88%.\" — Isso é…" }, options: ["baixo, precisa de avaliação", "perfeito", "uma temperatura"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "His oxygen saturation is dropping." }, solution: { accepted: ["His oxygen saturation is dropping."] }, tags: [healthcare, listening] }
+  - title: "Reportando ao médico"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Como começar a ligação no formato SBAR?" }, options: ["I'm calling about Mr. Lee in room 12. His oxygen is dropping.", "Hello, how are you? So, yesterday Mr. Lee arrived and…", "Mr. Lee is a nice man."], solution: { index: 0 }, tags: [sbar-report] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I think he needs to ___ seen now." }, options: ["be", "being", "been"], solution: { accepted: ["be"] }, tags: [sbar-report] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Qual parte do SBAR é \"I think he needs to be seen now\"?" }, options: ["Recommendation", "Background", "Situation"], solution: { index: 0 }, tags: [sbar-report] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I'm on my way. Bring the crash cart, just in case." }, options: ["Estou indo. Leva o carrinho de emergência, por precaução.", "Não posso ir. Chama outro médico.", "Já cheguei. Guarda o carrinho."], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Acho que ele precisa ser avaliado agora." }, solution: { accepted: ["I think he needs to be seen now.", "I think he needs to be assessed now.", "I think he needs to be evaluated now."] }, tags: [sbar-report] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Estou ligando sobre o Sr. Lee." }, distractors: ["of", "call"], solution: { accepted: ["I'm calling about Mr. Lee ."] }, tags: [sbar-report] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"A pressão está caindo\": qual palavra para 'caindo'?" }, options: ["dropping", "falling down the floor", "lowing"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I think he needs to be seen now." }, solution: { accepted: ["I think he needs to be seen now."] }, tags: [sbar-report, listening] }
+  - title: "Alta e orientações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["discharge", "alta hospitalar"], ["prescription", "receita"], ["stitches", "pontos"], ["dressing", "curativo"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Não pegue peso.\" (orientação de alta)" }, options: ["You shouldn't lift anything heavy.", "You can't lifting heavy.", "No lift heavy things please."], solution: { index: 0 }, tags: [should-advice] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Your follow-up ___ is next week." }, options: ["appointment", "date", "meeting"], solution: { accepted: ["appointment"] }, tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Call us if you have any side ___." }, options: ["effects", "affects", "results"], solution: { accepted: ["effects"] }, explanation: "*Effect* (substantivo) vs *affect* (verbo).", tags: [healthcare] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Change the dressing every day." }, options: ["Troque o curativo todo dia.", "Troque de roupa todo dia.", "Tome banho todo dia."], solution: { index: 0 }, explanation: "*Dressing* aqui é curativo, não roupa nem molho de salada.", tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Mantenha os pontos secos." }, solution: { accepted: ["Keep the stitches dry.", "Keep your stitches dry."] }, tags: [should-advice] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela está pronta para a alta." }, distractors: ["to", "high"], solution: { accepted: ["She's ready for discharge ."] }, tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Don't lift anything heavy." }, solution: { accepted: ["Don't lift anything heavy."] }, tags: [should-advice, listening] }

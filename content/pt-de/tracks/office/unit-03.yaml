@@ -1,0 +1,67 @@
+course: pt-de
+track: office
+level: B2
+unit: 3
+status: reviewed
+title: "Zahlen präsentieren und verhandeln"
+goal: "Consigo apresentar números, descrever tendências e negociar uma proposta"
+grammar:
+  - key: um-auf
+    note: "Tendência: *Der Umsatz ist um 10 % gestiegen* (*um* = a diferença), *von 2 auf 3 Millionen* (*auf* = o valor final). *Die Kosten sind leicht gesunken*."
+    contrast: "'Subiu 10%' = *ist um 10 % gestiegen*. Não use *mit 10 %*. *Steigen/sinken* fazem Perfekt com *sein*."
+  - key: konjunktiv-verhandeln
+    note: "Negociar sem fechar a porta: *Wir könnten Ihnen eventuell … anbieten*, *Wären Sie bereit, …?*, *Das ist leider nicht möglich*."
+    contrast: "'Não dá' seco (*Nein, geht nicht*) soa rude em negociação. Use *leider* e Konjunktiv II."
+items:
+  - { kind: phrase, term: "der Umsatz", translation: "o faturamento / a receita", example: "Der Umsatz ist um zehn Prozent gestiegen." }
+  - { kind: phrase, term: "das Quartal", translation: "o trimestre", example: "Im dritten Quartal ist der Umsatz gesunken." }
+  - { kind: word, term: "gestiegen", translation: "subiu", example: "Die Kosten sind leicht gestiegen." }
+  - { kind: word, term: "gesunken", translation: "caiu", example: "Der Gewinn ist um fünf Prozent gesunken." }
+  - { kind: word, term: "leicht", translation: "levemente", example: "Die Preise sind leicht gesunken." }
+  - { kind: phrase, term: "die Folie", translation: "o slide", example: "Auf der nächsten Folie sehen Sie die Zahlen." }
+  - { kind: phrase, term: "das Angebot", translation: "a proposta / oferta", example: "Wir haben das Angebot am Freitag geschickt." }
+  - { kind: phrase, term: "der Rabatt", translation: "o desconto", example: "Wären Sie bereit, einen Rabatt zu geben?" }
+  - { kind: phrase, term: "das Gegenangebot", translation: "a contraproposta", example: "Sie haben ein Gegenangebot gemacht." }
+  - { kind: phrase, term: "der Kompromiss", translation: "o meio-termo", example: "Das ist ein fairer Kompromiss." }
+  - { kind: phrase, term: "die Zahlungsbedingungen", translation: "as condições de pagamento", example: "Wie sind die Zahlungsbedingungen?" }
+  - { kind: word, term: "leider", translation: "infelizmente", example: "Das ist leider nicht möglich." }
+story:
+  title: "Quartalszahlen und der Kunde"
+  lines:
+    - { speaker: "Paula", text: "Auf dieser Folie sehen Sie: Der Umsatz ist in diesem Quartal um zwölf Prozent gestiegen.", translation: "Neste slide vocês veem: o faturamento subiu doze por cento neste trimestre." }
+    - { speaker: "Paula", text: "Die Kosten sind leicht gesunken, also ist der Gewinn gestiegen.", translation: "Os custos caíram levemente, então o lucro subiu." }
+    - { speaker: "Kunde", text: "Schöne Zahlen. Zu unserem Angebot: Wären Sie bereit, fünfzehn Prozent Rabatt zu geben?", translation: "Bons números. Sobre nossa proposta: vocês estariam dispostos a dar quinze por cento de desconto?" }
+    - { speaker: "Paula", text: "Fünfzehn ist leider nicht möglich. Wir könnten Ihnen eventuell acht anbieten.", translation: "Quinze infelizmente não dá. Talvez possamos oferecer oito." }
+    - { speaker: "Kunde", text: "Dann unser Gegenangebot: zehn Prozent, Zahlungsziel sechzig Tage.", translation: "Então nossa contraproposta: dez por cento, prazo de pagamento de sessenta dias." }
+    - { speaker: "Paula", text: "Zehn Prozent mit dreißig Tagen. Das ist ein fairer Kompromiss.", translation: "Dez por cento com trinta dias. É um meio-termo justo." }
+lessons:
+  - title: "Números e tendências"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Umsatz", "o faturamento"], ["das Quartal", "o trimestre"], ["leicht", "levemente"], ["die Folie", "o slide"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"O faturamento subiu 10%.\"" }, options: ["Der Umsatz ist um 10 % gestiegen.", "Der Umsatz hat mit 10 % gestiegen.", "Der Umsatz ist auf 10 % gestiegen worden."], solution: { index: 0 }, tags: [um-auf] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Der Gewinn ist um fünf Prozent ___." }, options: ["gesunken", "gesinkt", "sinken"], solution: { accepted: ["gesunken"] }, tags: [um-auf] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Der Umsatz stieg von 2 ___ 3 Millionen." }, options: ["auf", "um", "bis"], solution: { accepted: ["auf"] }, items: ["der Umsatz"], tags: [um-auf] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Im dritten Quartal ist der Umsatz gesunken." }, options: ["No terceiro trimestre o faturamento caiu.", "O faturamento subiu no terceiro mês.", "O faturamento ficou estável."], solution: { index: 0 }, items: ["das Quartal"], tags: [um-auf, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Os custos subiram levemente." }, solution: { accepted: ["Die Kosten sind leicht gestiegen."] }, tags: [um-auf] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No próximo slide os senhores veem os números." }, distractors: ["im", "sieht"], solution: { accepted: ["Auf der nächsten Folie sehen Sie die Zahlen ."] }, items: ["die Folie"], tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Umsatz ist um zehn Prozent gestiegen." }, solution: { accepted: ["Der Umsatz ist um zehn Prozent gestiegen.", "Der Umsatz ist um 10 Prozent gestiegen."] }, tags: [um-auf, listening] }
+  - title: "Proposta"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["das Angebot", "a proposta"], ["der Rabatt", "o desconto"], ["das Gegenangebot", "a contraproposta"], ["die Zahlungsbedingungen", "as condições de pagamento"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pedir desconto sem impor:" }, options: ["Wären Sie bereit, einen Rabatt zu geben?", "Geben Sie Rabatt!", "Sie müssen Rabatt geben."], solution: { index: 0 }, items: ["der Rabatt"], tags: [konjunktiv-verhandeln] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wie sind die ___?" }, options: ["Zahlungsbedingungen", "Zahlungsregeln", "Bezahlsachen"], solution: { accepted: ["Zahlungsbedingungen"] }, items: ["die Zahlungsbedingungen"], tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sie haben ein Gegenangebot gemacht." }, options: ["Eles fizeram uma contraproposta.", "Eles aceitaram a proposta.", "Eles cancelaram o contrato."], solution: { index: 0 }, items: ["das Gegenangebot"], tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Mandamos a proposta na sexta." }, solution: { accepted: ["Wir haben das Angebot am Freitag geschickt.", "Wir haben das Angebot am Freitag verschickt."] }, items: ["das Angebot"], tags: [office] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Vocês estariam dispostos a dar um desconto?" }, distractors: ["Sind", "gibt"], solution: { accepted: ["Wären Sie bereit , einen Rabatt zu geben ?"] }, tags: [konjunktiv-verhandeln] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Zehn Prozent, Zahlungsziel sechzig Tage.\" — O que o cliente quer além do desconto?" }, options: ["Pagar em 60 dias", "Receber em 60 dias", "Um contrato de 60 meses"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wären Sie bereit, einen Rabatt zu geben?" }, solution: { accepted: ["Wären Sie bereit, einen Rabatt zu geben?"] }, tags: [konjunktiv-verhandeln, listening] }
+  - title: "Fechando acordo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Recusar com educação:" }, options: ["Das ist leider nicht möglich.", "Nein. Geht nicht.", "Das ist unmöglich, vergessen Sie es."], solution: { index: 0 }, tags: [konjunktiv-verhandeln] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Wir ___ Ihnen eventuell acht Prozent anbieten." }, options: ["könnten", "konnten", "können zu"], solution: { accepted: ["könnten"] }, tags: [konjunktiv-verhandeln] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Das ist ein fairer ___." }, options: ["Kompromiss", "Kommission", "Komplex"], solution: { accepted: ["Kompromiss"] }, items: ["der Kompromiss"], tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das ist ein fairer Kompromiss." }, options: ["É um meio-termo justo.", "É um compromisso marcado.", "É uma promessa difícil."], solution: { index: 0 }, items: ["der Kompromiss"], tags: [konjunktiv-verhandeln, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Infelizmente isso não é possível." }, solution: { accepted: ["Das ist leider nicht möglich.", "Leider ist das nicht möglich."] }, tags: [konjunktiv-verhandeln] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Talvez possamos oferecer oito por cento." }, distractors: ["konnten", "zu"], solution: { accepted: ["Wir könnten Ihnen eventuell acht Prozent anbieten ."] }, tags: [konjunktiv-verhandeln] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "Cliente pediu 15 %, Paula ofereceu 8 %, fecharam em 10 % com 30 dias. Quem cedeu no prazo?" }, options: ["O cliente (queria 60 dias)", "A Paula", "Ninguém"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Das ist leider nicht möglich." }, solution: { accepted: ["Das ist leider nicht möglich."] }, tags: [konjunktiv-verhandeln, listening] }

@@ -1,0 +1,67 @@
+course: pt-de
+track: healthcare
+level: B1
+unit: 2
+status: reviewed
+title: "Aufnahme und Vitalzeichen"
+goal: "Consigo admitir um paciente, aferir sinais vitais e perguntar o histórico"
+grammar:
+  - key: seit-praesens
+    note: "Há quanto tempo: *Seit wann haben Sie die Schmerzen?* — *Seit drei Tagen* / *Seit Montag*. O alemão usa PRESENTE com *seit*."
+    contrast: "'Tenho essa dor há três dias' = *Ich habe die Schmerzen seit drei Tagen* (presente!), não passado. *Seit* pede dativo: *seit drei Tagen*."
+  - key: sie-hoeflich
+    note: "Instrução educada ao paciente: *Könnten Sie bitte den Ärmel hochkrempeln?*, *Ich messe jetzt kurz Ihren Puls*."
+    contrast: "Com paciente sempre *Sie*. O *kurz* ('rapidinho') tranquiliza, como o *just* em inglês."
+items:
+  - { kind: phrase, term: "die Vitalzeichen", translation: "os sinais vitais", example: "Ich messe jetzt Ihre Vitalzeichen." }
+  - { kind: phrase, term: "der Puls", translation: "o pulso", example: "Ihr Puls ist etwas schnell." }
+  - { kind: phrase, term: "die Temperatur", translation: "a temperatura", example: "Ich messe kurz Ihre Temperatur." }
+  - { kind: phrase, term: "die Vorerkrankungen", translation: "as doenças prévias / o histórico", example: "Haben Sie Vorerkrankungen?" }
+  - { kind: word, term: "aufgenommen", translation: "internado / admitido", example: "Er wurde gestern Abend aufgenommen." }
+  - { kind: phrase, term: "der Zugang", translation: "o acesso venoso", example: "Wir müssen einen Zugang legen." }
+  - { kind: phrase, term: "der Ärmel", translation: "a manga", example: "Könnten Sie bitte den Ärmel hochkrempeln?" }
+  - { kind: phrase, term: "die Akte", translation: "o prontuário", example: "Ich trage das in die Akte ein." }
+  - { kind: phrase, term: "die Atemnot", translation: "a falta de ar", example: "Ich habe Atemnot." }
+  - { kind: phrase, term: "der Ausschlag", translation: "a erupção na pele", example: "Der Ausschlag hat gestern angefangen." }
+  - { kind: word, term: "geschwollen", translation: "inchado", example: "Mein Knöchel ist geschwollen." }
+  - { kind: word, term: "seit", translation: "desde / há (tempo)", example: "Seit wann haben Sie das?" }
+story:
+  title: "Ein neuer Patient"
+  lines:
+    - { speaker: "Pflegerin Bia", text: "Guten Tag, Herr Lehmann. Ich bin Bia, ich betreue Sie heute.", translation: "Boa tarde, Sr. Lehmann. Sou a Bia, vou cuidar do senhor hoje." }
+    - { speaker: "Herr Lehmann", text: "Hallo. Ich habe Atemnot, und mein Knöchel ist geschwollen.", translation: "Olá. Estou com falta de ar e meu tornozelo está inchado." }
+    - { speaker: "Pflegerin Bia", text: "Seit wann haben Sie die Beschwerden?", translation: "Desde quando o senhor tem esses sintomas?" }
+    - { speaker: "Herr Lehmann", text: "Seit Montag.", translation: "Desde segunda." }
+    - { speaker: "Pflegerin Bia", text: "Könnten Sie bitte den Ärmel hochkrempeln? Ich messe kurz Ihre Vitalzeichen.", translation: "Pode levantar a manga? Vou aferir rapidinho seus sinais vitais." }
+    - { speaker: "Pflegerin Bia", text: "Ihr Puls ist etwas schnell. Ich trage das in die Akte ein.", translation: "Seu pulso está um pouco rápido. Vou anotar no prontuário." }
+lessons:
+  - title: "Sinais vitais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["der Puls", "o pulso"], ["die Temperatur", "a temperatura"], ["die Akte", "o prontuário"], ["der Ärmel", "a manga"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Os sinais vitais\"" }, options: ["die Vitalzeichen", "die Lebenszeichen", "die Vitalsignale"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Ihr ___ ist etwas schnell." }, options: ["Puls", "Ärmel", "Akte"], solution: { accepted: ["Puls"] }, items: ["der Puls"], tags: [healthcare] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ich messe kurz Ihre Temperatur." }, options: ["Vou medir rapidinho sua temperatura.", "Vou ver sua pressão.", "Vou trazer seu remédio."], solution: { index: 0 }, items: ["die Temperatur"], tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Seu pulso está um pouco rápido." }, solution: { accepted: ["Ihr Puls ist etwas schnell.", "Ihr Puls ist ein bisschen schnell.", "Ihr Puls ist ein wenig schnell."] }, items: ["der Puls"], tags: [healthcare] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Eu anoto isso no prontuário." }, distractors: ["den", "auf"], solution: { accepted: ["Ich trage das in die Akte ein ."] }, items: ["die Akte"], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Puls 90, Temperatur normal.\" — O que está normal?" }, options: ["A temperatura", "O pulso", "Nada"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich messe jetzt Ihre Vitalzeichen." }, solution: { accepted: ["Ich messe jetzt Ihre Vitalzeichen."] }, items: ["die Vitalzeichen"], tags: [healthcare, listening] }
+  - title: "Admissão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Ele foi internado ontem à noite.\"" }, options: ["Er wurde gestern Abend aufgenommen.", "Er wurde gestern Abend interniert.", "Er hat gestern Abend aufgenommen."], solution: { index: 0 }, explanation: "*Interniert* é 'confinado' (prisioneiro). No hospital: *aufgenommen*.", tags: [healthcare] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Vorerkrankungen", "o histórico de doenças"], ["der Zugang", "o acesso venoso"], ["aufgenommen", "internado"], ["die Vitalzeichen", "os sinais vitais"]], tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wir müssen einen ___ legen." }, options: ["Zugang", "Ausschlag", "Ärmel"], solution: { accepted: ["Zugang"] }, items: ["der Zugang"], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Pedido educado ao paciente:" }, options: ["Könnten Sie bitte den Ärmel hochkrempeln?", "Ärmel hoch, schnell!", "Du krempelst den Ärmel hoch."], solution: { index: 0 }, tags: [sie-hoeflich] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Haben Sie Vorerkrankungen?" }, options: ["O senhor tem doenças prévias?", "O senhor tem plano de saúde?", "O senhor já esteve aqui?"], solution: { index: 0 }, items: ["die Vorerkrankungen"], tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode levantar a manga, por favor?" }, solution: { accepted: ["Könnten Sie bitte den Ärmel hochkrempeln?", "Können Sie bitte den Ärmel hochkrempeln?", "Könnten Sie den Ärmel bitte hochkrempeln?"] }, items: ["der Ärmel"], tags: [sie-hoeflich] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vou medir rapidinho seu pulso." }, distractors: ["dein", "messen"], solution: { accepted: ["Ich messe kurz Ihren Puls ."] }, items: ["der Puls"], tags: [sie-hoeflich] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wir müssen einen Zugang legen." }, solution: { accepted: ["Wir müssen einen Zugang legen."] }, items: ["der Zugang"], tags: [healthcare, listening] }
+  - title: "Sintomas e tempo"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Atemnot", "a falta de ar"], ["der Ausschlag", "a erupção na pele"], ["geschwollen", "inchado"], ["seit", "desde / há"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Há quanto tempo o senhor tem as dores?\"" }, options: ["Seit wann haben Sie die Schmerzen?", "Wie lange hatten Sie die Schmerzen?", "Seit wann hatten Sie gehabt die Schmerzen?"], solution: { index: 0 }, tags: [seit-praesens] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich habe den Ausschlag ___ Montag." }, options: ["seit", "für", "vor"], solution: { accepted: ["seit"] }, items: ["der Ausschlag"], tags: [seit-praesens] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mein Knöchel ist seit drei ___ geschwollen." }, options: ["Tagen", "Tage", "Tag"], solution: { accepted: ["Tagen"] }, explanation: "*Seit* pede dativo: plural dativo ganha -n → *seit drei Tagen*.", tags: [seit-praesens] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich habe Atemnot." }, options: ["Estou com falta de ar.", "Estou com dor de cabeça.", "Estou com frio."], solution: { index: 0 }, items: ["die Atemnot"], tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Tenho as dores há três dias." }, solution: { accepted: ["Ich habe die Schmerzen seit drei Tagen.", "Ich habe seit drei Tagen Schmerzen.", "Ich habe die Schmerzen seit 3 Tagen."] }, tags: [seit-praesens] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A erupção começou ontem." }, distractors: ["ist", "anfangen"], solution: { accepted: ["Der Ausschlag hat gestern angefangen ."] }, items: ["der Ausschlag"], tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Mein Knöchel ist geschwollen." }, solution: { accepted: ["Mein Knöchel ist geschwollen."] }, tags: [healthcare, listening] }

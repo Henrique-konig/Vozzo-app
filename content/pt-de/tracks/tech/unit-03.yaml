@@ -1,0 +1,67 @@
+course: pt-de
+track: tech
+level: B2
+unit: 3
+status: reviewed
+title: "Planung und Postmortem"
+goal: "Consigo estimar, defender uma decisão técnica e explicar um incidente sem culpar ninguém"
+grammar:
+  - key: wenn-konjunktiv
+    note: "Pesar opções: *Wenn wir es cachen, wird es schneller*. Hipótese: *Wenn wir mehr Zeit hätten, würden wir es neu schreiben*."
+    contrast: "Em português 'se a gente tivesse tempo' = *wenn wir Zeit hätten*; o verbo da oração com *wenn* vai para o fim."
+  - key: praeteritum-bericht
+    note: "Relatório escrito usa Präteritum: *Die Änderung verursachte den Ausfall*, *Um 3 Uhr ging ein Alarm los*, *Wir setzten um 3:20 Uhr zurück*."
+    contrast: "Falando, o alemão usa Perfekt. No postmortem escrito, o Präteritum soa mais natural e objetivo."
+items:
+  - { kind: phrase, term: "die Rufbereitschaft", translation: "o sobreaviso / plantão", example: "Ich habe dieses Wochenende Rufbereitschaft." }
+  - { kind: phrase, term: "die Ursache", translation: "a causa (raiz)", example: "Wir kennen die Ursache noch nicht." }
+  - { kind: phrase, term: "die Latenz", translation: "a latência", example: "Die Latenz stieg nach dem Deploy." }
+  - { kind: phrase, term: "der Engpass", translation: "o gargalo", example: "Die Datenbank ist der Engpass." }
+  - { kind: word, term: "skalierbar", translation: "escalável", example: "Diese Lösung ist nicht skalierbar." }
+  - { kind: phrase, term: "die technischen Schulden", translation: "a dívida técnica", example: "Wir haben zu viele technischen Schulden." }
+  - { kind: phrase, term: "die Übergangslösung", translation: "a solução provisória", example: "Wir nutzen erst mal eine Übergangslösung." }
+  - { kind: phrase, term: "das Backlog", translation: "o backlog", example: "Pack das ins Backlog." }
+  - { kind: word, term: "veraltet", translation: "desatualizado", example: "Die Daten könnten veraltet sein." }
+  - { kind: word, term: "verursachte", translation: "causou (Präteritum)", example: "Die Änderung verursachte den Ausfall." }
+  - { kind: phrase, term: "der Kompromiss", translation: "o compromisso / trade-off", example: "Das ist ein Kompromiss zwischen Tempo und Kosten." }
+  - { kind: word, term: "schätzen", translation: "estimar", example: "Wie lange schätzt du das?" }
+story:
+  title: "Nach dem Ausfall"
+  lines:
+    - { speaker: "Anna", text: "Was war die Ursache für den Ausfall am Dienstag?", translation: "Qual foi a causa da queda de terça?" }
+    - { speaker: "Léo", text: "Eine Konfigurationsänderung. Die Latenz stieg, und die Datenbank wurde zum Engpass.", translation: "Uma mudança de configuração. A latência subiu e o banco virou o gargalo." }
+    - { speaker: "Anna", text: "Sollen wir einen Cache einbauen?", translation: "Colocamos um cache?" }
+    - { speaker: "Léo", text: "Wenn wir cachen, wird es schneller, aber die Daten könnten veraltet sein. Das ist ein Kompromiss.", translation: "Se cachearmos, fica mais rápido, mas os dados podem ficar desatualizados. É um trade-off." }
+    - { speaker: "Anna", text: "Okay. Nimm erst mal die Übergangslösung und pack den echten Fix ins Backlog.", translation: "Ok. Usa a solução provisória por enquanto e põe a correção de verdade no backlog." }
+    - { speaker: "Léo", text: "Mache ich. Ich habe dieses Wochenende Rufbereitschaft, also schreibe ich das Postmortem am Montag.", translation: "Pode deixar. Estou de sobreaviso no fim de semana, então escrevo o postmortem na segunda." }
+lessons:
+  - title: "Planejando"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["das Backlog", "o backlog"], ["die technischen Schulden", "a dívida técnica"], ["die Übergangslösung", "a solução provisória"], ["schätzen", "estimar"]], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Essa solução não escala.\"" }, options: ["Diese Lösung ist nicht skalierbar.", "Diese Lösung klettert nicht.", "Diese Lösung ist nicht groß."], solution: { index: 0 }, tags: [tech] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pack das ins ___." }, options: ["Backlog", "Engpass", "Latenz"], solution: { accepted: ["Backlog"] }, items: ["das Backlog"], tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir nutzen erst mal eine Übergangslösung." }, options: ["Por enquanto usamos uma solução provisória.", "Já temos a solução definitiva.", "Não há solução."], solution: { index: 0 }, items: ["die Übergangslösung"], tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quanto tempo você estima para isso?" }, solution: { accepted: ["Wie lange schätzt du das?", "Wie lange schätzt du dafür?"] }, items: ["schätzen"], tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Temos dívida técnica demais." }, distractors: ["viel", "hat"], solution: { accepted: ["Wir haben zu viele technischen Schulden ."] }, items: ["die technischen Schulden"], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Nimm erst mal die Übergangslösung und pack den echten Fix ins Backlog.\" — O plano é…" }, options: ["remendar agora e corrigir depois", "corrigir tudo hoje", "ignorar o problema"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Diese Lösung ist nicht skalierbar." }, solution: { accepted: ["Diese Lösung ist nicht skalierbar."] }, tags: [tech, listening] }
+  - title: "Pesando opções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Se cachearmos, fica mais rápido.\"" }, options: ["Wenn wir cachen, wird es schneller.", "Wenn wir cachen, es wird schneller.", "Wenn cachen wir, wird es schneller."], solution: { index: 0 }, tags: [wenn-konjunktiv] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Se tivéssemos mais tempo, reescreveríamos.\"" }, options: ["Wenn wir mehr Zeit hätten, würden wir es neu schreiben.", "Wenn wir hätten mehr Zeit, wir würden neu schreiben.", "Wenn wir mehr Zeit haben, schrieben wir neu."], solution: { index: 0 }, tags: [wenn-konjunktiv] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Die Daten könnten ___ sein." }, options: ["veraltet", "alt geworden", "verursachte"], solution: { accepted: ["veraltet"] }, tags: [tech] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Engpass", "o gargalo"], ["die Latenz", "a latência"], ["der Kompromiss", "o trade-off"], ["veraltet", "desatualizado"]], tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Das ist ein Kompromiss zwischen Tempo und Kosten." }, options: ["É um equilíbrio entre velocidade e custo.", "É mais rápido e mais barato.", "Precisamos trocar de fornecedor."], solution: { index: 0 }, tags: [wenn-konjunktiv, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O banco de dados é o gargalo." }, solution: { accepted: ["Die Datenbank ist der Engpass."] }, tags: [tech] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Se tivéssemos mais tempo, reescreveríamos." }, distractors: ["haben", "werden"], solution: { accepted: ["Wenn wir mehr Zeit hätten , würden wir es neu schreiben ."] }, tags: [wenn-konjunktiv] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wenn wir cachen, wird es schneller." }, solution: { accepted: ["Wenn wir cachen, wird es schneller."] }, tags: [wenn-konjunktiv, listening] }
+  - title: "Postmortem"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Quem atende alerta de madrugada tem…" }, options: ["die Rufbereitschaft", "die Übergangslösung", "die Latenz"], solution: { index: 0 }, tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estilo sem culpados (blameless):" }, options: ["Die Konfigurationsänderung verursachte den Ausfall.", "Jonas hat alles kaputt gemacht.", "Irgendein Idiot hat deployt."], solution: { index: 0 }, items: ["verursachte"], tags: [praeteritum-bericht] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Die Latenz ___ nach dem Deploy." }, options: ["stieg", "steigt", "gestiegen"], solution: { accepted: ["stieg"] }, items: ["die Latenz"], tags: [praeteritum-bericht] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir kennen die Ursache noch nicht." }, options: ["Ainda não sabemos a causa.", "Já corrigimos a causa.", "A causa foi o banco."], solution: { index: 0 }, items: ["die Ursache"], tags: [praeteritum-bericht, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "A mudança causou a queda." }, solution: { accepted: ["Die Änderung verursachte den Ausfall.", "Die Änderung hat den Ausfall verursacht."] }, tags: [praeteritum-bericht] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estou de sobreaviso neste fim de semana." }, distractors: ["bin", "am"], solution: { accepted: ["Ich habe dieses Wochenende Rufbereitschaft ."] }, items: ["die Rufbereitschaft"], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 4, prompt: { text: "\"Um 3 Uhr ging ein Alarm los. Wir setzten um 3:20 Uhr zurück.\" — Quanto tempo até o rollback?" }, options: ["Cerca de 20 minutos", "Três horas", "Um dia"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Die Latenz stieg nach dem Deploy." }, solution: { accepted: ["Die Latenz stieg nach dem Deploy."] }, tags: [praeteritum-bericht, listening] }

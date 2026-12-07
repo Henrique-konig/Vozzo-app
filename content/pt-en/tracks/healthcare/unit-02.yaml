@@ -1,0 +1,67 @@
+course: pt-en
+track: healthcare
+level: B1
+unit: 2
+status: reviewed
+title: "Admission and vital signs"
+goal: "Consigo admitir um paciente, aferir sinais vitais e perguntar o histórico"
+grammar:
+  - key: how-long-have
+    note: "Há quanto tempo: *How long have you had this pain?* — *For three days* / *Since Monday*."
+    contrast: "'Tenho essa dor há três dias' não é *I have this pain for three days*: é *I've had this pain for three days*."
+  - key: polite-instructions
+    note: "Instrução ao paciente com cortesia: *Could you roll up your sleeve?*, *I'm just going to check your pulse*."
+    contrast: "Em português 'levanta a manga' basta. Em inglês clínico usamos *could you* e *I'm just going to* para tranquilizar."
+items:
+  - { kind: phrase, term: "vital signs", translation: "sinais vitais", example: "I'm going to check your vital signs." }
+  - { kind: word, term: "pulse", translation: "pulso", example: "Your pulse is a little fast." }
+  - { kind: phrase, term: "heart rate", translation: "frequência cardíaca", example: "Her heart rate is 90." }
+  - { kind: word, term: "temperature", translation: "temperatura", example: "Let me take your temperature." }
+  - { kind: phrase, term: "medical history", translation: "histórico médico", example: "Do you have any medical history I should know about?" }
+  - { kind: word, term: "admitted", translation: "internado", example: "He was admitted last night." }
+  - { kind: word, term: "IV", translation: "acesso venoso / soro", example: "We need to start an IV." }
+  - { kind: word, term: "sleeve", translation: "manga (da roupa)", example: "Could you roll up your sleeve?" }
+  - { kind: word, term: "chart", translation: "prontuário", example: "Write it in the chart." }
+  - { kind: phrase, term: "short of breath", translation: "com falta de ar", example: "I feel short of breath." }
+  - { kind: word, term: "rash", translation: "erupção na pele / manchas", example: "The rash started yesterday." }
+  - { kind: word, term: "swollen", translation: "inchado", example: "My ankle is swollen." }
+story:
+  title: "A new patient"
+  lines:
+    - { speaker: "Nurse Bia", text: "Hello, Mr. Lee. I'm Bia, I'll be your nurse today.", translation: "Olá, Sr. Lee. Sou a Bia, serei sua enfermeira hoje." }
+    - { speaker: "Mr. Lee", text: "Hi. I feel short of breath and my ankle is swollen.", translation: "Oi. Estou com falta de ar e meu tornozelo está inchado." }
+    - { speaker: "Nurse Bia", text: "How long have you had these symptoms?", translation: "Há quanto tempo o senhor tem esses sintomas?" }
+    - { speaker: "Mr. Lee", text: "Since Monday.", translation: "Desde segunda." }
+    - { speaker: "Nurse Bia", text: "Could you roll up your sleeve? I'm just going to check your vital signs.", translation: "Pode levantar a manga? Só vou aferir seus sinais vitais." }
+    - { speaker: "Nurse Bia", text: "Your heart rate is a little fast. I'll write it in your chart.", translation: "Sua frequência cardíaca está um pouco alta. Vou anotar no prontuário." }
+lessons:
+  - title: "Sinais vitais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["pulse", "pulso"], ["temperature", "temperatura"], ["chart", "prontuário"], ["sleeve", "manga"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Frequência cardíaca\"" }, options: ["heart rate", "heart speed", "heart frequency of beats"], solution: { index: 0 }, tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "I'm going to check your vital ___." }, options: ["signs", "signals", "marks"], solution: { accepted: ["signs"] }, explanation: "Sinais vitais = *vital signs* (não *signals*).", tags: [healthcare] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Let me take your temperature." }, options: ["Deixa eu medir sua temperatura.", "Deixa eu ver sua pressão.", "Deixa eu pegar seu remédio."], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Seu pulso está um pouco rápido." }, solution: { accepted: ["Your pulse is a little fast.", "Your pulse is a bit fast.", "Your pulse is slightly fast."] }, tags: [healthcare] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Anote no prontuário." }, distractors: ["on", "writes"], solution: { accepted: ["Write it in the chart ."] }, tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na passagem: \"Her heart rate is 90 and her temperature is normal.\" — O que está normal?" }, options: ["A temperatura", "A frequência cardíaca", "Nada"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Her heart rate is 90." }, solution: { accepted: ["Her heart rate is 90.", "Her heart rate is ninety."] }, tags: [healthcare, listening] }
+  - title: "Admissão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Ele foi internado ontem à noite.\"" }, options: ["He was admitted last night.", "He was hospitalized in last night.", "He was internated last night."], solution: { index: 0 }, explanation: "*Internated* não existe: internado = *admitted*.", tags: [healthcare] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["medical history", "histórico médico"], ["IV", "acesso venoso"], ["admitted", "internado"], ["vital signs", "sinais vitais"]], tags: [healthcare] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "We need to start an ___." }, options: ["IV", "chart", "rash"], solution: { accepted: ["IV"] }, tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Pedido educado ao paciente:" }, options: ["Could you roll up your sleeve?", "Roll sleeve now.", "You roll the sleeve."], solution: { index: 0 }, tags: [polite-instructions] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Do you have any medical history I should know about?" }, options: ["O senhor tem algum histórico médico que eu deva saber?", "O senhor já esteve neste hospital?", "O senhor tem plano de saúde?"], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode levantar a manga?" }, solution: { accepted: ["Could you roll up your sleeve?", "Can you roll up your sleeve?", "Could you roll your sleeve up?"] }, tags: [polite-instructions] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Só vou checar seu pulso." }, distractors: ["will", "checking"], solution: { accepted: ["I'm just going to check your pulse ."] }, tags: [polite-instructions] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "We need to start an IV." }, solution: { accepted: ["We need to start an IV."] }, tags: [healthcare, listening] }
+  - title: "Sintomas e tempo"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["short of breath", "com falta de ar"], ["rash", "manchas na pele"], ["swollen", "inchado"], ["heart rate", "frequência cardíaca"]], tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Há quanto tempo o senhor tem essa dor?\"" }, options: ["How long have you had this pain?", "How long do you have this pain?", "Since when you have this pain?"], solution: { index: 0 }, tags: [how-long-have] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "I've had this rash ___ Monday." }, options: ["since", "for", "from"], solution: { accepted: ["since"] }, explanation: "*Since* + ponto no tempo; *for* + duração.", tags: [how-long-have] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "My ankle has been swollen ___ three days." }, options: ["for", "since", "during"], solution: { accepted: ["for"] }, tags: [how-long-have] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "I feel short of breath." }, options: ["Estou com falta de ar.", "Estou com dor de cabeça.", "Estou com frio."], solution: { index: 0 }, tags: [healthcare, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Tenho essa dor há três dias." }, solution: { accepted: ["I've had this pain for three days.", "I have had this pain for three days.", "I've had this pain for 3 days."] }, tags: [how-long-have] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "As manchas começaram ontem." }, distractors: ["begin", "at"], solution: { accepted: ["The rash started yesterday ."] }, tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "My ankle is swollen." }, solution: { accepted: ["My ankle is swollen."] }, tags: [healthcare, listening] }

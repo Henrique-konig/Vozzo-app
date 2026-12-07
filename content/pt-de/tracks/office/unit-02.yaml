@@ -1,0 +1,67 @@
+course: pt-de
+track: office
+level: B1
+unit: 2
+status: reviewed
+title: "Telefonate und Videocalls"
+goal: "Consigo conduzir ligação e reunião por vídeo, pedir para repetir e combinar próximos passos"
+grammar:
+  - key: hoeflich-unterbrechen
+    note: "Interromper e pedir repetição: *Entschuldigung, dass ich unterbreche, aber…*, *Könnten Sie das bitte wiederholen?*, *Sie sind stummgeschaltet*."
+    contrast: "'Não entendi' seco (*Ich habe nicht verstanden*) soa como culpa do outro. Prefira *Könnten Sie das bitte wiederholen?*"
+  - key: ich-kuemmere-mich
+    note: "Assumir tarefa: *Ich kümmere mich darum*, *Ich schicke das Protokoll*, *Frau Paula meldet sich beim Kunden*."
+    contrast: "'Fico de mandar a ata' = *Ich schicke das Protokoll* (presente com valor de futuro)."
+items:
+  - { kind: word, term: "stummgeschaltet", translation: "no mudo", example: "Sie sind stummgeschaltet." }
+  - { kind: phrase, term: "den Bildschirm teilen", translation: "compartilhar a tela", example: "Ich teile kurz meinen Bildschirm." }
+  - { kind: word, term: "abgehackt", translation: "cortando (áudio)", example: "Sie sind etwas abgehackt." }
+  - { kind: phrase, term: "die Tagesordnung", translation: "a pauta", example: "Gehen wir die Tagesordnung durch." }
+  - { kind: phrase, term: "das Protokoll", translation: "a ata", example: "Ich schicke das Protokoll nach dem Call." }
+  - { kind: phrase, term: "die offenen Punkte", translation: "as pendências", example: "Gehen wir die offenen Punkte durch." }
+  - { kind: word, term: "unterbreche", translation: "interrompo", example: "Entschuldigung, dass ich unterbreche." }
+  - { kind: word, term: "abschließen", translation: "encerrar / concluir", example: "Lassen Sie uns abschließen." }
+  - { kind: phrase, term: "auf dem gleichen Stand", translation: "alinhados / com a mesma informação", example: "Damit wir alle auf dem gleichen Stand sind." }
+  - { kind: phrase, term: "sich melden", translation: "dar retorno / entrar em contato", example: "Ich melde mich morgen bei Ihnen." }
+  - { kind: phrase, term: "kümmere mich darum", translation: "cuido disso", example: "Ich kümmere mich darum." }
+  - { kind: phrase, term: "die Zusammenfassung", translation: "o resumo", example: "Eine kurze Zusammenfassung zum Schluss." }
+story:
+  title: "Montagscall"
+  lines:
+    - { speaker: "Paula", text: "Guten Morgen zusammen. Gehen wir die Tagesordnung durch. Herr Braun, Sie sind stummgeschaltet.", translation: "Bom dia a todos. Vamos passar a pauta. Sr. Braun, o senhor está no mudo." }
+    - { speaker: "Herr Braun", text: "Entschuldigung! Hören Sie mich jetzt? Ich teile kurz meinen Bildschirm.", translation: "Desculpa! Me ouvem agora? Vou compartilhar a tela rapidinho." }
+    - { speaker: "Paula", text: "Sie sind leider etwas abgehackt. Könnten Sie das bitte wiederholen?", translation: "Infelizmente o senhor está cortando. Pode repetir?" }
+    - { speaker: "Herr Braun", text: "Der Bericht ist verspätet. Ich melde mich morgen mit den Zahlen.", translation: "O relatório está atrasado. Dou retorno amanhã com os números." }
+    - { speaker: "Paula", text: "Gut, lassen Sie uns abschließen. Kurze Zusammenfassung: Herr Braun schickt die Zahlen, ich schicke das Protokoll.", translation: "Bom, vamos encerrar. Resumo: o Sr. Braun manda os números, eu mando a ata." }
+    - { speaker: "Herr Braun", text: "Prima, dann sind wir auf dem gleichen Stand.", translation: "Ótimo, então estamos alinhados." }
+lessons:
+  - title: "Problemas na chamada"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["stummgeschaltet", "no mudo"], ["abgehackt", "cortando"], ["den Bildschirm teilen", "compartilhar a tela"], ["kümmere mich darum", "cuido disso"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O colega fala e ninguém ouve. Você avisa:" }, options: ["Sie sind stummgeschaltet.", "Sie sind still.", "Sie sind ruhig gemacht."], solution: { index: 0 }, tags: [office] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Sie sind leider etwas ___." }, options: ["abgehackt", "abgeschlossen", "abgegeben"], solution: { accepted: ["abgehackt"] }, tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ich teile kurz meinen Bildschirm." }, options: ["Vou compartilhar minha tela rapidinho.", "Vou desligar a câmera.", "Vou trocar de sala."], solution: { index: 0 }, items: ["den Bildschirm teilen"], tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu cuido disso." }, solution: { accepted: ["Ich kümmere mich darum."] }, tags: [ich-kuemmere-mich] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O senhor me ouve agora?" }, distractors: ["hört", "mir"], solution: { accepted: ["Hören Sie mich jetzt ?"] }, tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Sie sind etwas abgehackt.\" — O que está acontecendo?" }, options: ["A conexão está falhando.", "A pessoa está brava.", "A reunião acabou."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sie sind stummgeschaltet." }, solution: { accepted: ["Sie sind stummgeschaltet."] }, tags: [office, listening] }
+  - title: "Conduzindo a reunião"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Tagesordnung", "a pauta"], ["das Protokoll", "a ata"], ["abschließen", "encerrar"], ["unterbreche", "interrompo"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Das Protokoll\" numa reunião é…" }, options: ["a ata", "o protocolo de segurança", "o contrato"], solution: { index: 0 }, items: ["das Protokoll"], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Como pedir para repetir com educação?" }, options: ["Könnten Sie das bitte wiederholen?", "Ich habe nicht verstanden.", "Nochmal!"], solution: { index: 0 }, tags: [hoeflich-unterbrechen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Entschuldigung, dass ich ___." }, options: ["unterbreche", "unterbrechen", "unterbrochen"], solution: { accepted: ["unterbreche"] }, explanation: "Com *dass* o verbo conjugado vai para o fim: *dass ich unterbreche*.", tags: [hoeflich-unterbrechen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Gehen wir die Tagesordnung durch." }, options: ["Vamos passar a pauta.", "Vamos marcar na agenda.", "Vamos sair da reunião."], solution: { index: 0 }, items: ["die Tagesordnung"], tags: [office, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor poderia repetir, por favor?" }, solution: { accepted: ["Könnten Sie das bitte wiederholen?", "Könnten Sie das wiederholen, bitte?", "Können Sie das bitte wiederholen?"] }, tags: [hoeflich-unterbrechen] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vamos encerrar." }, distractors: ["abgeschlossen", "wir"], solution: { accepted: ["Lassen Sie uns abschließen ."] }, tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Entschuldigung, dass ich unterbreche." }, solution: { accepted: ["Entschuldigung, dass ich unterbreche."] }, tags: [hoeflich-unterbrechen, listening] }
+  - title: "Próximos passos"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Fico de mandar a ata.\"" }, options: ["Ich schicke das Protokoll.", "Ich bleibe das Protokoll schicken.", "Ich schickend das Protokoll."], solution: { index: 0 }, tags: [ich-kuemmere-mich] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Gehen wir die offenen ___ durch." }, options: ["Punkte", "Türen", "Fragen offen"], solution: { accepted: ["Punkte"] }, items: ["die offenen Punkte"], tags: [office] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Damit wir alle auf dem gleichen ___ sind." }, options: ["Stand", "Seite", "Platz"], solution: { accepted: ["Stand"] }, items: ["auf dem gleichen Stand"], tags: [office] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die offenen Punkte", "as pendências"], ["die Zusammenfassung", "o resumo"], ["sich melden", "dar retorno"], ["auf dem gleichen Stand", "alinhados"]], tags: [office] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich melde mich morgen bei Ihnen." }, options: ["Dou retorno ao senhor amanhã.", "Volto para a empresa amanhã.", "Me inscrevo amanhã."], solution: { index: 0 }, items: ["sich melden"], tags: [ich-kuemmere-mich, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Mando a ata depois da chamada." }, solution: { accepted: ["Ich schicke das Protokoll nach dem Call.", "Ich schicke das Protokoll nach dem Anruf.", "Ich schicke das Protokoll nach dem Telefonat."] }, tags: [ich-kuemmere-mich] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Um resumo curto para fechar." }, distractors: ["Resümee", "am"], solution: { accepted: ["Eine kurze Zusammenfassung zum Schluss ."] }, items: ["die Zusammenfassung"], tags: [office] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ich kümmere mich darum." }, solution: { accepted: ["Ich kümmere mich darum."] }, tags: [ich-kuemmere-mich, listening] }
