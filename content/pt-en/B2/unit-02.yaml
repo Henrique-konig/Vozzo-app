@@ -1,0 +1,294 @@
+course: pt-en
+level: B2
+unit: 2
+status: reviewed
+title: "Deve ter sido..."
+goal: "Consigo tirar conclusões e fazer suposições sobre o presente e o passado"
+grammar:
+  - key: deduction-present
+    note: "Certeza e possibilidade sobre agora: *must* (tenho certeza que sim), *might/may/could* (talvez), *can't* (tenho certeza que não). *She must be tired*, *He might be at home*, *That can't be true*."
+    contrast: "Para 'não pode ser' (certeza negativa) use *can't*, não *mustn't*. *mustn't* é proibição: *You mustn't smoke here*."
+  - key: deduction-past
+    note: "Sobre o passado: modal + *have* + particípio. *She must have forgotten*, *They might have left*, *He can't have seen us*."
+    contrast: "Depois de *have*, particípio: *must have gone* (não *went*), *might have seen* (não *saw*)."
+  - key: evidence
+    note: "Expressões para mostrar a base da conclusão: *It looks like...*, *judging by...*, *apparently...*, *I bet...*"
+items:
+  - { kind: word, term: "must", translation: "deve (com certeza)", example: "She must be tired." }
+  - { kind: word, term: "might", translation: "pode ser que / talvez", example: "He might be at home." }
+  - { kind: phrase, term: "must have", translation: "deve ter", example: "She must have forgotten." }
+  - { kind: phrase, term: "might have", translation: "pode ter", example: "They might have left already." }
+  - { kind: phrase, term: "can't have", translation: "não pode ter", example: "He can't have seen us." }
+  - { kind: word, term: "apparently", translation: "pelo jeito / aparentemente", example: "Apparently, the meeting was cancelled." }
+  - { kind: phrase, term: "I bet", translation: "aposto que", example: "I bet he's still asleep." }
+  - { kind: phrase, term: "it looks like", translation: "parece que", example: "It looks like it's going to rain." }
+  - { kind: word, term: "lights", translation: "luzes", example: "The lights are off." }
+  - { kind: word, term: "empty", translation: "vazio", example: "The office is empty." }
+  - { kind: word, term: "cancelled", translation: "cancelado", example: "The flight was cancelled." }
+  - { kind: word, term: "forgotten", translation: "esquecido", example: "Have you forgotten my birthday?" }
+  - { kind: word, term: "asleep", translation: "dormindo", example: "The baby is asleep." }
+  - { kind: word, term: "obvious", translation: "óbvio", example: "It's obvious that she's upset." }
+  - { kind: word, term: "upset", translation: "chateado", example: "Why is he so upset?" }
+  - { kind: word, term: "clue", translation: "pista", example: "I have no clue." }
+story:
+  title: "Onde está o Pedro?"
+  lines:
+    - { speaker: "Clara", text: "Pedro isn't answering. The lights in his apartment are off.", translation: "O Pedro não atende. As luzes do apartamento dele estão apagadas." }
+    - { speaker: "Davi", text: "He must be asleep. He worked until 3 a.m.", translation: "Ele deve estar dormindo. Trabalhou até as 3 da manhã." }
+    - { speaker: "Clara", text: "He can't be asleep. It's noon!", translation: "Não pode estar dormindo. É meio-dia!" }
+    - { speaker: "Davi", text: "Then he might have gone to the gym.", translation: "Então ele pode ter ido pra academia." }
+    - { speaker: "Clara", text: "Wait, his car is gone. It looks like he left early.", translation: "Espera, o carro dele sumiu. Parece que ele saiu cedo." }
+    - { speaker: "Davi", text: "Apparently, his flight was today. He must have forgotten to tell us.", translation: "Pelo jeito, o voo dele era hoje. Ele deve ter esquecido de avisar a gente." }
+    - { speaker: "Clara", text: "I bet he's already in Salvador.", translation: "Aposto que ele já está em Salvador." }
+lessons:
+  - title: "Deve estar cansada"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["empty", "vazio"], ["asleep", "dormindo"], ["upset", "chateado"], ["clue", "pista"], ["obvious", "óbvio"]]
+        tags: [deduction-present]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela trabalhou 12 horas. Ela deve estar cansada.\"" }
+        options: ["She must be tired.", "She might be tired.", "She can't be tired."]
+        solution: { index: 0 }
+        explanation: "Certeza lógica = *must*."
+        tags: [deduction-present]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "That ___ be true! I saw him five minutes ago." }
+        options: ["can't", "mustn't", "must"]
+        solution: { accepted: ["can't"] }
+        explanation: "Certeza negativa = *can't*. *mustn't* é proibição."
+        tags: [deduction-present]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I'm not sure. He ___ be at home." }
+        options: ["might", "must", "can't"]
+        solution: { accepted: ["might"] }
+        tags: [deduction-present]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "He might be at home." }
+        options: ["Pode ser que ele esteja em casa.", "Ele com certeza está em casa.", "Ele não pode estar em casa."]
+        solution: { index: 0 }
+        tags: [deduction-present, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não pode ser verdade." }
+        distractors: ["mustn't", "is"]
+        solution: { accepted: ["That can't be true ."] }
+        tags: [deduction-present]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não faço ideia." }
+        solution: { accepted: ["I have no clue.", "I have no idea.", "No idea.", "I've got no idea.", "I don't know.", "I have no clue"] }
+        tags: [deduction-present]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Why is he so upset?" }
+        solution: { accepted: ["Why is he so upset?"] }
+        tags: [deduction-present, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "É óbvio que ela está chateada." }
+        solution: { accepted: ["It's obvious that she's upset.", "It is obvious that she is upset.", "It's obvious she's upset.", "It's obvious that she is upset.", "Obviously, she's upset."] }
+        tags: [deduction-present]
+  - title: "Deve ter esquecido"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela deve ter esquecido.\"" }
+        options: ["She must have forgotten.", "She must forgot.", "She must have forgot it ago."]
+        solution: { index: 0 }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "They might have ___ already." }
+        options: ["left", "leave", "leaving"]
+        solution: { accepted: ["left"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "He can't have ___ us. He didn't say hello." }
+        options: ["seen", "saw", "see"]
+        solution: { accepted: ["seen"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The office is empty. Everyone must have gone home.\" O que a pessoa acha?" }
+        options: ["Tem quase certeza de que todos foram embora.", "Acha que todos vão embora logo.", "Tem certeza de que ninguém saiu."]
+        solution: { index: 0 }
+        tags: [deduction-past]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "He might have gone to the gym." }
+        options: ["Ele pode ter ido pra academia.", "Ele deve ir pra academia.", "Ele não foi pra academia."]
+        solution: { index: 0 }
+        tags: [deduction-past, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele não pode ter visto a gente." }
+        distractors: ["saw", "mustn't"]
+        solution: { accepted: ["He can't have seen us ."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você esqueceu meu aniversário?" }
+        solution: { accepted: ["Have you forgotten my birthday?", "Did you forget my birthday?", "Have you forgotten my birthday", "Did you forget my birthday"] }
+        tags: [deduction-past]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "They might have left already." }
+        solution: { accepted: ["They might have left already.", "They may have left already."] }
+        tags: [deduction-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele deve ter esquecido de avisar a gente." }
+        solution: { accepted: ["He must have forgotten to tell us.", "He must've forgotten to tell us.", "He must have forgotten to let us know.", "He must have forgotten to warn us."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+  - title: "Parece que..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Parece que vai chover.\"" }
+        options: ["It looks like it's going to rain.", "It seems like rain it goes.", "It looks it's going to rain like."]
+        solution: { index: 0 }
+        tags: [evidence]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "___, the meeting was cancelled. Nobody told me." }
+        options: ["Apparently", "Obvious", "Clue"]
+        solution: { accepted: ["Apparently"] }
+        tags: [evidence]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I ___ he's still asleep." }
+        options: ["bet", "must", "clue"]
+        solution: { accepted: ["bet"] }
+        tags: [evidence]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["apparently", "pelo jeito"], ["I bet", "aposto que"], ["it looks like", "parece que"], ["cancelled", "cancelado"]]
+        tags: [evidence]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The flight was cancelled." }
+        options: ["O voo foi cancelado.", "O voo atrasou.", "O voo já saiu."]
+        solution: { index: 0 }
+        tags: [evidence, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "As luzes estão apagadas." }
+        distractors: ["is", "of"]
+        solution: { accepted: ["The lights are off ."] }
+        tags: [evidence]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O bebê está dormindo." }
+        solution: { accepted: ["The baby is asleep.", "The baby is sleeping.", "The baby's asleep.", "The baby's sleeping."] }
+        tags: [evidence]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Apparently, the meeting was cancelled." }
+        solution: { accepted: ["Apparently, the meeting was cancelled.", "Apparently the meeting was cancelled.", "Apparently, the meeting was canceled."] }
+        tags: [evidence, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Aposto que ele já está em Salvador." }
+        solution: { accepted: ["I bet he's already in Salvador.", "I bet he is already in Salvador.", "I bet that he's already in Salvador.", "I bet that he is already in Salvador."] }
+        tags: [evidence]
+  - title: "O mistério"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase expressa certeza de que algo NÃO aconteceu?" }
+        options: ["She can't have read it.", "She must have read it.", "She might have read it."]
+        solution: { index: 0 }
+        tags: [deduction-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The ground is wet. It must ___ rained last night." }
+        options: ["have", "had", "be"]
+        solution: { accepted: ["have"] }
+        tags: [deduction-past]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"His car is gone, so he can't be at home.\" Por que a pessoa conclui isso?" }
+        options: ["Porque o carro dele não está lá.", "Porque as luzes estão acesas.", "Porque ele avisou que saiu."]
+        solution: { index: 0 }
+        tags: [deduction-present]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "He can't be asleep. It's noon!" }
+        options: ["Ele não pode estar dormindo. É meio-dia!", "Ele não consegue dormir ao meio-dia!", "Ele deve estar dormindo. É meio-dia!"]
+        solution: { index: 0 }
+        tags: [deduction-present, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eles podem ter saído mais cedo." }
+        distractors: ["leave", "must"]
+        solution: { accepted: ["They might have left earlier ."] }
+        tags: [deduction-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O escritório está vazio." }
+        solution: { accepted: ["The office is empty.", "The office's empty.", "The office is empty"] }
+        tags: [deduction-present]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She must have forgotten." }
+        solution: { accepted: ["She must have forgotten.", "She must've forgotten."] }
+        tags: [deduction-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Deve ter chovido ontem à noite." }
+        solution: { accepted: ["It must have rained last night.", "It must've rained last night.", "It must have rained yesterday night.", "It must have been raining last night."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [deduction-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele pode estar em casa." }
+        solution: { accepted: ["He might be at home.", "He may be at home.", "He could be at home.", "He might be home.", "He may be home.", "He could be home."] }
+        tags: [deduction-present]

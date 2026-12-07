@@ -1,6 +1,32 @@
 import type { CommonError, Exercise } from "../content/types";
 
 export type AnswerResult = "correct" | "almost" | "wrong";
+
+/**
+ * Display order of a choice exercise's options: shown[i] = options[order[i]].
+ * Seeded by the exercise id, so the server can grade the shown index without
+ * ever sending the original positions (content lists the right answer first).
+ */
+export function optionOrder(exerciseId: string, n: number): number[] {
+  let h = 2166136261;
+  for (const ch of exerciseId) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const next = () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+  const order = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
+}
+
+/** Option text the user picked, from the index they saw. */
+export function pickedOption(ex: Exercise, shownIndex: number): string | undefined {
+  if (ex.type !== "MULTIPLE_CHOICE" && ex.type !== "LISTEN_SELECT") return undefined;
+  return ex.options[optionOrder(ex.id, ex.options.length)[shownIndex]];
+}
 export type Answer = { text?: string; tokens?: string[]; index?: number; pairs?: [string, string][] };
 export type HighlightToken = { word: string; status: "ok" | "typo" | "accent" };
 export type CheckOutcome = {
@@ -121,7 +147,7 @@ export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[]
   switch (ex.type) {
     case "MULTIPLE_CHOICE":
     case "LISTEN_SELECT":
-      return { result: answer.index === ex.solution.index ? "correct" : "wrong", correctAnswer };
+      return { result: answer.index !== undefined && optionOrder(ex.id, ex.options.length)[answer.index] === ex.solution.index ? "correct" : "wrong", correctAnswer };
     case "MATCH_PAIRS": {
       const want = new Set(ex.pairs.map(([a, b]) => `${a}\u0000${b}`));
       const got = answer.pairs ?? [];

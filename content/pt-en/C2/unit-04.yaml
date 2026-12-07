@@ -1,0 +1,289 @@
+course: pt-en
+level: C2
+unit: 4
+status: reviewed
+title: "Teimoso ou determinado?"
+goal: "Consigo escolher entre palavras parecidas pela conotação: elogio, neutro ou crítica"
+grammar:
+  - key: connotation
+    note: "Mesma ideia, tom diferente: *slim* (elogio) × *skinny* (crítica); *determined* (elogio) × *stubborn* (crítica); *frugal* (econômico, positivo) × *stingy* (pão-duro); *inexpensive* (neutro) × *cheap* (pode soar 'barato e ruim'); *assertive* × *pushy*; *curious* × *nosy*."
+    contrast: "Como 'magro' × 'magrelo' ou 'econômico' × 'mão de vaca' em português. Errar a palavra pode ofender."
+  - key: famous-notorious
+    note: "*renowned / famous* (famoso por algo bom) × *notorious* (famoso por algo ruim): *a notorious criminal*."
+    contrast: "*notorious* não é 'notório' no sentido neutro: é 'de má fama'."
+  - key: word-pairs
+    note: "Pares que confundem até nativos: *childish* (infantil, crítica) × *childlike* (puro como criança); *economic* (da economia) × *economical* (que economiza); *historic* (marcante) × *historical* (do passado, relativo à história)."
+items:
+  - { kind: word, term: "slim", translation: "magro (elogio)", example: "She looks slim and healthy." }
+  - { kind: word, term: "skinny", translation: "magrelo", example: "He's too skinny." }
+  - { kind: word, term: "stubborn", translation: "teimoso", example: "Don't be so stubborn." }
+  - { kind: word, term: "determined", translation: "determinado", example: "She's determined to win." }
+  - { kind: word, term: "frugal", translation: "econômico / regrado", example: "My grandparents lived a frugal life." }
+  - { kind: word, term: "stingy", translation: "pão-duro / mão de vaca", example: "He's too stingy to buy a round." }
+  - { kind: word, term: "inexpensive", translation: "em conta / acessível", example: "It's an inexpensive restaurant with great food." }
+  - { kind: word, term: "notorious", translation: "de má fama / notório (negativo)", example: "The street is notorious for traffic jams." }
+  - { kind: word, term: "renowned", translation: "renomado", example: "She's a renowned scientist." }
+  - { kind: word, term: "childish", translation: "infantil (crítica)", example: "Stop being so childish." }
+  - { kind: word, term: "childlike", translation: "inocente como criança", example: "He has a childlike curiosity." }
+  - { kind: word, term: "economical", translation: "econômico (que economiza)", example: "This car is very economical." }
+  - { kind: word, term: "historic", translation: "histórico (marcante)", example: "It was a historic victory." }
+  - { kind: word, term: "historical", translation: "histórico (do passado)", example: "I love historical novels." }
+  - { kind: word, term: "nosy", translation: "enxerido / xereta", example: "My neighbor is so nosy." }
+  - { kind: word, term: "assertive", translation: "assertivo", example: "You need to be more assertive in meetings." }
+story:
+  title: "Feedback delicado"
+  lines:
+    - { speaker: "Gestora", text: "Bruno, you're very determined, and that's great.", translation: "Bruno, você é muito determinado, e isso é ótimo." }
+    - { speaker: "Gestora", text: "However, some colleagues think you can be a bit stubborn.", translation: "No entanto, alguns colegas acham que você pode ser meio teimoso." }
+    - { speaker: "Bruno", text: "Stubborn? I'd say I'm assertive.", translation: "Teimoso? Eu diria que sou assertivo." }
+    - { speaker: "Gestora", text: "Being assertive is good. Ignoring others' ideas is not.", translation: "Ser assertivo é bom. Ignorar as ideias dos outros, não." }
+    - { speaker: "Bruno", text: "Fair point. And the budget? Was I too stingy?", translation: "Justo. E o orçamento? Fui pão-duro demais?" }
+    - { speaker: "Gestora", text: "No, you were frugal, and the client appreciated the economical solution.", translation: "Não, você foi econômico, e o cliente gostou da solução que economiza." }
+    - { speaker: "Gestora", text: "Overall, it was a historic quarter for the team.", translation: "No geral, foi um trimestre histórico para o time." }
+lessons:
+  - title: "Elogio ou crítica?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["slim", "magro"], ["skinny", "magrelo"], ["stubborn", "teimoso"], ["determined", "determinado"], ["nosy", "enxerido"]]
+        tags: [connotation]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Qual é o jeito mais gentil de dizer que alguém é magro?" }
+        options: ["She's slim.", "She's skinny.", "She's bony."]
+        solution: { index: 0 }
+        tags: [connotation]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "She never gives up. She's really ___." }
+        options: ["determined", "stubborn", "nosy"]
+        solution: { accepted: ["determined"] }
+        tags: [connotation]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "He never pays for anything. He's so ___." }
+        options: ["stingy", "frugal", "economical"]
+        solution: { accepted: ["stingy"] }
+        tags: [connotation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "My grandparents lived a frugal life." }
+        options: ["Meus avós viviam com simplicidade e economia.", "Meus avós eram pães-duros.", "Meus avós viviam no luxo."]
+        solution: { index: 0 }
+        tags: [connotation, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Não seja tão teimoso." }
+        distractors: ["determined", "much"]
+        solution: { accepted: ["Don't be so stubborn ."] }
+        tags: [connotation]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"It's an inexpensive restaurant with great food.\" O tom é..." }
+        options: ["Positivo: em conta e bom.", "Negativo: barato e ruim.", "Neutro sobre a comida."]
+        solution: { index: 0 }
+        tags: [connotation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "You need to be more assertive in meetings." }
+        solution: { accepted: ["You need to be more assertive in meetings."] }
+        tags: [connotation, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meu vizinho é muito enxerido." }
+        solution: { accepted: ["My neighbor is so nosy.", "My neighbor is very nosy.", "My neighbour is so nosy.", "My neighbour is very nosy.", "My neighbor is really nosy."] }
+        tags: [connotation]
+  - title: "Famoso ou mal-afamado?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Ela é uma cientista renomada.\"" }
+        options: ["She's a renowned scientist.", "She's a notorious scientist.", "She's a known-for scientist."]
+        solution: { index: 0 }
+        tags: [famous-notorious]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "This street is ___ for traffic jams." }
+        options: ["notorious", "renowned", "famous of"]
+        solution: { accepted: ["notorious"] }
+        tags: [famous-notorious]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"He's a notorious liar.\" O que se diz dele?" }
+        options: ["Que tem fama de mentiroso.", "Que é um mentiroso famoso no bom sentido.", "Que mente pouco."]
+        solution: { index: 0 }
+        tags: [famous-notorious]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "The city is ___ for its beautiful beaches." }
+        options: ["famous", "notorious", "nosy"]
+        solution: { accepted: ["famous"] }
+        tags: [famous-notorious]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "She's a renowned scientist." }
+        options: ["Ela é uma cientista renomada.", "Ela é uma cientista desconhecida.", "Ela é uma cientista polêmica."]
+        solution: { index: 0 }
+        tags: [famous-notorious, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A rua tem fama de engarrafamentos." }
+        distractors: ["renowned", "of"]
+        solution: { accepted: ["The street is notorious for traffic jams ."] }
+        tags: [famous-notorious]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela está determinada a ganhar." }
+        solution: { accepted: ["She's determined to win.", "She is determined to win.", "She's determined to win"] }
+        tags: [famous-notorious]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The street is notorious for traffic jams." }
+        solution: { accepted: ["The street is notorious for traffic jams."] }
+        tags: [famous-notorious, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "É um restaurante em conta com comida ótima." }
+        solution: { accepted: ["It's an inexpensive restaurant with great food.", "It is an inexpensive restaurant with great food.", "It's an affordable restaurant with great food.", "It's a reasonably priced restaurant with great food.", "It's an inexpensive restaurant with excellent food."] }
+        tags: [connotation]
+  - title: "Childish ou childlike?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Ele tem uma curiosidade inocente, de criança.\" (elogio)" }
+        options: ["He has a childlike curiosity.", "He has a childish curiosity.", "He has a children curiosity."]
+        solution: { index: 0 }
+        tags: [word-pairs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Stop being so ___! You're 40 years old." }
+        options: ["childish", "childlike", "historic"]
+        solution: { accepted: ["childish"] }
+        tags: [word-pairs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "This car is very ___. It uses little fuel." }
+        options: ["economical", "economic", "frugal of"]
+        solution: { accepted: ["economical"] }
+        tags: [word-pairs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Winning the World Cup was a ___ moment for the country." }
+        options: ["historic", "historical", "history"]
+        solution: { accepted: ["historic"] }
+        explanation: "*historic* = marcante, que entra para a história. *historical* = relativo ao passado (*historical documents*)."
+        tags: [word-pairs]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["childish", "infantil"], ["economical", "que economiza"], ["historical", "do passado"], ["renowned", "renomado"]]
+        tags: [word-pairs]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "I love historical novels." }
+        options: ["Adoro romances históricos.", "Adoro romances que fizeram história.", "Adoro livros de história escolares."]
+        solution: { index: 0 }
+        tags: [word-pairs, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Foi uma vitória histórica." }
+        distractors: ["historical", "history"]
+        solution: { accepted: ["It was a historic victory ."] }
+        tags: [word-pairs]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "This car is very economical." }
+        solution: { accepted: ["This car is very economical."] }
+        tags: [word-pairs, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Para de ser infantil." }
+        solution: { accepted: ["Stop being childish.", "Stop being so childish.", "Don't be childish.", "Don't be so childish.", "Stop being childish"] }
+        tags: [word-pairs]
+  - title: "Feedback"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, como a gestora descreve o Bruno de forma positiva?" }
+        options: ["Determinado.", "Teimoso.", "Pão-duro."]
+        solution: { index: 0 }
+        tags: [connotation]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Por que a gestora diz *frugal* e não *stingy*?" }
+        options: ["Porque *frugal* é elogio e *stingy* é crítica.", "Porque são sinônimos exatos.", "Porque *stingy* é mais formal."]
+        solution: { index: 0 }
+        tags: [connotation]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Being ___ is good. Ignoring others' ideas is not." }
+        options: ["assertive", "stubborn", "nosy"]
+        solution: { accepted: ["assertive"] }
+        tags: [connotation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Some colleagues think you can be a bit stubborn." }
+        options: ["Alguns colegas acham que você pode ser meio teimoso.", "Alguns colegas acham você muito determinado.", "Os colegas querem que você seja mais firme."]
+        solution: { index: 0 }
+        tags: [connotation, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ele é pão-duro demais pra pagar uma rodada." }
+        distractors: ["frugal", "much"]
+        solution: { accepted: ["He is too stingy to buy a round ."] }
+        tags: [connotation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele é magro demais." }
+        solution: { accepted: ["He's too skinny.", "He is too skinny.", "He's too thin.", "He is too thin."] }
+        tags: [connotation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "She looks slim and healthy." }
+        solution: { accepted: ["She looks slim and healthy."] }
+        tags: [connotation, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Meus avós levavam uma vida simples e econômica." }
+        solution: { accepted: ["My grandparents lived a frugal life.", "My grandparents lived a simple, frugal life.", "My grandparents led a frugal life.", "My grandparents lived a simple and frugal life.", "My grandparents led a simple, frugal life."] }
+        tags: [connotation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele tem uma curiosidade de criança." }
+        solution: { accepted: ["He has a childlike curiosity.", "He's got a childlike curiosity.", "He has childlike curiosity.", "He has the curiosity of a child."] }
+        tags: [word-pairs]

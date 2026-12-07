@@ -1,0 +1,297 @@
+course: pt-en
+level: B2
+unit: 5
+status: reviewed
+title: "Quem me dera..."
+goal: "Consigo falar do que venho fazendo ultimamente e expressar desejos e reclamações"
+grammar:
+  - key: perfect-continuous
+    note: "Ação que vem acontecendo até agora (foco na duração ou no esforço): *have/has been* + *-ing*. *I've been waiting for an hour*, *She's been working a lot lately*."
+    contrast: "Em português: 'Estou esperando há uma hora' ou 'Venho trabalhando muito'. Em inglês, nada de *I am waiting for an hour*: use *I've been waiting*."
+  - key: wish-past
+    note: "Desejo sobre o presente: *I wish* / *If only* + passado. *I wish I had more time*, *I wish I could sing*, *I wish it were Friday*."
+    contrast: "'Quem me dera ter' é *I wish I had*, não *I wish I have*. O passado aqui indica algo irreal, não tempo passado."
+  - key: wish-would
+    note: "Reclamação sobre o comportamento de outra pessoa: *I wish you would stop complaining*, *I wish he wouldn't call so late*."
+items:
+  - { kind: word, term: "wish", translation: "queria / desejar", example: "I wish I had more time." }
+  - { kind: phrase, term: "if only", translation: "quem me dera / se ao menos", example: "If only I could sleep more." }
+  - { kind: word, term: "lately", translation: "ultimamente", example: "I've been very tired lately." }
+  - { kind: word, term: "exhausted", translation: "exausto", example: "I'm exhausted." }
+  - { kind: word, term: "overtime", translation: "hora extra", example: "She's been working overtime." }
+  - { kind: phrase, term: "work out", translation: "malhar / treinar", example: "I've been working out three times a week." }
+  - { kind: phrase, term: "lose weight", translation: "emagrecer", example: "He wants to lose weight." }
+  - { kind: word, term: "quit", translation: "largar / pedir demissão", example: "I wish I could quit my job." }
+  - { kind: word, term: "habit", translation: "hábito", example: "It's a bad habit." }
+  - { kind: word, term: "stressed", translation: "estressado", example: "Why are you so stressed?" }
+  - { kind: word, term: "dream", translation: "sonho / sonhar", example: "It's my dream to live by the sea." }
+  - { kind: phrase, term: "been waiting", translation: "estado esperando", example: "I've been waiting for an hour." }
+  - { kind: phrase, term: "all day", translation: "o dia todo", example: "It's been raining all day." }
+  - { kind: word, term: "patient", translation: "paciente", example: "I wish you were more patient." }
+  - { kind: word, term: "instead", translation: "em vez disso", example: "Let's walk instead." }
+  - { kind: word, term: "complaining", translation: "reclamando", example: "I wish you would stop complaining." }
+story:
+  title: "Semana puxada"
+  lines:
+    - { speaker: "Rita", text: "You look exhausted. Are you OK?", translation: "Você está com cara de exausto. Tudo bem?" }
+    - { speaker: "Fábio", text: "I've been working overtime all week.", translation: "Estou fazendo hora extra a semana toda." }
+    - { speaker: "Rita", text: "Again? You've been saying that for months.", translation: "De novo? Você vem dizendo isso há meses." }
+    - { speaker: "Fábio", text: "I know. I wish I had more free time. If only I could quit!", translation: "Eu sei. Queria ter mais tempo livre. Quem me dera poder largar tudo!" }
+    - { speaker: "Rita", text: "Have you been working out at least?", translation: "Pelo menos você tem malhado?" }
+    - { speaker: "Fábio", text: "No. I've been eating junk food instead. It's a bad habit.", translation: "Não. Tenho comido besteira em vez disso. É um mau hábito." }
+    - { speaker: "Rita", text: "I wish you would take care of yourself.", translation: "Queria que você se cuidasse." }
+lessons:
+  - title: "Venho fazendo..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["exhausted", "exausto"], ["overtime", "hora extra"], ["habit", "hábito"], ["stressed", "estressado"], ["dream", "sonho"]]
+        tags: [perfect-continuous]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Estou esperando há uma hora.\"" }
+        options: ["I've been waiting for an hour.", "I'm waiting for an hour.", "I wait since an hour."]
+        solution: { index: 0 }
+        commonErrorKeys: [since-present]
+        tags: [perfect-continuous]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "It's been ___ all day." }
+        options: ["raining", "rained", "rain"]
+        solution: { accepted: ["raining"] }
+        tags: [perfect-continuous]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She has ___ working overtime." }
+        options: ["been", "be", "being"]
+        solution: { accepted: ["been"] }
+        tags: [perfect-continuous]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I've been very tired lately." }
+        options: ["Ando muito cansado ultimamente.", "Fiquei muito cansado ontem.", "Vou ficar cansado mais tarde."]
+        solution: { index: 0 }
+        tags: [perfect-continuous, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu tenho malhado três vezes por semana." }
+        distractors: ["am", "since"]
+        solution: { accepted: ["I have been working out three times a week ."] }
+        tags: [perfect-continuous]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Por que você está tão estressado?" }
+        solution: { accepted: ["Why are you so stressed?", "Why are you so stressed out?", "Why are you so stressed"] }
+        tags: [perfect-continuous]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I've been waiting for an hour." }
+        solution: { accepted: ["I've been waiting for an hour.", "I have been waiting for an hour."] }
+        tags: [perfect-continuous, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Está chovendo o dia todo." }
+        solution: { accepted: ["It's been raining all day.", "It has been raining all day.", "It's been raining all day long.", "It has been raining all day long."] }
+        commonErrorKeys: [since-present]
+        tags: [perfect-continuous]
+  - title: "Queria ter..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Queria ter mais tempo.\"" }
+        options: ["I wish I had more time.", "I wish I have more time.", "I wish I will have more time."]
+        solution: { index: 0 }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I wish I ___ sing." }
+        options: ["could", "can", "will"]
+        solution: { accepted: ["could"] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I wish it ___ Friday." }
+        options: ["were", "is", "will be"]
+        solution: { accepted: ["were"] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I wish I lived by the sea.\" A pessoa mora perto do mar?" }
+        options: ["Não, é um desejo.", "Sim, mora lá.", "Morava antes."]
+        solution: { index: 0 }
+        tags: [wish-past]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "If only I could sleep more." }
+        options: ["Quem me dera poder dormir mais.", "Só consigo dormir mais assim.", "Se eu dormir mais, fico bem."]
+        solution: { index: 0 }
+        tags: [wish-past, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Queria poder largar meu emprego." }
+        distractors: ["can", "will"]
+        solution: { accepted: ["I wish I could quit my job ."] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "É um mau hábito." }
+        solution: { accepted: ["It's a bad habit.", "It is a bad habit.", "That's a bad habit.", "It's a bad habit"] }
+        tags: [wish-past]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I wish I had more time." }
+        solution: { accepted: ["I wish I had more time."] }
+        tags: [wish-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Queria que você estivesse aqui." }
+        solution: { accepted: ["I wish you were here.", "I wish you were here", "I wish you were here with me."] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+  - title: "Queria que você parasse..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Queria que você parasse de reclamar.\"" }
+        options: ["I wish you would stop complaining.", "I wish you stop complaining.", "I wish you will stop to complain."]
+        solution: { index: 0 }
+        commonErrorKeys: [wish-present]
+        tags: [wish-would]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I wish he ___ call so late." }
+        options: ["wouldn't", "doesn't", "won't"]
+        solution: { accepted: ["wouldn't"] }
+        tags: [wish-would]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I wish you were more patient.\" O que a pessoa sente?" }
+        options: ["Acha que o outro é impaciente.", "Elogia a paciência do outro.", "Diz que vai ter paciência."]
+        solution: { index: 0 }
+        tags: [wish-past]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["lately", "ultimamente"], ["quit", "largar"], ["patient", "paciente"], ["work out", "malhar"]]
+        tags: [wish-would]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I wish you would take care of yourself." }
+        options: ["Queria que você se cuidasse.", "Eu cuido de você.", "Você deveria cuidar de mim."]
+        solution: { index: 0 }
+        tags: [wish-would, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Queria que você fosse mais paciente." }
+        distractors: ["are", "will"]
+        solution: { accepted: ["I wish you were more patient ."] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Vamos a pé em vez disso." }
+        solution: { accepted: ["Let's walk instead.", "Let us walk instead.", "Let's go on foot instead.", "Let's walk instead"] }
+        tags: [wish-would]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I wish you would stop complaining." }
+        solution: { accepted: ["I wish you would stop complaining.", "I wish you'd stop complaining."] }
+        tags: [wish-would, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Queria que meu vizinho não fizesse tanto barulho." }
+        solution: { accepted: ["I wish my neighbor wouldn't make so much noise.", "I wish my neighbor would not make so much noise.", "I wish my neighbour wouldn't make so much noise.", "I wish my neighbor didn't make so much noise.", "I wish my neighbour didn't make so much noise."] }
+        tags: [wish-would]
+  - title: "Semana puxada"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase mostra foco na DURAÇÃO de algo que continua?" }
+        options: ["I've been reading this book for two weeks.", "I've read this book.", "I read this book last year."]
+        solution: { index: 0 }
+        tags: [perfect-continuous]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "He wants to lose ___." }
+        options: ["weight", "weigh", "wait"]
+        solution: { accepted: ["weight"] }
+        tags: [perfect-continuous]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I've been eating junk food instead of working out.\" O que a pessoa tem feito?" }
+        options: ["Comido besteira em vez de malhar.", "Malhado em vez de comer besteira.", "Feito dieta e malhado."]
+        solution: { index: 0 }
+        tags: [perfect-continuous]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "You've been saying that for months." }
+        options: ["Você vem dizendo isso há meses.", "Você disse isso meses atrás.", "Você vai dizer isso por meses."]
+        solution: { index: 0 }
+        tags: [perfect-continuous, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "É meu sonho morar perto do mar." }
+        distractors: ["dreaming", "of"]
+        solution: { accepted: ["It's my dream to live by the sea ."] }
+        tags: [wish-past]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu estou exausto." }
+        solution: { accepted: ["I'm exhausted.", "I am exhausted.", "I'm exhausted", "I'm so tired.", "I'm really tired."] }
+        tags: [perfect-continuous]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She's been working overtime." }
+        solution: { accepted: ["She's been working overtime.", "She has been working overtime."] }
+        tags: [perfect-continuous, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Há quanto tempo você está estudando inglês?" }
+        solution: { accepted: ["How long have you been studying English?", "How long have you studied English?", "How long have you been learning English?", "How long have you been studying English"] }
+        commonErrorKeys: [how-long-time]
+        tags: [perfect-continuous]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quem me dera eu pudesse dormir mais." }
+        solution: { accepted: ["If only I could sleep more.", "I wish I could sleep more.", "If only I could sleep longer.", "I wish I could sleep longer."] }
+        commonErrorKeys: [wish-present]
+        tags: [wish-past]

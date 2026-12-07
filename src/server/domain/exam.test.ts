@@ -1,3 +1,4 @@
+import { CEFR, type CefrLevel } from "../content/schema";
 import { describe, expect, it } from "vitest";
 import type { Skill } from "../content/schema";
 import { buildWeeklyExam, gradeExam, placementNext, type ExamAnswer, type PoolExercise } from "./exam";
@@ -43,7 +44,7 @@ describe("gradeExam", () => {
 });
 
 describe("placementNext", () => {
-  const answers = (level: "A1" | "A2", ok: number) => Array.from({ length: 5 }, (_, i) => ({ level, correct: i < ok }));
+  const answers = (level: CefrLevel, ok: number) => Array.from({ length: 5 }, (_, i) => ({ level, correct: i < ok }));
   it("asks 5 questions per level", () => {
     expect(placementNext({ level: "A1", answers: [] }, ["A1", "A2"])).toEqual({ done: false, level: "A1" });
   });
@@ -56,6 +57,12 @@ describe("placementNext", () => {
   it("passing A1 then failing A2 places at A2 (the level to study next)", () => {
     const s = { level: "A2" as const, answers: [...answers("A1", 5), ...answers("A2", 1)] };
     expect(placementNext(s, ["A1", "A2"])).toEqual({ done: true, estimated: "A2" });
+  });
+  it("a perfect run walks every level up to C2", () => {
+    const all = [...CEFR];
+    let s: { level: CefrLevel; answers: { level: CefrLevel; correct: boolean }[] } = { level: "A1", answers: [] };
+    for (let step = placementNext(s, all); !step.done; step = placementNext(s, all)) s = { level: step.level, answers: [...s.answers, { level: step.level, correct: true }] };
+    expect(placementNext(s, all)).toEqual({ done: true, estimated: "C2" });
   });
   it("stops at the highest level with content", () => {
     expect(placementNext({ level: "A1", answers: answers("A1", 5) }, ["A1"])).toEqual({ done: true, estimated: "A1" });

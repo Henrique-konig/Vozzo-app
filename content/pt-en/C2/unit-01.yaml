@@ -1,0 +1,288 @@
+course: pt-en
+level: C2
+unit: 1
+status: reviewed
+title: "Fosse eu..."
+goal: "Consigo usar estruturas formais de condição e o subjuntivo do inglês em textos e falas sofisticadas"
+grammar:
+  - key: formal-conditionals
+    note: "Inversão no lugar do *if*: *Should you need help...* (= If you need), *Were I to accept...* (= If I accepted), *Had I known...* (= If I had known)."
+    contrast: "Soa formal, como 'Caso precise...', 'Fosse eu aceitar...', 'Tivesse eu sabido...'. Não se usa *if* junto: *If had I known* está errado."
+  - key: subjunctive
+    note: "Depois de *suggest, insist, demand, propose, recommend* e de *it is essential/vital that*, o verbo fica na forma base para todas as pessoas: *I suggest that he be on time*, *It's essential that she arrive early*."
+    contrast: "Em português também muda ('que ele chegue'). No inglês americano formal não tem *-s*: *that she arrive* (não *arrives*). No britânico, *should arrive* também é comum."
+  - key: fixed-formal
+    note: "Expressões formais fixas: *provided that* (desde que), *as long as*, *but for* (não fosse), *come what may* (aconteça o que acontecer), *be that as it may* (seja como for), *suffice it to say* (basta dizer)."
+items:
+  - { kind: phrase, term: "should you need", translation: "caso precise", example: "Should you need any help, please call me." }
+  - { kind: phrase, term: "were I to", translation: "se eu fosse (hipotético)", example: "Were I to accept, I would move to Lisbon." }
+  - { kind: phrase, term: "had I known", translation: "se eu soubesse / tivesse sabido", example: "Had I known, I would have come earlier." }
+  - { kind: phrase, term: "it is essential that", translation: "é essencial que", example: "It is essential that she arrive on time." }
+  - { kind: word, term: "insist", translation: "insistir", example: "They insisted that he stay for dinner." }
+  - { kind: word, term: "demand", translation: "exigir", example: "The union demanded that the law be changed." }
+  - { kind: word, term: "propose", translation: "propor", example: "I propose that we postpone the vote." }
+  - { kind: word, term: "vital", translation: "vital / fundamental", example: "It is vital that everyone be informed." }
+  - { kind: phrase, term: "provided that", translation: "desde que", example: "You can borrow it, provided that you return it." }
+  - { kind: phrase, term: "as long as", translation: "contanto que", example: "I'll go, as long as you come with me." }
+  - { kind: phrase, term: "but for", translation: "não fosse / se não fosse", example: "But for your help, we would have failed." }
+  - { kind: phrase, term: "come what may", translation: "aconteça o que acontecer", example: "Come what may, I'll be there." }
+  - { kind: phrase, term: "be that as it may", translation: "seja como for", example: "Be that as it may, we must decide today." }
+  - { kind: phrase, term: "suffice it to say", translation: "basta dizer que", example: "Suffice it to say, it didn't go well." }
+  - { kind: word, term: "union", translation: "sindicato", example: "The union called a strike." }
+  - { kind: word, term: "vote", translation: "votação / votar", example: "The vote was postponed." }
+story:
+  title: "A reunião do conselho"
+  lines:
+    - { speaker: "Presidente", text: "I propose that we postpone the vote until Monday.", translation: "Proponho que adiemos a votação para segunda." }
+    - { speaker: "Diretora", text: "Be that as it may, the union demands that the decision be made this week.", translation: "Seja como for, o sindicato exige que a decisão seja tomada esta semana." }
+    - { speaker: "Presidente", text: "Had I known that, I would have called the meeting earlier.", translation: "Se eu soubesse disso, teria convocado a reunião antes." }
+    - { speaker: "Diretora", text: "It is vital that every member be informed today.", translation: "É fundamental que todos os membros sejam informados hoje." }
+    - { speaker: "Presidente", text: "Very well. We can vote on Friday, provided that the lawyers agree.", translation: "Muito bem. Podemos votar na sexta, desde que os advogados concordem." }
+    - { speaker: "Diretora", text: "Should you need the documents, my assistant has them.", translation: "Caso precise dos documentos, minha assistente está com eles." }
+    - { speaker: "Presidente", text: "Thank you. Come what may, we'll have an answer by Friday.", translation: "Obrigado. Aconteça o que acontecer, teremos uma resposta até sexta." }
+lessons:
+  - title: "Caso precise..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["provided that", "desde que"], ["come what may", "aconteça o que acontecer"], ["be that as it may", "seja como for"], ["but for", "não fosse"], ["union", "sindicato"]]
+        tags: [fixed-formal]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Versão formal de \"If you need any help, call me\":" }
+        options: ["Should you need any help, call me.", "Should you needed any help, call me.", "If should you need any help, call me."]
+        solution: { index: 0 }
+        tags: [formal-conditionals]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ I known, I would have come earlier." }
+        options: ["Had", "If", "Have"]
+        solution: { accepted: ["Had"] }
+        tags: [formal-conditionals]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ I to accept the offer, I would move to Lisbon." }
+        options: ["Were", "Was", "Would"]
+        solution: { accepted: ["Were"] }
+        tags: [formal-conditionals]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Should you need the documents, my assistant has them." }
+        options: ["Caso precise dos documentos, minha assistente está com eles.", "Você deveria pegar os documentos com minha assistente.", "Minha assistente precisa dos documentos."]
+        solution: { index: 0 }
+        tags: [formal-conditionals, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Se eu soubesse, teria vindo antes." }
+        distractors: ["If", "knew"]
+        solution: { accepted: ["Had I known , I would have come earlier ."] }
+        tags: [formal-conditionals]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"But for your help, we would have failed.\" O que aconteceu?" }
+        options: ["A ajuda evitou o fracasso.", "Mesmo com ajuda, fracassamos.", "Não houve ajuda."]
+        solution: { index: 0 }
+        tags: [fixed-formal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Had I known, I would have come earlier." }
+        solution: { accepted: ["Had I known, I would have come earlier.", "Had I known I would have come earlier."] }
+        tags: [formal-conditionals, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Caso tenha alguma dúvida, entre em contato." }
+        solution: { accepted: ["Should you have any questions, please contact me.", "Should you have any questions, contact me.", "Should you have any questions, please get in touch.", "Should you have any questions, please contact us.", "If you have any questions, please contact me.", "Should you have any doubts, please contact me."] }
+        tags: [formal-conditionals]
+  - title: "Que ele chegue na hora"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual é a forma formal (subjuntivo)?" }
+        options: ["It is essential that she arrive on time.", "It is essential that she arrives on time to.", "It is essential that she will arrive on time."]
+        solution: { index: 0 }
+        tags: [subjunctive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "I suggest that he ___ on time tomorrow." }
+        options: ["be", "is", "will be"]
+        solution: { accepted: ["be"] }
+        tags: [subjunctive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "The union demanded that the law ___ changed." }
+        options: ["be", "is", "was being"]
+        solution: { accepted: ["be"] }
+        tags: [subjunctive]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"They insisted that he stay for dinner.\" O que aconteceu?" }
+        options: ["Insistiram para que ele ficasse para o jantar.", "Ele insistiu em ficar para o jantar.", "Ele já estava jantando lá."]
+        solution: { index: 0 }
+        tags: [subjunctive]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "It is vital that everyone be informed." }
+        options: ["É fundamental que todos sejam informados.", "Todos já foram informados.", "Ninguém precisa ser informado."]
+        solution: { index: 0 }
+        tags: [subjunctive, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Proponho que adiemos a votação." }
+        distractors: ["postponed", "to"]
+        solution: { accepted: ["I propose that we postpone the vote ."] }
+        tags: [subjunctive]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["insist", "insistir"], ["demand", "exigir"], ["propose", "propor"], ["vital", "fundamental"]]
+        tags: [subjunctive]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "I propose that we postpone the vote." }
+        solution: { accepted: ["I propose that we postpone the vote."] }
+        tags: [subjunctive, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "É essencial que ele esteja presente." }
+        solution: { accepted: ["It is essential that he be present.", "It's essential that he be present.", "It is essential that he should be present.", "It is essential that he be there.", "It's essential that he be there.", "It is essential that he is present."] }
+        tags: [subjunctive]
+  - title: "Desde que, contanto que"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Pode pegar emprestado, desde que devolva.\"" }
+        options: ["You can borrow it, provided that you return it.", "You can borrow it, unless you return it.", "You can borrow it, in case you return it."]
+        solution: { index: 0 }
+        tags: [fixed-formal]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "I'll go, as ___ as you come with me." }
+        options: ["long", "soon", "far"]
+        solution: { accepted: ["long"] }
+        tags: [fixed-formal]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "___ it to say, the meeting didn't go well." }
+        options: ["Suffice", "Enough", "Sufficient"]
+        solution: { accepted: ["Suffice"] }
+        tags: [fixed-formal]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Be that as it may, we must decide today.\" Qual é a ideia?" }
+        options: ["Independentemente disso, temos que decidir hoje.", "Talvez a gente decida hoje.", "Como pode ser, decidimos ontem."]
+        solution: { index: 0 }
+        tags: [fixed-formal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Come what may, I'll be there." }
+        options: ["Aconteça o que acontecer, estarei lá.", "Venha o que vier, eu não vou.", "Quando vier, eu já estarei lá."]
+        solution: { index: 0 }
+        tags: [fixed-formal, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Não fosse a sua ajuda, teríamos fracassado." }
+        distractors: ["If", "without"]
+        solution: { accepted: ["But for your help , we would have failed ."] }
+        tags: [fixed-formal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A votação foi adiada." }
+        solution: { accepted: ["The vote was postponed.", "The vote has been postponed.", "The vote was put off.", "The vote was delayed."] }
+        tags: [fixed-formal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Suffice it to say, it didn't go well." }
+        solution: { accepted: ["Suffice it to say, it didn't go well.", "Suffice it to say it didn't go well.", "Suffice it to say, it did not go well."] }
+        tags: [fixed-formal, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Eu vou, contanto que você venha comigo." }
+        solution: { accepted: ["I'll go, as long as you come with me.", "I will go, as long as you come with me.", "I'll go as long as you come with me.", "I'll go, provided that you come with me.", "I'll go, provided you come with me.", "I'll go if you come with me."] }
+        tags: [fixed-formal]
+  - title: "O conselho"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, sob qual condição a votação acontece na sexta?" }
+        options: ["Se os advogados concordarem.", "Se o sindicato desistir.", "Se o presidente viajar."]
+        solution: { index: 0 }
+        tags: [fixed-formal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "It is vital that every member ___ informed today." }
+        options: ["be", "is", "are"]
+        solution: { accepted: ["be"] }
+        tags: [subjunctive]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual está ERRADA?" }
+        options: ["If had I known, I would have called.", "Had I known, I would have called.", "If I had known, I would have called."]
+        solution: { index: 0 }
+        tags: [formal-conditionals]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The union demanded that the decision be made this week." }
+        options: ["O sindicato exigiu que a decisão fosse tomada esta semana.", "O sindicato tomou a decisão esta semana.", "A decisão do sindicato sai semana que vem."]
+        solution: { index: 0 }
+        tags: [subjunctive, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Caso precise de ajuda, me ligue." }
+        distractors: ["If", "needs"]
+        solution: { accepted: ["Should you need help , call me ."] }
+        tags: [formal-conditionals]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O sindicato convocou uma greve." }
+        solution: { accepted: ["The union called a strike.", "The union has called a strike.", "The union called for a strike.", "The union announced a strike."] }
+        tags: [fixed-formal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Come what may, we'll have an answer by Friday." }
+        solution: { accepted: ["Come what may, we'll have an answer by Friday.", "Come what may, we will have an answer by Friday.", "Come what may we'll have an answer by Friday."] }
+        tags: [fixed-formal, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Seja como for, temos que decidir hoje." }
+        solution: { accepted: ["Be that as it may, we must decide today.", "Be that as it may, we have to decide today.", "Be that as it may, we need to decide today.", "Anyway, we have to decide today.", "Regardless, we have to decide today."] }
+        tags: [fixed-formal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Eles insistiram que ele ficasse." }
+        solution: { accepted: ["They insisted that he stay.", "They insisted he stay.", "They insisted that he should stay.", "They insisted on him staying.", "They insisted on his staying."] }
+        tags: [subjunctive]

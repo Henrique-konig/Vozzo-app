@@ -1,0 +1,289 @@
+course: pt-en
+level: B2
+unit: 4
+status: reviewed
+title: "Phrasal verbs no trabalho"
+goal: "Consigo usar os phrasal verbs mais comuns em reuniões, e-mails e projetos"
+grammar:
+  - key: phrasal-meaning
+    note: "Verbo + partícula com sentido novo: *put off* (adiar), *come up with* (ter uma ideia), *figure out* (descobrir / entender), *run out of* (ficar sem)."
+    contrast: "Não traduza palavra por palavra: *put off* não é 'pôr fora'. Aprenda o bloco inteiro como uma palavra só."
+  - key: phrasal-separable
+    note: "Alguns aceitam o objeto no meio: *turn the offer down* / *turn down the offer*. Com pronome, o pronome vai no meio: *turn it down* (nunca *turn down it*)."
+  - key: phrasal-formal
+    note: "Em texto formal, há um equivalente de uma palavra: *put off* = *postpone*, *find out* = *discover*, *carry out* = *conduct*."
+items:
+  - { kind: phrase, term: "put off", translation: "adiar", example: "We put off the meeting until Friday." }
+  - { kind: phrase, term: "come up with", translation: "ter (uma ideia) / bolar", example: "She came up with a great idea." }
+  - { kind: phrase, term: "figure out", translation: "descobrir / entender", example: "I can't figure out this bug." }
+  - { kind: phrase, term: "run out of", translation: "ficar sem", example: "We ran out of time." }
+  - { kind: phrase, term: "turn down", translation: "recusar", example: "He turned down the offer." }
+  - { kind: phrase, term: "carry out", translation: "realizar / executar", example: "We carried out a survey." }
+  - { kind: phrase, term: "follow up", translation: "dar seguimento / retomar", example: "I'll follow up by email." }
+  - { kind: phrase, term: "set up", translation: "configurar / marcar", example: "Can you set up a call?" }
+  - { kind: phrase, term: "look into", translation: "investigar / analisar", example: "I'll look into it." }
+  - { kind: phrase, term: "bring up", translation: "trazer à tona / mencionar", example: "She brought up an important point." }
+  - { kind: phrase, term: "find out", translation: "descobrir (informação)", example: "Let me find out who's responsible." }
+  - { kind: phrase, term: "catch up", translation: "pôr em dia / atualizar", example: "Let's catch up after the holidays." }
+  - { kind: word, term: "postpone", translation: "adiar (formal)", example: "The launch was postponed." }
+  - { kind: word, term: "survey", translation: "pesquisa (questionário)", example: "We sent a survey to our clients." }
+  - { kind: word, term: "launch", translation: "lançamento / lançar", example: "The launch is next month." }
+  - { kind: word, term: "budget", translation: "orçamento", example: "We're running out of budget." }
+story:
+  title: "Reunião de segunda"
+  lines:
+    - { speaker: "Paula", text: "Did you figure out the problem with the app?", translation: "Você descobriu o problema do app?" }
+    - { speaker: "Gui", text: "Not yet. I'm still looking into it.", translation: "Ainda não. Ainda estou analisando." }
+    - { speaker: "Paula", text: "We might have to put off the launch.", translation: "Talvez a gente tenha que adiar o lançamento." }
+    - { speaker: "Gui", text: "Maybe. We're running out of time and budget.", translation: "Talvez. Estamos ficando sem tempo e sem orçamento." }
+    - { speaker: "Paula", text: "Ana came up with a good idea: we launch a beta first.", translation: "A Ana teve uma boa ideia: lançar um beta primeiro." }
+    - { speaker: "Gui", text: "I like it. Can you set up a call with her?", translation: "Gostei. Você pode marcar uma call com ela?" }
+    - { speaker: "Paula", text: "Sure. I'll follow up by email today.", translation: "Claro. Vou retomar por e-mail hoje." }
+lessons:
+  - title: "Adiar, descobrir, ficar sem"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["put off", "adiar"], ["figure out", "descobrir"], ["run out of", "ficar sem"], ["turn down", "recusar"], ["budget", "orçamento"]]
+        tags: [phrasal-meaning]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Adiamos a reunião pra sexta.\"" }
+        options: ["We put off the meeting until Friday.", "We put out the meeting until Friday.", "We turned down the meeting until Friday."]
+        solution: { index: 0 }
+        tags: [phrasal-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I can't figure ___ this bug." }
+        options: ["out", "up", "off"]
+        solution: { accepted: ["out"] }
+        tags: [phrasal-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "We ran out ___ time." }
+        options: ["of", "from", "with"]
+        solution: { accepted: ["of"] }
+        tags: [phrasal-meaning]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "We're running out of budget." }
+        options: ["Estamos ficando sem orçamento.", "Estamos aumentando o orçamento.", "Estamos fora do orçamento hoje."]
+        solution: { index: 0 }
+        tags: [phrasal-meaning, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela teve uma ótima ideia." }
+        distractors: ["had", "of"]
+        solution: { accepted: ["She came up with a great idea ."] }
+        tags: [phrasal-meaning]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele recusou a oferta." }
+        solution: { accepted: ["He turned down the offer.", "He turned the offer down.", "He refused the offer.", "He declined the offer.", "He rejected the offer."] }
+        tags: [phrasal-meaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I can't figure out this bug." }
+        solution: { accepted: ["I can't figure out this bug.", "I cannot figure out this bug."] }
+        tags: [phrasal-meaning, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Talvez a gente tenha que adiar o lançamento." }
+        solution: { accepted: ["We might have to put off the launch.", "We may have to put off the launch.", "We might have to postpone the launch.", "We may have to postpone the launch.", "Maybe we'll have to put off the launch.", "Maybe we will have to postpone the launch.", "We might have to put the launch off."] }
+        tags: [phrasal-meaning]
+  - title: "Marcar, retomar, analisar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Vou analisar isso.\"" }
+        options: ["I'll look into it.", "I'll look at it out.", "I'll look for it."]
+        solution: { index: 0 }
+        tags: [phrasal-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Can you ___ up a call with the client?" }
+        options: ["set", "put", "run"]
+        solution: { accepted: ["set"] }
+        tags: [phrasal-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I'll follow ___ by email." }
+        options: ["up", "out", "off"]
+        solution: { accepted: ["up"] }
+        tags: [phrasal-meaning]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"She brought up an important point in the meeting.\" O que ela fez?" }
+        options: ["Mencionou um ponto importante.", "Educou um ponto importante.", "Ignorou um ponto importante."]
+        solution: { index: 0 }
+        explanation: "*bring up* = mencionar, trazer o assunto. (Também significa 'criar' filhos.)"
+        tags: [phrasal-meaning]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Let's catch up after the holidays." }
+        options: ["Vamos pôr o papo em dia depois das férias.", "Vamos pegar o ônibus depois das férias.", "Vamos cancelar depois das férias."]
+        solution: { index: 0 }
+        tags: [phrasal-meaning, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Deixa eu descobrir quem é o responsável." }
+        distractors: ["figure", "of"]
+        solution: { accepted: ["Let me find out who is responsible ."] }
+        tags: [phrasal-meaning]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você pode marcar uma call?" }
+        solution: { accepted: ["Can you set up a call?", "Could you set up a call?", "Can you schedule a call?", "Could you schedule a call?", "Can you set a call up?"] }
+        tags: [phrasal-meaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'll follow up by email." }
+        solution: { accepted: ["I'll follow up by email.", "I will follow up by email.", "I'll follow up by e-mail."] }
+        tags: [phrasal-meaning, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ainda estou analisando." }
+        solution: { accepted: ["I'm still looking into it.", "I am still looking into it.", "I'm still looking into that.", "I'm still analyzing it.", "I am still analyzing it."] }
+        tags: [phrasal-meaning]
+  - title: "Turn it down"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual está certa?" }
+        options: ["They offered me the job, but I turned it down.", "They offered me the job, but I turned down it.", "They offered me the job, but I turned it off."]
+        solution: { index: 0 }
+        explanation: "Com pronome, ele vai no meio: *turn it down*."
+        tags: [phrasal-separable]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The meeting? We put ___ off until Friday." }
+        options: ["it", "them", "off"]
+        solution: { accepted: ["it"] }
+        tags: [phrasal-separable]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual NÃO está certa?" }
+        options: ["Can you set up it?", "Can you set it up?", "Can you set up the call?"]
+        solution: { index: 0 }
+        tags: [phrasal-separable]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["set up", "configurar"], ["look into", "analisar"], ["bring up", "mencionar"], ["come up with", "bolar (uma ideia)"]]
+        tags: [phrasal-separable]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "He turned down the offer." }
+        options: ["Ele recusou a proposta.", "Ele aceitou a proposta.", "Ele baixou o preço da proposta."]
+        solution: { index: 0 }
+        tags: [phrasal-separable, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu recusei." }
+        distractors: ["off", "up"]
+        solution: { accepted: ["I turned it down ."] }
+        tags: [phrasal-separable]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A gente ficou sem tempo." }
+        solution: { accepted: ["We ran out of time.", "We ran out of time", "We've run out of time.", "We have run out of time."] }
+        tags: [phrasal-separable]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She brought up an important point." }
+        solution: { accepted: ["She brought up an important point."] }
+        tags: [phrasal-separable, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Deixa eu configurar isso pra você." }
+        solution: { accepted: ["Let me set it up for you.", "Let me set that up for you.", "Let me configure it for you.", "Let me configure that for you."] }
+        tags: [phrasal-separable]
+  - title: "Versão formal"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Num e-mail formal, *put off* vira..." }
+        options: ["postpone", "launch", "survey"]
+        solution: { index: 0 }
+        tags: [phrasal-formal]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "The launch was ___ to next month." }
+        options: ["postponed", "carried", "found"]
+        solution: { accepted: ["postponed"] }
+        tags: [phrasal-formal]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "We need to carry ___ a survey with 500 clients." }
+        options: ["out", "up", "on"]
+        solution: { accepted: ["out"] }
+        tags: [phrasal-formal]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Following up on our call, please find the budget attached.\" O que o e-mail faz?" }
+        options: ["Dá seguimento à call e envia o orçamento.", "Cancela a call e o orçamento.", "Pede um novo orçamento."]
+        solution: { index: 0 }
+        tags: [phrasal-formal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "We sent a survey to our clients." }
+        options: ["Mandamos uma pesquisa para os clientes.", "Mandamos um presente para os clientes.", "Os clientes mandaram uma pesquisa."]
+        solution: { index: 0 }
+        tags: [phrasal-formal, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O lançamento é mês que vem." }
+        distractors: ["launched", "on"]
+        solution: { accepted: ["The launch is next month ."] }
+        tags: [phrasal-formal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós realizamos uma pesquisa." }
+        solution: { accepted: ["We carried out a survey.", "We conducted a survey.", "We did a survey.", "We carried out a study.", "We conducted a study."] }
+        explanation: "'Realizar' uma tarefa = *carry out* / *conduct*, não *realize*."
+        tags: [phrasal-formal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The launch was postponed." }
+        solution: { accepted: ["The launch was postponed."] }
+        tags: [phrasal-formal, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vou descobrir e te aviso." }
+        solution: { accepted: ["I'll find out and let you know.", "I will find out and let you know.", "I'll find out and tell you.", "I'll find out and get back to you.", "I will find out and get back to you."] }
+        tags: [phrasal-formal]

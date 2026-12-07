@@ -1,0 +1,286 @@
+course: pt-en
+level: C2
+unit: 5
+status: reviewed
+title: "O elefante na sala"
+goal: "Consigo entender e usar idiomas mais sofisticados em reuniões, debates e textos"
+grammar:
+  - key: idioms-problems
+    note: "Problemas: *the elephant in the room* (o assunto que todos evitam), *the tip of the iceberg* (a ponta do iceberg), *back to square one* (voltar à estaca zero), *a double-edged sword* (faca de dois gumes), *cut corners* (fazer nas coxas, economizar no que não devia)."
+  - key: idioms-attitude
+    note: "Atitudes: *go the extra mile* (fazer além do esperado), *burn the midnight oil* (virar a noite trabalhando), *jump on the bandwagon* (ir na onda), *play devil's advocate* (bancar o advogado do diabo), *the ball is in your court* (a bola está com você)."
+  - key: idioms-perspective
+    note: "Perspectiva: *a blessing in disguise* (há males que vêm para bem), *every cloud has a silver lining* (todo problema tem um lado bom), *once in a blue moon* (uma vez na vida, outra na morte), *a far cry from* (muito diferente de), *read between the lines* (ler nas entrelinhas), *let the cat out of the bag* (deixar escapar um segredo)."
+    contrast: "Muitos têm equivalente em português, mas com outra imagem: 'estaca zero' vira *square one*, 'de vez em nunca' vira *once in a blue moon*."
+items:
+  - { kind: phrase, term: "the elephant in the room", translation: "o assunto que todos evitam", example: "Let's talk about the elephant in the room: the budget." }
+  - { kind: phrase, term: "the tip of the iceberg", translation: "a ponta do iceberg", example: "These errors are just the tip of the iceberg." }
+  - { kind: phrase, term: "back to square one", translation: "de volta à estaca zero", example: "The client rejected it, so we're back to square one." }
+  - { kind: phrase, term: "a double-edged sword", translation: "faca de dois gumes", example: "Social media is a double-edged sword." }
+  - { kind: phrase, term: "cut corners", translation: "fazer de qualquer jeito / economizar onde não devia", example: "Don't cut corners on safety." }
+  - { kind: phrase, term: "go the extra mile", translation: "fazer além do esperado", example: "She always goes the extra mile for her clients." }
+  - { kind: phrase, term: "burn the midnight oil", translation: "virar a noite (trabalhando)", example: "We burned the midnight oil to finish the project." }
+  - { kind: phrase, term: "jump on the bandwagon", translation: "ir na onda", example: "Every company is jumping on the AI bandwagon." }
+  - { kind: phrase, term: "play devil's advocate", translation: "bancar o advogado do diabo", example: "Let me play devil's advocate for a moment." }
+  - { kind: phrase, term: "the ball is in your court", translation: "a bola está com você", example: "I've made my offer. The ball is in your court." }
+  - { kind: phrase, term: "a blessing in disguise", translation: "há males que vêm para bem", example: "Losing that job was a blessing in disguise." }
+  - { kind: phrase, term: "silver lining", translation: "lado bom (de algo ruim)", example: "Every cloud has a silver lining." }
+  - { kind: phrase, term: "once in a blue moon", translation: "muito raramente", example: "I only eat fast food once in a blue moon." }
+  - { kind: phrase, term: "a far cry from", translation: "muito diferente de / longe de ser", example: "The final product was a far cry from the prototype." }
+  - { kind: phrase, term: "read between the lines", translation: "ler nas entrelinhas", example: "You have to read between the lines." }
+  - { kind: phrase, term: "let the cat out of the bag", translation: "deixar escapar o segredo", example: "Who let the cat out of the bag?" }
+story:
+  title: "A reunião de crise"
+  lines:
+    - { speaker: "Diretora", text: "Let's address the elephant in the room: the launch failed.", translation: "Vamos falar do assunto que todos evitam: o lançamento fracassou." }
+    - { speaker: "Gerente", text: "And the bugs we found are just the tip of the iceberg.", translation: "E os bugs que achamos são só a ponta do iceberg." }
+    - { speaker: "Diretora", text: "We cut corners to meet the deadline. Now we're back to square one.", translation: "Fizemos de qualquer jeito para cumprir o prazo. Agora estamos na estaca zero." }
+    - { speaker: "Analista", text: "Let me play devil's advocate: maybe this is a blessing in disguise.", translation: "Deixa eu bancar o advogado do diabo: talvez seja um mal que vem para bem." }
+    - { speaker: "Analista", text: "We jumped on the AI bandwagon without a real plan.", translation: "Fomos na onda da IA sem um plano de verdade." }
+    - { speaker: "Gerente", text: "True. The final product was a far cry from what the client wanted.", translation: "É verdade. O produto final estava longe do que o cliente queria." }
+    - { speaker: "Diretora", text: "OK. I'll go the extra mile with the client. Team, the ball is in your court.", translation: "Tá. Eu vou além com o cliente. Time, a bola está com vocês." }
+lessons:
+  - title: "O assunto que ninguém toca"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["the tip of the iceberg", "a ponta do iceberg"], ["back to square one", "estaca zero"], ["a double-edged sword", "faca de dois gumes"], ["cut corners", "fazer de qualquer jeito"], ["the elephant in the room", "o assunto que todos evitam"]]
+        tags: [idioms-problems]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Let's talk about the elephant in the room.\" O que a pessoa quer fazer?" }
+        options: ["Falar do problema óbvio que todos evitam.", "Falar de um animal no escritório.", "Mudar de assunto."]
+        solution: { index: 0 }
+        tags: [idioms-problems]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "The client rejected it, so we're back to square ___." }
+        options: ["one", "zero", "first"]
+        solution: { accepted: ["one"] }
+        tags: [idioms-problems]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Don't cut ___ on safety." }
+        options: ["corners", "edges", "lines"]
+        solution: { accepted: ["corners"] }
+        tags: [idioms-problems]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Social media is a double-edged sword." }
+        options: ["As redes sociais são uma faca de dois gumes.", "As redes sociais são uma arma perigosa só.", "As redes sociais cortam a comunicação."]
+        solution: { index: 0 }
+        tags: [idioms-problems, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Esses erros são só a ponta do iceberg." }
+        distractors: ["top", "point"]
+        solution: { accepted: ["These errors are just the tip of the iceberg ."] }
+        tags: [idioms-problems]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Voltamos à estaca zero.\"" }
+        options: ["We're back to square one.", "We're back to zero stake.", "We're at the tip of the iceberg."]
+        solution: { index: 0 }
+        tags: [idioms-problems]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "These errors are just the tip of the iceberg." }
+        solution: { accepted: ["These errors are just the tip of the iceberg."] }
+        tags: [idioms-problems, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não economize na segurança." }
+        solution: { accepted: ["Don't cut corners on safety.", "Do not cut corners on safety.", "Don't skimp on safety.", "Don't cut corners with safety.", "Don't save money on safety."] }
+        tags: [idioms-problems]
+  - title: "Ir além"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"She always goes the extra mile.\" Como ela é?" }
+        options: ["Faz sempre mais do que o esperado.", "Mora longe do trabalho.", "Corre todo dia."]
+        solution: { index: 0 }
+        tags: [idioms-attitude]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "We burned the midnight ___ to finish the project." }
+        options: ["oil", "candle", "light"]
+        solution: { accepted: ["oil"] }
+        tags: [idioms-attitude]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "I've made my offer. The ball is in your ___." }
+        options: ["court", "field", "hands"]
+        solution: { accepted: ["court"] }
+        tags: [idioms-attitude]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["go the extra mile", "fazer além do esperado"], ["burn the midnight oil", "virar a noite"], ["jump on the bandwagon", "ir na onda"], ["play devil's advocate", "advogado do diabo"]]
+        tags: [idioms-attitude]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Every company is jumping on the AI bandwagon." }
+        options: ["Toda empresa está indo na onda da IA.", "Toda empresa está pulando fora da IA.", "Nenhuma empresa usa IA."]
+        solution: { index: 0 }
+        tags: [idioms-attitude, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Deixa eu bancar o advogado do diabo." }
+        distractors: ["lawyer", "do"]
+        solution: { accepted: ["Let me play devil's advocate ."] }
+        tags: [idioms-attitude]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A bola está com você." }
+        solution: { accepted: ["The ball is in your court.", "The ball's in your court.", "The ball is in your court"] }
+        tags: [idioms-attitude]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "She always goes the extra mile for her clients." }
+        solution: { accepted: ["She always goes the extra mile for her clients."] }
+        tags: [idioms-attitude, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A gente virou a noite pra terminar o projeto." }
+        solution: { accepted: ["We burned the midnight oil to finish the project.", "We burnt the midnight oil to finish the project.", "We stayed up all night to finish the project.", "We worked all night to finish the project.", "We pulled an all-nighter to finish the project."] }
+        tags: [idioms-attitude]
+  - title: "Há males que vêm para bem"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Perder aquele emprego foi um mal que veio para bem.\"" }
+        options: ["Losing that job was a blessing in disguise.", "Losing that job was a disguised bless.", "Losing that job was a double-edged sword."]
+        solution: { index: 0 }
+        tags: [idioms-perspective]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Every cloud has a silver ___." }
+        options: ["lining", "line", "light"]
+        solution: { accepted: ["lining"] }
+        tags: [idioms-perspective]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "I only eat fast food once in a blue ___." }
+        options: ["moon", "sky", "day"]
+        solution: { accepted: ["moon"] }
+        tags: [idioms-perspective]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"The final product was a far cry from the prototype.\" O que se diz?" }
+        options: ["O produto final era bem diferente (pior) do protótipo.", "O produto final era idêntico ao protótipo.", "O protótipo fez muito barulho."]
+        solution: { index: 0 }
+        tags: [idioms-perspective]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Who let the cat out of the bag?" }
+        options: ["Quem deixou escapar o segredo?", "Quem soltou o gato?", "Quem trouxe o gato na sacola?"]
+        solution: { index: 0 }
+        tags: [idioms-perspective, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Você tem que ler nas entrelinhas." }
+        distractors: ["inside", "lines of"]
+        solution: { accepted: ["You have to read between the lines ."] }
+        tags: [idioms-perspective]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Todo problema tem um lado bom." }
+        solution: { accepted: ["Every cloud has a silver lining.", "Every cloud has a silver lining", "Every problem has a silver lining.", "Every problem has a good side."] }
+        tags: [idioms-perspective]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Losing that job was a blessing in disguise." }
+        solution: { accepted: ["Losing that job was a blessing in disguise."] }
+        tags: [idioms-perspective, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Eu só como fast food muito raramente." }
+        solution: { accepted: ["I only eat fast food once in a blue moon.", "I eat fast food once in a blue moon.", "I only eat fast food very rarely.", "I very rarely eat fast food.", "I only eat fast food once in a while."] }
+        tags: [idioms-perspective]
+  - title: "Reunião de crise"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Na história, segundo a diretora, por que o lançamento falhou?" }
+        options: ["Fizeram de qualquer jeito para cumprir o prazo.", "O cliente desistiu do projeto.", "A equipe virou a noite demais."]
+        solution: { index: 0 }
+        tags: [idioms-problems]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "O que o analista quer dizer com \"maybe this is a blessing in disguise\"?" }
+        options: ["Que o fracasso pode trazer algo bom.", "Que o fracasso foi escondido do cliente.", "Que o projeto foi um sucesso disfarçado."]
+        solution: { index: 0 }
+        tags: [idioms-perspective]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "We jumped on the AI ___ without a real plan." }
+        options: ["bandwagon", "train", "wave"]
+        solution: { accepted: ["bandwagon"] }
+        tags: [idioms-attitude]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Team, the ball is in your court." }
+        options: ["Time, agora é com vocês.", "Time, vamos jogar bola.", "Time, a quadra está reservada."]
+        solution: { index: 0 }
+        tags: [idioms-attitude, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "As redes sociais são uma faca de dois gumes." }
+        distractors: ["knife", "two"]
+        solution: { accepted: ["Social media is a double-edged sword ."] }
+        tags: [idioms-problems]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quem deixou escapar o segredo?" }
+        solution: { accepted: ["Who let the cat out of the bag?", "Who spilled the beans?", "Who let the secret out?", "Who let the cat out of the bag"] }
+        tags: [idioms-perspective]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Let me play devil's advocate for a moment." }
+        solution: { accepted: ["Let me play devil's advocate for a moment."] }
+        tags: [idioms-attitude, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O produto final estava longe do que o cliente queria." }
+        solution: { accepted: ["The final product was a far cry from what the client wanted.", "The final product was far from what the client wanted.", "The final product was a far cry from what the customer wanted.", "The final product was nothing like what the client wanted."] }
+        tags: [idioms-perspective]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Vamos falar do assunto que todo mundo evita." }
+        solution: { accepted: ["Let's talk about the elephant in the room.", "Let's address the elephant in the room.", "Let us talk about the elephant in the room.", "Let's talk about the elephant in the room"] }
+        tags: [idioms-problems]

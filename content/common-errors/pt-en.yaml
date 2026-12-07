@@ -120,7 +120,7 @@ errors:
     explanation: "'Você gosta de café?' vira *Do you like coffee?*. Não dá para só subir a entonação como em português."
     wrong: ["You like coffee?"]
     right: ["Do you like coffee?"]
-    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|been|known|had|done|seen|never|already|ever|just|got|to)\\b)|speak|live|work|need)\\b"]
+    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|thought|lost|met|sent|found|paid|never|already|ever|just|to|a bit)\\b)|speak|live|work|need(?! (not|to)\\b))\\b"]
   - key: how-much-is-cost
     category: grammar
     title: "*How much is it?* — sem *cost* junto de *is*"
@@ -246,7 +246,7 @@ errors:
     explanation: "Situação imaginária: passado depois de *if* e *would* no resultado: *If I had money, I would travel*. O *would* nunca entra na parte do *if*."
     wrong: ["If I would have money, I would travel"]
     right: ["If I had money, I would travel"]
-    patterns: ["\\bif (i|you|he|she|it|we|they) would\\b"]
+    patterns: ["\\bif (i|you|he|she|it|we|they) would\\b(?! (\\w+ed|\\w+en|been|known|had|done|seen|gone|run|made|left|come|got|told|bought|thought|lost|met|sent|found|paid)\\b)"]
   - key: want-that
     category: literal-translation
     title: "'Quero que você venha' é *I want you to come*"
@@ -275,3 +275,52 @@ errors:
     wrong: ["The book was wrote by him", "My phone was stole"]
     right: ["The book was written by him", "My phone was stolen"]
     patterns: ["\\b(was|were|is|are|been|be) (did|maked|builded|writed|wrote|stole|took|gave|spoke|chose|drove|ate)\\b"]
+  - key: modal-perfect
+    category: grammar
+    title: "*should/would/must have* + particípio"
+    explanation: "Depois de *have* vem o particípio: *You should have gone* (não *went*), *If I had known* (não *know*). E é *should have*, nunca *should of* (só soa parecido)."
+    wrong: ["You should have went", "If I had know", "I should of called"]
+    right: ["You should have gone", "If I had known", "I should have called"]
+    patterns: ["\\b(would|should|could|must|might|may) have (went|saw|did|took|ate|came|was|were|wrote|spoke|know|go|see|do|take|eat|tell|study|leave)\\b", "\\bif (i|you|he|she|we|they) had (know|go|see|do|take|eat|come|tell|study|leave)\\b", "\\b(would|should|could|must|might) of\\b"]
+  - key: wish-present
+    category: grammar
+    title: "*I wish* + passado"
+    explanation: "Desejo sobre o presente usa o passado: *I wish I had more time* (queria ter), *I wish you were here*, *I wish I could*. *I wish I have* está errado."
+    wrong: ["I wish I have more time", "I wish you are here"]
+    right: ["I wish I had more time", "I wish you were here"]
+    patterns: ["\\bi wish (i|you|he|she|we|they|it) (have|has|am|is|are|can|will|do|does)\\b"]
+  - key: despite-of
+    category: preposition
+    title: "*despite* sem *of*; *although* sem *but*"
+    explanation: "*despite the rain* ou *in spite of the rain*, mas nunca *despite of*. E *although* já faz o contraste: 'Embora fosse barato, mas...' não existe em inglês. Use só um: *Although it was cheap, I didn't buy it*."
+    wrong: ["despite of the rain", "Although it was cheap, but I didn't buy it"]
+    right: ["despite the rain", "Although it was cheap, I didn't buy it"]
+    patterns: ["\\bdespite of\\b", "\\balthough\\b.*\\bbut\\b"]
+  - key: relative-what
+    category: literal-translation
+    title: "'O homem que' é *who/that*, não *what*"
+    explanation: "Depois de um substantivo, 'que' vira *who* (pessoas), *which* (coisas) ou *that* (os dois): *the man who called*, *the book that I read*. *what* = 'o que' e não vem depois de substantivo."
+    wrong: ["the man what called you", "the book what I read"]
+    right: ["the man who called you", "the book that I read"]
+    patterns: ["\\b(the|a|an|this|that) (\\w+ )?(man|woman|person|people|thing|things|place|book|movie|company|house|car|guy|girl|boy|one|friend|job) what\\b"]
+  - key: assist-watch
+    category: false-friend
+    title: "'Assistir' é *watch*; *assist* é ajudar"
+    explanation: "*assist* = ajudar, dar assistência: *Can I assist you?*. Para filme, série, jogo ou aula: *watch* (ou *attend* para aula/evento)."
+    wrong: ["I assisted a movie yesterday", "We assist TV every night"]
+    right: ["I watched a movie yesterday", "We watch TV every night"]
+    patterns: ["\\bassist(ed|ing|s)? (to )?(a |the |this |that |my |some )?(movie|film|show|game|tv|series|match|class|lesson|video|lecture|news)\\b"]
+  - key: collocations
+    category: literal-translation
+    title: "Combinações fixas: *ask a question*, *make a mistake*, *take a photo*"
+    explanation: "Algumas palavras só andam com um verbo: *ask* a question (não *make*), *make* a mistake (não *do*), *do* homework (não *make*), *take* a photo (não *make*), *heavy* rain (não *strong*)."
+    wrong: ["Can I make a question?", "I did a mistake", "Let me make a photo", "a strong rain"]
+    right: ["Can I ask a question?", "I made a mistake", "Let me take a photo", "heavy rain"]
+    patterns: ["\\bmake (a |the |some |many |any |one )?questions?\\b", "\\b(do|does|did|doing|done) (a |many |some |a lot of |the same )?mistakes?\\b", "\\b(make|makes|made|making) (my |your |his |her |our |their |the )?homework\\b", "\\bstrong rain\\b", "\\b(make|makes|made|making) (a |some )?(photo|photos|picture|pictures)\\b"]
+  - key: modal-to
+    category: grammar
+    title: "*needn't, would rather, had better* + verbo sem *to*"
+    explanation: "Esses funcionam como modais e pedem o verbo direto: *You needn't come*, *I'd rather stay*, *You'd better go*. Nada de *to* depois deles."
+    wrong: ["You needn't to come", "I'd rather to stay", "You'd better to go"]
+    right: ["You needn't come", "I'd rather stay", "You'd better go"]
+    patterns: ["\\bneed(n't|nt| not) to\\b", "\\b(would|had) rather to\\b", "\\b(had|would) better to\\b"]

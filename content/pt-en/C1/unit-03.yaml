@@ -1,0 +1,290 @@
+course: pt-en
+level: C1
+unit: 3
+status: reviewed
+title: "Dizem que..."
+goal: "Consigo relatar boatos e notícias com distância e dizer o que mandei fazer"
+grammar:
+  - key: impersonal-passive
+    note: "Notícia sem afirmar por conta própria: *It is said that...*, *It is believed that...*, ou com o sujeito na frente: *He is said to be rich*, *The suspect is believed to have left the country*."
+    contrast: "Em português: 'Dizem que ele é rico'. Em inglês formal: *He is said to be rich* (não *He is said that is rich*). Para passado: *is believed to have left*."
+  - key: causative
+    note: "Mandar alguém fazer: *have/get* + objeto + particípio. *I had my hair cut* (cortei o cabelo no salão), *We need to get the car fixed*."
+    contrast: "'Cortei o cabelo' no salão é *I had my hair cut*. *I cut my hair* quer dizer que você mesmo cortou."
+  - key: reporting-adverbs
+    note: "*allegedly* (supostamente), *reportedly* (segundo relatos), *apparently*: mostram que a informação não foi confirmada."
+items:
+  - { kind: phrase, term: "it is said", translation: "dizem que", example: "It is said that the house is haunted." }
+  - { kind: phrase, term: "is believed to", translation: "acredita-se que", example: "The suspect is believed to have left the country." }
+  - { kind: phrase, term: "is expected to", translation: "espera-se que", example: "The project is expected to finish in May." }
+  - { kind: word, term: "allegedly", translation: "supostamente", example: "He allegedly stole the money." }
+  - { kind: word, term: "reportedly", translation: "segundo relatos", example: "The CEO has reportedly resigned." }
+  - { kind: phrase, term: "had my hair cut", translation: "cortei o cabelo (no salão)", example: "I had my hair cut yesterday." }
+  - { kind: phrase, term: "get it fixed", translation: "mandar consertar", example: "My phone is broken. I need to get it fixed." }
+  - { kind: word, term: "repaired", translation: "consertado", example: "We had the roof repaired." }
+  - { kind: word, term: "suspect", translation: "suspeito", example: "The police arrested a suspect." }
+  - { kind: word, term: "witness", translation: "testemunha", example: "A witness saw everything." }
+  - { kind: word, term: "arrested", translation: "preso", example: "He was arrested last night." }
+  - { kind: word, term: "estimated", translation: "estimado", example: "It is estimated that 2 million people live there." }
+  - { kind: word, term: "claim", translation: "afirmar / alegar", example: "He claims he's innocent." }
+  - { kind: word, term: "fraud", translation: "fraude", example: "The company was accused of fraud." }
+  - { kind: word, term: "resigned", translation: "renunciou / pediu demissão", example: "The minister resigned." }
+  - { kind: word, term: "haunted", translation: "assombrado", example: "Is this house haunted?" }
+story:
+  title: "O escândalo"
+  lines:
+    - { speaker: "Jornal", text: "The CEO of TechBR has reportedly resigned.", translation: "O CEO da TechBR teria renunciado." }
+    - { speaker: "Jornal", text: "He is believed to have known about the fraud for months.", translation: "Acredita-se que ele sabia da fraude há meses." }
+    - { speaker: "Jornal", text: "It is estimated that the company lost 50 million reais.", translation: "Estima-se que a empresa perdeu 50 milhões de reais." }
+    - { speaker: "Jornal", text: "A witness claims that documents were destroyed.", translation: "Uma testemunha afirma que documentos foram destruídos." }
+    - { speaker: "Jornal", text: "Two suspects were arrested last night.", translation: "Dois suspeitos foram presos ontem à noite." }
+    - { speaker: "Jornal", text: "The CEO allegedly tried to leave the country.", translation: "O CEO supostamente tentou deixar o país." }
+    - { speaker: "Jornal", text: "The investigation is expected to take a year.", translation: "Espera-se que a investigação leve um ano." }
+lessons:
+  - title: "Dizem que..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["suspect", "suspeito"], ["witness", "testemunha"], ["fraud", "fraude"], ["claim", "alegar"], ["arrested", "preso"]]
+        tags: [impersonal-passive]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Dizem que a casa é assombrada.\" (formal)" }
+        options: ["It is said that the house is haunted.", "It says that the house is haunted.", "They are said the house is haunted."]
+        solution: { index: 0 }
+        tags: [impersonal-passive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "He is said ___ very rich." }
+        options: ["to be", "that is", "being"]
+        solution: { accepted: ["to be"] }
+        tags: [impersonal-passive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "The suspect is believed to ___ left the country." }
+        options: ["have", "has", "had"]
+        solution: { accepted: ["have"] }
+        explanation: "Para algo que já aconteceu: *to have* + particípio."
+        tags: [impersonal-passive]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The project is expected to finish in May." }
+        options: ["Espera-se que o projeto termine em maio.", "O projeto terminou em maio.", "O projeto vai começar em maio."]
+        solution: { index: 0 }
+        tags: [impersonal-passive, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Estima-se que 2 milhões de pessoas moram lá." }
+        distractors: ["estimates", "says"]
+        solution: { accepted: ["It is estimated that 2 million people live there ."] }
+        tags: [impersonal-passive]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"He is believed to have known about the fraud.\" O jornal afirma que ele sabia?" }
+        options: ["Não com certeza; é o que se acredita.", "Sim, está comprovado.", "Não, ele não sabia."]
+        solution: { index: 0 }
+        tags: [impersonal-passive]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "It is said that the house is haunted." }
+        solution: { accepted: ["It is said that the house is haunted.", "It's said that the house is haunted."] }
+        tags: [impersonal-passive, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Acredita-se que ele está no Brasil." }
+        solution: { accepted: ["He is believed to be in Brazil.", "It is believed that he is in Brazil.", "It's believed that he's in Brazil.", "He's believed to be in Brazil.", "It is believed he is in Brazil."] }
+        tags: [impersonal-passive]
+  - title: "Supostamente"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Ele supostamente roubou o dinheiro.\"" }
+        options: ["He allegedly stole the money.", "He supposedly was stole the money.", "He actually stole the money."]
+        solution: { index: 0 }
+        tags: [reporting-adverbs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "The CEO has ___ resigned, but the company hasn't confirmed it." }
+        options: ["reportedly", "really", "eventually"]
+        solution: { accepted: ["reportedly"] }
+        tags: [reporting-adverbs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "He ___ he's innocent, but nobody believes him." }
+        options: ["claims", "complains", "blames"]
+        solution: { accepted: ["claims"] }
+        tags: [reporting-adverbs]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Qual frase mostra MAIS distância do jornalista em relação ao fato?" }
+        options: ["The minister allegedly accepted a bribe.", "The minister accepted a bribe.", "The minister clearly accepted a bribe."]
+        solution: { index: 0 }
+        tags: [reporting-adverbs]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "A witness saw everything." }
+        options: ["Uma testemunha viu tudo.", "Ninguém viu nada.", "Uma vítima contou tudo."]
+        solution: { index: 0 }
+        tags: [reporting-adverbs, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A empresa foi acusada de fraude." }
+        distractors: ["for", "accusing"]
+        solution: { accepted: ["The company was accused of fraud ."] }
+        tags: [reporting-adverbs]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele foi preso ontem à noite." }
+        solution: { accepted: ["He was arrested last night.", "He got arrested last night.", "He was arrested yesterday night.", "He was arrested last night"] }
+        tags: [reporting-adverbs]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The minister resigned." }
+        solution: { accepted: ["The minister resigned.", "The minister has resigned."] }
+        tags: [reporting-adverbs, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele afirma que é inocente." }
+        solution: { accepted: ["He claims he's innocent.", "He claims he is innocent.", "He claims that he is innocent.", "He claims to be innocent.", "He says he's innocent.", "He says he is innocent."] }
+        tags: [reporting-adverbs]
+  - title: "Cortei o cabelo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Cortei o cabelo ontem.\" (no salão)" }
+        options: ["I had my hair cut yesterday.", "I cut my hair yesterday by myself.", "I had cut my hair yesterday."]
+        solution: { index: 0 }
+        tags: [causative]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "My phone is broken. I need to get it ___." }
+        options: ["fixed", "fix", "fixing"]
+        solution: { accepted: ["fixed"] }
+        tags: [causative]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "We ___ the roof repaired last month." }
+        options: ["had", "made", "did"]
+        solution: { accepted: ["had"] }
+        tags: [causative]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I'm having my car washed.\" Quem está lavando o carro?" }
+        options: ["Outra pessoa (um serviço).", "Eu mesmo.", "Ninguém."]
+        solution: { index: 0 }
+        tags: [causative]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "We had the roof repaired." }
+        options: ["Mandamos consertar o telhado.", "Nós mesmos consertamos o telhado.", "O telhado estava consertado."]
+        solution: { index: 0 }
+        tags: [causative, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Preciso mandar consertar." }
+        distractors: ["fix", "make"]
+        solution: { accepted: ["I need to get it fixed ."] }
+        tags: [causative]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Essa casa é assombrada?" }
+        solution: { accepted: ["Is this house haunted?", "Is that house haunted?", "Is this house haunted"] }
+        tags: [causative]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I had my hair cut yesterday." }
+        solution: { accepted: ["I had my hair cut yesterday."] }
+        tags: [causative, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vou mandar consertar meu celular." }
+        solution: { accepted: ["I'm going to get my phone fixed.", "I'm going to have my phone fixed.", "I'll get my phone fixed.", "I'll have my phone fixed.", "I am going to get my phone fixed.", "I will get my phone fixed.", "I'm going to get my phone repaired."] }
+        tags: [causative]
+  - title: "A notícia"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Two suspects were arrested. The CEO allegedly tried to leave the country.\" O que é certo?" }
+        options: ["Duas pessoas foram presas.", "O CEO saiu do país.", "O CEO foi preso."]
+        solution: { index: 0 }
+        tags: [reporting-adverbs]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "The investigation is expected ___ a year." }
+        options: ["to take", "taking", "that takes"]
+        solution: { accepted: ["to take"] }
+        tags: [impersonal-passive]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está ERRADA?" }
+        options: ["He is said that he is rich.", "He is said to be rich.", "It is said that he is rich."]
+        solution: { index: 0 }
+        tags: [impersonal-passive]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The CEO has reportedly resigned." }
+        options: ["Segundo relatos, o CEO renunciou.", "O CEO confirmou que vai ficar.", "O CEO foi demitido ontem."]
+        solution: { index: 0 }
+        tags: [reporting-adverbs, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Acredita-se que ele sabia da fraude." }
+        distractors: ["believes", "knew"]
+        solution: { accepted: ["He is believed to have known about the fraud ."] }
+        tags: [impersonal-passive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A polícia prendeu um suspeito." }
+        solution: { accepted: ["The police arrested a suspect.", "The police have arrested a suspect.", "Police arrested a suspect.", "The police arrested a suspect"] }
+        tags: [reporting-adverbs]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "He is believed to have left the country." }
+        solution: { accepted: ["He is believed to have left the country.", "He's believed to have left the country."] }
+        tags: [impersonal-passive, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Espera-se que o projeto termine em maio." }
+        solution: { accepted: ["The project is expected to finish in May.", "The project is expected to end in May.", "The project is expected to be finished in May.", "It is expected that the project will finish in May.", "The project is expected to be completed in May."] }
+        tags: [impersonal-passive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Uma testemunha afirma que viu tudo." }
+        solution: { accepted: ["A witness claims that she saw everything.", "A witness claims to have seen everything.", "A witness claims he saw everything.", "A witness claims she saw everything.", "A witness claims that he saw everything.", "A witness says she saw everything.", "A witness says he saw everything."] }
+        tags: [reporting-adverbs]

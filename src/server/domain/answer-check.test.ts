@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CommonError, Exercise } from "../content/types";
-import { checkAnswer, compareText, levenshtein, normalize } from "./answer-check";
+import { checkAnswer, compareText, levenshtein, normalize, optionOrder, pickedOption } from "./answer-check";
 
 const base = { id: "x", lessonId: "l", level: "A1" as const, itemIds: [] as string[], skill: "WRITING" as const, difficulty: 1, tags: ["t"], commonErrorKeys: [] as string[], tracks: [] };
 const translate = (accepted: string[], extra: Partial<Exercise> = {}) =>
@@ -64,10 +64,17 @@ describe("checkAnswer", () => {
     expect(out).toMatchObject({ result: "wrong", errorKey: "age-have", correctAnswer: "I am 20 years old" });
   });
 
-  it("multiple choice by index", () => {
-    const ex = { ...base, type: "MULTIPLE_CHOICE", prompt: { text: "?" }, options: ["a", "b"], solution: { index: 1 } } as Exercise;
-    expect(checkAnswer(ex, { index: 1 }).result).toBe("correct");
-    expect(checkAnswer(ex, { index: 0 })).toMatchObject({ result: "wrong", correctAnswer: "b" });
+  it("multiple choice is graded by the index the user saw (options are reordered per exercise)", () => {
+    const ex = { ...base, type: "MULTIPLE_CHOICE", prompt: { text: "?" }, options: ["a", "b", "c"], solution: { index: 1 } } as Exercise;
+    const shownRight = optionOrder(ex.id, 3).indexOf(1);
+    expect(checkAnswer(ex, { index: shownRight }).result).toBe("correct");
+    expect(checkAnswer(ex, { index: (shownRight + 1) % 3 })).toMatchObject({ result: "wrong", correctAnswer: "b" });
+    expect(pickedOption(ex, shownRight)).toBe("b");
+  });
+
+  it("the right answer is not always shown in the same position", () => {
+    const firstShown = Array.from({ length: 60 }, (_, i) => optionOrder(`pt-en.A1.u01.l01.e${i}`, 3).indexOf(0));
+    for (const pos of [0, 1, 2]) expect(firstShown.filter((p) => p === pos).length).toBeGreaterThan(8);
   });
 
   it("match pairs requires all pairs", () => {

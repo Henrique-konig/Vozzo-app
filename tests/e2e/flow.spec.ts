@@ -12,7 +12,8 @@ async function answerCorrectly(page: Page) {
   switch (ex.type) {
     case "MULTIPLE_CHOICE":
     case "LISTEN_SELECT":
-      return section.getByRole("radio").nth(ex.solution.index).click();
+      // Options are reordered on screen; the accessible name is "<shortcut number> <text>".
+      return section.getByRole("radio", { name: new RegExp(`^\\d+\\s*${ex.options[ex.solution.index].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }).click();
     case "FILL_BLANK":
       if (ex.options) return section.getByRole("button", { name: ex.solution.accepted[0], exact: true }).click();
       return section.locator("textarea").fill(ex.solution.accepted[0]);
@@ -89,7 +90,7 @@ test("weekly exam → CEFR result → profile report card", async ({ page }) => 
   await signUp(page);
   await page.goto("/exam");
   await page.getByRole("link", { name: "Começar prova" }).click();
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     const btn = page.getByRole("button", { name: "Responder" });
     await expect(btn.or(page.getByRole("heading", { name: /%$/ }))).toBeVisible();
     if (!(await btn.isVisible())) break;
@@ -117,7 +118,7 @@ test("import a text → known ratio, new words, practice link", async ({ page })
   await page.getByRole("button", { name: "Analisar" }).click();
   await expect(page.getByRole("heading", { name: "Meu texto" })).toBeVisible();
   await expect(page.getByText(/Você já conhece \d+%/)).toBeVisible();
-  await expect(page.getByRole("listitem").filter({ hasText: "weather ×2" })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "lovely ×2" })).toBeVisible();
   await page.getByRole("link", { name: "Praticar pronúncia desta frase" }).first().click();
   await expect(page.getByRole("heading", { name: "Pronúncia" })).toBeVisible();
   await page.goto("/journal");
@@ -161,14 +162,14 @@ test("pronunciation falls back to record-and-compare without speech recognition 
   await expect(page.getByText(/^2\//)).toBeVisible();
 });
 
-test("placement at B1 → B1 path opens right away, A1/A2 stay free", async ({ page }) => {
+test("perfect placement → C2 path opens right away, lower levels stay free", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("E-mail de teste").fill(`e2e-pl-${Date.now()}@teste.dev`);
   await page.getByRole("button", { name: "Entrar (teste)" }).click();
   await page.getByRole("button", { name: "Trabalho em TI" }).click();
   for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuar" }).click();
   await page.getByRole("button", { name: "Fazer teste de nivelamento" }).click();
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 40; i++) {
     const btn = page.getByRole("button", { name: "Responder" });
     await expect(btn.or(page.getByText("Seu nível estimado"))).toBeVisible();
     if (!(await btn.isVisible())) break;
@@ -178,12 +179,12 @@ test("placement at B1 → B1 path opens right away, A1/A2 stay free", async ({ p
     await btn.click();
     await expect(page.locator(`section[data-exercise="${prev}"]`)).toHaveCount(0);
   }
-  await expect(page.getByText("B1", { exact: true })).toBeVisible();
+  await expect(page.getByText("C2", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Ir para a trilha" }).click();
-  await expect(page.getByRole("link", { name: "Eu costumava...", exact: true })).toBeVisible();
-  await expect(page.getByRole("link", { name: "O que você estava fazendo? (bloqueada)" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Ontem eu trabalhei", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Caso precise...", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Que ele chegue na hora (bloqueada)" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Assistir, atender, pretender", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Cumprimentos", exact: true })).toBeVisible();
-  await page.getByRole("link", { name: "Eu costumava...", exact: true }).click();
+  await page.getByRole("link", { name: "Caso precise...", exact: true }).click();
   await expect(page.locator('section[data-state="open"]')).toHaveCount(1);
 });
