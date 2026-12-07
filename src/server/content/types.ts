@@ -35,6 +35,7 @@ export type Unit = {
   story?: { title: string; lines: { speaker: string; text: string; translation: string; audio: string }[] };
   lessonIds: string[];
   itemIds: string[];
+  track?: string;
 };
 
 export type Course = {
@@ -42,6 +43,8 @@ export type Course = {
   from: string;
   to: string;
   unitIds: string[];
+  /** Professional tracks: track → unit ids, in order. Not part of the CEFR path. */
+  tracks: Record<string, string[]>;
 };
 
 export type CompiledContent = {

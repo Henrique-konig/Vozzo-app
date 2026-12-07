@@ -1,0 +1,201 @@
+course: pt-en
+track: construction
+level: B1
+unit: 1
+status: reviewed
+title: "On the job: construction"
+goal: "Consigo falar de materiais, medidas e segurança na obra em inglês"
+grammar:
+  - key: measurements
+    note: "Medidas nos EUA: *inches* (polegadas), *feet* (pés). *Two by four* (2x4) é uma madeira de 2 por 4 polegadas. *It's ten feet long* = tem 3 metros de comprimento."
+    contrast: "Em obra americana quase ninguém fala em metros. Aprenda a ouvir *feet* e *inches*."
+  - key: need-to-have-to
+    note: "Obrigação: *You have to wear a hard hat*, *We need to finish the wall today*. Proibição: *You can't…*, *Don't…*."
+    contrast: "*You don't have to* significa 'não precisa', não 'não pode'. 'Não pode' é *You can't* ou *You mustn't*."
+items:
+  - { kind: phrase, term: "hard hat", translation: "capacete", example: "Wear your hard hat on site." }
+  - { kind: word, term: "scaffolding", translation: "andaime", example: "The scaffolding is not safe." }
+  - { kind: word, term: "concrete", translation: "concreto", example: "The concrete needs to dry." }
+  - { kind: word, term: "brick", translation: "tijolo", example: "We need two hundred bricks." }
+  - { kind: word, term: "drill", translation: "furadeira", example: "Pass me the drill." }
+  - { kind: phrase, term: "tape measure", translation: "trena", example: "Use the tape measure." }
+  - { kind: word, term: "level", translation: "nível (ferramenta) / andar", example: "Check it with the level." }
+  - { kind: word, term: "feet", translation: "pés (medida)", example: "The wall is ten feet high." }
+  - { kind: word, term: "inches", translation: "polegadas", example: "Cut it at twelve inches." }
+  - { kind: word, term: "site", translation: "canteiro de obra", example: "The site opens at 7 a.m." }
+  - { kind: word, term: "beam", translation: "viga", example: "The steel beam is heavy." }
+  - { kind: phrase, term: "safety vest", translation: "colete refletivo", example: "Put on your safety vest." }
+story:
+  title: "Morning briefing"
+  lines:
+    - { speaker: "Supervisor", text: "Good morning, team. Everyone needs a hard hat and a safety vest.", translation: "Bom dia, equipe. Todo mundo precisa de capacete e colete." }
+    - { speaker: "Supervisor", text: "Today we have to finish the wall on the second level.", translation: "Hoje temos que terminar a parede do segundo andar." }
+    - { speaker: "Diego", text: "How high is the wall?", translation: "Qual a altura da parede?" }
+    - { speaker: "Supervisor", text: "Ten feet. And don't use the scaffolding on the east side. It's not safe.", translation: "Três metros. E não usem o andaime do lado leste. Não é seguro." }
+    - { speaker: "Diego", text: "Got it. Do we have enough bricks?", translation: "Entendi. Temos tijolo suficiente?" }
+    - { speaker: "Supervisor", text: "The truck arrives at ten.", translation: "O caminhão chega às dez." }
+lessons:
+  - title: "Ferramentas e materiais"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["brick", "tijolo"], ["concrete", "concreto"], ["drill", "furadeira"], ["beam", "viga"]]
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"trena\"?" }
+        options: ["tape measure", "measure ribbon", "meter tape line"]
+        solution: { index: 0 }
+        tags: [construction]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Check it with the ___." }
+        options: ["level", "brick", "beam"]
+        solution: { accepted: ["level"] }
+        tags: [construction]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Pass me the drill." }
+        options: ["Me passa a furadeira.", "Me passa o martelo.", "Me passa a trena."]
+        solution: { index: 0 }
+        tags: [construction, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Precisamos de duzentos tijolos." }
+        solution: { accepted: ["We need two hundred bricks.", "We need 200 bricks."] }
+        tags: [construction]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O concreto precisa secar." }
+        distractors: ["dry", "need"]
+        solution: { accepted: ["The concrete needs to dry ."] }
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The steel beam is heavy.\" — Do que se está falando?" }
+        options: ["Uma viga de aço pesada", "Um tijolo leve", "Uma furadeira nova"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Use the tape measure." }
+        solution: { accepted: ["Use the tape measure."] }
+        tags: [construction, listening]
+  - title: "Medidas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["feet", "pés"], ["inches", "polegadas"], ["site", "canteiro de obra"], ["level", "nível"]]
+        tags: [measurements]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*Ten feet* é mais ou menos…" }
+        options: ["3 metros", "10 metros", "30 centímetros"]
+        solution: { index: 0 }
+        explanation: "1 foot ≈ 30 cm. 10 feet ≈ 3 m."
+        tags: [measurements]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Cut it at twelve ___." }
+        options: ["inches", "feet", "bricks"]
+        solution: { accepted: ["inches"] }
+        tags: [measurements]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The wall is ten feet high." }
+        options: ["A parede tem 3 metros de altura.", "A parede tem 10 metros.", "A parede tem 10 tijolos."]
+        solution: { index: 0 }
+        tags: [measurements, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Qual a altura da parede?" }
+        solution: { accepted: ["How high is the wall?", "How tall is the wall?"] }
+        tags: [measurements]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O canteiro abre às sete." }
+        distractors: ["in", "open"]
+        solution: { accepted: ["The site opens at seven ."] }
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Pediram um *two by four*. O que é?" }
+        options: ["Uma peça de madeira de 2x4 polegadas", "Dois tijolos e quatro vigas", "Uma furadeira de 24 volts"]
+        solution: { index: 0 }
+        tags: [measurements, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Cut it at twelve inches." }
+        solution: { accepted: ["Cut it at twelve inches.", "Cut it at 12 inches."] }
+        tags: [measurements, listening]
+  - title: "Segurança"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["hard hat", "capacete"], ["safety vest", "colete refletivo"], ["scaffolding", "andaime"], ["tape measure", "trena"]]
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Você NÃO PODE subir sem capacete.\"" }
+        options: ["You can't go up without a hard hat.", "You don't have to go up without a hard hat.", "You haven't go up without a hard hat."]
+        solution: { index: 0 }
+        explanation: "*don't have to* = não precisa. Proibição é *can't* / *mustn't*."
+        tags: [need-to-have-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "You ___ to wear a hard hat." }
+        options: ["have", "has", "having"]
+        solution: { accepted: ["have"] }
+        tags: [need-to-have-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O andaime não é seguro." }
+        solution: { accepted: ["The scaffolding is not safe.", "The scaffolding isn't safe."] }
+        tags: [construction]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Coloque seu colete refletivo." }
+        distractors: ["puts", "in"]
+        solution: { accepted: ["Put on your safety vest ."] }
+        tags: [construction]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Today we have to finish the wall." }
+        options: ["Hoje temos que terminar a parede.", "Hoje não precisamos terminar a parede.", "Hoje começamos a parede."]
+        solution: { index: 0 }
+        tags: [need-to-have-to, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Supervisor: \"Don't use the scaffolding on the east side.\" — Onde é proibido subir?" }
+        options: ["No andaime do lado leste", "No andaime do lado oeste", "Em qualquer andaime"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wear your hard hat on site." }
+        solution: { accepted: ["Wear your hard hat on site.", "Wear your hard hat on the site."] }
+        tags: [need-to-have-to, listening]

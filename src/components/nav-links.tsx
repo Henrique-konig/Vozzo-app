@@ -1,16 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Brain, CalendarCheck, FileText, GraduationCap, House, Mic, NotebookPen, Trophy, User, Users } from "lucide-react";
+import { Brain, Briefcase, CalendarCheck, FileText, GraduationCap, House, Mic, NotebookPen, Trophy, User, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function NavLinks({ variant, username }: { variant: "side" | "bottom"; username: string }) {
   const path = usePathname();
   const links = [
     { href: "/learn", label: "Aprender", icon: House },
+    { href: "/tracks", label: "Profissão", icon: Briefcase },
     { href: "/review", label: "Revisão", icon: Brain },
     { href: "/exam", label: "Prova", icon: CalendarCheck },
-    { href: "/people", label: "Pessoas", icon: Users },
+    { href: "/people", label: "Pessoas", icon: Users, side: true },
     { href: "/achievements", label: "Conquistas", icon: Trophy, side: true },
     { href: "/memory", label: "Memória", icon: GraduationCap, side: true },
     { href: "/journal", label: "Diário", icon: NotebookPen, side: true },

@@ -1,0 +1,199 @@
+course: pt-en
+track: office
+level: B1
+unit: 1
+status: reviewed
+title: "At the office"
+goal: "Consigo escrever e-mails, marcar reuniões e falar de prazos em inglês"
+grammar:
+  - key: email-phrases
+    note: "E-mail profissional: *I hope you're well*, *Please find attached…*, *Could you let me know by Friday?*, *Looking forward to hearing from you.*"
+    contrast: "Não traduza 'segue em anexo' por *follows attached*. É *Please find attached* ou *I've attached*."
+  - key: scheduling
+    note: "Agendar: *Are you available on Tuesday?*, *Does 3 p.m. work for you?*, *Let's push the meeting to Thursday* (adiar)."
+    contrast: "'Adiar' não é *adiate*. É *postpone* ou *push back*. E *anticipate* não é 'antecipar a reunião': é *move up* / *bring forward*."
+items:
+  - { kind: word, term: "attached", translation: "em anexo", example: "Please find the report attached." }
+  - { kind: word, term: "meeting", translation: "reunião", example: "The meeting is at three." }
+  - { kind: word, term: "available", translation: "disponível", example: "Are you available on Tuesday?" }
+  - { kind: word, term: "postpone", translation: "adiar", example: "Can we postpone the meeting?" }
+  - { kind: word, term: "spreadsheet", translation: "planilha", example: "I updated the spreadsheet." }
+  - { kind: word, term: "invoice", translation: "fatura / nota fiscal", example: "The invoice is overdue." }
+  - { kind: word, term: "overdue", translation: "vencido / atrasado", example: "This payment is overdue." }
+  - { kind: phrase, term: "follow up", translation: "dar retorno / acompanhar", example: "I'll follow up next week." }
+  - { kind: phrase, term: "looking forward to", translation: "no aguardo de", example: "Looking forward to hearing from you." }
+  - { kind: word, term: "schedule", translation: "agenda / agendar", example: "Let's schedule a call." }
+  - { kind: phrase, term: "let me know", translation: "me avise", example: "Let me know by Friday." }
+  - { kind: phrase, term: "move up", translation: "antecipar", example: "Can we move up the call to 10?" }
+story:
+  title: "Monday emails"
+  lines:
+    - { speaker: "Email", text: "Hi Mark, I hope you're well.", translation: "Oi Mark, espero que esteja bem." }
+    - { speaker: "Email", text: "Please find attached the updated spreadsheet.", translation: "Segue em anexo a planilha atualizada." }
+    - { speaker: "Email", text: "The invoice from March is still overdue.", translation: "A fatura de março continua vencida." }
+    - { speaker: "Email", text: "Are you available on Tuesday for a quick meeting?", translation: "Você está disponível na terça para uma reunião rápida?" }
+    - { speaker: "Email", text: "Please let me know by Friday.", translation: "Por favor, me avise até sexta." }
+    - { speaker: "Email", text: "Looking forward to hearing from you. Best, Laura", translation: "No aguardo do seu retorno. Abraço, Laura" }
+lessons:
+  - title: "E-mails"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["attached", "em anexo"], ["spreadsheet", "planilha"], ["invoice", "fatura"], ["let me know", "me avise"]]
+        tags: [office]
+      - type: MULTIPLE_CHOICE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "\"Segue em anexo o relatório.\"" }
+        options: ["Please find the report attached.", "Follows attached the report.", "The report goes in annex."]
+        solution: { index: 0 }
+        tags: [email-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Looking forward ___ hearing from you." }
+        options: ["to", "for", "of"]
+        solution: { accepted: ["to"] }
+        explanation: "*look forward to* + verbo com *-ing*: *to hearing*."
+        tags: [email-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I hope you're well." }
+        options: ["Espero que esteja bem.", "Espero sua resposta.", "Espero que venha."]
+        solution: { index: 0 }
+        tags: [email-phrases, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Me avise até sexta." }
+        solution: { accepted: ["Let me know by Friday.", "Please let me know by Friday."] }
+        tags: [email-phrases]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu atualizei a planilha." }
+        distractors: ["update", "table"]
+        solution: { accepted: ["I updated the spreadsheet ."] }
+        tags: [office]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "E-mail da Laura: \"The invoice from March is still overdue.\" — Qual é o problema?" }
+        options: ["A fatura de março não foi paga", "A planilha está errada", "A reunião foi cancelada"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Please find the report attached." }
+        solution: { accepted: ["Please find the report attached."] }
+        tags: [email-phrases, listening]
+  - title: "Reuniões"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["meeting", "reunião"], ["available", "disponível"], ["postpone", "adiar"], ["move up", "antecipar"]]
+        tags: [scheduling]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Podemos adiar a reunião?\"" }
+        options: ["Can we postpone the meeting?", "Can we adiate the meeting?", "Can we anticipate the meeting?"]
+        solution: { index: 0 }
+        tags: [scheduling]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Does 3 p.m. ___ for you?" }
+        options: ["work", "go", "make"]
+        solution: { accepted: ["work"] }
+        tags: [scheduling]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can we move up the call to ten?" }
+        options: ["Podemos antecipar a chamada para as dez?", "Podemos adiar a chamada para as dez?", "A chamada dura dez minutos?"]
+        solution: { index: 0 }
+        tags: [scheduling, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você está disponível na terça?" }
+        solution: { accepted: ["Are you available on Tuesday?", "Are you available Tuesday?"] }
+        tags: [scheduling]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Vamos marcar uma chamada." }
+        distractors: ["mark", "make"]
+        solution: { accepted: ["Let's schedule a call ."] }
+        tags: [scheduling]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Seu chefe escreve: *Let's push the meeting to Thursday.* O que aconteceu?" }
+        options: ["A reunião foi adiada para quinta", "A reunião foi antecipada", "A reunião foi cancelada"]
+        solution: { index: 0 }
+        tags: [scheduling]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The meeting is at three." }
+        solution: { accepted: ["The meeting is at three.", "The meeting is at 3."] }
+        tags: [scheduling, listening]
+  - title: "Prazos e retorno"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["overdue", "vencido"], ["follow up", "dar retorno"], ["schedule", "agendar"], ["looking forward to", "no aguardo de"]]
+        tags: [office]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "This payment is ___." }
+        options: ["overdue", "overtime", "overall"]
+        solution: { accepted: ["overdue"] }
+        tags: [office]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu dou retorno semana que vem." }
+        solution: { accepted: ["I'll follow up next week.", "I will follow up next week."] }
+        tags: [office]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "No aguardo do seu retorno." }
+        distractors: ["for", "hear"]
+        solution: { accepted: ["Looking forward to hearing from you ."] }
+        tags: [email-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The invoice is overdue." }
+        options: ["A fatura está vencida.", "A fatura foi paga.", "A fatura chegou hoje."]
+        solution: { index: 0 }
+        tags: [office, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Qual despedida combina com um e-mail profissional?" }
+        options: ["Best, Laura", "Kisses, Laura", "Bye bye, Laura"]
+        solution: { index: 0 }
+        tags: [email-phrases, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Segue em anexo a fatura." }
+        solution: { accepted: ["Please find the invoice attached.", "Please find attached the invoice.", "I've attached the invoice.", "I have attached the invoice."] }
+        tags: [email-phrases]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Let me know by Friday." }
+        solution: { accepted: ["Let me know by Friday."] }
+        tags: [email-phrases, listening]

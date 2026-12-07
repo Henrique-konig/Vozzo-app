@@ -18,7 +18,7 @@ function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
 
 export async function dailyExerciseIds(userId: string, courseId: string, minutes: 5 | 10 | 15, now = new Date()) {
   const { done, current } = await lessonPath(userId, courseId);
-  const seenLessons = new Set(courseLessons(courseId).filter((l) => done.has(l.id)).map((l) => l.id));
+  const seenLessons = done; // CEFR path and professional tracks
   const nextLesson = current ? content.lessons[current] : undefined;
   const cards = await db.reviewCard.findMany({
     where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, OR: [{ due: { lte: now } }, { pinned: true }] },
@@ -131,4 +131,9 @@ export async function mistakeNotebook(userId: string, courseId: string) {
     groups.set(tag, g);
   }
   return [...groups.values()].sort((a, b) => b.entries.length - a.entries.length);
+}
+
+/** Words waiting for review now (for the home tile). */
+export function dueCount(userId: string, courseId: string, now = new Date()) {
+  return db.reviewCard.count({ where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } } });
 }

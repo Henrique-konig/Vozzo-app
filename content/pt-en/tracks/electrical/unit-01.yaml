@@ -1,0 +1,202 @@
+course: pt-en
+track: electrical
+level: B1
+unit: 1
+status: reviewed
+title: "On the job: electrical"
+goal: "Consigo falar de instalação, quadro de distribuição e segurança em inglês"
+grammar:
+  - key: trade-imperatives
+    note: "Instruções de segurança usam o imperativo puro: *Turn off the breaker*, *Don't touch the live wire*, *Make sure the circuit is dead*."
+    contrast: "Em português a gente suaviza ('você pode desligar…?'). Em norma técnica o inglês é seco e direto. Não é grosseria."
+  - key: phrasal-trade
+    note: "Phrasal verbs de obra: *turn off/on* (desligar/ligar), *wire up* (fazer a ligação), *trip* (desarmar), *plug in* (conectar na tomada)."
+    contrast: "'O disjuntor caiu' não é *fell*: é *The breaker tripped*."
+items:
+  - { kind: phrase, term: "circuit breaker", translation: "disjuntor", example: "The circuit breaker tripped again." }
+  - { kind: phrase, term: "breaker panel", translation: "quadro de distribuição", example: "The breaker panel is in the garage." }
+  - { kind: word, term: "outlet", translation: "tomada", example: "Install two outlets on this wall." }
+  - { kind: word, term: "wire", translation: "fio / cabo", example: "Strip the wire carefully." }
+  - { kind: phrase, term: "live wire", translation: "fio energizado (fase)", example: "Never touch a live wire." }
+  - { kind: word, term: "ground", translation: "terra / aterramento", example: "Connect the green wire to ground." }
+  - { kind: phrase, term: "short circuit", translation: "curto-circuito", example: "There is a short circuit in the kitchen." }
+  - { kind: word, term: "voltage", translation: "tensão / voltagem", example: "Check the voltage first." }
+  - { kind: word, term: "multimeter", translation: "multímetro", example: "Use the multimeter to test it." }
+  - { kind: word, term: "tripped", translation: "desarmou (disjuntor)", example: "The breaker tripped." }
+  - { kind: phrase, term: "turn off", translation: "desligar", example: "Turn off the power, please." }
+  - { kind: phrase, term: "light switch", translation: "interruptor", example: "The light switch is broken." }
+story:
+  title: "First day on site"
+  lines:
+    - { speaker: "Foreman", text: "Morning! The client says the breaker keeps tripping.", translation: "Bom dia! O cliente diz que o disjuntor fica desarmando." }
+    - { speaker: "Rafa", text: "Which circuit is it?", translation: "Qual circuito?" }
+    - { speaker: "Foreman", text: "The kitchen. Probably a short circuit in an outlet.", translation: "A cozinha. Provavelmente um curto numa tomada." }
+    - { speaker: "Rafa", text: "OK. I'll turn off the power and test it with the multimeter.", translation: "Certo. Vou desligar a energia e testar com o multímetro." }
+    - { speaker: "Foreman", text: "Good. And make sure the ground wire is connected.", translation: "Boa. E confira se o fio terra está ligado." }
+    - { speaker: "Rafa", text: "Will do. Safety first!", translation: "Pode deixar. Segurança em primeiro lugar!" }
+lessons:
+  - title: "Ferramentas e peças"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["circuit breaker", "disjuntor"], ["outlet", "tomada"], ["wire", "fio"], ["light switch", "interruptor"]]
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"quadro de distribuição\"?" }
+        options: ["breaker panel", "power box table", "electric frame"]
+        solution: { index: 0 }
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Que ferramenta mede tensão e continuidade?" }
+        options: ["multimeter", "hammer", "pliers"]
+        solution: { index: 0 }
+        tags: [electrical]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Check the ___ before you touch anything." }
+        options: ["voltage", "outlet", "ground"]
+        solution: { accepted: ["voltage"] }
+        tags: [electrical]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Install two outlets on this wall." }
+        options: ["Instale duas tomadas nesta parede.", "Tire duas lâmpadas desta parede.", "Passe dois fios por esta parede."]
+        solution: { index: 0 }
+        tags: [electrical, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O interruptor está quebrado." }
+        solution: { accepted: ["The light switch is broken.", "The switch is broken."] }
+        tags: [electrical]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Use o multímetro para testar." }
+        distractors: ["make", "of"]
+        solution: { accepted: ["Use the multimeter to test it ."] }
+        tags: [electrical]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The breaker panel is in the garage." }
+        solution: { accepted: ["The breaker panel is in the garage."] }
+        tags: [electrical, listening]
+  - title: "Problemas"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"O disjuntor caiu.\"" }
+        options: ["The breaker tripped.", "The breaker fell.", "The breaker dropped down."]
+        solution: { index: 0 }
+        explanation: "Disjuntor que desarma = *trip*. *Fell* é cair no chão."
+        tags: [phrasal-trade]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["short circuit", "curto-circuito"], ["tripped", "desarmou"], ["ground", "terra"], ["voltage", "tensão"]]
+        tags: [electrical]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "There is a short ___ in the kitchen." }
+        options: ["circuit", "wire", "switch"]
+        solution: { accepted: ["circuit"] }
+        tags: [electrical]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The breaker keeps tripping." }
+        options: ["O disjuntor fica desarmando.", "O disjuntor está desligado.", "O disjuntor é novo."]
+        solution: { index: 0 }
+        tags: [phrasal-trade, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ligue o fio verde no terra." }
+        solution: { accepted: ["Connect the green wire to ground.", "Connect the green wire to the ground."] }
+        tags: [trade-imperatives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tem um curto-circuito na tomada." }
+        distractors: ["are", "on"]
+        solution: { accepted: ["There is a short circuit in the outlet ."] }
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Cliente: \"The lights go off when I turn on the microwave.\" — Provável causa?" }
+        options: ["O circuito está sobrecarregado e o disjuntor desarma.", "O micro-ondas está desligado da tomada.", "Falta uma lâmpada."]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The circuit breaker tripped again." }
+        solution: { accepted: ["The circuit breaker tripped again."] }
+        tags: [phrasal-trade, listening]
+  - title: "Segurança"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como dar a ordem \"Desligue a energia\"?" }
+        options: ["Turn off the power.", "You turn the power off maybe.", "Turning off power."]
+        solution: { index: 0 }
+        tags: [trade-imperatives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Never touch a ___ wire." }
+        options: ["live", "alive", "living"]
+        solution: { accepted: ["live"] }
+        explanation: "Fio energizado = *live wire* (pronuncia-se 'laiv')."
+        tags: [electrical]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Desligue o disjuntor antes de começar." }
+        solution: { accepted: ["Turn off the breaker before you start.", "Turn off the circuit breaker before you start.", "Turn off the breaker before starting.", "Turn the breaker off before you start."] }
+        tags: [trade-imperatives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não toque no fio energizado!" }
+        distractors: ["not", "touching"]
+        solution: { accepted: ["Don't touch the live wire !"] }
+        tags: [trade-imperatives]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Make sure the ground wire is connected." }
+        options: ["Confira se o fio terra está ligado.", "Desligue o fio terra.", "O fio terra está solto."]
+        solution: { index: 0 }
+        tags: [trade-imperatives, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Rafa: \"I'll turn off the power and test it with the multimeter.\" — O que ele vai fazer primeiro?" }
+        options: ["Desligar a energia", "Trocar a tomada", "Chamar o cliente"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Desligue a energia, por favor." }
+        solution: { accepted: ["Turn off the power, please.", "Please turn off the power.", "Turn the power off, please."] }
+        tags: [trade-imperatives]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Never touch a live wire." }
+        solution: { accepted: ["Never touch a live wire."] }
+        tags: [trade-imperatives, listening]

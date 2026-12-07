@@ -217,3 +217,17 @@ test("German course: lesson graded in German, switching back keeps each course's
   await page.getByRole("button", { name: /Estudar alemão/i }).click();
   await expect(page.getByRole("link", { name: "Cumprimentos (concluída)" })).toBeVisible();
 });
+
+test("professional track: pick Elétrica, finish its first lesson, next one opens", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/tracks");
+  await page.getByRole("link", { name: /Elétrica/ }).click();
+  await expect(page.getByRole("heading", { name: "Elétrica" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Problemas (bloqueada)" })).toBeVisible();
+  await page.getByRole("link", { name: "Ferramentas e peças", exact: true }).click();
+  await finishLesson(page);
+  await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
+  await page.goto("/tracks/electrical");
+  await expect(page.getByRole("link", { name: "Ferramentas e peças (concluída)" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Problemas", exact: true })).toBeVisible();
+});

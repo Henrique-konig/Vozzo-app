@@ -1,0 +1,199 @@
+course: pt-de
+track: logistics
+level: A2
+unit: 1
+status: reviewed
+title: "Im Lager"
+goal: "Consigo trabalhar no armazém: estoque, recebimento e turno em alemão"
+grammar:
+  - key: es-gibt
+    note: "Para dizer que tem/existe: *Es gibt zwanzig Kartons*, *Es gibt kein Klebeband mehr*. *es gibt* + acusativo."
+    contrast: "'Tem 20 caixas' não é *Hat 20 Kartons*. É *Es gibt 20 Kartons*."
+  - key: schicht-de
+    note: "Turnos: *Ich habe Nachtschicht*, *Meine Schicht endet um sechs*, *Kannst du meine Schicht übernehmen?* (me cobrir)."
+    contrast: "'Cobrir o turno' = *die Schicht übernehmen*, literalmente 'assumir o turno'."
+items:
+  - { kind: phrase, term: "das Lager", translation: "o armazém / estoque", example: "Das Lager ist riesig." }
+  - { kind: phrase, term: "die Palette", translation: "o palete", example: "Bring die Palette zu Tor 3." }
+  - { kind: phrase, term: "der Gabelstapler", translation: "a empilhadeira", example: "Nur geschulte Mitarbeiter fahren den Gabelstapler." }
+  - { kind: phrase, term: "die Lieferung", translation: "a entrega / remessa", example: "Die Lieferung ist verspätet." }
+  - { kind: phrase, term: "die Inventur", translation: "o inventário", example: "Wir machen montags Inventur." }
+  - { kind: phrase, term: "das Tor", translation: "o portão / a doca", example: "Der Lkw steht an Tor 2." }
+  - { kind: phrase, term: "das Etikett", translation: "a etiqueta", example: "Scann zuerst das Etikett." }
+  - { kind: word, term: "scannen", translation: "escanear / bipar", example: "Wir scannen jeden Karton." }
+  - { kind: phrase, term: "nicht vorrätig", translation: "sem estoque", example: "Der Artikel ist nicht vorrätig." }
+  - { kind: phrase, term: "die Nachtschicht", translation: "o turno da noite", example: "Diese Woche habe ich Nachtschicht." }
+  - { kind: word, term: "übernehmen", translation: "assumir / cobrir", example: "Kannst du meine Schicht übernehmen?" }
+  - { kind: word, term: "beschädigt", translation: "danificado", example: "Zwei Kartons sind beschädigt angekommen." }
+story:
+  title: "Verspätete Lieferung"
+  lines:
+    - { speaker: "Schichtleiter", text: "Die Lieferung aus Hamburg ist verspätet. Sie kommt um zehn an Tor 2.", translation: "A entrega de Hamburgo está atrasada. Chega às dez no portão 2." }
+    - { speaker: "Joana", text: "Wie viele Paletten gibt es?", translation: "Quantos paletes são?" }
+    - { speaker: "Schichtleiter", text: "Zwölf. Scann jedes Etikett und prüf, ob etwas beschädigt ist.", translation: "Doze. Bipe cada etiqueta e veja se tem algo avariado." }
+    - { speaker: "Joana", text: "Okay. Darf ich den Gabelstapler fahren?", translation: "Certo. Posso dirigir a empilhadeira?" }
+    - { speaker: "Schichtleiter", text: "Ja, du hast den Schein. Und der blaue Artikel ist nicht vorrätig, sag das dem Vertrieb.", translation: "Sim, você é habilitada. E o item azul está sem estoque, avise as vendas." }
+    - { speaker: "Joana", text: "Mache ich!", translation: "Pode deixar!" }
+lessons:
+  - title: "No armazém"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["das Lager", "o armazém"], ["die Palette", "o palete"], ["der Gabelstapler", "a empilhadeira"], ["das Tor", "a doca"]]
+        tags: [logistics]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Tem vinte caixas.\"" }
+        options: ["Es gibt zwanzig Kartons.", "Hat zwanzig Kartons.", "Es hat zwanzig Kartons gibt."]
+        solution: { index: 0 }
+        tags: [es-gibt]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Wie viele Paletten ___ es?" }
+        options: ["gibt", "hat", "ist"]
+        solution: { accepted: ["gibt"] }
+        tags: [es-gibt]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Bring die Palette zu Tor 3." }
+        options: ["Leve o palete para a doca 3.", "Abra a doca 3.", "Conte os paletes."]
+        solution: { index: 0 }
+        tags: [logistics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O caminhão está no portão 2." }
+        solution: { accepted: ["Der Lkw steht an Tor 2.", "Der Lkw ist an Tor 2.", "Der LKW steht an Tor 2."] }
+        tags: [logistics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O armazém é enorme." }
+        distractors: ["der", "sehr"]
+        solution: { accepted: ["Das Lager ist riesig ."] }
+        tags: [logistics]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Nur geschulte Mitarbeiter fahren den Gabelstapler.\" — Quem pode dirigir?" }
+        options: ["Só quem tem treinamento", "Qualquer pessoa", "Só o chefe"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wir scannen jeden Karton." }
+        solution: { accepted: ["Wir scannen jeden Karton."] }
+        tags: [logistics, listening]
+  - title: "Recebimento"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Lieferung", "a entrega"], ["das Etikett", "a etiqueta"], ["scannen", "bipar"], ["beschädigt", "danificado"]]
+        tags: [logistics]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Scann zuerst das ___." }
+        options: ["Etikett", "Tor", "Lager"]
+        solution: { accepted: ["Etikett"] }
+        tags: [logistics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Zwei Kartons sind beschädigt angekommen." }
+        options: ["Duas caixas chegaram avariadas.", "Duas caixas não chegaram.", "Faltam duas etiquetas."]
+        solution: { index: 0 }
+        tags: [logistics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A entrega está atrasada." }
+        solution: { accepted: ["Die Lieferung ist verspätet.", "Die Lieferung hat Verspätung."] }
+        tags: [logistics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não tem mais fita adesiva." }
+        distractors: ["nicht", "hat"]
+        solution: { accepted: ["Es gibt kein Klebeband mehr ."] }
+        tags: [es-gibt, kein]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Scann jedes Etikett und prüf, ob etwas beschädigt ist.\" — O que fazer?" }
+        options: ["Bipar etiquetas e procurar avarias", "Jogar fora as caixas", "Trocar as etiquetas"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"inventário\" (contagem de estoque)?" }
+        options: ["die Inventur", "die Erfindung", "die Einladung"]
+        solution: { index: 0 }
+        tags: [logistics]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Lieferung ist verspätet." }
+        solution: { accepted: ["Die Lieferung ist verspätet."] }
+        tags: [logistics, listening]
+  - title: "Estoque e turno"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Inventur", "o inventário"], ["nicht vorrätig", "sem estoque"], ["die Nachtschicht", "o turno da noite"], ["übernehmen", "cobrir"]]
+        tags: [schicht-de]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Colega: \"Kannst du meine Schicht am Freitag übernehmen?\" Ele quer…" }
+        options: ["que você trabalhe no lugar dele na sexta", "que você cubra os paletes", "te dar folga na sexta"]
+        solution: { index: 0 }
+        tags: [schicht-de]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Der Artikel ist nicht ___." }
+        options: ["vorrätig", "verspätet", "beschädigt"]
+        solution: { accepted: ["vorrätig"] }
+        tags: [logistics]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Esta semana estou no turno da noite." }
+        solution: { accepted: ["Diese Woche habe ich Nachtschicht.", "Ich habe diese Woche Nachtschicht."] }
+        commonErrorKeys: [verb-second]
+        tags: [schicht-de]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Fazemos inventário às segundas." }
+        distractors: ["am", "macht"]
+        solution: { accepted: ["Wir machen montags Inventur ."] }
+        tags: [logistics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Meine Schicht endet um sechs." }
+        options: ["Meu turno termina às seis.", "Meu turno começa às seis.", "Tenho seis turnos."]
+        solution: { index: 0 }
+        tags: [schicht-de, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você pode cobrir meu turno na sexta?" }
+        solution: { accepted: ["Kannst du meine Schicht am Freitag übernehmen?", "Kannst du am Freitag meine Schicht übernehmen?"] }
+        tags: [schicht-de]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der Artikel ist nicht vorrätig." }
+        solution: { accepted: ["Der Artikel ist nicht vorrätig."] }
+        tags: [logistics, listening]

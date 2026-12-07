@@ -1,0 +1,198 @@
+course: pt-en
+track: healthcare
+level: B1
+unit: 1
+status: reviewed
+title: "On the ward"
+goal: "Consigo perguntar sintomas, falar de medicação e passar o plantão em inglês"
+grammar:
+  - key: symptom-questions
+    note: "Perguntas de triagem: *Where does it hurt?*, *How long have you had this pain?*, *On a scale of 1 to 10, how bad is it?*"
+    contrast: "'Há quanto tempo você sente dor?' usa *present perfect*: *How long have you had…*, nunca *How long do you have…*."
+  - key: dosage
+    note: "Dosagem: *Take one tablet twice a day*, *every eight hours*, *before meals*. *Twice* = duas vezes; *three times* = três vezes."
+    contrast: "'De 8 em 8 horas' é *every eight hours*, não *of 8 in 8 hours*."
+items:
+  - { kind: word, term: "patient", translation: "paciente", example: "The patient in bed 4 has a fever." }
+  - { kind: word, term: "fever", translation: "febre", example: "She has a high fever." }
+  - { kind: word, term: "pain", translation: "dor", example: "Where is the pain?" }
+  - { kind: phrase, term: "blood pressure", translation: "pressão arterial", example: "His blood pressure is high." }
+  - { kind: word, term: "nurse", translation: "enfermeiro(a)", example: "Call the nurse, please." }
+  - { kind: word, term: "shift", translation: "plantão / turno", example: "My shift starts at seven." }
+  - { kind: word, term: "allergic", translation: "alérgico", example: "Are you allergic to any medication?" }
+  - { kind: word, term: "tablet", translation: "comprimido", example: "Take one tablet after lunch." }
+  - { kind: word, term: "twice", translation: "duas vezes", example: "Twice a day, please." }
+  - { kind: phrase, term: "handover", translation: "passagem de plantão", example: "The handover is at 7 p.m." }
+  - { kind: word, term: "dizzy", translation: "tonto", example: "I feel dizzy." }
+  - { kind: phrase, term: "it hurts", translation: "dói", example: "It hurts here." }
+story:
+  title: "Night shift"
+  lines:
+    - { speaker: "Nurse", text: "Hi, Mr. Lee. I'm Carla, your nurse tonight. How are you feeling?", translation: "Oi, sr. Lee. Sou a Carla, sua enfermeira hoje à noite. Como está se sentindo?" }
+    - { speaker: "Patient", text: "I feel a bit dizzy, and my head hurts.", translation: "Estou um pouco tonto e minha cabeça dói." }
+    - { speaker: "Nurse", text: "On a scale of one to ten, how bad is the pain?", translation: "De um a dez, quão forte é a dor?" }
+    - { speaker: "Patient", text: "About a six.", translation: "Uns seis." }
+    - { speaker: "Nurse", text: "Let me check your blood pressure. Are you allergic to anything?", translation: "Vou medir sua pressão. O senhor tem alergia a alguma coisa?" }
+    - { speaker: "Patient", text: "Yes, to penicillin.", translation: "Sim, a penicilina." }
+lessons:
+  - title: "Sintomas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["fever", "febre"], ["pain", "dor"], ["dizzy", "tonto"], ["patient", "paciente"]]
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como perguntar \"Onde dói?\"" }
+        options: ["Where does it hurt?", "Where is it hurt?", "Where do you pain?"]
+        solution: { index: 0 }
+        tags: [symptom-questions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "How long have you ___ this pain?" }
+        options: ["had", "have", "having"]
+        solution: { accepted: ["had"] }
+        tags: [symptom-questions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I feel dizzy." }
+        options: ["Estou tonto.", "Estou com sono.", "Estou com frio."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Dói aqui." }
+        solution: { accepted: ["It hurts here.", "It hurts right here."] }
+        tags: [healthcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela está com febre alta." }
+        distractors: ["is", "hot"]
+        solution: { accepted: ["She has a high fever ."] }
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Paciente: \"About a six.\" — Ele respondeu a qual pergunta?" }
+        options: ["De 1 a 10, quão forte é a dor?", "Quantos anos você tem?", "Quantos comprimidos tomou?"]
+        solution: { index: 0 }
+        tags: [symptom-questions, reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Where is the pain?" }
+        solution: { accepted: ["Where is the pain?", "Where's the pain?"] }
+        tags: [symptom-questions, listening]
+  - title: "Medicação"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["tablet", "comprimido"], ["twice", "duas vezes"], ["allergic", "alérgico"], ["blood pressure", "pressão arterial"]]
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"De 8 em 8 horas.\"" }
+        options: ["Every eight hours.", "Of eight in eight hours.", "In eight to eight hours."]
+        solution: { index: 0 }
+        tags: [dosage]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Take one tablet ___ a day." }
+        options: ["twice", "two", "second"]
+        solution: { accepted: ["twice"] }
+        tags: [dosage]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você tem alergia a algum remédio?" }
+        solution: { accepted: ["Are you allergic to any medication?", "Are you allergic to any medicine?", "Do you have any allergies to medication?"] }
+        tags: [healthcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tome um comprimido depois do almoço." }
+        distractors: ["takes", "before"]
+        solution: { accepted: ["Take one tablet after lunch ."] }
+        tags: [dosage]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "His blood pressure is high." }
+        options: ["A pressão dele está alta.", "A febre dele está alta.", "A pressão dele está normal."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Receita: *1 tablet three times a day before meals.* Quantos comprimidos por dia?" }
+        options: ["3", "1", "6"]
+        solution: { index: 0 }
+        tags: [dosage, reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Twice a day, after meals." }
+        solution: { accepted: ["Twice a day, after meals."] }
+        tags: [dosage, listening]
+  - title: "Plantão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["shift", "plantão"], ["handover", "passagem de plantão"], ["nurse", "enfermeira"], ["it hurts", "dói"]]
+        tags: [healthcare]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "My ___ starts at seven." }
+        options: ["shift", "shirt", "ship"]
+        solution: { accepted: ["shift"] }
+        tags: [healthcare]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Call the nurse, please." }
+        options: ["Chame a enfermeira, por favor.", "Ligue para o médico.", "Chame a família."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O paciente do leito 4 está com febre." }
+        solution: { accepted: ["The patient in bed 4 has a fever.", "The patient in bed four has a fever."] }
+        tags: [healthcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A passagem de plantão é às sete." }
+        distractors: ["in", "are"]
+        solution: { accepted: ["The handover is at seven ."] }
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Carla: \"Are you allergic to anything?\" Paciente: \"Yes, to penicillin.\" — O que anotar?" }
+        options: ["Alergia a penicilina", "Toma penicilina todo dia", "Sem alergias"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Como você está se sentindo?" }
+        solution: { accepted: ["How are you feeling?", "How do you feel?"] }
+        tags: [symptom-questions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "My shift starts at seven." }
+        solution: { accepted: ["My shift starts at seven.", "My shift starts at 7."] }
+        tags: [healthcare, listening]

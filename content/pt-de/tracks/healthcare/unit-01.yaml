@@ -1,0 +1,198 @@
+course: pt-de
+track: healthcare
+level: B1
+unit: 1
+status: reviewed
+title: "Auf der Station"
+goal: "Consigo perguntar sintomas, falar de medicação e passar o plantão em alemão"
+grammar:
+  - key: weh-tun
+    note: "Dor: *Mir tut der Kopf weh* (minha cabeça dói) ou *Ich habe Kopfschmerzen*. Pergunta: *Wo tut es weh?*"
+    contrast: "Em alemão quem sente a dor vai para o dativo: *mir*, *dir*, *Ihnen*. Não é *Ich tue weh*."
+  - key: dosage-de
+    note: "Dosagem: *zweimal täglich* (2× ao dia), *alle acht Stunden* (de 8 em 8 h), *vor dem Essen* (antes de comer)."
+    contrast: "'Duas vezes' é uma palavra só: *zweimal*, *dreimal*."
+items:
+  - { kind: phrase, term: "der Patient", translation: "o paciente", example: "Der Patient in Zimmer 4 hat Fieber." }
+  - { kind: phrase, term: "das Fieber", translation: "a febre", example: "Sie hat hohes Fieber." }
+  - { kind: phrase, term: "die Schmerzen", translation: "as dores", example: "Haben Sie Schmerzen?" }
+  - { kind: phrase, term: "der Blutdruck", translation: "a pressão arterial", example: "Der Blutdruck ist zu hoch." }
+  - { kind: phrase, term: "die Pflegekraft", translation: "o(a) profissional de enfermagem", example: "Rufen Sie bitte die Pflegekraft." }
+  - { kind: phrase, term: "die Schicht", translation: "o turno / plantão", example: "Meine Schicht beginnt um sieben." }
+  - { kind: word, term: "allergisch", translation: "alérgico", example: "Sind Sie allergisch gegen Medikamente?" }
+  - { kind: phrase, term: "die Tablette", translation: "o comprimido", example: "Nehmen Sie eine Tablette nach dem Essen." }
+  - { kind: word, term: "zweimal", translation: "duas vezes", example: "Zweimal täglich, bitte." }
+  - { kind: phrase, term: "die Übergabe", translation: "a passagem de plantão", example: "Die Übergabe ist um 19 Uhr." }
+  - { kind: word, term: "schwindelig", translation: "tonto", example: "Mir ist schwindelig." }
+  - { kind: phrase, term: "tut weh", translation: "dói", example: "Hier tut es weh." }
+story:
+  title: "Nachtschicht"
+  lines:
+    - { speaker: "Pflegerin", text: "Guten Abend, Herr Lehmann. Ich bin Carla, ich betreue Sie heute Nacht. Wie geht es Ihnen?", translation: "Boa noite, sr. Lehmann. Sou a Carla, cuido do senhor hoje à noite. Como está?" }
+    - { speaker: "Patient", text: "Mir ist ein bisschen schwindelig, und mir tut der Kopf weh.", translation: "Estou um pouco tonto e minha cabeça dói." }
+    - { speaker: "Pflegerin", text: "Auf einer Skala von eins bis zehn: Wie stark sind die Schmerzen?", translation: "De um a dez: quão fortes são as dores?" }
+    - { speaker: "Patient", text: "Ungefähr sechs.", translation: "Uns seis." }
+    - { speaker: "Pflegerin", text: "Ich messe Ihren Blutdruck. Sind Sie gegen etwas allergisch?", translation: "Vou medir sua pressão. O senhor tem alergia a algo?" }
+    - { speaker: "Patient", text: "Ja, gegen Penicillin.", translation: "Sim, a penicilina." }
+lessons:
+  - title: "Sintomas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["das Fieber", "a febre"], ["die Schmerzen", "as dores"], ["schwindelig", "tonto"], ["der Patient", "o paciente"]]
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como perguntar \"Onde dói?\"" }
+        options: ["Wo tut es weh?", "Wo bist du weh?", "Wo hast du weh?"]
+        solution: { index: 0 }
+        tags: [weh-tun]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ tut der Kopf weh. (minha cabeça dói)" }
+        options: ["Mir", "Ich", "Mich"]
+        solution: { accepted: ["Mir"] }
+        tags: [weh-tun]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Mir ist schwindelig." }
+        options: ["Estou tonto.", "Estou com sono.", "Estou com frio."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Dói aqui." }
+        solution: { accepted: ["Hier tut es weh.", "Es tut hier weh."] }
+        tags: [weh-tun]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela está com febre alta." }
+        distractors: ["ist", "heiß"]
+        solution: { accepted: ["Sie hat hohes Fieber ."] }
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Paciente: \"Ungefähr sechs.\" — Ele respondeu a qual pergunta?" }
+        options: ["De 1 a 10, quão forte é a dor?", "Quantos anos tem?", "Quantos comprimidos tomou?"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Haben Sie Schmerzen?" }
+        solution: { accepted: ["Haben Sie Schmerzen?"] }
+        tags: [healthcare, listening]
+  - title: "Medicação"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Tablette", "o comprimido"], ["zweimal", "duas vezes"], ["allergisch", "alérgico"], ["der Blutdruck", "a pressão"]]
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"De 8 em 8 horas.\"" }
+        options: ["alle acht Stunden", "von acht in acht Stunden", "acht zu acht Stunden"]
+        solution: { index: 0 }
+        tags: [dosage-de]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nehmen Sie die Tablette ___ täglich." }
+        options: ["zweimal", "zwei", "zweite"]
+        solution: { accepted: ["zweimal"] }
+        tags: [dosage-de]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor é alérgico a algum remédio?" }
+        solution: { accepted: ["Sind Sie allergisch gegen Medikamente?", "Sind Sie gegen Medikamente allergisch?", "Haben Sie eine Allergie gegen Medikamente?"] }
+        tags: [healthcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tome um comprimido depois de comer." }
+        distractors: ["vor", "nimmt"]
+        solution: { accepted: ["Nehmen Sie eine Tablette nach dem Essen ."] }
+        tags: [dosage-de]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Blutdruck ist zu hoch." }
+        options: ["A pressão está alta demais.", "A febre está alta.", "A pressão está normal."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Receita: *dreimal täglich 1 Tablette vor dem Essen.* Quantos comprimidos por dia?" }
+        options: ["3", "1", "6"]
+        solution: { index: 0 }
+        tags: [dosage-de, reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Zweimal täglich, nach dem Essen." }
+        solution: { accepted: ["Zweimal täglich, nach dem Essen."] }
+        tags: [dosage-de, listening]
+  - title: "Plantão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Schicht", "o turno"], ["die Übergabe", "a passagem de plantão"], ["die Pflegekraft", "a enfermagem"], ["tut weh", "dói"]]
+        tags: [healthcare]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Meine ___ beginnt um sieben." }
+        options: ["Schicht", "Schule", "Schachtel"]
+        solution: { accepted: ["Schicht"] }
+        tags: [healthcare]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Rufen Sie bitte die Pflegekraft." }
+        options: ["Chame a enfermagem, por favor.", "Ligue para o médico.", "Chame a família."]
+        solution: { index: 0 }
+        tags: [healthcare, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O paciente do quarto 4 está com febre." }
+        solution: { accepted: ["Der Patient in Zimmer 4 hat Fieber.", "Der Patient in Zimmer vier hat Fieber."] }
+        tags: [healthcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A passagem de plantão é às 19 horas." }
+        distractors: ["am", "der"]
+        solution: { accepted: ["Die Übergabe ist um 19 Uhr ."] }
+        tags: [healthcare]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Carla: \"Sind Sie gegen etwas allergisch?\" Paciente: \"Ja, gegen Penicillin.\" — O que anotar?" }
+        options: ["Alergia a penicilina", "Toma penicilina todo dia", "Sem alergias"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Como o senhor está se sentindo?" }
+        solution: { accepted: ["Wie fühlen Sie sich?", "Wie geht es Ihnen?"] }
+        tags: [healthcare]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Meine Schicht beginnt um sieben." }
+        solution: { accepted: ["Meine Schicht beginnt um sieben.", "Meine Schicht beginnt um 7."] }
+        tags: [healthcare, listening]

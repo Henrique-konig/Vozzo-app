@@ -1,7 +1,7 @@
-import { accentFor, courseLang } from "@/lib/courses";
 import "server-only";
+import { accentFor, courseLang } from "@/lib/courses";
 import { db } from "../db";
-import { commonErrorsFor, content, courseLessons, getExercise, getLesson } from "../content";
+import { commonErrorsFor, content, courseLessons, getExercise, getLesson, trackOf } from "../content";
 import { toPublic, type PublicExercise } from "../content/public";
 import { checkAnswer, type Answer } from "../domain/answer-check";
 import { localDate } from "../domain/dates";
@@ -24,12 +24,12 @@ export async function completedLessonIds(userId: string, courseId: string): Prom
 
 /** A lesson is open when it's the first one or the previous one was completed. */
 /** Completed lessons + what is open now, honoring the level from placement/weekly exam. */
-export async function lessonPath(userId: string, courseId: string) {
+export async function lessonPath(userId: string, courseId: string, track?: string) {
   const [done, enrollment] = await Promise.all([
     completedLessonIds(userId, courseId),
     db.enrollment.findUnique({ where: { userId_courseId: { userId, courseId } }, select: { estimatedLevel: true } }),
   ]);
-  const path = courseLessons(courseId).map((l) => ({ id: l.id, level: content.units[l.unitId].level }));
+  const path = courseLessons(courseId, track).map((l) => ({ id: l.id, level: content.units[l.unitId].level }));
   return { done, ...unlockState(path, done, enrollment?.estimatedLevel ?? "A1") };
 }
 
@@ -39,7 +39,7 @@ export async function startAttempt(userId: string, opts: { kind: AttemptKind; co
   if (opts.kind === "lesson") {
     const lesson = opts.lessonId ? getLesson(opts.lessonId) : undefined;
     if (!lesson || !lesson.id.startsWith(`${opts.courseId}.`)) throw new LessonError("Lição não encontrada");
-    if (!(await lessonPath(userId, opts.courseId)).unlocked.has(lesson.id)) throw new LessonError("Complete a lição anterior primeiro");
+    if (!(await lessonPath(userId, opts.courseId, trackOf(lesson.id))).unlocked.has(lesson.id)) throw new LessonError("Complete a lição anterior primeiro");
     exerciseIds = lesson.exerciseIds;
   }
   if (!exerciseIds.length || exerciseIds.some((id) => !getExercise(id))) throw new LessonError("Nada para praticar agora");

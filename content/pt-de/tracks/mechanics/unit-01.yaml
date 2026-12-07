@@ -1,0 +1,199 @@
+course: pt-de
+track: mechanics
+level: B1
+unit: 1
+status: reviewed
+title: "In der Werkstatt"
+goal: "Consigo diagnosticar, explicar o problema e passar orçamento em alemão"
+grammar:
+  - key: muessen-gewechselt
+    note: "Para dizer o que precisa ser feito: *Die Bremsen müssen gewechselt werden* (precisam ser trocadas). Mais simples: *Wir müssen die Bremsen wechseln.*"
+    contrast: "O particípio (*gewechselt*) e o *werden* vão para o fim da frase."
+  - key: geraeusche
+    note: "Barulhos: *quietschen* (chiar), *schleifen* (raspar), *klopfen* (bater), *klappern* (chocalhar). *Es quietscht beim Bremsen.*"
+    contrast: "*beim Bremsen* = 'ao frear'. *beim* + verbo com maiúscula vira substantivo: *beim Fahren*, *beim Starten*."
+items:
+  - { kind: phrase, term: "die Bremsen", translation: "os freios", example: "Die Bremsen müssen gewechselt werden." }
+  - { kind: phrase, term: "die Bremsbeläge", translation: "as pastilhas de freio", example: "Die Bremsbeläge sind abgenutzt." }
+  - { kind: phrase, term: "der Motor", translation: "o motor", example: "Der Motor wird zu heiß." }
+  - { kind: phrase, term: "der Reifen", translation: "o pneu", example: "Sie haben einen platten Reifen." }
+  - { kind: phrase, term: "der Ölwechsel", translation: "a troca de óleo", example: "Es ist Zeit für einen Ölwechsel." }
+  - { kind: phrase, term: "die Batterie", translation: "a bateria", example: "Die Batterie ist leer." }
+  - { kind: word, term: "quietscht", translation: "chia", example: "Es quietscht beim Bremsen." }
+  - { kind: word, term: "abgenutzt", translation: "gasto", example: "Die Reifen sind abgenutzt." }
+  - { kind: phrase, term: "der Kostenvoranschlag", translation: "o orçamento", example: "Hier ist der Kostenvoranschlag." }
+  - { kind: word, term: "wechseln", translation: "trocar", example: "Wir wechseln das Öl." }
+  - { kind: phrase, term: "die Werkstatt", translation: "a oficina", example: "Das Auto ist in der Werkstatt." }
+  - { kind: phrase, term: "der Wagenheber", translation: "o macaco", example: "Hol den Wagenheber aus dem Kofferraum." }
+story:
+  title: "Ein lautes Auto"
+  lines:
+    - { speaker: "Kundin", text: "Hallo, mein Auto quietscht beim Bremsen.", translation: "Oi, meu carro chia quando eu freio." }
+    - { speaker: "Lucas", text: "Okay, ich schaue mal. Leuchtet eine Warnlampe?", translation: "Certo, vou olhar. Alguma luz de alerta está acesa?" }
+    - { speaker: "Kundin", text: "Nein, aber auf der Autobahn wird der Motor heiß.", translation: "Não, mas na estrada o motor esquenta." }
+    - { speaker: "Lucas", text: "Die Bremsbeläge sind abgenutzt. Die müssen gewechselt werden.", translation: "As pastilhas estão gastas. Precisam ser trocadas." }
+    - { speaker: "Lucas", text: "Hier ist der Kostenvoranschlag.", translation: "Aqui está o orçamento." }
+    - { speaker: "Kundin", text: "Wie lange dauert das?", translation: "Quanto tempo demora?" }
+lessons:
+  - title: "Peças"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["der Motor", "o motor"], ["der Reifen", "o pneu"], ["die Batterie", "a bateria"], ["die Bremsen", "os freios"]]
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"pastilhas de freio\"?" }
+        options: ["die Bremsbeläge", "die Bremstabletten", "die Stopppillen"]
+        solution: { index: 0 }
+        tags: [mechanics, compound-nouns]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Hol den ___ aus dem Kofferraum." }
+        options: ["Wagenheber", "Ölwechsel", "Reifen"]
+        solution: { accepted: ["Wagenheber"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Sie haben einen platten Reifen." }
+        options: ["O senhor está com um pneu furado.", "O pneu é novo.", "O carro está sem bateria."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A bateria está descarregada." }
+        solution: { accepted: ["Die Batterie ist leer.", "Die Batterie ist tot."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O carro está na oficina." }
+        distractors: ["im", "die"]
+        solution: { accepted: ["Das Auto ist in der Werkstatt ."] }
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Es ist Zeit für einen Ölwechsel.\" — O que o carro precisa?" }
+        options: ["Trocar o óleo", "Trocar o pneu", "Lavar"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Batterie ist leer." }
+        solution: { accepted: ["Die Batterie ist leer."] }
+        tags: [mechanics, listening]
+  - title: "Diagnóstico"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["quietscht", "chia"], ["abgenutzt", "gasto"], ["die Werkstatt", "a oficina"], ["der Wagenheber", "o macaco"]]
+        tags: [geraeusche]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Chia quando eu freio.\"" }
+        options: ["Es quietscht beim Bremsen.", "Es quietscht bei bremsen.", "Es klopft beim Schlafen."]
+        solution: { index: 0 }
+        tags: [geraeusche]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Die Reifen sind ___." }
+        options: ["abgenutzt", "gewechselt", "quietscht"]
+        solution: { accepted: ["abgenutzt"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Motor wird zu heiß." }
+        options: ["O motor está esquentando demais.", "O motor está desligado.", "O motor é novo."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "As pastilhas de freio estão gastas." }
+        solution: { accepted: ["Die Bremsbeläge sind abgenutzt."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Meu carro chia." }
+        distractors: ["macht", "mich"]
+        solution: { accepted: ["Mein Auto quietscht ."] }
+        tags: [geraeusche]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Cliente: \"Es klopft im Motor.\" Ele ouve…" }
+        options: ["batidas no motor", "chiado no freio", "barulho de vidro"]
+        solution: { index: 0 }
+        tags: [geraeusche]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Es quietscht beim Bremsen." }
+        solution: { accepted: ["Es quietscht beim Bremsen."] }
+        tags: [geraeusche, listening]
+  - title: "Orçamento"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Kostenvoranschlag", "o orçamento"], ["der Ölwechsel", "a troca de óleo"], ["die Bremsbeläge", "as pastilhas"], ["wechseln", "trocar"]]
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Os freios precisam ser trocados.\"" }
+        options: ["Die Bremsen müssen gewechselt werden.", "Die Bremsen müssen werden gewechselt.", "Die Bremsen müssen zu wechseln."]
+        solution: { index: 0 }
+        tags: [muessen-gewechselt]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Wir müssen das Öl ___." }
+        options: ["wechseln", "gewechselt", "wechselt"]
+        solution: { accepted: ["wechseln"] }
+        tags: [muessen-gewechselt]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Aqui está o orçamento." }
+        solution: { accepted: ["Hier ist der Kostenvoranschlag.", "Hier ist Ihr Kostenvoranschlag."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quanto tempo demora?" }
+        distractors: ["viel", "ist"]
+        solution: { accepted: ["Wie lange dauert das ?"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Bremsbeläge sind abgenutzt." }
+        options: ["As pastilhas de freio estão gastas.", "As pastilhas são novas.", "O freio está desligado."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Lucas: \"Die müssen gewechselt werden.\" — O que ele recomenda para as pastilhas?" }
+        options: ["Trocar", "Limpar", "Deixar como estão"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Bremsen müssen gewechselt werden." }
+        solution: { accepted: ["Die Bremsen müssen gewechselt werden."] }
+        tags: [muessen-gewechselt, listening]
