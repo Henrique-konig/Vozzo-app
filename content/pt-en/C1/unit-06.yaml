@@ -1,0 +1,288 @@
+course: pt-en
+level: C1
+unit: 6
+status: reviewed
+title: "Moleza!"
+goal: "Consigo entender e usar expressões idiomáticas comuns no dia a dia"
+grammar:
+  - key: idioms-easy-hard
+    note: "Facilidade e dificuldade: *a piece of cake* (moleza), *get the hang of it* (pegar o jeito), *bite the bullet* (encarar algo difícil), *cost an arm and a leg* (custar os olhos da cara)."
+    contrast: "Idiomas não se traduzem palavra por palavra. 'Custar os olhos da cara' vira *cost an arm and a leg* (um braço e uma perna)."
+  - key: idioms-talk
+    note: "Conversa: *break the ice* (quebrar o gelo), *beat around the bush* (enrolar), *hit the nail on the head* (acertar em cheio), *spill the beans* (dar com a língua nos dentes)."
+  - key: idioms-situations
+    note: "Situações: *call it a day* (encerrar por hoje), *sleep on it* (pensar com calma), *on the fence* (em cima do muro), *the last straw* (a gota d'água), *under the weather* (meio mal), *out of the blue* (do nada), *keep an eye on* (ficar de olho), *in the same boat* (no mesmo barco)."
+items:
+  - { kind: phrase, term: "a piece of cake", translation: "moleza", example: "The test was a piece of cake." }
+  - { kind: phrase, term: "get the hang of", translation: "pegar o jeito", example: "You'll get the hang of it." }
+  - { kind: phrase, term: "bite the bullet", translation: "encarar (algo difícil)", example: "I just have to bite the bullet and tell him." }
+  - { kind: phrase, term: "cost an arm and a leg", translation: "custar os olhos da cara", example: "That car cost an arm and a leg." }
+  - { kind: phrase, term: "break the ice", translation: "quebrar o gelo", example: "He told a joke to break the ice." }
+  - { kind: phrase, term: "beat around the bush", translation: "enrolar / fazer rodeios", example: "Stop beating around the bush!" }
+  - { kind: phrase, term: "hit the nail on the head", translation: "acertar em cheio", example: "You hit the nail on the head." }
+  - { kind: phrase, term: "spill the beans", translation: "contar o segredo", example: "Who spilled the beans? Don't spill the beans!" }
+  - { kind: phrase, term: "call it a day", translation: "encerrar por hoje", example: "Let's call it a day." }
+  - { kind: phrase, term: "sleep on it", translation: "pensar com calma (até amanhã)", example: "Let me sleep on it." }
+  - { kind: phrase, term: "on the fence", translation: "em cima do muro / indeciso", example: "I'm still on the fence about it." }
+  - { kind: phrase, term: "the last straw", translation: "a gota d'água", example: "That was the last straw." }
+  - { kind: phrase, term: "under the weather", translation: "meio mal / adoentado", example: "I'm feeling a bit under the weather." }
+  - { kind: phrase, term: "out of the blue", translation: "do nada", example: "He called me out of the blue." }
+  - { kind: phrase, term: "keep an eye on", translation: "ficar de olho em", example: "Can you keep an eye on my bag?" }
+  - { kind: phrase, term: "in the same boat", translation: "no mesmo barco", example: "Don't worry, we're all in the same boat." }
+story:
+  title: "Sexta à tarde"
+  lines:
+    - { speaker: "Mari", text: "I'm feeling a bit under the weather. Can we call it a day?", translation: "Estou meio mal. Podemos encerrar por hoje?" }
+    - { speaker: "Beto", text: "Sure. By the way, the boss offered me the London job out of the blue.", translation: "Claro. Aliás, o chefe me ofereceu a vaga de Londres do nada." }
+    - { speaker: "Mari", text: "Wow! Are you going to accept it?", translation: "Uau! Você vai aceitar?" }
+    - { speaker: "Beto", text: "I'm still on the fence. Rent there costs an arm and a leg.", translation: "Ainda estou em cima do muro. O aluguel lá custa os olhos da cara." }
+    - { speaker: "Mari", text: "Sleep on it. But don't spill the beans to the team yet!", translation: "Pensa com calma. Mas não conta pro time ainda!" }
+    - { speaker: "Beto", text: "Of course not. And the language won't be a problem.", translation: "Claro que não. E a língua não vai ser problema." }
+    - { speaker: "Mari", text: "True. For you, English is a piece of cake!", translation: "Verdade. Pra você, inglês é moleza!" }
+lessons:
+  - title: "Moleza e os olhos da cara"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["a piece of cake", "moleza"], ["get the hang of", "pegar o jeito"], ["cost an arm and a leg", "custar os olhos da cara"], ["bite the bullet", "encarar"], ["call it a day", "encerrar por hoje"]]
+        tags: [idioms-easy-hard]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The test was a piece of cake.\" Como foi a prova?" }
+        options: ["Muito fácil.", "Muito difícil.", "Teve bolo no final."]
+        solution: { index: 0 }
+        tags: [idioms-easy-hard]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Don't worry, you'll get the ___ of it." }
+        options: ["hang", "hand", "head"]
+        solution: { accepted: ["hang"] }
+        tags: [idioms-easy-hard]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "That car cost an arm and a ___." }
+        options: ["leg", "foot", "hand"]
+        solution: { accepted: ["leg"] }
+        tags: [idioms-easy-hard]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I just have to bite the bullet and tell him." }
+        options: ["Só tenho que encarar e contar pra ele.", "Tenho que morder algo e contar pra ele.", "Não vou contar pra ele."]
+        solution: { index: 0 }
+        tags: [idioms-easy-hard, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Isso custou os olhos da cara.\"" }
+        options: ["It cost an arm and a leg.", "It cost the eyes of the face.", "It was a piece of cake."]
+        solution: { index: 0 }
+        tags: [idioms-easy-hard]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você vai pegar o jeito." }
+        distractors: ["hand", "take"]
+        solution: { accepted: ["You will get the hang of it ."] }
+        tags: [idioms-easy-hard]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The test was a piece of cake." }
+        solution: { accepted: ["The test was a piece of cake.", "The exam was a piece of cake."] }
+        tags: [idioms-easy-hard, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Pra você, inglês é moleza!" }
+        solution: { accepted: ["For you, English is a piece of cake!", "For you English is a piece of cake!", "English is a piece of cake for you!", "For you, English is a piece of cake.", "For you, English is easy!"] }
+        tags: [idioms-easy-hard]
+  - title: "Sem enrolar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Stop beating around the bush!\" O que a pessoa quer?" }
+        options: ["Que você vá direto ao ponto.", "Que você pare de mexer no mato.", "Que você fale mais devagar."]
+        solution: { index: 0 }
+        tags: [idioms-talk]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "He told a joke to break the ___." }
+        options: ["ice", "glass", "silence of"]
+        solution: { accepted: ["ice"] }
+        tags: [idioms-talk]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "You hit the nail on the ___. That's exactly the problem." }
+        options: ["head", "top", "hand"]
+        solution: { accepted: ["head"] }
+        tags: [idioms-talk]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Who spilled the beans about the party?\" O que aconteceu?" }
+        options: ["Alguém contou o segredo da festa.", "Alguém derrubou feijão na festa.", "Alguém cancelou a festa."]
+        solution: { index: 0 }
+        tags: [idioms-talk]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "You hit the nail on the head." }
+        options: ["Você acertou em cheio.", "Você se machucou com o prego.", "Você bateu a cabeça."]
+        solution: { index: 0 }
+        tags: [idioms-talk, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não conta o segredo!" }
+        distractors: ["secret", "tell"]
+        solution: { accepted: ["Don't spill the beans !"] }
+        tags: [idioms-talk]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["break the ice", "quebrar o gelo"], ["beat around the bush", "enrolar"], ["hit the nail on the head", "acertar em cheio"], ["spill the beans", "contar o segredo"]]
+        tags: [idioms-talk]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Stop beating around the bush!" }
+        solution: { accepted: ["Stop beating around the bush!", "Stop beating around the bush", "Stop beating about the bush!"] }
+        tags: [idioms-talk, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele contou uma piada pra quebrar o gelo." }
+        solution: { accepted: ["He told a joke to break the ice.", "He told a joke to break the ice", "He made a joke to break the ice.", "He cracked a joke to break the ice."] }
+        tags: [idioms-talk]
+  - title: "Em cima do muro"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Ainda estou em cima do muro.\"" }
+        options: ["I'm still on the fence.", "I'm still on the wall.", "I'm still under the weather."]
+        solution: { index: 0 }
+        tags: [idioms-situations]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "That was the last ___. I'm quitting." }
+        options: ["straw", "drop", "stone"]
+        solution: { accepted: ["straw"] }
+        explanation: "Em português é a 'gota d'água'; em inglês, a última palha (*straw*)."
+        tags: [idioms-situations]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "I'm feeling a bit under the ___." }
+        options: ["weather", "rain", "sun"]
+        solution: { accepted: ["weather"] }
+        tags: [idioms-situations]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"He called me out of the blue.\" Como foi a ligação?" }
+        options: ["Inesperada, do nada.", "Triste.", "Marcada com antecedência."]
+        solution: { index: 0 }
+        tags: [idioms-situations]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Let me sleep on it." }
+        options: ["Deixa eu pensar com calma até amanhã.", "Deixa eu dormir em cima disso.", "Vou dormir agora."]
+        solution: { index: 0 }
+        tags: [idioms-situations, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você pode ficar de olho na minha bolsa?" }
+        distractors: ["eyes", "look"]
+        solution: { accepted: ["Can you keep an eye on my bag ?"] }
+        tags: [idioms-situations]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Vamos encerrar por hoje." }
+        solution: { accepted: ["Let's call it a day.", "Let us call it a day.", "Let's call it a day", "Let's wrap it up for today."] }
+        tags: [idioms-situations]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "We're all in the same boat." }
+        solution: { accepted: ["We're all in the same boat.", "We are all in the same boat."] }
+        tags: [idioms-situations, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Essa foi a gota d'água." }
+        solution: { accepted: ["That was the last straw.", "That was the final straw.", "That's the last straw.", "This was the last straw.", "It was the last straw."] }
+        tags: [idioms-situations]
+  - title: "Sexta à tarde"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, por que o Beto está em dúvida sobre Londres?" }
+        options: ["Porque o aluguel lá é caríssimo.", "Porque ele não fala inglês.", "Porque o chefe não ofereceu a vaga."]
+        solution: { index: 0 }
+        tags: [idioms-situations]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Don't worry, we're all in the same ___." }
+        options: ["boat", "ship", "house"]
+        solution: { accepted: ["boat"] }
+        tags: [idioms-situations]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Qual expressão combina com: \"Ele resumiu o problema perfeitamente\"?" }
+        options: ["He hit the nail on the head.", "He beat around the bush.", "He spilled the beans."]
+        solution: { index: 0 }
+        tags: [idioms-talk]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'm feeling a bit under the weather." }
+        options: ["Estou me sentindo meio mal.", "Estou com calor por causa do tempo.", "Estou ótimo hoje."]
+        solution: { index: 0 }
+        tags: [idioms-situations, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele me ligou do nada." }
+        distractors: ["nothing", "from"]
+        solution: { accepted: ["He called me out of the blue ."] }
+        tags: [idioms-situations]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Deixa eu pensar com calma." }
+        solution: { accepted: ["Let me sleep on it.", "Let me think about it.", "Let me think it over.", "Let me sleep on it"] }
+        tags: [idioms-situations]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can you keep an eye on my bag?" }
+        solution: { accepted: ["Can you keep an eye on my bag?"] }
+        tags: [idioms-situations, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ainda estou indeciso sobre isso." }
+        solution: { accepted: ["I'm still on the fence about it.", "I am still on the fence about it.", "I'm still undecided about it.", "I'm still on the fence about that.", "I'm still not sure about it."] }
+        tags: [idioms-situations]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Para de enrolar!" }
+        solution: { accepted: ["Stop beating around the bush!", "Stop beating around the bush", "Stop beating about the bush!", "Get to the point!"] }
+        tags: [idioms-talk]

@@ -1,0 +1,296 @@
+course: pt-en
+level: C1
+unit: 4
+status: reviewed
+title: "Fazer, tomar, prestar"
+goal: "Consigo usar as combinações fixas de palavras que deixam o inglês natural"
+grammar:
+  - key: make-do
+    note: "*make* = criar, produzir, resultado: *make a decision, make a mistake, make progress, make money, make an effort, make sense*. *do* = tarefa, atividade: *do research, do homework, do the dishes, do me a favor*."
+    contrast: "O português usa 'fazer' para tudo. *do a mistake* e *make homework* soam estrangeiros."
+  - key: take-pay-ask
+    note: "*take a break, take a photo, take advantage of*. *pay attention*. *ask a question*. *keep in mind*."
+    contrast: "'Fazer uma pergunta' é *ask a question*, nunca *make a question*. 'Tirar foto' é *take a photo*."
+  - key: adjective-collocations
+    note: "Alguns adjetivos só combinam com certos substantivos: *heavy rain/traffic*, *strong coffee/wind*, *high price*, *deep sleep*, *reach an agreement*."
+items:
+  - { kind: phrase, term: "make a decision", translation: "tomar uma decisão", example: "We need to make a decision today." }
+  - { kind: phrase, term: "make progress", translation: "progredir / avançar", example: "You're making great progress." }
+  - { kind: phrase, term: "make an effort", translation: "fazer um esforço", example: "Please make an effort to arrive on time." }
+  - { kind: phrase, term: "make money", translation: "ganhar dinheiro", example: "He makes money selling art." }
+  - { kind: phrase, term: "make sense", translation: "fazer sentido", example: "That doesn't make sense." }
+  - { kind: phrase, term: "make a mistake", translation: "cometer um erro", example: "Everybody makes mistakes. I made a mistake." }
+  - { kind: phrase, term: "do research", translation: "fazer pesquisa", example: "I need to do some research first." }
+  - { kind: phrase, term: "do me a favor", translation: "me fazer um favor", example: "Can you do me a favor?" }
+  - { kind: phrase, term: "take a break", translation: "fazer uma pausa", example: "Let's take a break." }
+  - { kind: phrase, term: "take advantage of", translation: "aproveitar", example: "Take advantage of the sale!" }
+  - { kind: phrase, term: "take a photo", translation: "tirar uma foto", example: "Can you take a photo of us?" }
+  - { kind: phrase, term: "pay attention", translation: "prestar atenção", example: "Pay attention to the details." }
+  - { kind: phrase, term: "ask a question", translation: "fazer uma pergunta", example: "Can I ask a question?" }
+  - { kind: phrase, term: "heavy rain", translation: "chuva forte", example: "Heavy rain is expected tonight." }
+  - { kind: phrase, term: "keep in mind", translation: "ter em mente", example: "Keep in mind that the store closes at 6." }
+  - { kind: phrase, term: "reach an agreement", translation: "chegar a um acordo", example: "They finally reached an agreement." }
+story:
+  title: "Primeiro dia do estagiário"
+  lines:
+    - { speaker: "Teo", text: "Can I make a question? Sorry, can I ask a question?", translation: "Posso 'make' uma pergunta? Desculpa, posso fazer uma pergunta?" }
+    - { speaker: "Lena", text: "Sure! And don't worry, everybody makes mistakes.", translation: "Claro! E relaxa, todo mundo erra." }
+    - { speaker: "Teo", text: "Should I do some research before the meeting?", translation: "Devo fazer uma pesquisa antes da reunião?" }
+    - { speaker: "Lena", text: "Yes. And pay attention to the client's numbers.", translation: "Sim. E presta atenção nos números do cliente." }
+    - { speaker: "Teo", text: "OK. Keep in mind that this is my first day!", translation: "Tá. Lembra que é meu primeiro dia!" }
+    - { speaker: "Lena", text: "Ha! You're making good progress already. Let's take a break.", translation: "Rá! Você já está indo bem. Vamos fazer uma pausa." }
+    - { speaker: "Teo", text: "Great. Can you do me a favor and take a photo of me at my desk?", translation: "Ótimo. Você me faz um favor e tira uma foto minha na mesa?" }
+lessons:
+  - title: "Make ou do?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["make a decision", "tomar uma decisão"], ["do research", "fazer pesquisa"], ["make money", "ganhar dinheiro"], ["make a mistake", "cometer um erro"], ["do me a favor", "me fazer um favor"]]
+        tags: [make-do]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Eu cometi um erro.\"" }
+        options: ["I made a mistake.", "I did a mistake.", "I committed a mistake."]
+        solution: { index: 0 }
+        commonErrorKeys: [collocations]
+        tags: [make-do]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "We need to ___ a decision today." }
+        options: ["make", "do", "take part"]
+        solution: { accepted: ["make"] }
+        explanation: "No inglês britânico também se diz *take a decision*, mas *make* é o padrão."
+        tags: [make-do]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "I need to ___ some research first." }
+        options: ["do", "make", "take"]
+        solution: { accepted: ["do"] }
+        tags: [make-do]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "That doesn't make sense." }
+        options: ["Isso não faz sentido.", "Isso não faz diferença.", "Não sinto nada."]
+        solution: { index: 0 }
+        tags: [make-do, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você está progredindo muito." }
+        distractors: ["doing", "progressing"]
+        solution: { accepted: ["You are making great progress ."] }
+        tags: [make-do]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Qual combinação está ERRADA?" }
+        options: ["make homework", "make an effort", "do the dishes"]
+        solution: { index: 0 }
+        commonErrorKeys: [collocations]
+        tags: [make-do]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can you do me a favor?" }
+        solution: { accepted: ["Can you do me a favor?", "Can you do me a favour?"] }
+        tags: [make-do, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele ganha dinheiro vendendo arte." }
+        solution: { accepted: ["He makes money selling art.", "He makes money by selling art.", "He earns money selling art.", "He earns money by selling art.", "He makes a living selling art."] }
+        tags: [make-do]
+  - title: "Tirar, prestar, fazer pergunta"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Posso fazer uma pergunta?\"" }
+        options: ["Can I ask a question?", "Can I make a question?", "Can I do a question?"]
+        solution: { index: 0 }
+        commonErrorKeys: [collocations]
+        tags: [take-pay-ask]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Can you ___ a photo of us?" }
+        options: ["take", "make", "do"]
+        solution: { accepted: ["take"] }
+        commonErrorKeys: [collocations]
+        tags: [take-pay-ask]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Please ___ attention to the details." }
+        options: ["pay", "give", "make"]
+        solution: { accepted: ["pay"] }
+        tags: [take-pay-ask]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Take advantage of the sale!\" O que o anúncio quer?" }
+        options: ["Que você aproveite a promoção.", "Que você tire vantagem de alguém.", "Que você evite a promoção."]
+        solution: { index: 0 }
+        tags: [take-pay-ask]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Let's take a break." }
+        options: ["Vamos fazer uma pausa.", "Vamos quebrar isso.", "Vamos pegar um café."]
+        solution: { index: 0 }
+        tags: [take-pay-ask, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tenha em mente que a loja fecha às 6." }
+        distractors: ["head", "have"]
+        solution: { accepted: ["Keep in mind that the store closes at 6 ."] }
+        tags: [take-pay-ask]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Presta atenção!" }
+        solution: { accepted: ["Pay attention!", "Pay attention", "Pay attention, please!", "Please pay attention!"] }
+        tags: [take-pay-ask]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can you take a photo of us?" }
+        solution: { accepted: ["Can you take a photo of us?", "Can you take a picture of us?"] }
+        tags: [take-pay-ask, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Aproveite a promoção!" }
+        solution: { accepted: ["Take advantage of the sale!", "Take advantage of the promotion!", "Take advantage of the offer!", "Take advantage of the sale", "Enjoy the sale!"] }
+        tags: [take-pay-ask]
+  - title: "Chuva forte, café forte"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Espera-se chuva forte hoje à noite.\"" }
+        options: ["Heavy rain is expected tonight.", "Strong rain is expected tonight.", "Big rain is expected tonight."]
+        solution: { index: 0 }
+        commonErrorKeys: [collocations]
+        tags: [adjective-collocations]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "I need a ___ coffee to wake up." }
+        options: ["strong", "heavy", "hard"]
+        solution: { accepted: ["strong"] }
+        tags: [adjective-collocations]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "They finally ___ an agreement." }
+        options: ["reached", "made up", "arrived"]
+        solution: { accepted: ["reached"] }
+        tags: [adjective-collocations]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["heavy rain", "chuva forte"], ["make progress", "progredir"], ["keep in mind", "ter em mente"], ["reach an agreement", "chegar a um acordo"]]
+        tags: [adjective-collocations]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "There was heavy traffic on the way." }
+        options: ["Tinha muito trânsito no caminho.", "Tinha um caminhão pesado no caminho.", "O caminho estava livre."]
+        solution: { index: 0 }
+        tags: [adjective-collocations, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eles finalmente chegaram a um acordo." }
+        distractors: ["arrived", "made"]
+        solution: { accepted: ["They finally reached an agreement ."] }
+        tags: [adjective-collocations]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Isso não faz sentido." }
+        solution: { accepted: ["That doesn't make sense.", "That does not make sense.", "This doesn't make sense.", "It doesn't make sense.", "That makes no sense."] }
+        tags: [make-do]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Heavy rain is expected tonight." }
+        solution: { accepted: ["Heavy rain is expected tonight."] }
+        tags: [adjective-collocations, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Por favor, faça um esforço para chegar na hora." }
+        solution: { accepted: ["Please make an effort to arrive on time.", "Please make an effort to be on time.", "Please, make an effort to arrive on time.", "Please try to arrive on time.", "Please make an effort to get here on time."] }
+        tags: [make-do]
+  - title: "Primeiro dia"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Everybody makes mistakes.\" O que a Lena quer dizer?" }
+        options: ["Todo mundo erra, relaxa.", "Todo mundo faz trapaça.", "Ninguém erra aqui."]
+        solution: { index: 0 }
+        tags: [make-do]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Can I ___ you a question?" }
+        options: ["ask", "make", "do"]
+        solution: { accepted: ["ask"] }
+        commonErrorKeys: [collocations]
+        tags: [take-pay-ask]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Qual frase soa natural?" }
+        options: ["Let me take a photo.", "Let me make a photo.", "Let me do a photo."]
+        solution: { index: 0 }
+        commonErrorKeys: [collocations]
+        tags: [take-pay-ask]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Please make an effort to arrive on time." }
+        options: ["Por favor, se esforce para chegar na hora.", "Por favor, chegue mais tarde.", "Obrigado por chegar na hora."]
+        solution: { index: 0 }
+        tags: [make-do, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Preciso tomar uma decisão hoje." }
+        distractors: ["take", "do"]
+        solution: { accepted: ["I need to make a decision today ."] }
+        tags: [make-do]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Vamos fazer uma pausa." }
+        solution: { accepted: ["Let's take a break.", "Let us take a break.", "Let's have a break.", "Let's take a break"] }
+        tags: [take-pay-ask]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I need to do some research first." }
+        solution: { accepted: ["I need to do some research first."] }
+        tags: [make-do, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Todo mundo comete erros." }
+        solution: { accepted: ["Everybody makes mistakes.", "Everyone makes mistakes.", "Everybody makes mistakes", "We all make mistakes."] }
+        commonErrorKeys: [collocations]
+        tags: [make-do]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você me faz um favor?" }
+        solution: { accepted: ["Can you do me a favor?", "Could you do me a favor?", "Can you do me a favour?", "Could you do me a favour?", "Would you do me a favor?", "Will you do me a favor?"] }
+        tags: [make-do]

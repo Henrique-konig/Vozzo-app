@@ -1,0 +1,287 @@
+course: pt-en
+level: C1
+unit: 5
+status: reviewed
+title: "Com todo o respeito"
+goal: "Consigo escrever e falar com educação e diplomacia em contexto profissional"
+grammar:
+  - key: polite-requests
+    note: "Pedido indireto soa mais educado: *I was wondering if you could...*, *Would it be possible to...?*, *I'd appreciate it if you could...*"
+    contrast: "*I want you to send me the file* soa como ordem. Em e-mail profissional: *I was wondering if you could send me the file*."
+  - key: hedging
+    note: "Suavizar uma opinião: *It seems that...*, *Sales tend to drop in January*, *to some extent*, *arguably*. Dar notícia ruim: *I'm afraid we can't...*"
+    contrast: "*I'm afraid* aqui não é medo; é 'infelizmente': *I'm afraid the position has been filled*."
+  - key: email-phrases
+    note: "Abrir e fechar e-mail: *Regarding your request...*, *Apologies for the delay*, *Please feel free to contact me*, *at your earliest convenience*, *Kind regards*."
+items:
+  - { kind: phrase, term: "I was wondering if", translation: "eu queria saber se (educado)", example: "I was wondering if you could help me." }
+  - { kind: phrase, term: "would it be possible", translation: "seria possível", example: "Would it be possible to move the meeting?" }
+  - { kind: phrase, term: "I'd appreciate it", translation: "eu agradeceria", example: "I'd appreciate it if you could reply today." }
+  - { kind: phrase, term: "I'm afraid", translation: "infelizmente / receio que", example: "I'm afraid we can't accept your offer." }
+  - { kind: phrase, term: "it seems that", translation: "parece que", example: "It seems that there was a misunderstanding." }
+  - { kind: phrase, term: "tend to", translation: "costumar / tender a", example: "Sales tend to drop in January." }
+  - { kind: word, term: "arguably", translation: "provavelmente / pode-se dizer", example: "It's arguably the best restaurant in town." }
+  - { kind: phrase, term: "to some extent", translation: "até certo ponto", example: "I agree with you to some extent." }
+  - { kind: phrase, term: "with all due respect", translation: "com todo o respeito", example: "With all due respect, I disagree." }
+  - { kind: word, term: "regarding", translation: "a respeito de / sobre", example: "Regarding your request, the answer is yes." }
+  - { kind: phrase, term: "kind regards", translation: "atenciosamente", example: "Kind regards, Ana." }
+  - { kind: phrase, term: "at your earliest convenience", translation: "assim que possível", example: "Please reply at your earliest convenience." }
+  - { kind: phrase, term: "feel free to", translation: "fique à vontade para", example: "Feel free to contact me." }
+  - { kind: phrase, term: "apologies for", translation: "desculpe por", example: "Apologies for the delay." }
+  - { kind: word, term: "clarify", translation: "esclarecer", example: "Could you clarify this point?" }
+  - { kind: word, term: "misunderstanding", translation: "mal-entendido", example: "Sorry, it was a misunderstanding." }
+story:
+  title: "E-mail para o cliente"
+  lines:
+    - { speaker: "E-mail", text: "Dear Mr. Silva, apologies for the delay in getting back to you.", translation: "Prezado Sr. Silva, desculpe a demora em responder." }
+    - { speaker: "E-mail", text: "Regarding the invoice, it seems that there was a misunderstanding.", translation: "Sobre a fatura, parece que houve um mal-entendido." }
+    - { speaker: "E-mail", text: "I'm afraid we can't offer a discount this month.", translation: "Infelizmente não podemos oferecer desconto este mês." }
+    - { speaker: "E-mail", text: "However, I was wondering if we could extend the deadline instead.", translation: "No entanto, queria saber se poderíamos estender o prazo." }
+    - { speaker: "E-mail", text: "Would it be possible to schedule a call this week?", translation: "Seria possível marcar uma call esta semana?" }
+    - { speaker: "E-mail", text: "Please feel free to contact me if you need to clarify anything.", translation: "Fique à vontade para me contatar se precisar esclarecer algo." }
+    - { speaker: "E-mail", text: "I'd appreciate it if you could reply at your earliest convenience. Kind regards, Ana.", translation: "Agradeceria se pudesse responder assim que possível. Atenciosamente, Ana." }
+lessons:
+  - title: "Pedindo com educação"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["regarding", "a respeito de"], ["clarify", "esclarecer"], ["kind regards", "atenciosamente"], ["misunderstanding", "mal-entendido"], ["arguably", "pode-se dizer"]]
+        tags: [polite-requests]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Qual é o pedido MAIS educado para um cliente?" }
+        options: ["I was wondering if you could send me the file.", "I want you to send me the file.", "Send me the file now."]
+        solution: { index: 0 }
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Would it be ___ to move the meeting?" }
+        options: ["possible", "possibly", "possibility"]
+        solution: { accepted: ["possible"] }
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I'd appreciate ___ if you could reply today." }
+        options: ["it", "that", "you"]
+        solution: { accepted: ["it"] }
+        tags: [polite-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I was wondering if you could help me." }
+        options: ["Eu queria saber se você poderia me ajudar.", "Eu estava pensando em te ajudar.", "Eu me pergunto se você ajudou."]
+        solution: { index: 0 }
+        tags: [polite-requests, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você poderia esclarecer este ponto?" }
+        distractors: ["clear", "explain"]
+        solution: { accepted: ["Could you clarify this point ?"] }
+        tags: [polite-requests]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Please reply at your earliest convenience.\" O que pedem?" }
+        options: ["Resposta assim que for possível.", "Resposta só quando for conveniente, sem pressa nenhuma.", "Nenhuma resposta."]
+        solution: { index: 0 }
+        tags: [polite-requests]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Would it be possible to move the meeting?" }
+        solution: { accepted: ["Would it be possible to move the meeting?"] }
+        tags: [polite-requests, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu agradeceria se você pudesse responder hoje." }
+        solution: { accepted: ["I'd appreciate it if you could reply today.", "I would appreciate it if you could reply today.", "I'd appreciate it if you could answer today.", "I would appreciate it if you could answer today.", "I'd appreciate it if you could respond today.", "I would appreciate it if you could get back to me today."] }
+        tags: [polite-requests]
+  - title: "Infelizmente..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"I'm afraid the position has been filled.\" O que a empresa diz?" }
+        options: ["Infelizmente a vaga já foi preenchida.", "Estamos com medo de preencher a vaga.", "A vaga ainda está aberta."]
+        solution: { index: 0 }
+        tags: [hedging]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Sales ___ to drop in January." }
+        options: ["tend", "trend", "intend"]
+        solution: { accepted: ["tend"] }
+        tags: [hedging]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "I agree with you to some ___." }
+        options: ["extent", "extend", "point of"]
+        solution: { accepted: ["extent"] }
+        tags: [hedging]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"It's arguably the best restaurant in town.\" Qual é o tom?" }
+        options: ["Opinião forte, mas que admite discussão.", "Fato comprovado.", "Crítica ao restaurante."]
+        solution: { index: 0 }
+        tags: [hedging]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "It seems that there was a misunderstanding." }
+        options: ["Parece que houve um mal-entendido.", "Com certeza foi culpa sua.", "Ninguém entendeu nada."]
+        solution: { index: 0 }
+        tags: [hedging, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Com todo o respeito, eu discordo." }
+        distractors: ["respects", "agree"]
+        solution: { accepted: ["With all due respect , I disagree ."] }
+        tags: [hedging]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Até certo ponto, eu concordo." }
+        solution: { accepted: ["To some extent, I agree.", "I agree to some extent.", "To a certain extent, I agree.", "I agree to a certain extent.", "To some extent I agree."] }
+        tags: [hedging]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'm afraid we can't accept your offer." }
+        solution: { accepted: ["I'm afraid we can't accept your offer.", "I am afraid we cannot accept your offer.", "I'm afraid we cannot accept your offer."] }
+        tags: [hedging, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Infelizmente, não podemos oferecer desconto." }
+        solution: { accepted: ["I'm afraid we can't offer a discount.", "I'm afraid we cannot offer a discount.", "Unfortunately, we can't offer a discount.", "Unfortunately, we cannot offer a discount.", "Unfortunately we can't offer a discount.", "I'm afraid we can't offer any discount."] }
+        tags: [hedging]
+  - title: "Abrindo e fechando e-mails"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Qual é o fechamento mais adequado para um e-mail profissional?" }
+        options: ["Kind regards,", "Kisses,", "See ya,"]
+        solution: { index: 0 }
+        tags: [email-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "___ for the delay in getting back to you." }
+        options: ["Apologies", "Sorry of", "Excuse"]
+        solution: { accepted: ["Apologies"] }
+        tags: [email-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Please feel ___ to contact me." }
+        options: ["free", "comfortable", "easy"]
+        solution: { accepted: ["free"] }
+        tags: [email-phrases]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["feel free to", "fique à vontade para"], ["apologies for", "desculpe por"], ["I'm afraid", "infelizmente"], ["tend to", "costumar"]]
+        tags: [email-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Regarding your request, the answer is yes." }
+        options: ["Sobre o seu pedido, a resposta é sim.", "Ainda estamos olhando seu pedido.", "Recusamos o seu pedido."]
+        solution: { index: 0 }
+        tags: [email-phrases, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Por favor, responda assim que possível." }
+        distractors: ["soon", "possible"]
+        solution: { accepted: ["Please reply at your earliest convenience ."] }
+        tags: [email-phrases]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Desculpe a demora." }
+        solution: { accepted: ["Apologies for the delay.", "Sorry for the delay.", "Sorry for the late reply.", "Apologies for the late reply.", "I apologize for the delay."] }
+        tags: [email-phrases]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Feel free to contact me." }
+        solution: { accepted: ["Feel free to contact me."] }
+        tags: [email-phrases, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Fique à vontade para me ligar se tiver dúvidas." }
+        solution: { accepted: ["Feel free to call me if you have any questions.", "Feel free to call me if you have questions.", "Please feel free to call me if you have any questions.", "Feel free to call me if you have any doubts.", "Feel free to give me a call if you have any questions."] }
+        tags: [email-phrases]
+  - title: "O e-mail completo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "No e-mail da Ana, o que ela propõe em vez do desconto?" }
+        options: ["Estender o prazo.", "Cancelar o contrato.", "Dar um brinde."]
+        solution: { index: 0 }
+        tags: [hedging]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I was wondering ___ we could extend the deadline." }
+        options: ["if", "that", "what"]
+        solution: { accepted: ["if"] }
+        tags: [polite-requests]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Qual versão é a mais diplomática para discordar do chefe?" }
+        options: ["With all due respect, I see it a bit differently.", "You're wrong.", "That's a stupid idea."]
+        solution: { index: 0 }
+        tags: [hedging]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Could you clarify this point?" }
+        options: ["Você poderia esclarecer este ponto?", "Você pode limpar este ponto?", "Você concorda com este ponto?"]
+        solution: { index: 0 }
+        tags: [polite-requests, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Seria possível marcar uma call esta semana?" }
+        distractors: ["Will", "possibility"]
+        solution: { accepted: ["Would it be possible to schedule a call this week ?"] }
+        tags: [polite-requests]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Foi um mal-entendido." }
+        solution: { accepted: ["It was a misunderstanding.", "It was a misunderstanding", "That was a misunderstanding.", "There was a misunderstanding."] }
+        tags: [hedging]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Sales tend to drop in January." }
+        solution: { accepted: ["Sales tend to drop in January."] }
+        tags: [hedging, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Parece que houve um mal-entendido." }
+        solution: { accepted: ["It seems that there was a misunderstanding.", "It seems there was a misunderstanding.", "It seems like there was a misunderstanding.", "There seems to have been a misunderstanding.", "It looks like there was a misunderstanding."] }
+        tags: [hedging]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu queria saber se você poderia me enviar o relatório." }
+        solution: { accepted: ["I was wondering if you could send me the report.", "I was wondering whether you could send me the report.", "I was wondering if you could send the report to me.", "I wonder if you could send me the report."] }
+        tags: [polite-requests]

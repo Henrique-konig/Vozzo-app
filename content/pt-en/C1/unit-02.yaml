@@ -1,0 +1,290 @@
+course: pt-en
+level: C1
+unit: 2
+status: reviewed
+title: "Nunca vi nada igual"
+goal: "Consigo dar ênfase com inversão e frases clivadas, como em discursos e textos bem escritos"
+grammar:
+  - key: inversion
+    note: "Expressão negativa ou restritiva no começo inverte sujeito e auxiliar, como numa pergunta: *Never have I seen...*, *Rarely do we...*, *Not only did she win, but she also...*, *Under no circumstances should you...*"
+    contrast: "Sem inversão fica errado: *Never I have seen*. Pense na pergunta: *have I seen?* vira *Never have I seen*."
+  - key: time-inversion
+    note: "Uma coisa logo depois da outra: *Hardly had I arrived when it started to rain*, *No sooner had we sat down than the phone rang*. *Only then did I realize...*"
+  - key: cleft
+    note: "Para destacar uma parte: *What I need is a holiday* (o que eu preciso é...), *It was Ana who called* (foi a Ana que ligou). E o *do* enfático: *I do like it!* (eu gosto sim!)."
+items:
+  - { kind: phrase, term: "not only", translation: "não só", example: "Not only did she win, but she also broke the record." }
+  - { kind: word, term: "rarely", translation: "raramente", example: "Rarely do we see such talent." }
+  - { kind: word, term: "seldom", translation: "raramente (formal)", example: "Seldom have I felt so welcome." }
+  - { kind: word, term: "hardly", translation: "mal (assim que)", example: "Hardly had I arrived when it started to rain." }
+  - { kind: phrase, term: "no sooner", translation: "assim que / mal", example: "No sooner had we sat down than the phone rang." }
+  - { kind: phrase, term: "under no circumstances", translation: "em hipótese alguma", example: "Under no circumstances should you share your password." }
+  - { kind: phrase, term: "little did I know", translation: "mal sabia eu", example: "Little did I know that she was his sister." }
+  - { kind: phrase, term: "only then", translation: "só então", example: "Only then did I realize my mistake." }
+  - { kind: phrase, term: "by no means", translation: "de jeito nenhum / de forma alguma", example: "It's by no means easy." }
+  - { kind: phrase, term: "what I need", translation: "o que eu preciso", example: "What I need is a long holiday." }
+  - { kind: phrase, term: "such a", translation: "tão / um(a) tal", example: "I've never seen such a beautiful view." }
+  - { kind: phrase, term: "the thing is", translation: "a questão é", example: "The thing is, I don't have time." }
+  - { kind: word, term: "breathtaking", translation: "de tirar o fôlego", example: "The view was breathtaking." }
+  - { kind: word, term: "record", translation: "recorde", example: "She broke the world record." }
+  - { kind: word, term: "talent", translation: "talento", example: "He has a lot of talent." }
+  - { kind: word, term: "password", translation: "senha", example: "Never share your password." }
+story:
+  title: "O discurso da formatura"
+  lines:
+    - { speaker: "Reitora", text: "Never have I seen such a talented group of students.", translation: "Nunca vi um grupo de alunos tão talentoso." }
+    - { speaker: "Reitora", text: "Not only did you study hard, but you also helped each other.", translation: "Vocês não só estudaram muito, como também se ajudaram." }
+    - { speaker: "Reitora", text: "Four years ago, little did I know how much you would teach me.", translation: "Quatro anos atrás, mal sabia eu o quanto vocês iam me ensinar." }
+    - { speaker: "Reitora", text: "It was this class that broke our record of volunteer hours.", translation: "Foi esta turma que bateu nosso recorde de horas de voluntariado." }
+    - { speaker: "Reitora", text: "The road ahead is by no means easy.", translation: "O caminho pela frente não é nada fácil." }
+    - { speaker: "Reitora", text: "But what the world needs is people like you.", translation: "Mas o que o mundo precisa é de pessoas como vocês." }
+    - { speaker: "Reitora", text: "Under no circumstances should you stop learning. Congratulations!", translation: "Em hipótese alguma parem de aprender. Parabéns!" }
+lessons:
+  - title: "Nunca vi..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["rarely", "raramente"], ["by no means", "de forma alguma"], ["breathtaking", "de tirar o fôlego"], ["record", "recorde"], ["password", "senha"]]
+        tags: [inversion]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Nunca vi uma vista tão bonita.\" (com ênfase)" }
+        options: ["Never have I seen such a beautiful view.", "Never I have seen such a beautiful view.", "Never I saw so beautiful view."]
+        solution: { index: 0 }
+        tags: [inversion]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Rarely ___ we see such talent." }
+        options: ["do", "we", "are"]
+        solution: { accepted: ["do"] }
+        tags: [inversion]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Not only ___ she win, but she also broke the record." }
+        options: ["did", "she", "was"]
+        solution: { accepted: ["did"] }
+        tags: [inversion]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Seldom have I felt so welcome." }
+        options: ["Raramente me senti tão bem-vindo.", "Sempre me sinto bem-vindo.", "Nunca fui bem-vindo aqui."]
+        solution: { index: 0 }
+        tags: [inversion, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Em hipótese alguma você deve compartilhar sua senha." }
+        distractors: ["must", "never"]
+        solution: { accepted: ["Under no circumstances should you share your password ."] }
+        tags: [inversion]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The view was breathtaking.\" Como era a vista?" }
+        options: ["Impressionante, de tirar o fôlego.", "Sufocante e quente.", "Comum."]
+        solution: { index: 0 }
+        tags: [inversion]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Never have I seen such a talented group." }
+        solution: { accepted: ["Never have I seen such a talented group."] }
+        tags: [inversion, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela não só ganhou, como também bateu o recorde." }
+        solution: { accepted: ["Not only did she win, but she also broke the record.", "Not only did she win, she also broke the record.", "She not only won but also broke the record.", "She not only won, but also broke the record.", "Not only did she win but she also broke the record."] }
+        tags: [inversion]
+  - title: "Mal cheguei..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Mal eu cheguei, começou a chover.\"" }
+        options: ["Hardly had I arrived when it started to rain.", "Hardly I had arrived when it started to rain.", "Hardly had I arrived than it started to rain."]
+        solution: { index: 0 }
+        explanation: "*Hardly ... when*; *No sooner ... than*."
+        tags: [time-inversion]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "No sooner had we sat down ___ the phone rang." }
+        options: ["than", "when", "that"]
+        solution: { accepted: ["than"] }
+        tags: [time-inversion]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Only then ___ I realize my mistake." }
+        options: ["did", "I", "had"]
+        solution: { accepted: ["did"] }
+        tags: [time-inversion]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Little did I know that she was his sister.\" O que a pessoa quer dizer?" }
+        options: ["Eu não fazia ideia de que ela era irmã dele.", "Eu sabia um pouco sobre a irmã dele.", "Eu conhecia bem a irmã dele."]
+        solution: { index: 0 }
+        tags: [time-inversion]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "No sooner had we sat down than the phone rang." }
+        options: ["Assim que sentamos, o telefone tocou.", "Antes de sentarmos, o telefone tocou.", "Sentamos e o telefone não tocou mais."]
+        solution: { index: 0 }
+        tags: [time-inversion, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Só então eu percebi meu erro." }
+        distractors: ["was", "realized"]
+        solution: { accepted: ["Only then did I realize my mistake ."] }
+        tags: [time-inversion]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele tem muito talento." }
+        solution: { accepted: ["He has a lot of talent.", "He's got a lot of talent.", "He is very talented.", "He's very talented.", "He has lots of talent."] }
+        tags: [time-inversion]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Little did I know that she was his sister." }
+        solution: { accepted: ["Little did I know that she was his sister.", "Little did I know she was his sister."] }
+        tags: [time-inversion, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Mal sabia eu que era uma surpresa." }
+        solution: { accepted: ["Little did I know that it was a surprise.", "Little did I know it was a surprise.", "Little did I know that it was a surprise party.", "I had no idea it was a surprise."] }
+        tags: [time-inversion]
+  - title: "O que eu preciso é..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"O que eu preciso é de férias longas.\"" }
+        options: ["What I need is a long holiday.", "What I need it is a long holiday.", "That I need is a long holiday."]
+        solution: { index: 0 }
+        tags: [cleft]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "It was Ana ___ called you, not me." }
+        options: ["who", "what", "which"]
+        solution: { accepted: ["who"] }
+        commonErrorKeys: [relative-what]
+        tags: [cleft]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "You think I don't like it? I ___ like it!" }
+        options: ["do", "am", "very"]
+        solution: { accepted: ["do"] }
+        explanation: "*do* antes do verbo dá ênfase: 'gosto sim!'."
+        tags: [cleft]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["not only", "não só"], ["under no circumstances", "em hipótese alguma"], ["only then", "só então"], ["the thing is", "a questão é"]]
+        tags: [cleft]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The thing is, I don't have time." }
+        options: ["A questão é que eu não tenho tempo.", "A coisa não tem tempo.", "Eu tenho a coisa, mas não o tempo."]
+        solution: { index: 0 }
+        tags: [cleft, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Foi esta turma que bateu nosso recorde." }
+        distractors: ["what", "is"]
+        solution: { accepted: ["It was this class that broke our record ."] }
+        tags: [cleft]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"It wasn't the price that bothered me; it was the service.\" O que incomodou?" }
+        options: ["O atendimento.", "O preço.", "Os dois."]
+        solution: { index: 0 }
+        tags: [cleft]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "What I need is a long holiday." }
+        solution: { accepted: ["What I need is a long holiday."] }
+        tags: [cleft, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O que o mundo precisa é de pessoas como vocês." }
+        solution: { accepted: ["What the world needs is people like you.", "What the world needs are people like you.", "What the world needs is more people like you."] }
+        tags: [cleft]
+  - title: "Discurso"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"The road ahead is by no means easy.\" A reitora acha o caminho..." }
+        options: ["Difícil.", "Fácil.", "Impossível."]
+        solution: { index: 0 }
+        tags: [inversion]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Under no circumstances ___ you stop learning." }
+        options: ["should", "you should", "must you not"]
+        solution: { accepted: ["should"] }
+        tags: [inversion]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está ERRADA?" }
+        options: ["Never I have been so happy.", "Never have I been so happy.", "I have never been so happy."]
+        solution: { index: 0 }
+        tags: [inversion]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "It's by no means easy." }
+        options: ["Não é nada fácil.", "É fácil de qualquer jeito.", "Não tem jeito fácil de chegar."]
+        solution: { index: 0 }
+        tags: [inversion, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Nunca vi um grupo tão talentoso." }
+        distractors: ["has", "so"]
+        solution: { accepted: ["Never have I seen such a talented group ."] }
+        tags: [inversion]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela bateu o recorde mundial." }
+        solution: { accepted: ["She broke the world record.", "She has broken the world record.", "She's broken the world record."] }
+        tags: [cleft]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Under no circumstances should you share your password." }
+        solution: { accepted: ["Under no circumstances should you share your password."] }
+        tags: [inversion, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Foi a Ana que ligou." }
+        solution: { accepted: ["It was Ana who called.", "It was Ana that called.", "It was Ana who phoned.", "Ana was the one who called."] }
+        tags: [cleft]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Raramente a gente vê tanto talento." }
+        solution: { accepted: ["Rarely do we see so much talent.", "Rarely do we see such talent.", "We rarely see so much talent.", "We rarely see such talent.", "Seldom do we see such talent."] }
+        tags: [inversion]
