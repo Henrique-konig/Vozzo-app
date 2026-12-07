@@ -212,3 +212,38 @@ errors:
     wrong: ["Have you ever went to London?", "I have saw it"]
     right: ["Have you ever been to London?", "I have seen it"]
     patterns: ["\\b(have|has) (\\w+ )?(ever |never |already |just )?(went|saw|ate|did|was|were|drank|took|came|wrote|spoke)\\b"]
+  - key: used-to
+    category: grammar
+    title: "'Costumava' é *used to* + verbo, sem *be*"
+    explanation: "Hábito do passado: *I used to play soccer* (eu costumava jogar). Com *be* muda o sentido: *I'm used to working late* = estou acostumado a trabalhar até tarde (e aí vem *-ing*)."
+    wrong: ["I'm used to play soccer when I was a kid", "She was used to live in Rio"]
+    right: ["I used to play soccer when I was a kid", "She used to live in Rio"]
+    patterns: ["\\b(am|is|are|was|were) used to (play|go|live|work|eat|study|watch|be|have|ride|read|travel)\\b"]
+  - key: since-present
+    category: literal-translation
+    title: "'Moro aqui desde 2020' pede *have lived*"
+    explanation: "Algo que começou no passado e continua agora usa o present perfect: *I have lived here since 2020*, *I've known him for 5 years*. O presente simples (*I live here since*) é tradução literal."
+    wrong: ["I live here since 2020", "I know him for five years"]
+    right: ["I have lived here since 2020", "I have known him for five years"]
+    patterns: ["\\b(i|you|we|they|he|she) (live|lives|work|works|study|studies|am|is|are|know|knows) (\\w+ ){0,3}(since|for (\\d+|a|one|two|three|five|ten|many) (years?|months?|weeks?|days?))\\b"]
+  - key: how-long-time
+    category: literal-translation
+    title: "'Quanto tempo' é *How long*"
+    explanation: "Para duração use só *How long*: *How long have you lived here?*. *How long time* e *How much time* (nesse sentido) soam traduzidos."
+    wrong: ["How long time have you lived here?", "How much time do you live here?"]
+    right: ["How long have you lived here?"]
+    patterns: ["\\bhow (long|much) time\\b"]
+  - key: if-will
+    category: grammar
+    title: "Depois de *if*, presente (não *will*)"
+    explanation: "Na condição real, o *if* fica no presente e o *will* vai para o resultado: *If it rains, we will stay home*. Em português também: 'Se chover' (não 'se vai chover')."
+    wrong: ["If it will rain, we stay home"]
+    right: ["If it rains, we will stay home"]
+    patterns: ["\\bif (i|you|he|she|it|we|they) will\\b"]
+  - key: if-would
+    category: grammar
+    title: "'Se eu tivesse' é *If I had*, não *If I would have*"
+    explanation: "Situação imaginária: passado depois de *if* e *would* no resultado: *If I had money, I would travel*. O *would* nunca entra na parte do *if*."
+    wrong: ["If I would have money, I would travel"]
+    right: ["If I had money, I would travel"]
+    patterns: ["\\bif (i|you|he|she|it|we|they) would\\b"]

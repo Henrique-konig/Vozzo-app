@@ -1,0 +1,298 @@
+course: pt-en
+level: B1
+unit: 1
+status: reviewed
+title: "Contando histórias"
+goal: "Consigo contar o que eu costumava fazer e narrar uma cena do passado com começo, meio e interrupção"
+grammar:
+  - key: used-to
+    note: "Hábito ou estado do passado que não existe mais: *used to* + verbo. *I used to live in Recife*, *She used to play the piano*. Pergunta: *Did you use to...?* (sem *d*)."
+    contrast: "Não confunda com *be used to* + *-ing* (estar acostumado): *I'm used to waking up early*. 'Eu costumava jogar' é *I used to play*, nunca *I'm used to play*."
+  - key: past-continuous
+    note: "Ação em andamento num momento do passado: *was/were* + *-ing*. *At 8 p.m. I was watching TV*, *They were having dinner*."
+    contrast: "Equivale ao nosso 'estava fazendo'. 'Eu estava dormindo' é *I was sleeping*, não *I slept*."
+  - key: while-when
+    note: "Cena longa + interrupção: *I was cooking when the phone rang*. *While* acompanha a ação longa (*-ing*): *While I was walking home, it started to rain*."
+    contrast: "A interrupção vai no passado simples (*rang*, *started*), não no *-ing*."
+items:
+  - { kind: phrase, term: "used to", translation: "costumava", example: "I used to play soccer every weekend." }
+  - { kind: word, term: "childhood", translation: "infância", example: "I had a happy childhood." }
+  - { kind: phrase, term: "grow up", translation: "crescer (virar adulto)", example: "Where did you grow up?" }
+  - { kind: word, term: "kid", translation: "criança", example: "When I was a kid, I used to climb trees." }
+  - { kind: word, term: "while", translation: "enquanto", example: "While I was cooking, the phone rang." }
+  - { kind: word, term: "suddenly", translation: "de repente", example: "Suddenly, the lights went out." }
+  - { kind: phrase, term: "what happened", translation: "o que aconteceu", example: "What happened last night?" }
+  - { kind: phrase, term: "fall asleep", translation: "pegar no sono", example: "I always fall asleep on the bus." }
+  - { kind: word, term: "remember", translation: "lembrar", example: "I remember my first school." }
+  - { kind: word, term: "neighborhood", translation: "bairro", example: "We used to live in a quiet neighborhood." }
+  - { kind: word, term: "rang", translation: "tocou (passado de ring)", example: "The phone rang at midnight." }
+  - { kind: word, term: "noise", translation: "barulho", example: "I heard a strange noise." }
+  - { kind: word, term: "scared", translation: "com medo / assustado", example: "I was scared of the dark." }
+  - { kind: word, term: "story", translation: "história", example: "Tell me a story." }
+  - { kind: phrase, term: "at that moment", translation: "naquele momento", example: "At that moment, the door opened." }
+  - { kind: word, term: "raining", translation: "chovendo", example: "It was raining when I left." }
+story:
+  title: "A noite do apagão"
+  lines:
+    - { speaker: "Caio", text: "Where did you grow up?", translation: "Onde você cresceu?" }
+    - { speaker: "Nina", text: "In a small neighborhood in Recife. I used to play in the street every day.", translation: "Num bairro pequeno do Recife. Eu brincava na rua todo dia." }
+    - { speaker: "Caio", text: "Do you remember a funny story from your childhood?", translation: "Você lembra de uma história engraçada da infância?" }
+    - { speaker: "Nina", text: "Yes! One night it was raining and we were watching a movie.", translation: "Sim! Uma noite estava chovendo e a gente estava vendo um filme." }
+    - { speaker: "Nina", text: "Suddenly, the lights went out. At that moment, the phone rang!", translation: "De repente, a luz acabou. Naquele momento, o telefone tocou!" }
+    - { speaker: "Caio", text: "What happened? Were you scared?", translation: "O que aconteceu? Você ficou com medo?" }
+    - { speaker: "Nina", text: "Very! It was my grandmother. She was calling to see if we were OK.", translation: "Muito! Era minha avó. Ela estava ligando pra ver se a gente estava bem." }
+lessons:
+  - title: "Eu costumava..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["childhood", "infância"], ["kid", "criança"], ["neighborhood", "bairro"], ["remember", "lembrar"], ["story", "história"]]
+        tags: [used-to]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu costumava jogar futebol.\"" }
+        options: ["I used to play soccer.", "I'm used to play soccer.", "I use to played soccer."]
+        solution: { index: 0 }
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "When I was a kid, I ___ to climb trees." }
+        options: ["used", "was used", "use"]
+        solution: { accepted: ["used"] }
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "We used to live in a quiet neighborhood." }
+        options: ["A gente morava num bairro tranquilo.", "A gente mora num bairro tranquilo.", "A gente vai morar num bairro tranquilo."]
+        solution: { index: 0 }
+        tags: [used-to, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Onde você cresceu?" }
+        distractors: ["grew", "are"]
+        solution: { accepted: ["Where did you grow up ?"] }
+        explanation: "Depois de *did*, o verbo volta à forma base: *did you grow*, não *did you grew*."
+        tags: [used-to]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase quer dizer \"estou acostumado a acordar cedo\"?" }
+        options: ["I'm used to waking up early.", "I used to wake up early.", "I'm used to wake up early."]
+        solution: { index: 0 }
+        explanation: "*be used to* + *-ing* = estar acostumado. *used to* + verbo = costumava."
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu tive uma infância feliz." }
+        solution: { accepted: ["I had a happy childhood.", "I had a happy childhood"] }
+        tags: [used-to]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I remember my first school." }
+        solution: { accepted: ["I remember my first school."] }
+        tags: [used-to, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela costumava morar no Rio." }
+        solution: { accepted: ["She used to live in Rio.", "She used to live in Rio de Janeiro."] }
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+  - title: "O que você estava fazendo?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu estava dormindo.\"" }
+        options: ["I was sleeping.", "I slept.", "I am sleeping."]
+        solution: { index: 0 }
+        tags: [past-continuous]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "They ___ having dinner at 8 p.m." }
+        options: ["were", "was", "are"]
+        solution: { accepted: ["were"] }
+        tags: [past-continuous]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "It was ___ when I left home." }
+        options: ["raining", "rain", "rained"]
+        solution: { accepted: ["raining"] }
+        tags: [past-continuous]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "What were you doing at ten o'clock?" }
+        options: ["O que você estava fazendo às dez?", "O que você fez às dez?", "O que você vai fazer às dez?"]
+        solution: { index: 0 }
+        tags: [past-continuous, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós estávamos vendo um filme." }
+        distractors: ["was", "watched"]
+        solution: { accepted: ["We were watching a movie ."] }
+        tags: [past-continuous]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "\"I heard a strange noise.\" O que a pessoa ouviu?" }
+        options: ["Um barulho estranho.", "Uma voz conhecida.", "Uma música alta."]
+        solution: { index: 0 }
+        tags: [past-continuous]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela estava trabalhando ontem à noite." }
+        solution: { accepted: ["She was working last night.", "She was working yesterday night.", "She was working yesterday evening."] }
+        tags: [past-continuous]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I always fall asleep on the bus." }
+        solution: { accepted: ["I always fall asleep on the bus."] }
+        tags: [past-continuous, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O que você estava fazendo?" }
+        solution: { accepted: ["What were you doing?", "What were you doing"] }
+        tags: [past-continuous]
+  - title: "Enquanto... de repente"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu estava cozinhando quando o telefone tocou.\"" }
+        options: ["I was cooking when the phone rang.", "I cooked when the phone was ringing.", "I was cooking when the phone was ring."]
+        solution: { index: 0 }
+        tags: [while-when]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ I was walking home, it started to rain." }
+        options: ["While", "During", "Suddenly"]
+        solution: { accepted: ["While"] }
+        explanation: "*During* vem antes de substantivo (*during the trip*). Antes de frase com verbo, use *while*."
+        tags: [while-when]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We were sleeping when the alarm ___." }
+        options: ["rang", "was ringing", "rings"]
+        solution: { accepted: ["rang"] }
+        tags: [while-when]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["while", "enquanto"], ["suddenly", "de repente"], ["noise", "barulho"], ["scared", "com medo"]]
+        tags: [while-when]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Suddenly, the lights went out." }
+        options: ["De repente, a luz acabou.", "De repente, a luz acendeu.", "Devagar, a luz foi embora."]
+        solution: { index: 0 }
+        tags: [while-when, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Naquele momento, a porta abriu." }
+        distractors: ["was", "opening"]
+        solution: { accepted: ["At that moment , the door opened ."] }
+        tags: [while-when]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O que aconteceu?" }
+        solution: { accepted: ["What happened?", "What happened"] }
+        tags: [while-when]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The phone rang at midnight." }
+        solution: { accepted: ["The phone rang at midnight."] }
+        tags: [while-when, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Enquanto eu estava dormindo, o telefone tocou." }
+        solution: { accepted: ["While I was sleeping, the phone rang.", "While I was sleeping the phone rang.", "The phone rang while I was sleeping."] }
+        tags: [while-when]
+  - title: "Minha infância"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Você costumava ter medo do escuro?\"" }
+        options: ["Did you use to be scared of the dark?", "Did you used to be scared of the dark?", "Were you used to be scared of the dark?"]
+        solution: { index: 0 }
+        explanation: "Com *did*, *used* perde o *d*: *Did you use to...?*"
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I didn't ___ to like vegetables." }
+        options: ["use", "used", "using"]
+        solution: { accepted: ["use"] }
+        tags: [used-to]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I was reading when I fell asleep.\" O que aconteceu primeiro?" }
+        options: ["Eu já estava lendo.", "Eu dormi e depois li.", "As duas coisas começaram juntas."]
+        solution: { index: 0 }
+        tags: [while-when]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She was calling to see if we were OK." }
+        options: ["Ela estava ligando pra ver se estávamos bem.", "Ela ligou pra dizer que estava bem.", "Ela vai ligar pra ver se estamos bem."]
+        solution: { index: 0 }
+        tags: [past-continuous, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu brincava na rua todo dia." }
+        distractors: ["am", "playing"]
+        solution: { accepted: ["I used to play in the street every day ."] }
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Me conta uma história." }
+        solution: { accepted: ["Tell me a story.", "Tell me a story", "Tell me a story, please.", "Please tell me a story."] }
+        tags: [used-to]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Where did you grow up?" }
+        solution: { accepted: ["Where did you grow up?"] }
+        tags: [used-to, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quando eu era criança, eu costumava subir em árvores." }
+        solution: { accepted: ["When I was a kid, I used to climb trees.", "When I was a kid I used to climb trees.", "When I was a child, I used to climb trees.", "When I was a child I used to climb trees.", "I used to climb trees when I was a kid.", "I used to climb trees when I was a child."] }
+        commonErrorKeys: [used-to]
+        tags: [used-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estava chovendo e nós estávamos vendo um filme." }
+        solution: { accepted: ["It was raining and we were watching a movie.", "It was raining and we were watching a film.", "It was raining, and we were watching a movie."] }
+        tags: [past-continuous]

@@ -1,0 +1,302 @@
+course: pt-en
+level: B1
+unit: 3
+status: reviewed
+title: "E se...?"
+goal: "Consigo falar de condições reais (se chover...) e imaginárias (se eu ganhasse...)"
+grammar:
+  - key: first-conditional
+    note: "Condição real ou provável: *If* + presente, *will* + verbo. *If it rains, we will stay home*. *If you study, you'll pass*."
+    contrast: "Depois do *if* não entra *will*: *If it will rain* está errado. Em português também dizemos 'Se chover', e não 'Se vai chover'."
+  - key: second-conditional
+    note: "Situação imaginária ou improvável: *If* + passado, *would* + verbo. *If I had money, I would travel*. Com *be*, use *were* para todos: *If I were you...*"
+    contrast: "'Se eu tivesse' é *If I had*, nunca *If I would have*. O *would* fica só na parte do resultado."
+  - key: unless-in-case
+    note: "*unless* = a menos que (*if not*): *I'll go unless it rains*. *in case* = caso / por precaução: *Take an umbrella in case it rains*."
+items:
+  - { kind: word, term: "if", translation: "se", example: "If it rains, we will stay home." }
+  - { kind: word, term: "would", translation: "(futuro do pretérito: -ria)", example: "I would travel more." }
+  - { kind: word, term: "unless", translation: "a menos que", example: "I'll go unless it rains." }
+  - { kind: phrase, term: "in case", translation: "caso / por precaução", example: "Take an umbrella in case it rains." }
+  - { kind: phrase, term: "If I were you", translation: "se eu fosse você", example: "If I were you, I would accept the offer." }
+  - { kind: word, term: "lottery", translation: "loteria", example: "If I won the lottery, I would buy a farm." }
+  - { kind: word, term: "win", translation: "ganhar (prêmio, jogo)", example: "If we win, we'll celebrate." }
+  - { kind: word, term: "offer", translation: "oferta / proposta", example: "She got a job offer from Canada." }
+  - { kind: word, term: "accept", translation: "aceitar", example: "Should I accept it?" }
+  - { kind: word, term: "pass", translation: "passar (em prova)", example: "If you study, you'll pass the test." }
+  - { kind: word, term: "miss", translation: "perder (ônibus, voo)", example: "Hurry up, or we'll miss the bus." }
+  - { kind: word, term: "umbrella", translation: "guarda-chuva", example: "Don't forget your umbrella." }
+  - { kind: word, term: "decide", translation: "decidir", example: "I can't decide." }
+  - { kind: word, term: "afraid", translation: "com medo / receoso", example: "I'm afraid of making mistakes." }
+  - { kind: phrase, term: "change my mind", translation: "mudar de ideia", example: "If I change my mind, I'll call you." }
+  - { kind: word, term: "risk", translation: "risco", example: "It's a big risk." }
+story:
+  title: "A proposta do Canadá"
+  lines:
+    - { speaker: "Lu", text: "I got a job offer from Canada, but I can't decide.", translation: "Recebi uma proposta de emprego do Canadá, mas não consigo decidir." }
+    - { speaker: "Davi", text: "If I were you, I would accept it!", translation: "Se eu fosse você, aceitaria!" }
+    - { speaker: "Lu", text: "It's a big risk. If I go, I will miss my family.", translation: "É um risco grande. Se eu for, vou sentir falta da minha família." }
+    - { speaker: "Davi", text: "You can visit them. If I had an offer like that, I wouldn't think twice.", translation: "Você pode visitar. Se eu tivesse uma proposta assim, nem pensaria duas vezes." }
+    - { speaker: "Lu", text: "I'm afraid of the cold, too.", translation: "Também tenho medo do frio." }
+    - { speaker: "Davi", text: "Buy a good coat in case it snows in September!", translation: "Compra um casaco bom caso neve em setembro!" }
+    - { speaker: "Lu", text: "OK, I'll accept it, unless I change my mind tomorrow.", translation: "Tá, vou aceitar, a menos que eu mude de ideia amanhã." }
+lessons:
+  - title: "Se chover..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["umbrella", "guarda-chuva"], ["miss", "perder (o ônibus)"], ["pass", "passar (na prova)"], ["decide", "decidir"], ["risk", "risco"]]
+        tags: [first-conditional]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Se chover, vamos ficar em casa.\"" }
+        options: ["If it rains, we will stay home.", "If it will rain, we stay home.", "If it rain, we will stay home."]
+        solution: { index: 0 }
+        commonErrorKeys: [if-will]
+        tags: [first-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If you study, you ___ pass the test." }
+        options: ["will", "would", "are"]
+        solution: { accepted: ["will"] }
+        tags: [first-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If she ___ late, we will miss the bus." }
+        options: ["is", "will be", "would be"]
+        solution: { accepted: ["is"] }
+        commonErrorKeys: [if-will]
+        tags: [first-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "If we win, we'll celebrate." }
+        options: ["Se a gente ganhar, vamos comemorar.", "Se a gente ganhasse, comemoraria.", "A gente ganhou e comemorou."]
+        solution: { index: 0 }
+        tags: [first-conditional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Se eu mudar de ideia, eu te ligo." }
+        distractors: ["would", "changed"]
+        solution: { accepted: ["If I change my mind , I will call you ."] }
+        commonErrorKeys: [if-will]
+        tags: [first-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não esqueça seu guarda-chuva." }
+        solution: { accepted: ["Don't forget your umbrella.", "Do not forget your umbrella.", "Don't forget your umbrella"] }
+        tags: [first-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hurry up, or we'll miss the bus." }
+        solution: { accepted: ["Hurry up, or we'll miss the bus.", "Hurry up or we'll miss the bus.", "Hurry up, or we will miss the bus."] }
+        tags: [first-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se você estudar, vai passar na prova." }
+        solution: { accepted: ["If you study, you will pass the test.", "If you study, you'll pass the test.", "If you study you will pass the test.", "If you study you'll pass the test.", "If you study, you will pass the exam.", "If you study, you'll pass the exam.", "You will pass the test if you study.", "You'll pass the test if you study."] }
+        commonErrorKeys: [if-will]
+        tags: [first-conditional]
+  - title: "Se eu ganhasse..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Se eu tivesse dinheiro, eu viajaria.\"" }
+        options: ["If I had money, I would travel.", "If I would have money, I would travel.", "If I have money, I would travel."]
+        solution: { index: 0 }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If I won the lottery, I ___ buy a farm." }
+        options: ["would", "will", "am"]
+        solution: { accepted: ["would"] }
+        tags: [second-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If I ___ more time, I would learn the guitar." }
+        options: ["had", "have", "would have"]
+        solution: { accepted: ["had"] }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "If I won the lottery, I would buy a farm." }
+        options: ["Se eu ganhasse na loteria, compraria uma fazenda.", "Se eu ganhar na loteria, vou comprar uma fazenda.", "Ganhei na loteria e comprei uma fazenda."]
+        solution: { index: 0 }
+        tags: [second-conditional, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"If I lived in Paris, I would speak French every day.\" A pessoa mora em Paris?" }
+        options: ["Não, é uma situação imaginária.", "Sim, mora lá.", "Vai se mudar para Paris."]
+        solution: { index: 0 }
+        tags: [second-conditional]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Se eu tivesse uma proposta assim, eu aceitaria." }
+        distractors: ["will", "have"]
+        solution: { accepted: ["If I had an offer like that , I would accept it ."] }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu viajaria mais." }
+        solution: { accepted: ["I would travel more.", "I'd travel more.", "I would travel more"] }
+        tags: [second-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "If I had money, I would travel." }
+        solution: { accepted: ["If I had money, I would travel.", "If I had money I would travel.", "If I had money, I'd travel."] }
+        tags: [second-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu morasse perto do mar, eu nadaria todo dia." }
+        solution: { accepted: ["If I lived near the sea, I would swim every day.", "If I lived near the sea, I'd swim every day.", "If I lived near the ocean, I would swim every day.", "If I lived near the ocean, I'd swim every day.", "If I lived near the beach, I would swim every day.", "If I lived near the beach, I'd swim every day.", "If I lived by the sea, I would swim every day."] }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+  - title: "Se eu fosse você"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Se eu fosse você, eu aceitaria.\"" }
+        options: ["If I were you, I would accept it.", "If I am you, I will accept it.", "If I would be you, I would accept it."]
+        solution: { index: 0 }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If I ___ you, I would call her." }
+        options: ["were", "am", "would be"]
+        solution: { accepted: ["were"] }
+        explanation: "Em conselho, *If I were you* (com *were*) é o padrão."
+        tags: [second-conditional]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "\"She got a job offer from Canada.\" O que ela recebeu?" }
+        options: ["Uma proposta de emprego.", "Uma passagem de avião.", "Um presente do Canadá."]
+        solution: { index: 0 }
+        tags: [second-conditional]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["offer", "proposta"], ["accept", "aceitar"], ["lottery", "loteria"], ["afraid", "com medo"]]
+        tags: [second-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "If I were you, I wouldn't think twice." }
+        options: ["Se eu fosse você, nem pensaria duas vezes.", "Se eu for você, vou pensar duas vezes.", "Eu era você e pensei duas vezes."]
+        solution: { index: 0 }
+        tags: [second-conditional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu tenho medo de errar." }
+        distractors: ["with", "make"]
+        solution: { accepted: ["I am afraid of making mistakes ."] }
+        explanation: "Depois de preposição (*of*), o verbo vai com *-ing*: *afraid of making*."
+        tags: [second-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu não consigo decidir." }
+        solution: { accepted: ["I can't decide.", "I cannot decide.", "I can not decide.", "I can't decide"] }
+        tags: [second-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "If I were you, I would accept the offer." }
+        solution: { accepted: ["If I were you, I would accept the offer.", "If I were you I would accept the offer.", "If I were you, I'd accept the offer."] }
+        tags: [second-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu fosse você, eu não faria isso." }
+        solution: { accepted: ["If I were you, I wouldn't do that.", "If I were you, I would not do that.", "If I were you, I wouldn't do it.", "If I were you, I would not do it.", "If I were you I wouldn't do that.", "If I was you, I wouldn't do that."] }
+        commonErrorKeys: [if-would]
+        tags: [second-conditional]
+  - title: "A menos que... caso..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu vou, a menos que chova.\"" }
+        options: ["I'll go unless it rains.", "I'll go unless it will rain.", "I'll go if it rains."]
+        solution: { index: 0 }
+        tags: [unless-in-case]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Take an umbrella ___ it rains." }
+        options: ["in case", "unless", "would"]
+        solution: { accepted: ["in case"] }
+        tags: [unless-in-case]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"You can't come in unless you have a ticket.\" Quem pode entrar?" }
+        options: ["Só quem tem ingresso.", "Quem não tem ingresso.", "Qualquer pessoa."]
+        solution: { index: 0 }
+        tags: [unless-in-case]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Buy a good coat in case it snows." }
+        options: ["Compra um casaco bom caso neve.", "Compra um casaco bom quando nevar.", "Não compre casaco, a menos que neve."]
+        solution: { index: 0 }
+        tags: [unless-in-case, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Vou aceitar, a menos que eu mude de ideia." }
+        distractors: ["would", "if"]
+        solution: { accepted: ["I will accept it unless I change my mind ."] }
+        tags: [unless-in-case]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase fala de algo improvável/imaginário?" }
+        options: ["If I won the lottery, I would quit my job.", "If I finish early, I will call you.", "If it rains, the game will stop."]
+        solution: { index: 0 }
+        explanation: "Passado + *would* = imaginário. Presente + *will* = real/provável."
+        tags: [second-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "É um risco grande." }
+        solution: { accepted: ["It's a big risk.", "It is a big risk.", "It's a huge risk.", "It's a big risk"] }
+        tags: [unless-in-case]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Take an umbrella in case it rains." }
+        solution: { accepted: ["Take an umbrella in case it rains."] }
+        tags: [unless-in-case, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu for, vou sentir falta da minha família." }
+        solution: { accepted: ["If I go, I will miss my family.", "If I go, I'll miss my family.", "If I go I will miss my family.", "If I go I'll miss my family.", "I will miss my family if I go.", "I'll miss my family if I go."] }
+        explanation: "*miss* também é 'sentir falta': *I miss you*."
+        commonErrorKeys: [if-will]
+        tags: [first-conditional]
