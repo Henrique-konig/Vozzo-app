@@ -1,0 +1,270 @@
+course: pt-de
+level: A2
+unit: 3
+status: reviewed
+title: "In der Stadt"
+goal: "Consigo pedir e dar direções e falar de lugares da cidade (dativo)"
+grammar:
+  - key: dativ-articles
+    note: "Dativo (objeto indireto e depois de certas preposições): *der/das* → *dem*, *die* → *der*, plural → *den* (+ *-n* no substantivo). *ein/ein* → *einem*, *eine* → *einer*."
+    contrast: "O feminino vira *der* no dativo: *mit der Straßenbahn*. Parece masculino, mas é a regra."
+  - key: dativ-prepositions
+    note: "Sempre dativo depois de: *aus, bei, mit, nach, seit, von, zu* (+ *gegenüber*). Contrações: *zu dem* → *zum*, *zu der* → *zur*, *bei dem* → *beim*, *von dem* → *vom*."
+    contrast: "Decore como uma musiquinha: *aus-bei-mit-nach-seit-von-zu*. Depois delas, nunca acusativo."
+  - key: directions
+    note: "Direções: *geradeaus* (reto), *links* (à esquerda), *rechts* (à direita), *an der Ampel* (no semáforo), *die zweite Straße links* (a segunda rua à esquerda)."
+    contrast: "'Na esquina' é *an der Ecke*, não *in der Ecke* (que é 'no canto' de um cômodo)."
+items:
+  - { kind: phrase, term: "die Apotheke", translation: "a farmácia", example: "Die Apotheke ist gegenüber vom Bahnhof." }
+  - { kind: phrase, term: "die Post", translation: "os correios", example: "Ich gehe zur Post." }
+  - { kind: phrase, term: "die Bank", translation: "o banco", example: "Die Bank ist neben dem Café." }
+  - { kind: phrase, term: "das Rathaus", translation: "a prefeitura", example: "Das Rathaus ist im Zentrum." }
+  - { kind: phrase, term: "die Haltestelle", translation: "o ponto (ônibus/bonde)", example: "Wo ist die Haltestelle?" }
+  - { kind: phrase, term: "die Straßenbahn", translation: "o bonde", example: "Ich fahre mit der Straßenbahn." }
+  - { kind: phrase, term: "die Ampel", translation: "o semáforo", example: "An der Ampel links." }
+  - { kind: phrase, term: "die Ecke", translation: "a esquina", example: "Das Café ist an der Ecke." }
+  - { kind: word, term: "geradeaus", translation: "em frente / reto", example: "Gehen Sie geradeaus." }
+  - { kind: word, term: "links", translation: "à esquerda", example: "Die zweite Straße links." }
+  - { kind: word, term: "rechts", translation: "à direita", example: "Dann rechts." }
+  - { kind: word, term: "gegenüber", translation: "em frente a", example: "Gegenüber vom Park." }
+  - { kind: word, term: "neben", translation: "ao lado de", example: "Neben der Bank." }
+  - { kind: word, term: "weit", translation: "longe", example: "Ist es weit?" }
+  - { kind: phrase, term: "in der Nähe", translation: "perto / nas redondezas", example: "Gibt es hier in der Nähe eine Apotheke?" }
+  - { kind: word, term: "Entschuldigung", translation: "com licença / desculpe", example: "Entschuldigung, wo ist die Post?" }
+story:
+  title: "Wo ist die Apotheke?"
+  lines:
+    - { speaker: "Bia", text: "Entschuldigung, gibt es hier in der Nähe eine Apotheke?", translation: "Com licença, tem uma farmácia aqui perto?" }
+    - { speaker: "Frau", text: "Ja, gegenüber vom Bahnhof.", translation: "Sim, em frente à estação." }
+    - { speaker: "Bia", text: "Ist es weit?", translation: "É longe?" }
+    - { speaker: "Frau", text: "Nein, fünf Minuten zu Fuß. Gehen Sie geradeaus bis zur Ampel.", translation: "Não, cinco minutos a pé. Vá em frente até o semáforo." }
+    - { speaker: "Frau", text: "Dann die zweite Straße links. Die Apotheke ist an der Ecke, neben der Bank.", translation: "Depois a segunda rua à esquerda. A farmácia fica na esquina, ao lado do banco." }
+    - { speaker: "Bia", text: "Vielen Dank!", translation: "Muito obrigada!" }
+    - { speaker: "Frau", text: "Gern geschehen!", translation: "De nada!" }
+lessons:
+  - title: "Lugares"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Apotheke", "a farmácia"], ["die Post", "os correios"], ["die Bank", "o banco"], ["das Rathaus", "a prefeitura"]]
+        tags: [city]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como pedir licença para perguntar algo na rua?" }
+        options: ["Entschuldigung, …", "Tschüss, …", "Gute Nacht, …"]
+        solution: { index: 0 }
+        tags: [city]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Tem uma farmácia aqui perto?" }
+        solution: { accepted: ["Gibt es hier in der Nähe eine Apotheke?", "Gibt es eine Apotheke in der Nähe?", "Ist hier in der Nähe eine Apotheke?"] }
+        tags: [city, es-gibt]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Das Rathaus ist im Zentrum." }
+        options: ["A prefeitura fica no centro.", "A prefeitura está fechada.", "O centro é longe."]
+        solution: { index: 0 }
+        tags: [city, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Haltestelle", "o ponto"], ["die Straßenbahn", "o bonde"], ["weit", "longe"], ["in der Nähe", "perto"]]
+        tags: [city]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Onde é o ponto?" }
+        distractors: ["wer", "sind"]
+        solution: { accepted: ["Wo ist die Haltestelle ?"] }
+        tags: [city]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ist es weit?" }
+        solution: { accepted: ["Ist es weit?"] }
+        tags: [city, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Alguém te agradece e você responde *Gern geschehen!*. Significa…" }
+        options: ["De nada!", "Boa sorte!", "Até logo!"]
+        solution: { index: 0 }
+        tags: [culture]
+  - title: "Dativo"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich fahre mit ___ Straßenbahn." }
+        options: ["der", "die", "den"]
+        solution: { accepted: ["der"] }
+        explanation: "*die Straßenbahn* (feminino) → dativo *der*."
+        commonErrorKeys: [mit-dativ]
+        tags: [dativ-articles]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Die Bank ist neben ___ Café." }
+        options: ["dem", "das", "den"]
+        solution: { accepted: ["dem"] }
+        tags: [dativ-articles]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "*zu der Post* fica…" }
+        options: ["zur Post", "zum Post", "zu Post"]
+        solution: { index: 0 }
+        tags: [dativ-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich gehe ___ Bahnhof." }
+        options: ["zum", "zur", "zu den"]
+        solution: { accepted: ["zum"] }
+        tags: [dativ-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["Ich wohne bei meinem Bruder.", "Ich wohne bei meinen Bruder.", "Ich wohne bei mein Bruder."]
+        solution: { index: 0 }
+        commonErrorKeys: [mit-dativ]
+        tags: [dativ-prepositions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu vou aos correios." }
+        solution: { accepted: ["Ich gehe zur Post.", "Ich gehe auf die Post."] }
+        tags: [dativ-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A farmácia fica em frente à estação." }
+        distractors: ["den", "zum"]
+        solution: { accepted: ["Die Apotheke ist gegenüber vom Bahnhof ."] }
+        tags: [dativ-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich fahre mit der Straßenbahn." }
+        options: ["Vou de bonde.", "Vou de trem.", "Vou a pé."]
+        solution: { index: 0 }
+        tags: [dativ-articles, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich gehe zur Post." }
+        solution: { accepted: ["Ich gehe zur Post."] }
+        tags: [dativ-prepositions, listening]
+  - title: "Direções"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["geradeaus", "em frente"], ["links", "à esquerda"], ["rechts", "à direita"], ["die Ampel", "o semáforo"]]
+        tags: [directions]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Na esquina\":" }
+        options: ["an der Ecke", "in der Ecke", "auf der Ecke"]
+        solution: { index: 0 }
+        tags: [directions]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Gehen Sie ___ bis zur Ampel." }
+        options: ["geradeaus", "gegenüber", "neben"]
+        solution: { accepted: ["geradeaus"] }
+        tags: [directions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Die zweite Straße links." }
+        options: ["A segunda rua à esquerda.", "A segunda rua à direita.", "A primeira rua à esquerda."]
+        solution: { index: 0 }
+        tags: [directions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "No semáforo, à direita." }
+        solution: { accepted: ["An der Ampel rechts.", "An der Ampel nach rechts."] }
+        tags: [directions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O café fica na esquina, ao lado do banco." }
+        distractors: ["in", "die"]
+        solution: { accepted: ["Das Café ist an der Ecke , neben der Bank ."] }
+        tags: [directions, dativ-articles]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["gegenüber", "em frente a"], ["neben", "ao lado de"], ["die Ecke", "a esquina"], ["Entschuldigung", "com licença"]]
+        tags: [directions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Gehen Sie geradeaus." }
+        solution: { accepted: ["Gehen Sie geradeaus."] }
+        tags: [directions, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Gehen Sie geradeaus bis zur Ampel. Dann die zweite Straße links.\" — O que fazer no semáforo?" }
+        options: ["Seguir e pegar a 2ª rua à esquerda", "Virar à direita", "Atravessar e parar"]
+        solution: { index: 0 }
+        tags: [reading, directions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Com licença, onde fica a prefeitura?" }
+        solution: { accepted: ["Entschuldigung, wo ist das Rathaus?", "Entschuldigung, wo ist hier das Rathaus?"] }
+        tags: [city]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich komme gerade ___ Arzt. (do médico)" }
+        options: ["vom", "von der", "zum"]
+        solution: { accepted: ["vom"] }
+        tags: [dativ-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "São cinco minutos a pé." }
+        distractors: ["mit", "Füße"]
+        solution: { accepted: ["Es sind fünf Minuten zu Fuß ."] }
+        tags: [directions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Gibt es hier in der Nähe eine Apotheke?" }
+        options: ["Tem uma farmácia aqui perto?", "A farmácia está aberta?", "Onde fica o banco?"]
+        solution: { index: 0 }
+        tags: [city, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu moro perto da estação." }
+        solution: { accepted: ["Ich wohne in der Nähe vom Bahnhof.", "Ich wohne in der Nähe des Bahnhofs.", "Ich wohne nahe am Bahnhof."] }
+        tags: [city]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual preposição NÃO pede sempre dativo?" }
+        options: ["für", "mit", "seit"]
+        solution: { index: 0 }
+        explanation: "*für* pede acusativo (*für dich*). *mit*, *seit*, *aus*, *bei*, *nach*, *von*, *zu* pedem dativo."
+        tags: [dativ-prepositions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Apotheke ist an der Ecke." }
+        solution: { accepted: ["Die Apotheke ist an der Ecke."] }
+        tags: [directions, listening]

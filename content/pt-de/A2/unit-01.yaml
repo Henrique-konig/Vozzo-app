@@ -1,0 +1,276 @@
+course: pt-de
+level: A2
+unit: 1
+status: reviewed
+title: "Was hast du gemacht?"
+goal: "Consigo contar o que fiz ontem e no fim de semana (Perfekt com haben)"
+grammar:
+  - key: perfekt-haben
+    note: "O passado falado é o *Perfekt*: *haben* conjugado na 2ª posição + particípio no FIM. *Ich habe Pizza gegessen.* Particípio regular: *ge-* + radical + *-t*: *machen* → *gemacht*, *kaufen* → *gekauft*."
+    contrast: "Em português o verbo fica junto ('eu comi pizza'). Em alemão ele se divide: *habe* … *gegessen*."
+  - key: partizip-irregular
+    note: "Irregulares terminam em *-en* e às vezes mudam a vogal: *essen* → *gegessen*, *trinken* → *getrunken*, *sehen* → *gesehen*, *schreiben* → *geschrieben*, *lesen* → *gelesen*."
+    contrast: "Não existe regra segura: aprenda o particípio junto com o verbo, como no inglês (*drink, drank, drunk*)."
+  - key: partizip-no-ge
+    note: "Verbos terminados em *-ieren* e com prefixo inseparável (*be-, ver-, er-*) não levam *ge-*: *telefonieren* → *telefoniert*, *besuchen* → *besucht*, *verstehen* → *verstanden*."
+    contrast: "*Ich habe gebesucht* está errado: é *Ich habe besucht*."
+items:
+  - { kind: word, term: "gemacht", translation: "feito (machen)", example: "Was hast du gestern gemacht?" }
+  - { kind: word, term: "gekauft", translation: "comprado", example: "Ich habe Brot gekauft." }
+  - { kind: word, term: "gegessen", translation: "comido", example: "Wir haben Pizza gegessen." }
+  - { kind: word, term: "getrunken", translation: "bebido", example: "Er hat Kaffee getrunken." }
+  - { kind: word, term: "gesehen", translation: "visto", example: "Hast du den Film gesehen?" }
+  - { kind: word, term: "gelesen", translation: "lido", example: "Sie hat ein Buch gelesen." }
+  - { kind: word, term: "geschrieben", translation: "escrito", example: "Ich habe eine E-Mail geschrieben." }
+  - { kind: word, term: "gearbeitet", translation: "trabalhado", example: "Ich habe viel gearbeitet." }
+  - { kind: word, term: "besucht", translation: "visitado", example: "Wir haben Oma besucht." }
+  - { kind: word, term: "telefoniert", translation: "telefonado", example: "Ich habe mit Mama telefoniert." }
+  - { kind: word, term: "gestern", translation: "ontem", example: "Gestern habe ich gekocht." }
+  - { kind: phrase, term: "letzte Woche", translation: "semana passada", example: "Letzte Woche habe ich gearbeitet." }
+  - { kind: phrase, term: "am Wochenende", translation: "no fim de semana", example: "Was hast du am Wochenende gemacht?" }
+  - { kind: word, term: "schon", translation: "já", example: "Hast du schon gegessen?" }
+  - { kind: phrase, term: "noch nicht", translation: "ainda não", example: "Nein, noch nicht." }
+  - { kind: phrase, term: "der Film", translation: "o filme", example: "Der Film war super." }
+story:
+  title: "Montagmorgen"
+  lines:
+    - { speaker: "Lena", text: "Morgen! Was hast du am Wochenende gemacht?", translation: "Bom dia! O que você fez no fim de semana?" }
+    - { speaker: "Caio", text: "Am Samstag habe ich meine Tante besucht.", translation: "No sábado visitei minha tia." }
+    - { speaker: "Caio", text: "Wir haben zusammen gekocht und viel gegessen.", translation: "Cozinhamos juntos e comemos muito." }
+    - { speaker: "Lena", text: "Lecker! Und am Sonntag?", translation: "Que delícia! E no domingo?" }
+    - { speaker: "Caio", text: "Ich habe einen Film gesehen und mit meiner Mutter telefoniert.", translation: "Vi um filme e falei com minha mãe por telefone." }
+    - { speaker: "Lena", text: "Ich habe nur gearbeitet. Hast du schon Kaffee getrunken?", translation: "Eu só trabalhei. Você já tomou café?" }
+    - { speaker: "Caio", text: "Noch nicht. Komm, wir gehen!", translation: "Ainda não. Vem, vamos!" }
+lessons:
+  - title: "Particípios regulares"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Particípio de *machen*:" }
+        options: ["gemacht", "gemachen", "machte"]
+        solution: { index: 0 }
+        tags: [perfekt-haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich habe Brot ___. (kaufen)" }
+        options: ["gekauft", "kaufen", "gekaufen"]
+        solution: { accepted: ["gekauft"] }
+        tags: [perfekt-haben]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu trabalhei muito.\"" }
+        options: ["Ich habe viel gearbeitet.", "Ich habe gearbeitet viel.", "Ich viel gearbeitet habe."]
+        solution: { index: 0 }
+        explanation: "O particípio vai para o FIM da frase."
+        tags: [perfekt-haben]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["gemacht", "feito"], ["gekauft", "comprado"], ["gearbeitet", "trabalhado"], ["gestern", "ontem"]]
+        tags: [perfekt-haben]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O que você fez ontem?" }
+        distractors: ["machst", "bist"]
+        solution: { accepted: ["Was hast du gestern gemacht ?"] }
+        tags: [perfekt-haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Gestern habe ich gekocht." }
+        options: ["Ontem eu cozinhei.", "Amanhã eu cozinho.", "Hoje eu cozinho."]
+        solution: { index: 0 }
+        tags: [perfekt-haben, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós compramos pão." }
+        solution: { accepted: ["Wir haben Brot gekauft."] }
+        tags: [perfekt-haben]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich habe viel gearbeitet." }
+        solution: { accepted: ["Ich habe viel gearbeitet."] }
+        tags: [perfekt-haben, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Semana passada eu trabalhei." }
+        solution: { accepted: ["Letzte Woche habe ich gearbeitet.", "Ich habe letzte Woche gearbeitet."] }
+        commonErrorKeys: [verb-second]
+        tags: [perfekt-haben, verb-second]
+  - title: "Particípios irregulares"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["gegessen", "comido"], ["getrunken", "bebido"], ["gesehen", "visto"], ["gelesen", "lido"]]
+        tags: [partizip-irregular]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Particípio de *trinken*:" }
+        options: ["getrunken", "getrinkt", "getrankt"]
+        solution: { index: 0 }
+        tags: [partizip-irregular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Hast du den Film ___?" }
+        options: ["gesehen", "gesieht", "sehen"]
+        solution: { accepted: ["gesehen"] }
+        tags: [partizip-irregular]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós comemos pizza." }
+        solution: { accepted: ["Wir haben Pizza gegessen."] }
+        tags: [partizip-irregular]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela leu um livro." }
+        distractors: ["gelest", "ist"]
+        solution: { accepted: ["Sie hat ein Buch gelesen ."] }
+        tags: [partizip-irregular]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Er hat Kaffee getrunken." }
+        options: ["Ele tomou café.", "Ele vai tomar café.", "Ele não gosta de café."]
+        solution: { index: 0 }
+        tags: [partizip-irregular, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich habe eine E-Mail ___." }
+        options: ["geschrieben", "geschreibt", "schreiben"]
+        solution: { accepted: ["geschrieben"] }
+        tags: [partizip-irregular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hast du den Film gesehen?" }
+        solution: { accepted: ["Hast du den Film gesehen?"] }
+        tags: [partizip-irregular, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Der Film war super.\" — A pessoa…" }
+        options: ["gostou do filme", "não viu o filme", "achou o filme chato"]
+        solution: { index: 0 }
+        tags: [reading]
+  - title: "Sem ge-"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Particípio de *besuchen*:" }
+        options: ["besucht", "gebesucht", "besuchen"]
+        solution: { index: 0 }
+        explanation: "Prefixo *be-* é inseparável: sem *ge-*."
+        tags: [partizip-no-ge]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Particípio de *telefonieren*:" }
+        options: ["telefoniert", "getelefoniert", "telefoniertet"]
+        solution: { index: 0 }
+        tags: [partizip-no-ge]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["besucht", "visitado"], ["telefoniert", "telefonado"], ["geschrieben", "escrito"], ["der Film", "o filme"]]
+        tags: [partizip-no-ge]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Wir haben Oma ___." }
+        options: ["besucht", "gebesucht", "besuchen"]
+        solution: { accepted: ["besucht"] }
+        tags: [partizip-no-ge]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu falei com a mamãe por telefone." }
+        solution: { accepted: ["Ich habe mit Mama telefoniert.", "Ich habe mit meiner Mutter telefoniert.", "Ich habe mit der Mama telefoniert."] }
+        tags: [partizip-no-ge]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Am Samstag habe ich meine Tante besucht." }
+        options: ["No sábado visitei minha tia.", "No sábado minha tia me visitou.", "No domingo visitei minha tia."]
+        solution: { index: 0 }
+        tags: [partizip-no-ge, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você entendeu?" }
+        distractors: ["geverstanden", "bist"]
+        solution: { accepted: ["Hast du verstanden ?"] }
+        tags: [partizip-no-ge]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wir haben Oma besucht." }
+        solution: { accepted: ["Wir haben Oma besucht."] }
+        tags: [partizip-no-ge, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Você já comeu?\" — \"Ainda não.\"" }
+        options: ["Hast du schon gegessen? — Noch nicht.", "Hast du noch gegessen? — Schon nicht.", "Bist du schon gegessen? — Nicht noch."]
+        solution: { index: 0 }
+        tags: [perfekt-haben]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["schon", "já"], ["noch nicht", "ainda não"], ["letzte Woche", "semana passada"], ["am Wochenende", "no fim de semana"]]
+        tags: [perfekt-haben]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O que você fez no fim de semana?" }
+        distractors: ["machst", "im"]
+        solution: { accepted: ["Was hast du am Wochenende gemacht ?"] }
+        tags: [perfekt-haben]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ontem eu vi um filme." }
+        solution: { accepted: ["Gestern habe ich einen Film gesehen.", "Ich habe gestern einen Film gesehen."] }
+        commonErrorKeys: [verb-second]
+        tags: [partizip-irregular, verb-second]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Caio: \"Ich habe einen Film gesehen und mit meiner Mutter telefoniert.\" — O que ele fez no domingo?" }
+        options: ["Viu um filme e ligou para a mãe", "Visitou a mãe", "Trabalhou"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hast du schon Kaffee getrunken?" }
+        options: ["Você já tomou café?", "Você quer café?", "Você ainda não tomou café?"]
+        solution: { index: 0 }
+        tags: [partizip-irregular, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ainda não, mas eu comprei pão." }
+        solution: { accepted: ["Noch nicht, aber ich habe Brot gekauft."] }
+        tags: [perfekt-haben]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Was hast du am Wochenende gemacht?" }
+        solution: { accepted: ["Was hast du am Wochenende gemacht?"] }
+        tags: [perfekt-haben, listening]

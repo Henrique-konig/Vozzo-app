@@ -1,0 +1,267 @@
+course: pt-de
+level: B1
+unit: 2
+status: reviewed
+title: "Früher war alles anders"
+goal: "Consigo contar histórias do passado como os alemães escrevem (Präteritum)"
+grammar:
+  - key: praeteritum-sein-haben
+    note: "Na fala, o passado usa *Perfekt*, mas *sein*, *haben* e os modais quase sempre vão no *Präteritum*: *ich war, ich hatte, ich konnte, ich musste, ich wollte*."
+    contrast: "*Ich habe gewesen* não existe. Diga *Ich war* (ou *Ich bin … gewesen*, mais raro)."
+  - key: praeteritum-weak-strong
+    note: "Fracos: radical + *-te*: *machen → machte, arbeiten → arbeitete*. Fortes mudam a vogal: *gehen → ging, kommen → kam, sehen → sah, finden → fand*."
+    contrast: "1ª e 3ª pessoa são iguais e sem terminação: *ich ging / er ging*."
+  - key: frueher-damals
+    note: "Marcadores: *früher* (antigamente), *damals* (naquela época), *als Kind* (quando criança), *vor zehn Jahren* (há dez anos)."
+    contrast: "'Há dez anos' = *vor zehn Jahren* (dativo, *-n*). Não use *seit* para passado terminado."
+items:
+  - { kind: word, term: "war", translation: "era / estava (sein)", example: "Früher war alles anders." }
+  - { kind: word, term: "hatte", translation: "tinha (haben)", example: "Ich hatte keine Zeit." }
+  - { kind: word, term: "konnte", translation: "podia / conseguia", example: "Ich konnte nicht schwimmen." }
+  - { kind: word, term: "musste", translation: "tinha que", example: "Ich musste früh aufstehen." }
+  - { kind: word, term: "wollte", translation: "queria", example: "Er wollte Arzt werden." }
+  - { kind: word, term: "ging", translation: "foi / ia (gehen)", example: "Ich ging jeden Tag zu Fuß." }
+  - { kind: word, term: "kam", translation: "veio / chegou (kommen)", example: "Er kam zu spät." }
+  - { kind: word, term: "sah", translation: "viu (sehen)", example: "Sie sah einen Fuchs." }
+  - { kind: word, term: "fand", translation: "achou / encontrou (finden)", example: "Ich fand das toll." }
+  - { kind: word, term: "wohnte", translation: "morava", example: "Wir wohnten auf dem Land." }
+  - { kind: word, term: "früher", translation: "antigamente", example: "Früher war alles anders." }
+  - { kind: word, term: "damals", translation: "naquela época", example: "Damals gab es kein Internet." }
+  - { kind: phrase, term: "als Kind", translation: "quando criança", example: "Als Kind wohnte ich in Recife." }
+  - { kind: phrase, term: "vor zehn Jahren", translation: "há dez anos", example: "Vor zehn Jahren kam ich nach Deutschland." }
+  - { kind: phrase, term: "gab es", translation: "havia (es gibt → es gab)", example: "Damals gab es kein Handy." }
+  - { kind: phrase, term: "das Dorf", translation: "a aldeia / vilarejo", example: "Wir wohnten in einem kleinen Dorf." }
+story:
+  title: "Opas Geschichte"
+  lines:
+    - { speaker: "Opa", text: "Als Kind wohnte ich in einem kleinen Dorf.", translation: "Quando criança eu morava num vilarejo pequeno." }
+    - { speaker: "Opa", text: "Damals gab es kein Fernsehen und kein Handy.", translation: "Naquela época não havia televisão nem celular." }
+    - { speaker: "Mia", text: "Was hast du dann den ganzen Tag gemacht?", translation: "Então o que você fazia o dia todo?" }
+    - { speaker: "Opa", text: "Ich musste früh aufstehen und meinem Vater helfen.", translation: "Eu tinha que acordar cedo e ajudar meu pai." }
+    - { speaker: "Opa", text: "Die Schule war weit, also ging ich jeden Tag eine Stunde zu Fuß.", translation: "A escola era longe, então eu andava uma hora a pé todo dia." }
+    - { speaker: "Mia", text: "Wow! Und was wolltest du werden?", translation: "Uau! E o que você queria ser?" }
+    - { speaker: "Opa", text: "Ich wollte Lehrer werden. Und vor fünfzig Jahren war ich es dann auch.", translation: "Eu queria ser professor. E há cinquenta anos eu virei mesmo." }
+lessons:
+  - title: "war, hatte"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 2
+        pairs: [["war", "era/estava"], ["hatte", "tinha"], ["konnte", "conseguia"], ["musste", "tinha que"]]
+        tags: [praeteritum-sein-haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Früher ___ alles anders." }
+        options: ["war", "ist", "hatte"]
+        solution: { accepted: ["war"] }
+        tags: [praeteritum-sein-haben, frueher-damals]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ontem eu não tive tempo\" (fala natural):" }
+        options: ["Gestern hatte ich keine Zeit.", "Gestern habe ich keine Zeit gehabt gewesen.", "Gestern hatte ich nicht Zeit."]
+        solution: { index: 0 }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [praeteritum-sein-haben]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu não conseguia nadar." }
+        solution: { accepted: ["Ich konnte nicht schwimmen."] }
+        tags: [praeteritum-sein-haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ___ früh aufstehen." }
+        options: ["musste", "muss", "müsste"]
+        solution: { accepted: ["musste"] }
+        tags: [praeteritum-sein-haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Er wollte Arzt werden." }
+        options: ["Ele queria ser médico.", "Ele vai ser médico.", "Ele foi ao médico."]
+        solution: { index: 0 }
+        tags: [praeteritum-sein-haben, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu tinha que ajudar meu pai." }
+        distractors: ["muss", "mein"]
+        solution: { accepted: ["Ich musste meinem Vater helfen ."] }
+        commonErrorKeys: [mit-dativ]
+        tags: [praeteritum-sein-haben]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich hatte keine Zeit." }
+        solution: { accepted: ["Ich hatte keine Zeit."] }
+        tags: [praeteritum-sein-haben, listening]
+  - title: "Verbos fortes"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["ging", "gehen"], ["kam", "kommen"], ["sah", "sehen"], ["fand", "finden"]]
+        tags: [praeteritum-weak-strong]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Er ___ zu spät. (kommen)" }
+        options: ["kam", "kommte", "kamt"]
+        solution: { accepted: ["kam"] }
+        tags: [praeteritum-weak-strong]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wir ___ auf dem Land. (wohnen)" }
+        options: ["wohnten", "wohnte", "wohnen"]
+        solution: { accepted: ["wohnten"] }
+        tags: [praeteritum-weak-strong]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Präteritum de *ich mache*:" }
+        options: ["ich machte", "ich machete", "ich mach"]
+        solution: { index: 0 }
+        tags: [praeteritum-weak-strong]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela viu uma raposa." }
+        solution: { accepted: ["Sie sah einen Fuchs."] }
+        tags: [praeteritum-weak-strong]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich fand das toll." }
+        options: ["Achei isso ótimo.", "Encontrei isso ali.", "Acho isso chato."]
+        solution: { index: 0 }
+        tags: [praeteritum-weak-strong, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu ia a pé todo dia." }
+        distractors: ["gehte", "mit"]
+        solution: { accepted: ["Ich ging jeden Tag zu Fuß ."] }
+        tags: [praeteritum-weak-strong]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wir wohnten auf dem Land." }
+        solution: { accepted: ["Wir wohnten auf dem Land."] }
+        tags: [praeteritum-weak-strong, listening]
+  - title: "Antigamente"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["früher", "antigamente"], ["damals", "naquela época"], ["als Kind", "quando criança"], ["das Dorf", "o vilarejo"]]
+        tags: [frueher-damals]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Há dez anos eu vim para a Alemanha\":" }
+        options: ["Vor zehn Jahren kam ich nach Deutschland.", "Seit zehn Jahren kam ich nach Deutschland.", "Vor zehn Jahre kam ich nach Deutschland."]
+        solution: { index: 0 }
+        tags: [frueher-damals]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Naquela época não havia internet." }
+        solution: { accepted: ["Damals gab es kein Internet.", "Damals gab es noch kein Internet."] }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [frueher-damals]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Damals ___ es kein Handy." }
+        options: ["gab", "gibt", "hatte"]
+        solution: { accepted: ["gab"] }
+        tags: [frueher-damals]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quando criança eu morava em Recife." }
+        distractors: ["wohne", "wenn"]
+        solution: { accepted: ["Als Kind wohnte ich in Recife ."] }
+        commonErrorKeys: [verb-second]
+        tags: [frueher-damals]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wir wohnten in einem kleinen Dorf." }
+        options: ["Morávamos num vilarejo pequeno.", "Moramos numa cidade grande.", "Visitamos um vilarejo pequeno."]
+        solution: { index: 0 }
+        tags: [frueher-damals, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Antigamente tudo era diferente." }
+        solution: { accepted: ["Früher war alles anders."] }
+        commonErrorKeys: [verb-second]
+        tags: [frueher-damals]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Vor zehn Jahren kam ich nach Deutschland." }
+        solution: { accepted: ["Vor zehn Jahren kam ich nach Deutschland."] }
+        tags: [frueher-damals, listening]
+  - title: "A história do vovô"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Die Schule war weit, also ging ich jeden Tag eine Stunde zu Fuß.\" — Como o avô ia à escola?" }
+        options: ["A pé, uma hora por dia", "De ônibus", "De bicicleta, perto de casa"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Em um e-mail ou conversa, qual forma soa mais natural para 'eu fui ao cinema'?" }
+        options: ["Ich bin ins Kino gegangen.", "Ich ging ins Kino.", "Ich gehte ins Kino."]
+        solution: { index: 0 }
+        explanation: "Na fala o *Perfekt* domina. O *Präteritum* de verbos comuns aparece mais em textos e histórias."
+        tags: [praeteritum-weak-strong]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu queria ser professor." }
+        solution: { accepted: ["Ich wollte Lehrer werden.", "Ich wollte Lehrerin werden."] }
+        tags: [praeteritum-sein-haben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Als ich nach Berlin ___, sprach ich kein Deutsch." }
+        options: ["kam", "komme", "gekommen"]
+        solution: { accepted: ["kam"] }
+        commonErrorKeys: [als-wenn]
+        tags: [praeteritum-weak-strong]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A escola era longe." }
+        distractors: ["ist", "weit"]
+        solution: { accepted: ["Die Schule war weit ."] }
+        tags: [praeteritum-sein-haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Damals gab es kein Fernsehen und kein Handy." }
+        options: ["Naquela época não havia TV nem celular.", "Hoje não tem TV nem celular.", "Naquela época tinha TV, mas não celular."]
+        solution: { index: 0 }
+        tags: [frueher-damals, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele chegou atrasado." }
+        solution: { accepted: ["Er kam zu spät.", "Er ist zu spät gekommen."] }
+        tags: [praeteritum-weak-strong]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Früher war alles anders." }
+        solution: { accepted: ["Früher war alles anders."] }
+        tags: [frueher-damals, listening]

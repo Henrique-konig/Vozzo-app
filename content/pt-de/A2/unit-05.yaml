@@ -1,0 +1,266 @@
+course: pt-de
+level: A2
+unit: 5
+status: reviewed
+title: "Gesundheit"
+goal: "Consigo dizer o que dói, marcar consulta e entender conselhos do médico"
+grammar:
+  - key: weh-tun
+    note: "Dor: *Mir tut der Kopf weh.* (a cabeça me dói) ou *Ich habe Kopfschmerzen.* Plural: *Mir tun die Füße weh.*"
+    contrast: "Igual a *gefallen*: a parte do corpo é o sujeito, você vai no dativo (*mir*). Não diga *Ich tue Kopf weh*."
+  - key: modal-sollen-muessen
+    note: "*müssen* = ter que (obrigação); *sollen* = dever (conselho de outra pessoa); *dürfen* = poder (permissão). O modal fica na posição 2 e o verbo principal vai para o fim, no infinitivo."
+    contrast: "*Sie müssen nicht kommen* = você não precisa vir. 'Você não pode' (proibição) é *Sie dürfen nicht…*."
+  - key: imperativ-sie
+    note: "Imperativo formal: verbo + *Sie*. *Nehmen Sie die Tabletten.* *Trinken Sie viel Wasser.*"
+    contrast: "O médico sempre usa *Sie*. Com amigos: *Nimm…!*, *Trink…!*."
+items:
+  - { kind: phrase, term: "der Kopf", translation: "a cabeça", example: "Mir tut der Kopf weh." }
+  - { kind: phrase, term: "der Bauch", translation: "a barriga", example: "Mir tut der Bauch weh." }
+  - { kind: phrase, term: "der Rücken", translation: "as costas", example: "Mein Rücken tut weh." }
+  - { kind: phrase, term: "der Hals", translation: "a garganta / o pescoço", example: "Ich habe Halsschmerzen." }
+  - { kind: phrase, term: "der Termin", translation: "a consulta (horário marcado)", example: "Ich möchte einen Termin." }
+  - { kind: phrase, term: "die Tabletten", translation: "os comprimidos", example: "Nehmen Sie die Tabletten." }
+  - { kind: phrase, term: "das Rezept", translation: "a receita (médica)", example: "Hier ist das Rezept." }
+  - { kind: phrase, term: "die Erkältung", translation: "o resfriado", example: "Ich habe eine Erkältung." }
+  - { kind: word, term: "krank", translation: "doente", example: "Ich bin krank." }
+  - { kind: word, term: "weh", translation: "(doer) — *weh tun*", example: "Mir tut der Bauch weh." }
+  - { kind: word, term: "Kopfschmerzen", translation: "dor de cabeça", example: "Ich habe Kopfschmerzen." }
+  - { kind: word, term: "Fieber", translation: "febre", example: "Haben Sie Fieber?" }
+  - { kind: word, term: "müssen", translation: "ter que", example: "Sie müssen im Bett bleiben." }
+  - { kind: word, term: "sollen", translation: "dever (conselho)", example: "Ich soll viel trinken." }
+  - { kind: word, term: "dürfen", translation: "poder (permissão)", example: "Sie dürfen keinen Sport machen." }
+  - { kind: phrase, term: "gute Besserung", translation: "melhoras", example: "Gute Besserung!" }
+story:
+  title: "Beim Arzt"
+  lines:
+    - { speaker: "Ärztin", text: "Guten Tag. Was fehlt Ihnen?", translation: "Boa tarde. O que você está sentindo?" }
+    - { speaker: "Rafa", text: "Mir tut der Kopf weh, und ich habe Fieber.", translation: "Minha cabeça dói e estou com febre." }
+    - { speaker: "Ärztin", text: "Seit wann haben Sie Fieber?", translation: "Desde quando você está com febre?" }
+    - { speaker: "Rafa", text: "Seit gestern. Ich glaube, ich habe eine Erkältung.", translation: "Desde ontem. Acho que estou resfriado." }
+    - { speaker: "Ärztin", text: "Sie müssen zwei Tage im Bett bleiben. Trinken Sie viel Wasser.", translation: "Você precisa ficar dois dias de cama. Beba muita água." }
+    - { speaker: "Ärztin", text: "Hier ist das Rezept. Nehmen Sie die Tabletten dreimal am Tag.", translation: "Aqui está a receita. Tome os comprimidos três vezes ao dia." }
+    - { speaker: "Ärztin", text: "Gute Besserung!", translation: "Melhoras!" }
+lessons:
+  - title: "O corpo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["der Kopf", "a cabeça"], ["der Bauch", "a barriga"], ["der Rücken", "as costas"], ["der Hals", "a garganta"]]
+        tags: [body]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Um amigo está doente. Você diz:" }
+        options: ["Gute Besserung!", "Guten Appetit!", "Gute Reise!"]
+        solution: { index: 0 }
+        tags: [health]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Ich bin krank." }
+        options: ["Estou doente.", "Estou cansado.", "Estou com fome."]
+        solution: { index: 0 }
+        tags: [health, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Estou com dor de cabeça." }
+        solution: { accepted: ["Ich habe Kopfschmerzen.", "Mir tut der Kopf weh.", "Der Kopf tut mir weh."] }
+        tags: [weh-tun]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["krank", "doente"], ["Fieber", "febre"], ["die Erkältung", "o resfriado"], ["Kopfschmerzen", "dor de cabeça"]]
+        tags: [health]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você está com febre? (formal)" }
+        distractors: ["hast", "du"]
+        solution: { accepted: ["Haben Sie Fieber ?"] }
+        commonErrorKeys: [sie-formal]
+        tags: [health]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich habe eine Erkältung." }
+        solution: { accepted: ["Ich habe eine Erkältung."] }
+        tags: [health, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "*Was fehlt Ihnen?* — o médico está perguntando…" }
+        options: ["O que você está sentindo?", "O que está faltando na sua casa?", "Onde você mora?"]
+        solution: { index: 0 }
+        tags: [culture]
+  - title: "Dói!"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Minha barriga dói\":" }
+        options: ["Mir tut der Bauch weh.", "Ich tue der Bauch weh.", "Mich tut der Bauch weh."]
+        solution: { index: 0 }
+        tags: [weh-tun]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Mir ___ die Füße weh." }
+        options: ["tun", "tut", "tue"]
+        solution: { accepted: ["tun"] }
+        explanation: "*die Füße* é plural → *tun*."
+        tags: [weh-tun]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Mein Rücken tut ___." }
+        options: ["weh", "krank", "schlecht"]
+        solution: { accepted: ["weh"] }
+        tags: [weh-tun]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Minhas costas doem." }
+        solution: { accepted: ["Mir tut der Rücken weh.", "Mein Rücken tut weh.", "Der Rücken tut mir weh.", "Ich habe Rückenschmerzen."] }
+        tags: [weh-tun]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mir tut der Bauch weh." }
+        options: ["Minha barriga dói.", "Minha cabeça dói.", "Estou com fome."]
+        solution: { index: 0 }
+        tags: [weh-tun, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Minha cabeça dói e estou com febre." }
+        distractors: ["mich", "bin"]
+        solution: { accepted: ["Mir tut der Kopf weh , und ich habe Fieber ."] }
+        tags: [weh-tun]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou com febre desde ontem." }
+        solution: { accepted: ["Ich habe seit gestern Fieber.", "Seit gestern habe ich Fieber."] }
+        commonErrorKeys: [seit-present]
+        tags: [health]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich habe Halsschmerzen." }
+        solution: { accepted: ["Ich habe Halsschmerzen."] }
+        tags: [weh-tun, listening]
+  - title: "Conselhos do médico"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["müssen", "ter que"], ["sollen", "dever"], ["dürfen", "ter permissão"], ["der Termin", "a consulta"]]
+        tags: [modal-sollen-muessen]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sie ___ zwei Tage im Bett bleiben." }
+        options: ["müssen", "muss", "musst"]
+        solution: { accepted: ["müssen"] }
+        tags: [modal-sollen-muessen]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Onde fica o verbo principal?" }
+        options: ["Sie dürfen keinen Sport machen.", "Sie dürfen machen keinen Sport.", "Sie machen dürfen keinen Sport."]
+        solution: { index: 0 }
+        explanation: "Modal na posição 2, infinitivo no fim."
+        commonErrorKeys: [modal-zu]
+        tags: [modal-sollen-muessen]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*Sie müssen nicht kommen.* Significa…" }
+        options: ["Você não precisa vir.", "Você não pode vir.", "Você não quer vir."]
+        solution: { index: 0 }
+        tags: [modal-sollen-muessen]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Beba muita água. (formal)" }
+        solution: { accepted: ["Trinken Sie viel Wasser."] }
+        tags: [imperativ-sie]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tome os comprimidos três vezes ao dia." }
+        distractors: ["nimmt", "Tag"]
+        solution: { accepted: ["Nehmen Sie die Tabletten dreimal am Tag ."] }
+        tags: [imperativ-sie]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich soll viel trinken." }
+        options: ["Devo beber bastante (me disseram).", "Quero beber muito.", "Não posso beber."]
+        solution: { index: 0 }
+        tags: [modal-sollen-muessen, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Hier ist das Rezept." }
+        solution: { accepted: ["Hier ist das Rezept."] }
+        tags: [health, listening]
+  - title: "Marcando consulta"
+    exercises:
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu gostaria de marcar uma consulta." }
+        solution: { accepted: ["Ich möchte einen Termin.", "Ich hätte gern einen Termin.", "Ich möchte einen Termin machen.", "Ich möchte einen Termin vereinbaren."] }
+        tags: [health]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich möchte ___ Termin." }
+        options: ["einen", "ein", "eine"]
+        solution: { accepted: ["einen"] }
+        explanation: "*der Termin* (masculino) no acusativo → *einen*."
+        tags: [health]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Sie müssen zwei Tage im Bett bleiben. Trinken Sie viel Wasser.\" — O que o Rafa deve fazer?" }
+        options: ["Ficar de cama e beber água", "Ir trabalhar e tomar café", "Fazer esporte"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você não pode fazer esporte. (formal)" }
+        distractors: ["müssen", "nicht"]
+        solution: { accepted: ["Sie dürfen keinen Sport machen ."] }
+        tags: [modal-sollen-muessen]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Nehmen Sie die Tabletten." }
+        options: ["Tome os comprimidos.", "Compre os comprimidos.", "Não tome os comprimidos."]
+        solution: { index: 0 }
+        tags: [imperativ-sie, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu tenho que ficar na cama." }
+        solution: { accepted: ["Ich muss im Bett bleiben."] }
+        tags: [modal-sollen-muessen]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Alemanha, para faltar ao trabalho doente você precisa de uma *Krankmeldung*. Ela vem de…" }
+        options: ["Um médico", "O chefe", "A farmácia"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Gute Besserung!" }
+        solution: { accepted: ["Gute Besserung!"] }
+        tags: [health, listening]

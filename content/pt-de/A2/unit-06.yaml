@@ -1,0 +1,264 @@
+course: pt-de
+level: A2
+unit: 6
+status: reviewed
+title: "Wohnen"
+goal: "Consigo descrever minha casa e dizer onde as coisas estão e para onde vão"
+grammar:
+  - key: wechsel-wo
+    note: "Preposições de duas vias (*in, an, auf, unter, über, vor, hinter, neben, zwischen*): **onde?** (*wo?*, parado) → dativo. *Das Buch liegt auf dem Tisch.*"
+    contrast: "Verbos de posição parada: *liegen* (deitado), *stehen* (em pé), *hängen* (pendurado). Todos com dativo."
+  - key: wechsel-wohin
+    note: "**Para onde?** (*wohin?*, movimento) → acusativo. *Ich lege das Buch auf den Tisch.* Verbos de movimento: *legen, stellen, hängen*."
+    contrast: "Mesma preposição, caso diferente: *im Zimmer* (no quarto, parado) × *ins Zimmer* (para dentro do quarto)."
+  - key: wohnung-vocab
+    note: "*die Wohnung* (apartamento), *das Zimmer* (cômodo), *die Miete* (aluguel), *die Nebenkosten* (condomínio/contas), *WG* (república)."
+    contrast: "*Warmmiete* já inclui aquecimento e contas; *Kaltmiete* não. Pergunte sempre qual é."
+items:
+  - { kind: phrase, term: "die Wohnung", translation: "o apartamento", example: "Die Wohnung hat drei Zimmer." }
+  - { kind: phrase, term: "das Zimmer", translation: "o cômodo / quarto", example: "Das Zimmer ist hell." }
+  - { kind: phrase, term: "die Küche", translation: "a cozinha", example: "Die Küche ist klein." }
+  - { kind: phrase, term: "das Bad", translation: "o banheiro", example: "Das Bad ist neben der Küche." }
+  - { kind: phrase, term: "die Miete", translation: "o aluguel", example: "Die Miete ist hoch." }
+  - { kind: phrase, term: "der Tisch", translation: "a mesa", example: "Das Buch liegt auf dem Tisch." }
+  - { kind: phrase, term: "der Schrank", translation: "o armário", example: "Die Jacke hängt im Schrank." }
+  - { kind: phrase, term: "das Sofa", translation: "o sofá", example: "Die Katze liegt auf dem Sofa." }
+  - { kind: phrase, term: "das Bett", translation: "a cama", example: "Ich stelle das Bett an die Wand." }
+  - { kind: phrase, term: "die Wand", translation: "a parede", example: "Das Bild hängt an der Wand." }
+  - { kind: word, term: "liegt", translation: "está (deitado)", example: "Das Handy liegt auf dem Tisch." }
+  - { kind: word, term: "steht", translation: "está (em pé)", example: "Die Lampe steht neben dem Sofa." }
+  - { kind: word, term: "hängt", translation: "está pendurado", example: "Das Bild hängt an der Wand." }
+  - { kind: word, term: "hell", translation: "claro / iluminado", example: "Das Zimmer ist hell." }
+  - { kind: word, term: "unter", translation: "embaixo de", example: "Der Hund liegt unter dem Tisch." }
+  - { kind: word, term: "zwischen", translation: "entre", example: "Das Bad ist zwischen der Küche und dem Schlafzimmer." }
+story:
+  title: "Die neue Wohnung"
+  lines:
+    - { speaker: "Ana", text: "Willkommen in meiner neuen Wohnung!", translation: "Bem-vinda ao meu apartamento novo!" }
+    - { speaker: "Lena", text: "Schön! Wie viele Zimmer hat die Wohnung?", translation: "Que bonito! Quantos cômodos tem o apartamento?" }
+    - { speaker: "Ana", text: "Zwei Zimmer, eine Küche und ein Bad. Das Wohnzimmer ist sehr hell.", translation: "Dois quartos, uma cozinha e um banheiro. A sala é muito iluminada." }
+    - { speaker: "Lena", text: "Und wie hoch ist die Miete?", translation: "E quanto é o aluguel?" }
+    - { speaker: "Ana", text: "Achthundert Euro warm.", translation: "Oitocentos euros com tudo incluído." }
+    - { speaker: "Lena", text: "Wohin stellst du das Sofa?", translation: "Onde você vai colocar o sofá?" }
+    - { speaker: "Ana", text: "An die Wand, zwischen das Fenster und die Tür.", translation: "Contra a parede, entre a janela e a porta." }
+lessons:
+  - title: "A casa"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Wohnung", "o apartamento"], ["das Zimmer", "o cômodo"], ["die Küche", "a cozinha"], ["das Bad", "o banheiro"]]
+        tags: [home]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*Warmmiete* significa…" }
+        options: ["Aluguel com aquecimento e contas incluídos", "Aluguel só do verão", "Aluguel sem contas"]
+        solution: { index: 0 }
+        tags: [wohnung-vocab, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "O apartamento tem três cômodos." }
+        solution: { accepted: ["Die Wohnung hat drei Zimmer."] }
+        tags: [home]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Die Miete ist hoch." }
+        options: ["O aluguel é alto.", "O aluguel é barato.", "O apartamento é alto."]
+        solution: { index: 0 }
+        tags: [wohnung-vocab, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Tisch", "a mesa"], ["der Schrank", "o armário"], ["das Sofa", "o sofá"], ["das Bett", "a cama"]]
+        tags: [home]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O quarto é iluminado." }
+        distractors: ["die", "hoch"]
+        solution: { accepted: ["Das Zimmer ist hell ."] }
+        tags: [home]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Küche ist klein." }
+        solution: { accepted: ["Die Küche ist klein."] }
+        tags: [home, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Quanto é o aluguel?" }
+        solution: { accepted: ["Wie hoch ist die Miete?", "Wie viel ist die Miete?", "Wie viel kostet die Miete?"] }
+        tags: [wohnung-vocab]
+  - title: "Onde está? (dativo)"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das Buch liegt auf ___ Tisch." }
+        options: ["dem", "den", "der"]
+        solution: { accepted: ["dem"] }
+        explanation: "Parado (*wo?*) → dativo: *dem Tisch*."
+        tags: [wechsel-wo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das Bild hängt an ___ Wand." }
+        options: ["der", "die", "den"]
+        solution: { accepted: ["der"] }
+        tags: [wechsel-wo]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Um livro deitado na mesa: o livro…" }
+        options: ["liegt", "steht", "hängt"]
+        solution: { index: 0 }
+        tags: [wechsel-wo]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O cachorro está deitado embaixo da mesa." }
+        solution: { accepted: ["Der Hund liegt unter dem Tisch."] }
+        tags: [wechsel-wo]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Lampe steht neben dem Sofa." }
+        options: ["A luminária está ao lado do sofá.", "A luminária está em cima do sofá.", "O sofá está ao lado da janela."]
+        solution: { index: 0 }
+        tags: [wechsel-wo, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A jaqueta está pendurada no armário." }
+        distractors: ["liegt", "den"]
+        solution: { accepted: ["Die Jacke hängt im Schrank ."] }
+        tags: [wechsel-wo]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["Das Bad ist zwischen der Küche und dem Schlafzimmer.", "Das Bad ist zwischen die Küche und das Schlafzimmer.", "Das Bad ist zwischen den Küche und dem Schlafzimmer."]
+        solution: { index: 0 }
+        tags: [wechsel-wo]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Katze liegt auf dem Sofa." }
+        solution: { accepted: ["Die Katze liegt auf dem Sofa."] }
+        tags: [wechsel-wo, listening]
+  - title: "Para onde? (acusativo)"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich lege das Buch auf ___ Tisch." }
+        options: ["den", "dem", "der"]
+        solution: { accepted: ["den"] }
+        explanation: "Movimento (*wohin?*) → acusativo: *den Tisch*."
+        tags: [wechsel-wohin]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Eu entro no quarto\" (movimento):" }
+        options: ["Ich gehe ins Zimmer.", "Ich gehe im Zimmer.", "Ich gehe zum Zimmer in."]
+        solution: { index: 0 }
+        explanation: "*in das* → *ins* (acusativo, movimento). *im* = parado."
+        tags: [wechsel-wohin]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich stelle das Bett an ___ Wand." }
+        options: ["die", "der", "dem"]
+        solution: { accepted: ["die"] }
+        tags: [wechsel-wohin]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["liegt", "está deitado"], ["steht", "está em pé"], ["hängt", "está pendurado"], ["zwischen", "entre"]]
+        tags: [wechsel-wo]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Onde você vai colocar o sofá? (informal)" }
+        solution: { accepted: ["Wohin stellst du das Sofa?", "Wo stellst du das Sofa hin?"] }
+        tags: [wechsel-wohin]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Contra a parede, entre a janela e a porta." }
+        distractors: ["der", "dem"]
+        solution: { accepted: ["An die Wand , zwischen das Fenster und die Tür ."] }
+        tags: [wechsel-wohin]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich stelle das Bett an die Wand." }
+        options: ["Coloco a cama contra a parede.", "A cama está contra a parede.", "Pinto a parede do quarto."]
+        solution: { index: 0 }
+        tags: [wechsel-wohin, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Bild hängt an der Wand." }
+        solution: { accepted: ["Das Bild hängt an der Wand."] }
+        tags: [wechsel-wo, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Zwei Zimmer, eine Küche und ein Bad. Das Wohnzimmer ist sehr hell.\" — Como é a sala?" }
+        options: ["Muito iluminada", "Muito pequena", "Muito cara"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual frase descreve movimento?" }
+        options: ["Ich hänge das Bild an die Wand.", "Das Bild hängt an der Wand.", "Das Bild ist an der Wand."]
+        solution: { index: 0 }
+        tags: [wechsel-wohin]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O banheiro fica ao lado da cozinha." }
+        solution: { accepted: ["Das Bad ist neben der Küche.", "Das Badezimmer ist neben der Küche."] }
+        tags: [wechsel-wo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Das Handy ___ auf dem Tisch." }
+        options: ["liegt", "legt", "stellt"]
+        solution: { accepted: ["liegt"] }
+        explanation: "*liegen* = estar deitado (parado). *legen* = deitar algo (movimento)."
+        tags: [wechsel-wo]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O apartamento tem dois quartos, uma cozinha e um banheiro." }
+        distractors: ["ist", "einen"]
+        solution: { accepted: ["Die Wohnung hat zwei Zimmer , eine Küche und ein Bad ."] }
+        tags: [home]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Willkommen in meiner neuen Wohnung!" }
+        options: ["Bem-vindo ao meu apartamento novo!", "Estou procurando um apartamento novo!", "Meu apartamento é velho!"]
+        solution: { index: 0 }
+        tags: [home, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu coloco o livro na mesa." }
+        solution: { accepted: ["Ich lege das Buch auf den Tisch."] }
+        tags: [wechsel-wohin]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Zimmer ist hell." }
+        solution: { accepted: ["Das Zimmer ist hell."] }
+        tags: [home, listening]

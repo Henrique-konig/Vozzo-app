@@ -1,0 +1,269 @@
+course: pt-de
+level: B1
+unit: 1
+status: reviewed
+title: "Arbeit und Beruf"
+goal: "Consigo falar do meu trabalho e justificar opiniões com orações subordinadas"
+grammar:
+  - key: nebensatz-dass
+    note: "*dass* (que) manda o verbo conjugado para o fim: *Ich glaube, dass die Arbeit interessant ist.*"
+    contrast: "Em português o verbo fica no meio ('que o trabalho é interessante'). Em alemão: ...*dass die Arbeit interessant **ist***."
+  - key: nebensatz-wenn
+    note: "*wenn* (quando/se) também manda o verbo para o fim. Se a oração com *wenn* vem primeiro, a principal começa pelo verbo: *Wenn ich Zeit habe, **lerne** ich Deutsch.*"
+    contrast: "Vírgula sempre antes de *dass*, *weil*, *wenn*. É obrigatória, não estilo."
+  - key: job-vocab
+    note: "*die Stelle* (vaga), *sich bewerben um* (candidatar-se a), *das Vorstellungsgespräch* (entrevista), *der Lebenslauf* (currículo), *Vollzeit/Teilzeit*."
+    contrast: "*der Chef* é o chefe mesmo, não 'cozinheiro chefe'. E *die Firma* = a empresa."
+items:
+  - { kind: phrase, term: "die Stelle", translation: "a vaga / o emprego", example: "Ich suche eine neue Stelle." }
+  - { kind: phrase, term: "der Lebenslauf", translation: "o currículo", example: "Ich schicke Ihnen meinen Lebenslauf." }
+  - { kind: phrase, term: "das Vorstellungsgespräch", translation: "a entrevista de emprego", example: "Morgen habe ich ein Vorstellungsgespräch." }
+  - { kind: phrase, term: "die Firma", translation: "a empresa", example: "Die Firma ist in Berlin." }
+  - { kind: phrase, term: "die Kollegen", translation: "os colegas", example: "Die Kollegen sind nett." }
+  - { kind: phrase, term: "das Gehalt", translation: "o salário", example: "Das Gehalt ist gut." }
+  - { kind: phrase, term: "die Erfahrung", translation: "a experiência", example: "Ich habe fünf Jahre Erfahrung." }
+  - { kind: word, term: "bewerbe", translation: "(me) candidato", example: "Ich bewerbe mich um die Stelle." }
+  - { kind: word, term: "Vollzeit", translation: "tempo integral", example: "Ich arbeite Vollzeit." }
+  - { kind: word, term: "Teilzeit", translation: "meio período", example: "Sie arbeitet Teilzeit." }
+  - { kind: word, term: "dass", translation: "que (conjunção)", example: "Ich glaube, dass es gut ist." }
+  - { kind: word, term: "wenn", translation: "quando / se", example: "Wenn ich Zeit habe, lese ich." }
+  - { kind: word, term: "verantwortlich", translation: "responsável", example: "Ich bin für das Team verantwortlich." }
+  - { kind: word, term: "Überstunden", translation: "horas extras", example: "Ich mache oft Überstunden." }
+  - { kind: word, term: "kündigen", translation: "pedir demissão / demitir", example: "Er will kündigen." }
+  - { kind: word, term: "zufrieden", translation: "satisfeito", example: "Ich bin mit meiner Arbeit zufrieden." }
+story:
+  title: "Das Vorstellungsgespräch"
+  lines:
+    - { speaker: "Frau Weber", text: "Warum bewerben Sie sich um diese Stelle?", translation: "Por que você está se candidatando a esta vaga?" }
+    - { speaker: "Caio", text: "Weil ich gern im Team arbeite und neue Erfahrungen sammeln möchte.", translation: "Porque gosto de trabalhar em equipe e quero ganhar novas experiências." }
+    - { speaker: "Frau Weber", text: "Was haben Sie bis jetzt gemacht?", translation: "O que você fez até agora?" }
+    - { speaker: "Caio", text: "Ich habe fünf Jahre Erfahrung. In meiner Firma war ich für drei Projekte verantwortlich.", translation: "Tenho cinco anos de experiência. Na minha empresa eu era responsável por três projetos." }
+    - { speaker: "Frau Weber", text: "Wir suchen jemanden in Vollzeit. Ist das ein Problem?", translation: "Procuramos alguém em tempo integral. Isso é um problema?" }
+    - { speaker: "Caio", text: "Nein, das ist kein Problem. Ich denke, dass ich gut zu Ihrem Team passe.", translation: "Não, não é problema. Acho que me encaixo bem na sua equipe." }
+    - { speaker: "Frau Weber", text: "Gut. Wenn Sie Fragen haben, schreiben Sie mir einfach.", translation: "Ótimo. Se tiver perguntas, é só me escrever." }
+lessons:
+  - title: "O mundo do trabalho"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Stelle", "a vaga"], ["der Lebenslauf", "o currículo"], ["die Firma", "a empresa"], ["das Gehalt", "o salário"]]
+        tags: [job-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Amanhã tenho uma entrevista de emprego\":" }
+        options: ["Morgen habe ich ein Vorstellungsgespräch.", "Morgen habe ich eine Vorstellung.", "Morgen habe ich ein Gespräch mit Freunden."]
+        solution: { index: 0 }
+        tags: [job-vocab]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["Vollzeit", "tempo integral"], ["Teilzeit", "meio período"], ["Überstunden", "horas extras"], ["die Kollegen", "os colegas"]]
+        tags: [job-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou procurando um emprego novo." }
+        solution: { accepted: ["Ich suche eine neue Stelle.", "Ich suche einen neuen Job.", "Ich suche eine neue Arbeit."] }
+        tags: [job-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich mache oft Überstunden." }
+        options: ["Faço horas extras com frequência.", "Trabalho meio período.", "Quase nunca trabalho."]
+        solution: { index: 0 }
+        tags: [job-vocab, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tenho cinco anos de experiência." }
+        distractors: ["bin", "Jahren"]
+        solution: { accepted: ["Ich habe fünf Jahre Erfahrung ."] }
+        items: ["die Erfahrung"]
+        tags: [job-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ___ mich um die Stelle." }
+        options: ["bewerbe", "bewirbt", "bewerben"]
+        solution: { accepted: ["bewerbe"] }
+        tags: [job-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Kollegen sind nett." }
+        solution: { accepted: ["Die Kollegen sind nett."] }
+        tags: [job-vocab, listening]
+  - title: "dass e weil"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["Ich glaube, dass die Arbeit interessant ist.", "Ich glaube, dass die Arbeit ist interessant.", "Ich glaube dass ist die Arbeit interessant."]
+        solution: { index: 0 }
+        tags: [nebensatz-dass]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Acho que me encaixo bem na equipe." }
+        distractors: ["passt", "weil"]
+        solution: { accepted: ["Ich denke , dass ich gut ins Team passe ."] }
+        tags: [nebensatz-dass]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Er sagt, dass er morgen nicht ___." }
+        options: ["kommt", "kommen", "komme"]
+        solution: { accepted: ["kommt"] }
+        tags: [nebensatz-dass]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu sei que o salário é bom." }
+        solution: { accepted: ["Ich weiß, dass das Gehalt gut ist."] }
+        tags: [nebensatz-dass]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["Ich lerne Deutsch, weil ich in Berlin arbeite.", "Ich lerne Deutsch, weil ich arbeite in Berlin.", "Ich lerne Deutsch weil arbeite ich in Berlin."]
+        solution: { index: 0 }
+        commonErrorKeys: [weil-verb-end]
+        tags: [nebensatz-dass]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele quer pedir demissão porque faz muitas horas extras." }
+        solution: { accepted: ["Er will kündigen, weil er viele Überstunden macht."] }
+        commonErrorKeys: [weil-verb-end]
+        tags: [nebensatz-dass]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich glaube, dass es gut ist." }
+        options: ["Acho que é bom.", "Sei que é ruim.", "Acho bom que seja assim."]
+        solution: { index: 0 }
+        tags: [nebensatz-dass, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Er will kündigen." }
+        solution: { accepted: ["Er will kündigen."] }
+        tags: [job-vocab, listening]
+  - title: "wenn"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["Wenn ich Zeit habe, lese ich.", "Wenn ich Zeit habe, ich lese.", "Wenn ich habe Zeit, lese ich."]
+        solution: { index: 0 }
+        explanation: "*wenn* manda *habe* para o fim; depois da vírgula vem o verbo da principal (*lese*), e só então o sujeito."
+        commonErrorKeys: [verb-second]
+        tags: [nebensatz-wenn]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wenn Sie Fragen haben, ___ Sie mir." }
+        options: ["schreiben", "Sie schreiben", "schreibt"]
+        solution: { accepted: ["schreiben"] }
+        tags: [nebensatz-wenn]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Se o salário for bom, aceito a vaga." }
+        distractors: ["ich", "dass"]
+        solution: { accepted: ["Wenn das Gehalt gut ist , nehme ich die Stelle ."] }
+        tags: [nebensatz-wenn]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quando eu tenho tempo, eu leio." }
+        solution: { accepted: ["Wenn ich Zeit habe, lese ich.", "Ich lese, wenn ich Zeit habe."] }
+        tags: [nebensatz-wenn]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Quando eu era criança\" (uma vez, no passado):" }
+        options: ["Als ich ein Kind war, …", "Wenn ich ein Kind war, …", "Wann ich ein Kind war, …"]
+        solution: { index: 0 }
+        explanation: "Um evento único no passado é *als*. *wenn* = sempre que / se."
+        commonErrorKeys: [als-wenn]
+        tags: [nebensatz-wenn]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wenn ich Zeit habe, lerne ich Deutsch." }
+        options: ["Quando tenho tempo, estudo alemão.", "Não tenho tempo para estudar alemão.", "Estudo alemão o tempo todo."]
+        solution: { index: 0 }
+        tags: [nebensatz-wenn, listening]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["dass", "que"], ["wenn", "quando/se"], ["verantwortlich", "responsável"], ["zufrieden", "satisfeito"]]
+        tags: [nebensatz-dass]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich bin mit meiner Arbeit zufrieden." }
+        solution: { accepted: ["Ich bin mit meiner Arbeit zufrieden."] }
+        tags: [job-vocab, listening]
+  - title: "Na entrevista"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Weil ich gern im Team arbeite und neue Erfahrungen sammeln möchte.\" — Por que o Caio quer a vaga?" }
+        options: ["Gosta de equipe e quer novas experiências", "Quer ganhar mais", "Mora perto da empresa"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu era responsável pela equipe." }
+        solution: { accepted: ["Ich war für das Team verantwortlich.", "Ich war verantwortlich für das Team."] }
+        tags: [job-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Vou te mandar meu currículo. (formal)" }
+        solution: { accepted: ["Ich schicke Ihnen meinen Lebenslauf.", "Ich sende Ihnen meinen Lebenslauf."] }
+        commonErrorKeys: [sie-formal]
+        tags: [job-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sie arbeitet ___, nur vormittags." }
+        options: ["Teilzeit", "Vollzeit", "Überstunden"]
+        solution: { accepted: ["Teilzeit"] }
+        tags: [job-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Alemanha, o currículo (*Lebenslauf*) costuma ser…" }
+        options: ["Em ordem cronológica, com foto opcional, bem objetivo", "Uma redação longa sobre sua vida", "Só uma lista de hobbies"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A empresa fica em Berlim." }
+        distractors: ["die", "nach"]
+        solution: { accepted: ["Die Firma ist in Berlin ."] }
+        tags: [job-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Morgen habe ich ein Vorstellungsgespräch." }
+        items: ["das Vorstellungsgespräch"]
+        options: ["Amanhã tenho uma entrevista de emprego.", "Amanhã começo no emprego novo.", "Amanhã tenho uma apresentação."]
+        solution: { index: 0 }
+        tags: [job-vocab, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Gehalt ist gut." }
+        solution: { accepted: ["Das Gehalt ist gut."] }
+        tags: [job-vocab, listening]

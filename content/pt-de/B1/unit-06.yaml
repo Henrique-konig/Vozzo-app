@@ -1,0 +1,266 @@
+course: pt-de
+level: B1
+unit: 6
+status: reviewed
+title: "Umwelt"
+goal: "Consigo falar de meio ambiente e descrever processos com a voz passiva"
+grammar:
+  - key: passiv-praesens
+    note: "Passiva = *werden* (posição 2) + particípio no fim: *Der Müll **wird** getrennt.* (O lixo é separado.) Plural: *Die Flaschen **werden** gesammelt.*"
+    contrast: "Em português usamos 'ser' ou 'se' (separa-se o lixo). Em alemão é sempre *werden*, nunca *sein*, para o processo."
+  - key: passiv-von
+    note: "Quem faz a ação, se importar, entra com *von* + dativo: *Das Glas wird von der Stadt abgeholt.*"
+    contrast: "Na maioria das vezes o agente nem aparece. Isso é normal e mais natural."
+  - key: umwelt-vocab
+    note: "*der Müll* (lixo), *trennen* (separar), *das Pfand* (depósito retornável de garrafas), *der Klimawandel*, *sparen* (economizar), *die Energie*."
+    contrast: "Na Alemanha você paga *Pfand* na garrafa (8–25 centavos) e recebe de volta ao devolvê-la no mercado."
+items:
+  - { kind: phrase, term: "der Müll", translation: "o lixo", example: "Der Müll wird getrennt." }
+  - { kind: phrase, term: "das Pfand", translation: "o depósito retornável", example: "Auf der Flasche ist Pfand." }
+  - { kind: phrase, term: "der Klimawandel", translation: "a mudança climática", example: "Der Klimawandel ist ein großes Problem." }
+  - { kind: phrase, term: "die Energie", translation: "a energia", example: "Wir müssen Energie sparen." }
+  - { kind: phrase, term: "die Flaschen", translation: "as garrafas", example: "Die Flaschen werden gesammelt." }
+  - { kind: phrase, term: "die Umwelt", translation: "o meio ambiente", example: "Ich will die Umwelt schützen." }
+  - { kind: word, term: "trennen", translation: "separar", example: "In Deutschland trennt man den Müll." }
+  - { kind: word, term: "getrennt", translation: "separado", example: "Der Müll wird getrennt." }
+  - { kind: word, term: "gesammelt", translation: "recolhido / coletado", example: "Das Papier wird gesammelt." }
+  - { kind: word, term: "recycelt", translation: "reciclado", example: "Das Plastik wird recycelt." }
+  - { kind: word, term: "sparen", translation: "economizar", example: "Wir sparen Wasser." }
+  - { kind: word, term: "schützen", translation: "proteger", example: "Wir müssen die Natur schützen." }
+  - { kind: word, term: "wird", translation: "é (passiva) / fica", example: "Das Glas wird abgeholt." }
+  - { kind: word, term: "Plastik", translation: "plástico", example: "Zu viel Plastik ist schlecht." }
+  - { kind: word, term: "Papier", translation: "papel", example: "Papier kommt in die blaue Tonne." }
+  - { kind: word, term: "Tonne", translation: "lixeira (contêiner)", example: "Die gelbe Tonne ist für Plastik." }
+story:
+  title: "Mülltrennung für Anfänger"
+  lines:
+    - { speaker: "Luiz", text: "Hilfe! Warum gibt es hier so viele Tonnen?", translation: "Socorro! Por que tem tantas lixeiras aqui?" }
+    - { speaker: "Frau Becker", text: "In Deutschland wird der Müll getrennt. Papier kommt in die blaue Tonne.", translation: "Na Alemanha o lixo é separado. Papel vai na lixeira azul." }
+    - { speaker: "Frau Becker", text: "Die gelbe Tonne ist für Plastik und Dosen. Das wird später recycelt.", translation: "A lixeira amarela é para plástico e latas. Isso é reciclado depois." }
+    - { speaker: "Luiz", text: "Und die Flaschen?", translation: "E as garrafas?" }
+    - { speaker: "Frau Becker", text: "Auf vielen Flaschen ist Pfand. Die bringen Sie zum Supermarkt zurück.", translation: "Muitas garrafas têm depósito. Você leva de volta ao supermercado." }
+    - { speaker: "Luiz", text: "Und dann bekomme ich Geld zurück? Super!", translation: "E aí eu recebo o dinheiro de volta? Ótimo!" }
+    - { speaker: "Frau Becker", text: "Genau. So schützen wir die Umwelt, und Sie sparen Geld.", translation: "Exato. Assim protegemos o meio ambiente e você economiza." }
+lessons:
+  - title: "Meio ambiente"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Müll", "o lixo"], ["die Umwelt", "o meio ambiente"], ["die Energie", "a energia"], ["der Klimawandel", "a mudança climática"]]
+        tags: [umwelt-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*Pfand* é…" }
+        options: ["Um valor pago na garrafa que volta quando você a devolve", "Uma multa por jogar lixo na rua", "Um imposto sobre plástico"]
+        solution: { index: 0 }
+        tags: [umwelt-vocab, culture]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["trennen", "separar"], ["sparen", "economizar"], ["schützen", "proteger"], ["Tonne", "lixeira"]]
+        tags: [umwelt-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Precisamos economizar energia." }
+        solution: { accepted: ["Wir müssen Energie sparen."] }
+        commonErrorKeys: [modal-zu]
+        tags: [umwelt-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Papier kommt in die blaue Tonne." }
+        options: ["Papel vai na lixeira azul.", "Plástico vai na lixeira amarela.", "Papel vai no lixo comum."]
+        solution: { index: 0 }
+        tags: [umwelt-vocab, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quero proteger o meio ambiente." }
+        distractors: ["zu", "schütze"]
+        solution: { accepted: ["Ich will die Umwelt schützen ."] }
+        commonErrorKeys: [modal-zu]
+        tags: [umwelt-vocab]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Die gelbe Tonne ist für ___." }
+        options: ["Plastik", "Papier", "Glas"]
+        solution: { accepted: ["Plastik"] }
+        tags: [umwelt-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Klimawandel ist ein großes Problem." }
+        solution: { accepted: ["Der Klimawandel ist ein großes Problem."] }
+        tags: [umwelt-vocab, listening]
+  - title: "A voz passiva"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Der Müll ___ getrennt." }
+        options: ["wird", "ist", "hat"]
+        solution: { accepted: ["wird"] }
+        tags: [passiv-praesens]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Die Flaschen ___ gesammelt." }
+        options: ["werden", "wird", "sind"]
+        solution: { accepted: ["werden"] }
+        tags: [passiv-praesens]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"O plástico é reciclado\":" }
+        options: ["Das Plastik wird recycelt.", "Das Plastik ist recycelt werden.", "Das Plastik wird recyceln."]
+        solution: { index: 0 }
+        tags: [passiv-praesens]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["getrennt", "separado"], ["gesammelt", "coletado"], ["recycelt", "reciclado"], ["wird", "é (passiva)"]]
+        tags: [passiv-praesens]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O papel é coletado." }
+        solution: { accepted: ["Das Papier wird gesammelt.", "Papier wird gesammelt."] }
+        tags: [passiv-praesens]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Na Alemanha o lixo é separado." }
+        distractors: ["ist", "trennt"]
+        solution: { accepted: ["In Deutschland wird der Müll getrennt ."] }
+        commonErrorKeys: [verb-second]
+        tags: [passiv-praesens]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Flaschen werden gesammelt." }
+        options: ["As garrafas são recolhidas.", "As garrafas foram quebradas.", "As garrafas estão cheias."]
+        solution: { index: 0 }
+        tags: [passiv-praesens, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der Müll wird getrennt." }
+        solution: { accepted: ["Der Müll wird getrennt."] }
+        tags: [passiv-praesens, listening]
+  - title: "Quem faz? (von)"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Das Glas wird ___ der Stadt abgeholt." }
+        options: ["von", "durch", "mit"]
+        solution: { accepted: ["von"] }
+        tags: [passiv-von]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ativa → passiva: *Die Stadt sammelt das Papier.*" }
+        options: ["Das Papier wird von der Stadt gesammelt.", "Das Papier wird die Stadt gesammelt.", "Das Papier sammelt von der Stadt."]
+        solution: { index: 0 }
+        tags: [passiv-von]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O lixo é recolhido pela cidade." }
+        solution: { accepted: ["Der Müll wird von der Stadt abgeholt.", "Der Müll wird von der Stadt gesammelt."] }
+        tags: [passiv-von]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*In Deutschland trennt man den Müll.* — *man* equivale a…" }
+        options: ["'se' impessoal (separa-se)", "'homem'", "'ninguém'"]
+        solution: { index: 0 }
+        explanation: "*man* + ativa é a alternativa coloquial à passiva."
+        tags: [passiv-von]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Isso é reciclado depois." }
+        distractors: ["ist", "recyceln"]
+        solution: { accepted: ["Das wird später recycelt ."] }
+        tags: [passiv-praesens]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Glas wird abgeholt." }
+        options: ["O vidro é recolhido.", "O vidro está quebrado.", "O vidro é caro."]
+        solution: { index: 0 }
+        tags: [passiv-von, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Na Alemanha se separa o lixo. (use man)" }
+        solution: { accepted: ["In Deutschland trennt man den Müll.", "Man trennt in Deutschland den Müll."] }
+        tags: [passiv-von]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wir sparen Wasser." }
+        solution: { accepted: ["Wir sparen Wasser."] }
+        tags: [umwelt-vocab, listening]
+  - title: "Pfand e lixeiras"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Auf vielen Flaschen ist Pfand. Die bringen Sie zum Supermarkt zurück.\" — O que fazer com as garrafas?" }
+        options: ["Devolver no supermercado", "Jogar na lixeira amarela", "Guardar em casa"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tem depósito na garrafa." }
+        solution: { accepted: ["Auf der Flasche ist Pfand.", "Die Flasche hat Pfand."] }
+        items: ["das Pfand"]
+        tags: [umwelt-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Zu viel ___ ist schlecht für die Umwelt." }
+        options: ["Plastik", "Pfand", "Energie sparen"]
+        solution: { accepted: ["Plastik"] }
+        tags: [umwelt-vocab]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Assim protegemos o meio ambiente." }
+        distractors: ["wir", "schützt"]
+        solution: { accepted: ["So schützen wir die Umwelt ."] }
+        tags: [umwelt-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual frase está na passiva?" }
+        options: ["Die Dosen werden recycelt.", "Die Dosen werden bald leer.", "Ich werde Dosen sammeln."]
+        solution: { index: 0 }
+        explanation: "*werden* + particípio = passiva. *werden* + adjetivo = ficar; *werden* + infinitivo = futuro."
+        tags: [passiv-praesens]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wir müssen die Natur schützen." }
+        options: ["Precisamos proteger a natureza.", "Precisamos visitar a natureza.", "A natureza nos protege."]
+        solution: { index: 0 }
+        tags: [umwelt-vocab, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "As garrafas são devolvidas ao supermercado." }
+        solution: { accepted: ["Die Flaschen werden zum Supermarkt zurückgebracht.", "Die Flaschen werden in den Supermarkt zurückgebracht."] }
+        tags: [passiv-praesens]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Plastik wird recycelt." }
+        solution: { accepted: ["Das Plastik wird recycelt."] }
+        tags: [passiv-praesens, listening]

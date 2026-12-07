@@ -1,0 +1,283 @@
+course: pt-de
+level: A2
+unit: 2
+status: reviewed
+title: "Reisen"
+goal: "Consigo contar uma viagem: aonde fui, como e quando cheguei"
+grammar:
+  - key: perfekt-sein
+    note: "Verbos de movimento (de um lugar para outro) e de mudança de estado usam *sein* no Perfekt: *Ich bin nach Berlin gefahren*, *Wir sind geflogen*, *Er ist angekommen*. Também *sein* e *bleiben*: *Ich bin zu Hause geblieben*."
+    contrast: "Em português todo passado usa o mesmo verbo. Em alemão, *Ich habe gefahren* é um erro clássico de brasileiro."
+  - key: nach-in-zu
+    note: "Para onde: *nach* + cidade/país sem artigo (*nach Berlin*), *in* + país com artigo ou lugar (*in die Schweiz*, *ins Hotel*), *zu* + pessoa ou lugar específico (*zum Bahnhof*, *zu meiner Tante*)."
+    contrast: "'Fui para a casa da minha tia' = *zu meiner Tante*. 'Vou para casa' é fixo: *nach Hause*."
+  - key: transport-mit
+    note: "Meio de transporte com *mit* + dativo: *mit dem Zug*, *mit dem Auto*, *mit dem Flugzeug*. A pé: *zu Fuß*."
+    contrast: "'De trem' não é *von Zug*: é *mit dem Zug*."
+items:
+  - { kind: word, term: "gefahren", translation: "ido (de veículo)", example: "Ich bin nach Hamburg gefahren." }
+  - { kind: word, term: "geflogen", translation: "voado", example: "Wir sind nach Lissabon geflogen." }
+  - { kind: word, term: "gegangen", translation: "ido (a pé)", example: "Sie ist ins Kino gegangen." }
+  - { kind: word, term: "angekommen", translation: "chegado", example: "Der Zug ist pünktlich angekommen." }
+  - { kind: word, term: "geblieben", translation: "ficado", example: "Ich bin zu Hause geblieben." }
+  - { kind: word, term: "gewesen", translation: "estado (sein)", example: "Bist du schon in Wien gewesen?" }
+  - { kind: phrase, term: "der Zug", translation: "o trem", example: "Der Zug hat Verspätung." }
+  - { kind: phrase, term: "das Flugzeug", translation: "o avião", example: "Das Flugzeug ist voll." }
+  - { kind: phrase, term: "der Bahnhof", translation: "a estação de trem", example: "Wo ist der Bahnhof?" }
+  - { kind: phrase, term: "der Koffer", translation: "a mala", example: "Mein Koffer ist schwer." }
+  - { kind: phrase, term: "die Fahrkarte", translation: "a passagem (trem/ônibus)", example: "Eine Fahrkarte nach Köln, bitte." }
+  - { kind: phrase, term: "nach Hause", translation: "para casa", example: "Ich fahre jetzt nach Hause." }
+  - { kind: phrase, term: "zu Fuß", translation: "a pé", example: "Wir sind zu Fuß gegangen." }
+  - { kind: phrase, term: "die Reise", translation: "a viagem", example: "Gute Reise!" }
+  - { kind: word, term: "pünktlich", translation: "pontual", example: "Der Bus ist pünktlich." }
+  - { kind: phrase, term: "der Urlaub", translation: "as férias", example: "Im Urlaub bin ich nach Italien gefahren." }
+story:
+  title: "Wochenende in Wien"
+  lines:
+    - { speaker: "Lena", text: "Wo bist du am Wochenende gewesen?", translation: "Onde você esteve no fim de semana?" }
+    - { speaker: "Caio", text: "Ich bin mit dem Zug nach Wien gefahren.", translation: "Fui de trem para Viena." }
+    - { speaker: "Lena", text: "Mit dem Zug? Wie lange hat das gedauert?", translation: "De trem? Quanto tempo levou?" }
+    - { speaker: "Caio", text: "Vier Stunden. Der Zug ist pünktlich angekommen, ein Wunder!", translation: "Quatro horas. O trem chegou no horário, um milagre!" }
+    - { speaker: "Lena", text: "Und was hast du gemacht?", translation: "E o que você fez?" }
+    - { speaker: "Caio", text: "Ich bin viel zu Fuß gegangen und habe Kuchen gegessen.", translation: "Andei muito a pé e comi bolo." }
+    - { speaker: "Lena", text: "Klingt super! Gute Reise beim nächsten Mal!", translation: "Parece ótimo! Boa viagem na próxima!" }
+lessons:
+  - title: "Perfekt com sein"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu fui para Hamburgo (de carro/trem).\"" }
+        options: ["Ich bin nach Hamburg gefahren.", "Ich habe nach Hamburg gefahren.", "Ich bin nach Hamburg gefahrt."]
+        solution: { index: 0 }
+        commonErrorKeys: [perfekt-sein]
+        tags: [perfekt-sein]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Wir ___ nach Lissabon geflogen." }
+        options: ["sind", "haben", "seid"]
+        solution: { accepted: ["sind"] }
+        commonErrorKeys: [perfekt-sein]
+        tags: [perfekt-sein]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["gefahren", "ido de veículo"], ["geflogen", "voado"], ["gegangen", "ido a pé"], ["angekommen", "chegado"]]
+        tags: [perfekt-sein]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich bin zu Hause ___." }
+        options: ["geblieben", "gebleibt", "bleiben"]
+        solution: { accepted: ["geblieben"] }
+        tags: [perfekt-sein]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase usa *haben* corretamente?" }
+        options: ["Ich habe Kuchen gegessen.", "Ich habe nach Wien gefahren.", "Ich habe ins Kino gegangen."]
+        solution: { index: 0 }
+        explanation: "*essen* não é movimento: *haben*. *fahren* e *gehen* (de um lugar a outro): *sein*."
+        tags: [perfekt-sein, perfekt-haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Sie ist ins Kino gegangen." }
+        options: ["Ela foi ao cinema.", "Ela vai ao cinema.", "Ela não foi ao cinema."]
+        solution: { index: 0 }
+        tags: [perfekt-sein, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O trem chegou no horário." }
+        solution: { accepted: ["Der Zug ist pünktlich angekommen."] }
+        commonErrorKeys: [perfekt-sein]
+        tags: [perfekt-sein]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você já esteve em Viena?" }
+        distractors: ["hast", "gesein"]
+        solution: { accepted: ["Bist du schon in Wien gewesen ?"] }
+        tags: [perfekt-sein]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich bin zu Hause geblieben." }
+        solution: { accepted: ["Ich bin zu Hause geblieben."] }
+        tags: [perfekt-sein, listening]
+  - title: "Para onde?"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich fahre ___ Berlin." }
+        options: ["nach", "zu", "in"]
+        solution: { accepted: ["nach"] }
+        tags: [nach-in-zu]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich gehe ___ Bahnhof." }
+        options: ["zum", "nach", "im"]
+        solution: { accepted: ["zum"] }
+        tags: [nach-in-zu]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Vou para casa agora.\"" }
+        options: ["Ich fahre jetzt nach Hause.", "Ich fahre jetzt zu Hause.", "Ich fahre jetzt in Haus."]
+        solution: { index: 0 }
+        explanation: "*nach Hause* = para casa (direção). *zu Hause* = em casa (lugar)."
+        tags: [nach-in-zu]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Bahnhof", "a estação"], ["nach Hause", "para casa"], ["der Koffer", "a mala"], ["die Fahrkarte", "a passagem"]]
+        tags: [travel]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Uma passagem para Colônia, por favor." }
+        solution: { accepted: ["Eine Fahrkarte nach Köln, bitte.", "Eine Fahrkarte nach Köln bitte."] }
+        tags: [nach-in-zu, travel]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Wo ist der Bahnhof?" }
+        options: ["Onde fica a estação?", "Quando sai o trem?", "Onde está minha mala?"]
+        solution: { index: 0 }
+        tags: [travel, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Fui para a casa da minha tia." }
+        distractors: ["nach", "bei"]
+        solution: { accepted: ["Ich bin zu meiner Tante gefahren ."] }
+        tags: [nach-in-zu, perfekt-sein]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mein Koffer ist schwer." }
+        solution: { accepted: ["Mein Koffer ist schwer."] }
+        tags: [travel, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "*die Schweiz* tem artigo. \"Vamos para a Suíça\":" }
+        options: ["Wir fahren in die Schweiz.", "Wir fahren nach Schweiz.", "Wir fahren zu Schweiz."]
+        solution: { index: 0 }
+        tags: [nach-in-zu, countries]
+  - title: "Como?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["der Zug", "o trem"], ["das Flugzeug", "o avião"], ["zu Fuß", "a pé"], ["pünktlich", "pontual"]]
+        tags: [transport-mit]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"De trem\":" }
+        options: ["mit dem Zug", "von Zug", "mit den Zug"]
+        solution: { index: 0 }
+        commonErrorKeys: [mit-dativ]
+        tags: [transport-mit]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Wir fahren mit ___ Auto." }
+        options: ["dem", "das", "den"]
+        solution: { accepted: ["dem"] }
+        commonErrorKeys: [mit-dativ]
+        tags: [transport-mit]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu fui de trem para Viena." }
+        solution: { accepted: ["Ich bin mit dem Zug nach Wien gefahren."] }
+        commonErrorKeys: [perfekt-sein, mit-dativ]
+        tags: [transport-mit, perfekt-sein]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Der Zug hat Verspätung." }
+        options: ["O trem está atrasado.", "O trem chegou cedo.", "O trem está cheio."]
+        solution: { index: 0 }
+        tags: [travel, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Nós fomos a pé." }
+        distractors: ["haben", "mit"]
+        solution: { accepted: ["Wir sind zu Fuß gegangen ."] }
+        tags: [transport-mit, perfekt-sein]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Caio: \"Der Zug ist pünktlich angekommen, ein Wunder!\" — O que isso diz sobre os trens alemães?" }
+        options: ["Que atrasar é comum (é uma piada)", "Que nunca atrasam", "Que são caros"]
+        solution: { index: 0 }
+        tags: [culture, reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das Flugzeug ist voll." }
+        solution: { accepted: ["Das Flugzeug ist voll."] }
+        tags: [travel, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Reise", "a viagem"], ["der Urlaub", "as férias"], ["geblieben", "ficado"], ["gewesen", "estado"]]
+        tags: [travel]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Lena: \"Wo bist du am Wochenende gewesen?\" — Ela pergunta…" }
+        options: ["onde ele esteve", "onde ele mora", "para onde ele vai"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nas férias eu fui para a Itália." }
+        solution: { accepted: ["Im Urlaub bin ich nach Italien gefahren.", "Ich bin im Urlaub nach Italien gefahren.", "Im Urlaub bin ich nach Italien geflogen.", "Ich bin im Urlaub nach Italien geflogen."] }
+        commonErrorKeys: [perfekt-sein, verb-second]
+        tags: [perfekt-sein]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quanto tempo levou?" }
+        distractors: ["ist", "viel"]
+        solution: { accepted: ["Wie lange hat das gedauert ?"] }
+        explanation: "*dauern* (durar) não é movimento: Perfekt com *haben*."
+        tags: [perfekt-haben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich bin mit dem Zug nach Wien gefahren." }
+        options: ["Fui de trem para Viena.", "Fui de avião para Viena.", "Vou de trem para Viena."]
+        solution: { index: 0 }
+        tags: [transport-mit, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Er ___ den ganzen Tag gearbeitet und ist dann nach Hause gegangen." }
+        options: ["hat", "ist", "war"]
+        solution: { accepted: ["hat"] }
+        tags: [perfekt-haben, perfekt-sein]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Boa viagem!" }
+        solution: { accepted: ["Gute Reise!", "Gute Fahrt!"] }
+        tags: [travel]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wir sind nach Lissabon geflogen." }
+        solution: { accepted: ["Wir sind nach Lissabon geflogen."] }
+        tags: [perfekt-sein, listening]

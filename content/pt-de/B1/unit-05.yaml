@@ -1,0 +1,263 @@
+course: pt-de
+level: B1
+unit: 5
+status: reviewed
+title: "Wenn ich reich wäre…"
+goal: "Consigo expressar desejos, dar conselhos e pedir com educação (Konjunktiv II)"
+grammar:
+  - key: konjunktiv-wuerde
+    note: "Para quase todo verbo: *würde* + infinitivo no fim. *Ich würde gern reisen.* (Eu gostaria de viajar / eu viajaria.)"
+    contrast: "*würde* é o futuro do pretérito ('-ria'): *ich würde kaufen* = eu compraria."
+  - key: konjunktiv-waere-haette
+    note: "*sein*, *haben* e modais têm forma própria: *ich wäre, ich hätte, ich könnte, ich müsste, ich sollte*. *Wenn ich Zeit hätte, würde ich mehr lesen.*"
+    contrast: "Não diga *ich würde sein* ou *ich würde haben*: use *wäre* e *hätte*."
+  - key: polite-requests
+    note: "Pedidos educados: *Könnten Sie mir helfen?*, *Ich hätte gern einen Kaffee.*, *Würden Sie bitte das Fenster schließen?* Conselho: *Du solltest mehr schlafen.*"
+    contrast: "*Ich will…* soa grosseiro pedindo algo. Use *Ich hätte gern…* ou *Ich möchte…*."
+items:
+  - { kind: word, term: "würde", translation: "(eu) -ria (Konjunktiv)", example: "Ich würde gern reisen." }
+  - { kind: word, term: "wäre", translation: "seria / estaria", example: "Wenn ich reich wäre, …" }
+  - { kind: phrase, term: "hätte gern", translation: "gostaria de ter (pedido)", example: "Ich hätte gern einen Kaffee." }
+  - { kind: phrase, term: "könnten Sie", translation: "o(a) senhor(a) poderia", example: "Könnten Sie mir helfen?" }
+  - { kind: word, term: "sollte", translation: "deveria", example: "Du solltest mehr schlafen." }
+  - { kind: word, term: "reich", translation: "rico", example: "Wenn ich reich wäre, würde ich reisen." }
+  - { kind: word, term: "Traum", translation: "sonho", example: "Das ist mein Traum." }
+  - { kind: word, term: "Weltreise", translation: "volta ao mundo", example: "Ich würde eine Weltreise machen." }
+  - { kind: word, term: "Los", translation: "bilhete (de loteria)", example: "Ich sollte ein Los kaufen." }
+  - { kind: phrase, term: "an deiner Stelle", translation: "no seu lugar", example: "An deiner Stelle würde ich das nicht machen." }
+  - { kind: word, term: "lieber", translation: "de preferência / mais (gostar)", example: "Ich würde lieber zu Hause bleiben." }
+  - { kind: word, term: "schließen", translation: "fechar", example: "Würden Sie bitte das Fenster schließen?" }
+  - { kind: word, term: "Rat", translation: "conselho", example: "Kannst du mir einen Rat geben?" }
+  - { kind: word, term: "vielleicht", translation: "talvez", example: "Vielleicht hast du recht." }
+  - { kind: word, term: "wünsche", translation: "desejo", example: "Ich wünsche mir mehr Zeit." }
+  - { kind: phrase, term: "im Lotto", translation: "na loteria", example: "Wenn ich im Lotto gewinnen würde, …" }
+story:
+  title: "Lottoträume"
+  lines:
+    - { speaker: "Tom", text: "Was würdest du machen, wenn du im Lotto gewinnen würdest?", translation: "O que você faria se ganhasse na loteria?" }
+    - { speaker: "Bea", text: "Ich würde sofort eine Weltreise machen. Das ist mein Traum!", translation: "Eu faria uma volta ao mundo na hora. É o meu sonho!" }
+    - { speaker: "Tom", text: "Und deine Arbeit? Würdest du kündigen?", translation: "E o seu trabalho? Você pediria demissão?" }
+    - { speaker: "Bea", text: "Vielleicht. Wenn ich reich wäre, hätte ich endlich Zeit für meine Familie.", translation: "Talvez. Se eu fosse rica, finalmente teria tempo para minha família." }
+    - { speaker: "Tom", text: "Ich würde lieber ein kleines Café eröffnen.", translation: "Eu preferiria abrir um pequeno café." }
+    - { speaker: "Bea", text: "An deiner Stelle würde ich trotzdem erst mal Lotto spielen.", translation: "No seu lugar, eu primeiro jogaria na loteria, né." }
+    - { speaker: "Tom", text: "Haha, du hast recht. Ich sollte heute ein Los kaufen.", translation: "Haha, você tem razão. Eu deveria comprar um bilhete hoje." }
+lessons:
+  - title: "Eu faria…"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 2
+        pairs: [["würde", "-ria"], ["wäre", "seria"], ["hätte gern", "gostaria de ter"], ["könnten Sie", "o senhor poderia"]]
+        tags: [konjunktiv-wuerde]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ___ gern eine Weltreise machen." }
+        options: ["würde", "werde", "wurde"]
+        solution: { accepted: ["würde"] }
+        explanation: "*würde* = -ria. *werde* é futuro, *wurde* é passado."
+        tags: [konjunktiv-wuerde]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Eu preferiria ficar em casa\":" }
+        options: ["Ich würde lieber zu Hause bleiben.", "Ich würde zu Hause lieber bleiben werden.", "Ich bleibe lieber würde zu Hause."]
+        solution: { index: 0 }
+        tags: [konjunktiv-wuerde]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Esse é o meu sonho." }
+        solution: { accepted: ["Das ist mein Traum."] }
+        tags: [konjunktiv-wuerde]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich würde eine Weltreise machen." }
+        options: ["Eu faria uma volta ao mundo.", "Eu fiz uma volta ao mundo.", "Eu vou fazer uma viagem curta."]
+        solution: { index: 0 }
+        tags: [konjunktiv-wuerde, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você pediria demissão?" }
+        distractors: ["wirst", "kündigst"]
+        solution: { accepted: ["Würdest du kündigen ?"] }
+        tags: [konjunktiv-wuerde]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["reich", "rico"], ["Traum", "sonho"], ["Weltreise", "volta ao mundo"], ["vielleicht", "talvez"]]
+        tags: [konjunktiv-wuerde]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich würde gern reisen." }
+        solution: { accepted: ["Ich würde gern reisen.", "Ich würde gerne reisen."] }
+        tags: [konjunktiv-wuerde, listening]
+  - title: "Se eu fosse…"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wenn ich reich ___, würde ich reisen." }
+        options: ["wäre", "würde sein", "war"]
+        solution: { accepted: ["wäre"] }
+        tags: [konjunktiv-waere-haette]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wenn ich mehr Zeit ___, würde ich mehr lesen." }
+        options: ["hätte", "hatte", "habe"]
+        solution: { accepted: ["hätte"] }
+        tags: [konjunktiv-waere-haette]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Wenn ich Zeit hätte, würde ich kommen.", "Wenn ich Zeit hätte, ich würde kommen.", "Wenn ich hätte Zeit, würde ich kommen."]
+        solution: { index: 0 }
+        commonErrorKeys: [verb-second]
+        tags: [konjunktiv-waere-haette]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu fosse rico, eu faria uma volta ao mundo." }
+        solution: { accepted: ["Wenn ich reich wäre, würde ich eine Weltreise machen.", "Wenn ich reich wäre, würde ich um die Welt reisen."] }
+        tags: [konjunktiv-waere-haette]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Se eu tivesse tempo, eu viria." }
+        distractors: ["hatte", "komme"]
+        solution: { accepted: ["Wenn ich Zeit hätte , würde ich kommen ."] }
+        tags: [konjunktiv-waere-haette]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Was würdest du machen, wenn du im Lotto gewinnen würdest?" }
+        options: ["O que você faria se ganhasse na loteria?", "O que você fez quando ganhou na loteria?", "Você joga na loteria?"]
+        solution: { index: 0 }
+        tags: [konjunktiv-waere-haette, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu desejo mais tempo para mim." }
+        solution: { accepted: ["Ich wünsche mir mehr Zeit.", "Ich wünsche mir mehr Zeit für mich."] }
+        tags: [konjunktiv-waere-haette]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wenn ich reich wäre, würde ich reisen." }
+        solution: { accepted: ["Wenn ich reich wäre, würde ich reisen."] }
+        tags: [konjunktiv-waere-haette, listening]
+  - title: "Por favor, com educação"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Pedindo um café com educação:" }
+        options: ["Ich hätte gern einen Kaffee.", "Ich will einen Kaffee.", "Gib mir Kaffee."]
+        solution: { index: 0 }
+        tags: [polite-requests]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor poderia me ajudar?" }
+        solution: { accepted: ["Könnten Sie mir helfen?", "Könnten Sie mir bitte helfen?"] }
+        commonErrorKeys: [sie-formal]
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Würden Sie bitte das Fenster ___?" }
+        options: ["schließen", "schließt", "geschlossen"]
+        solution: { accepted: ["schließen"] }
+        tags: [polite-requests]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você deveria dormir mais." }
+        distractors: ["sollst", "schläfst"]
+        solution: { accepted: ["Du solltest mehr schlafen ."] }
+        tags: [polite-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Kannst du mir einen Rat geben?" }
+        options: ["Você pode me dar um conselho?", "Você pode me dar uma carona?", "Você pode me dar dinheiro?"]
+        solution: { index: 0 }
+        tags: [polite-requests, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"No seu lugar, eu não faria isso\":" }
+        options: ["An deiner Stelle würde ich das nicht machen.", "An deiner Stelle ich würde das nicht machen.", "In deinem Platz würde ich das nicht machen."]
+        solution: { index: 0 }
+        tags: [polite-requests]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["sollte", "deveria"], ["Rat", "conselho"], ["schließen", "fechar"], ["lieber", "de preferência"]]
+        tags: [polite-requests]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Könnten Sie mir helfen?" }
+        solution: { accepted: ["Könnten Sie mir helfen?"] }
+        tags: [polite-requests, listening]
+  - title: "Sonhos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Ich würde lieber ein kleines Café eröffnen.\" — O que o Tom faria?" }
+        options: ["Abriria um café pequeno", "Faria uma volta ao mundo", "Pediria demissão"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu deveria comprar um bilhete hoje." }
+        solution: { accepted: ["Ich sollte heute ein Los kaufen.", "Heute sollte ich ein Los kaufen."] }
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Wenn du hier ___, wäre alles einfacher." }
+        options: ["wärst", "wäre", "würdest"]
+        solution: { accepted: ["wärst"] }
+        tags: [konjunktiv-waere-haette]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Talvez você tenha razão." }
+        distractors: ["bist", "Recht"]
+        solution: { accepted: ["Vielleicht hast du recht ."] }
+        tags: [konjunktiv-wuerde]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual frase é um desejo irreal sobre o presente?" }
+        options: ["Wenn ich nur mehr Zeit hätte!", "Wenn ich Zeit habe, komme ich.", "Als ich Zeit hatte, kam ich."]
+        solution: { index: 0 }
+        tags: [konjunktiv-waere-haette]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wenn ich im Lotto gewinnen würde, würde ich ein Haus kaufen." }
+        options: ["Se eu ganhasse na loteria, compraria uma casa.", "Ganhei na loteria e comprei uma casa.", "Vou comprar uma casa com a loteria."]
+        solution: { index: 0 }
+        tags: [konjunktiv-wuerde, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Se eu tivesse mais tempo, leria mais." }
+        solution: { accepted: ["Wenn ich mehr Zeit hätte, würde ich mehr lesen.", "Hätte ich mehr Zeit, würde ich mehr lesen."] }
+        tags: [konjunktiv-waere-haette]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Du solltest mehr schlafen." }
+        solution: { accepted: ["Du solltest mehr schlafen."] }
+        tags: [polite-requests, listening]
