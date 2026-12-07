@@ -202,7 +202,7 @@ test("perfect placement → C2 path opens right away, lower levels stay free", a
 test("German course: lesson graded in German, switching back keeps each course's progress", async ({ page }) => {
   await signUp(page, "Alemão");
   await expect(page.getByRole("heading", { name: "Hallo!" })).toBeVisible();
-  await page.getByRole("link", { name: "Cumprimentos" }).click();
+  await page.getByRole("link", { name: "Cumprimentos", exact: true }).click();
   await finishLesson(page);
   await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
   await page.getByRole("link", { name: "Continuar" }).click();

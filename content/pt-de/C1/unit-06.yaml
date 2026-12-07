@@ -1,0 +1,265 @@
+course: pt-de
+level: C1
+unit: 6
+status: reviewed
+title: "In der Besprechung"
+goal: "Consigo participar de reuniões formais com expressões fixas (Funktionsverbgefüge)"
+grammar:
+  - key: funktionsverb
+    note: "Expressão fixa = substantivo + verbo 'vazio': *eine Entscheidung treffen* (decidir), *eine Frage stellen* (perguntar), *Kritik üben* (criticar), *in Frage stellen* (questionar), *zur Verfügung stehen* (estar disponível), *in Kraft treten* (entrar em vigor)."
+    contrast: "O verbo não se traduz sozinho: *treffen* não é 'encontrar' aqui. Decore o bloco inteiro."
+  - key: funktionsverb-passiv
+    note: "Algumas expressões já têm sentido passivo: *zur Diskussion stehen* (estar em discussão), *in Betrieb nehmen* (pôr em funcionamento) × *in Betrieb sein* (estar funcionando), *zur Sprache bringen* (trazer à tona)."
+    contrast: "*stellen/bringen/nehmen* = ação; *stehen/sein/kommen* = estado ou resultado."
+  - key: meeting-phrases
+    note: "Reunião: *Ich möchte kurz etwas einwerfen* (queria acrescentar algo), *Darf ich Sie kurz unterbrechen?*, *Lassen Sie uns zum nächsten Punkt kommen.*, *Ich fasse zusammen: …*"
+    contrast: "Interromper em alemão formal pede permissão explícita. 'Só um segundo…' vira *Darf ich kurz …?*"
+items:
+  - { kind: phrase, term: "eine Entscheidung treffen", translation: "tomar uma decisão", example: "Wir müssen heute eine Entscheidung treffen." }
+  - { kind: phrase, term: "eine Frage stellen", translation: "fazer uma pergunta", example: "Darf ich eine Frage stellen?" }
+  - { kind: phrase, term: "Kritik üben", translation: "criticar", example: "Der Chef übte Kritik an dem Plan." }
+  - { kind: phrase, term: "in Frage stellen", translation: "questionar / pôr em dúvida", example: "Niemand stellt das in Frage." }
+  - { kind: phrase, term: "zur Verfügung stehen", translation: "estar à disposição", example: "Ich stehe Ihnen gern zur Verfügung." }
+  - { kind: phrase, term: "in Kraft treten", translation: "entrar em vigor", example: "Die Regel tritt im Mai in Kraft." }
+  - { kind: phrase, term: "zur Diskussion stehen", translation: "estar em discussão", example: "Das Budget steht zur Diskussion." }
+  - { kind: phrase, term: "zur Sprache bringen", translation: "trazer à tona", example: "Ich möchte ein Problem zur Sprache bringen." }
+  - { kind: phrase, term: "Rücksicht nehmen", translation: "levar em consideração / ter consideração", example: "Wir müssen Rücksicht auf die Kunden nehmen." }
+  - { kind: phrase, term: "in Betrieb nehmen", translation: "pôr em funcionamento", example: "Die neue Anlage wird im Juni in Betrieb genommen." }
+  - { kind: word, term: "unterbrechen", translation: "interromper", example: "Darf ich Sie kurz unterbrechen?" }
+  - { kind: word, term: "einwerfen", translation: "acrescentar (um comentário)", example: "Ich möchte kurz etwas einwerfen." }
+  - { kind: word, term: "zusammenfassen", translation: "resumir", example: "Lassen Sie mich kurz zusammenfassen." }
+  - { kind: word, term: "Tagesordnung", translation: "pauta (da reunião)", example: "Was steht auf der Tagesordnung?" }
+  - { kind: word, term: "Punkt", translation: "ponto / item", example: "Kommen wir zum nächsten Punkt." }
+  - { kind: word, term: "Protokoll", translation: "ata", example: "Wer schreibt das Protokoll?" }
+story:
+  title: "Montagsrunde"
+  lines:
+    - { speaker: "Frau Roth", text: "Guten Morgen. Auf der Tagesordnung stehen heute drei Punkte.", translation: "Bom dia. Hoje temos três itens na pauta." }
+    - { speaker: "Frau Roth", text: "Erstens: Die neue Software soll im Juni in Betrieb genommen werden.", translation: "Primeiro: o novo software deve entrar em funcionamento em junho." }
+    - { speaker: "Herr Alves", text: "Darf ich Sie kurz unterbrechen? Ich möchte ein Problem zur Sprache bringen.", translation: "Posso interrompê-la rapidamente? Gostaria de trazer um problema à tona." }
+    - { speaker: "Herr Alves", text: "Der Zeitplan ist zu knapp. Wir müssen Rücksicht auf die Kunden nehmen.", translation: "O cronograma está apertado demais. Precisamos levar os clientes em consideração." }
+    - { speaker: "Frau Roth", text: "Gut, dann steht der Zeitplan zur Diskussion. Wir müssen heute aber eine Entscheidung treffen.", translation: "Certo, então o cronograma está em discussão. Mas precisamos tomar uma decisão hoje." }
+    - { speaker: "Herr Alves", text: "Ich stelle den Plan nicht in Frage, nur das Datum.", translation: "Não estou questionando o plano, só a data." }
+    - { speaker: "Frau Roth", text: "Verstanden. Lassen Sie mich kurz zusammenfassen, und Frau Kim schreibt das Protokoll.", translation: "Entendido. Deixe-me resumir rapidamente, e a Sra. Kim faz a ata." }
+lessons:
+  - title: "A pauta"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Tagesordnung", "pauta"], ["Protokoll", "ata"], ["Punkt", "item"], ["zusammenfassen", "resumir"]]
+        tags: [meeting-phrases]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Interrompendo com educação numa reunião formal:" }
+        options: ["Darf ich Sie kurz unterbrechen?", "Moment, jetzt rede ich!", "Hör mal zu!"]
+        solution: { index: 0 }
+        commonErrorKeys: [sie-formal]
+        tags: [meeting-phrases]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vamos ao próximo item." }
+        solution: { accepted: ["Kommen wir zum nächsten Punkt.", "Lassen Sie uns zum nächsten Punkt kommen."] }
+        tags: [meeting-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Was steht auf der Tagesordnung?" }
+        options: ["O que está na pauta?", "Que dia é hoje?", "Quem faz a ata?"]
+        solution: { index: 0 }
+        tags: [meeting-phrases, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Gostaria de acrescentar algo rapidamente." }
+        distractors: ["will", "einzuwerfen"]
+        solution: { accepted: ["Ich möchte kurz etwas einwerfen ."] }
+        tags: [meeting-phrases]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Wer schreibt das ___?" }
+        options: ["Protokoll", "Punkt", "Tagesordnung"]
+        solution: { accepted: ["Protokoll"] }
+        tags: [meeting-phrases]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["unterbrechen", "interromper"], ["einwerfen", "acrescentar"], ["in Kraft treten", "entrar em vigor"], ["Kritik üben", "criticar"]]
+        tags: [meeting-phrases]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Lassen Sie mich kurz zusammenfassen." }
+        solution: { accepted: ["Lassen Sie mich kurz zusammenfassen."] }
+        tags: [meeting-phrases, listening]
+  - title: "Decidir, perguntar, criticar"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Wir müssen heute eine Entscheidung ___." }
+        options: ["treffen", "machen", "nehmen"]
+        solution: { accepted: ["treffen"] }
+        tags: [funktionsverb]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Darf ich eine Frage ___?" }
+        options: ["stellen", "machen", "fragen"]
+        solution: { accepted: ["stellen"] }
+        tags: [funktionsverb]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"O chefe criticou o plano\" (formal):" }
+        options: ["Der Chef übte Kritik an dem Plan.", "Der Chef machte Kritik für den Plan.", "Der Chef gab Kritik den Plan."]
+        solution: { index: 0 }
+        commonErrorKeys: [chef-false-friend]
+        tags: [funktionsverb]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Precisamos tomar uma decisão hoje." }
+        solution: { accepted: ["Wir müssen heute eine Entscheidung treffen.", "Heute müssen wir eine Entscheidung treffen."] }
+        tags: [funktionsverb]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ninguém questiona isso." }
+        distractors: ["fragt", "nicht"]
+        solution: { accepted: ["Niemand stellt das in Frage ."] }
+        items: ["in Frage stellen"]
+        tags: [funktionsverb]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Der Chef übte Kritik an dem Plan." }
+        options: ["O chefe criticou o plano.", "O chefe praticou o plano.", "O chefe aprovou o plano."]
+        solution: { index: 0 }
+        tags: [funktionsverb, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Wir müssen Rücksicht auf die Kunden nehmen.* Significa…" }
+        options: ["Precisamos levar os clientes em consideração.", "Precisamos pegar os clientes de volta.", "Precisamos olhar para trás."]
+        solution: { index: 0 }
+        tags: [funktionsverb]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Darf ich eine Frage stellen?" }
+        solution: { accepted: ["Darf ich eine Frage stellen?"] }
+        tags: [funktionsverb, listening]
+  - title: "Estar × pôr"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ich ___ Ihnen gern zur Verfügung." }
+        options: ["stehe", "stelle", "bringe"]
+        solution: { accepted: ["stehe"] }
+        tags: [funktionsverb-passiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Die Regel tritt im Mai in ___." }
+        options: ["Kraft", "Betrieb", "Frage"]
+        solution: { accepted: ["Kraft"] }
+        tags: [funktionsverb-passiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Das Budget steht zur Diskussion.* =" }
+        options: ["O orçamento está em discussão.", "O orçamento discute.", "O orçamento foi aprovado."]
+        solution: { index: 0 }
+        tags: [funktionsverb-passiv]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Estou à sua disposição. (formal)" }
+        solution: { accepted: ["Ich stehe Ihnen gern zur Verfügung.", "Ich stehe Ihnen zur Verfügung."] }
+        tags: [funktionsverb-passiv]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Gostaria de trazer um problema à tona." }
+        distractors: ["sprechen", "stellen"]
+        solution: { accepted: ["Ich möchte ein Problem zur Sprache bringen ."] }
+        tags: [funktionsverb-passiv]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 5
+        pairs: [["zur Verfügung stehen", "estar à disposição"], ["zur Diskussion stehen", "estar em discussão"], ["zur Sprache bringen", "trazer à tona"], ["in Betrieb nehmen", "pôr em funcionamento"]]
+        tags: [funktionsverb-passiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die neue Anlage wird im Juni in Betrieb genommen." }
+        options: ["A nova instalação entra em funcionamento em junho.", "A nova instalação foi desligada em junho.", "A instalação é antiga."]
+        solution: { index: 0 }
+        tags: [funktionsverb-passiv, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Regel tritt im Mai in Kraft." }
+        solution: { accepted: ["Die Regel tritt im Mai in Kraft."] }
+        tags: [funktionsverb-passiv, listening]
+  - title: "Simulação de reunião"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Na ata: *„Frau Roth übte Kritik am Zeitplan. Eine Entscheidung wurde vertagt.“* O que aconteceu?" }
+        options: ["Ela criticou o cronograma e a decisão foi adiada", "Ela aprovou o cronograma", "A decisão foi tomada"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Posso interromper o senhor rapidamente?" }
+        solution: { accepted: ["Darf ich Sie kurz unterbrechen?", "Kann ich Sie kurz unterbrechen?"] }
+        tags: [meeting-phrases]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Wir müssen Rücksicht auf die Kunden ___." }
+        options: ["nehmen", "machen", "geben"]
+        solution: { accepted: ["nehmen"] }
+        items: ["Rücksicht nehmen"]
+        tags: [funktionsverb]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "O orçamento está em discussão." }
+        distractors: ["ist", "Diskussionen"]
+        solution: { accepted: ["Das Budget steht zur Diskussion ."] }
+        tags: [funktionsverb-passiv]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Em reuniões alemãs, é comum…" }
+        options: ["Seguir a pauta e começar pontualmente", "Chegar 15 minutos depois", "Decidir tudo sem ata"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich stehe Ihnen gern zur Verfügung." }
+        options: ["Estou à sua disposição.", "Estou de pé à sua espera.", "Não estou disponível."]
+        solution: { index: 0 }
+        tags: [funktionsverb-passiv, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A regra entra em vigor em maio." }
+        solution: { accepted: ["Die Regel tritt im Mai in Kraft."] }
+        tags: [funktionsverb-passiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Wir müssen heute eine Entscheidung treffen." }
+        solution: { accepted: ["Wir müssen heute eine Entscheidung treffen."] }
+        tags: [funktionsverb, listening]

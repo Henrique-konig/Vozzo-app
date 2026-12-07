@@ -1,0 +1,265 @@
+course: pt-de
+level: C1
+unit: 4
+status: reviewed
+title: "Doch, ja, mal, halt"
+goal: "Consigo usar partículas modais para soar natural e entender o tom de quem fala"
+grammar:
+  - key: partikel-doch-ja
+    note: "*ja* = 'como você sabe' (*Das ist ja interessant!* — surpresa; *Du weißt ja, …* — algo já conhecido). *doch* = contradição suave ou insistência: *Komm doch mit!* (vem, vai!), *Das habe ich dir doch gesagt!* (eu te falei!)."
+    contrast: "Não traduza palavra por palavra. Elas mudam o tom, como 'né', 'pô', 'ué' em português."
+  - key: partikel-mal
+    note: "*mal* suaviza pedidos e imperativos: *Kannst du mal kurz helfen?* (dá uma ajudinha?), *Guck mal!* (olha só!)."
+    contrast: "Sem *mal*, o pedido soa seco: *Hilf mir!* × *Hilf mir mal!*"
+  - key: partikel-halt-eben
+    note: "*halt* / *eben* = 'é assim mesmo, fazer o quê': *Das ist halt so.* *Dann nehmen wir eben den Bus.* *halt* é mais do sul; *eben* mais do norte."
+    contrast: "*eben* também é 'agora há pouco' (*Er war eben hier*) e 'justamente' (*Eben!* = exatamente!)."
+items:
+  - { kind: word, term: "doch", translation: "(partícula) vai! / ora", example: "Komm doch mit!" }
+  - { kind: word, term: "mal", translation: "(partícula) suaviza pedido", example: "Kannst du mal kurz helfen?" }
+  - { kind: word, term: "halt", translation: "(partícula) fazer o quê", example: "Das ist halt so." }
+  - { kind: word, term: "eben", translation: "(partícula) é assim / exatamente", example: "Dann nehmen wir eben den Bus." }
+  - { kind: word, term: "eigentlich", translation: "na verdade / afinal", example: "Was machst du eigentlich hier?" }
+  - { kind: word, term: "entspannt", translation: "tranquilo / relaxado", example: "Du bist ja entspannt." }
+  - { kind: word, term: "wohl", translation: "provavelmente", example: "Er ist wohl krank." }
+  - { kind: word, term: "denn", translation: "(partícula em perguntas) afinal", example: "Was ist denn los?" }
+  - { kind: phrase, term: "was ist denn los", translation: "o que está acontecendo?", example: "Was ist denn los mit dir?" }
+  - { kind: word, term: "guck", translation: "olha", example: "Guck mal!" }
+  - { kind: word, term: "klappt", translation: "dá certo / funciona", example: "Das klappt schon." }
+  - { kind: word, term: "kurz", translation: "rapidinho", example: "Hast du kurz Zeit?" }
+  - { kind: word, term: "nervt", translation: "irrita / enche o saco", example: "Das nervt total." }
+  - { kind: word, term: "Quatsch", translation: "bobagem", example: "Ach, Quatsch!" }
+  - { kind: word, term: "Mensch", translation: "(interjeição) poxa / cara", example: "Mensch, das ist ja toll!" }
+  - { kind: phrase, term: "na ja", translation: "bem… / pois é", example: "Na ja, mal sehen." }
+story:
+  title: "Der Zug fällt aus"
+  lines:
+    - { speaker: "Anzeige", text: "Der ICE nach München fällt heute leider aus.", translation: "O ICE para Munique infelizmente foi cancelado hoje." }
+    - { speaker: "Jana", text: "Was? Das ist ja unglaublich! Das nervt total.", translation: "O quê? Isso é inacreditável! Que saco." }
+    - { speaker: "Felipe", text: "Na ja, das ist halt die Deutsche Bahn.", translation: "Pois é, é a Deutsche Bahn, fazer o quê." }
+    - { speaker: "Jana", text: "Was machen wir denn jetzt? Das Meeting ist doch um zwei!", translation: "E agora, o que a gente faz? A reunião é às duas, poxa!" }
+    - { speaker: "Felipe", text: "Guck mal, um 11 Uhr fährt ein Bus. Dann nehmen wir eben den.", translation: "Olha só, às 11 sai um ônibus. Então vamos de ônibus mesmo." }
+    - { speaker: "Jana", text: "Mensch, du bist ja entspannt. Kannst du mal schnell zwei Tickets buchen?", translation: "Nossa, você está tranquilo, hein. Dá pra reservar dois bilhetes rapidinho?" }
+    - { speaker: "Felipe", text: "Klar. Keine Sorge, das klappt schon.", translation: "Claro. Fica tranquila, vai dar certo." }
+lessons:
+  - title: "ja e doch"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Das ist ja interessant!* — o *ja* expressa…" }
+        options: ["surpresa", "concordância ('sim')", "dúvida"]
+        solution: { index: 0 }
+        tags: [partikel-doch-ja]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Convidando com insistência simpática: \"Vem com a gente, vai!\"" }
+        options: ["Komm doch mit!", "Komm ja mit!", "Komm eben mit!"]
+        solution: { index: 0 }
+        tags: [partikel-doch-ja]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Das habe ich dir ___ gesagt! (eu te avisei!)" }
+        options: ["doch", "mal", "denn"]
+        solution: { accepted: ["doch"] }
+        tags: [partikel-doch-ja]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vem com a gente, vai! (informal)" }
+        solution: { accepted: ["Komm doch mit!", "Komm doch mit uns!"] }
+        tags: [partikel-doch-ja]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das ist ja unglaublich!" }
+        options: ["Isso é inacreditável!", "Sim, eu acredito.", "Isso é normal."]
+        solution: { index: 0 }
+        tags: [partikel-doch-ja, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A reunião é às duas, poxa!" }
+        distractors: ["mal", "sind"]
+        solution: { accepted: ["Das Meeting ist doch um zwei !"] }
+        tags: [partikel-doch-ja]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Quatsch", "bobagem"], ["nervt", "irrita"], ["klappt", "dá certo"], ["Mensch", "poxa"]]
+        tags: [partikel-doch-ja]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Komm doch mit!" }
+        solution: { accepted: ["Komm doch mit!"] }
+        tags: [partikel-doch-ja, listening]
+  - title: "mal, denn"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Qual pedido soa mais simpático?" }
+        options: ["Kannst du mal kurz helfen?", "Hilf mir!", "Du musst helfen."]
+        solution: { index: 0 }
+        tags: [partikel-mal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Guck ___! Da ist ein Bus." }
+        options: ["mal", "doch", "halt"]
+        solution: { accepted: ["mal"] }
+        tags: [partikel-mal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Was ist ___ los?" }
+        options: ["denn", "mal", "eben"]
+        solution: { accepted: ["denn"] }
+        explanation: "*denn* em perguntas mostra interesse ou surpresa: 'o que aconteceu, afinal?'"
+        tags: [partikel-mal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você tem um minutinho? (informal)" }
+        solution: { accepted: ["Hast du kurz Zeit?", "Hast du mal kurz Zeit?"] }
+        tags: [partikel-mal]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Dá pra reservar dois bilhetes rapidinho?" }
+        distractors: ["doch", "musst"]
+        solution: { accepted: ["Kannst du mal schnell zwei Tickets buchen ?"] }
+        tags: [partikel-mal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Was ist denn los mit dir?" }
+        options: ["O que está acontecendo com você?", "Onde você está?", "Você está bem, né?"]
+        solution: { index: 0 }
+        tags: [partikel-mal, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Was machst du eigentlich hier?* — *eigentlich* aqui significa…" }
+        options: ["afinal", "realmente não", "nunca"]
+        solution: { index: 0 }
+        tags: [partikel-mal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Kannst du mal kurz helfen?" }
+        solution: { accepted: ["Kannst du mal kurz helfen?"] }
+        tags: [partikel-mal, listening]
+  - title: "halt, eben, schon, wohl"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Das ist halt so.* — o tom é…" }
+        options: ["resignado: é assim, fazer o quê", "bravo", "animado"]
+        solution: { index: 0 }
+        tags: [partikel-halt-eben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Der Zug fällt aus? Dann nehmen wir ___ den Bus." }
+        options: ["eben", "denn", "doch"]
+        solution: { accepted: ["eben"] }
+        tags: [partikel-halt-eben]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Keine Sorge, das klappt schon.* — o *schon* transmite…" }
+        options: ["confiança: vai dar certo", "que já deu certo antes", "dúvida"]
+        solution: { index: 0 }
+        tags: [partikel-halt-eben]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Er antwortet nicht. Er ist ___ krank. (provavelmente)" }
+        options: ["wohl", "halt", "mal"]
+        solution: { accepted: ["wohl"] }
+        tags: [partikel-halt-eben]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["halt", "fazer o quê"], ["wohl", "provavelmente"], ["entspannt", "tranquilo"], ["eigentlich", "afinal"]]
+        tags: [partikel-halt-eben]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "É a Deutsche Bahn, fazer o quê." }
+        solution: { accepted: ["Das ist halt die Deutsche Bahn.", "Das ist eben die Deutsche Bahn."] }
+        tags: [partikel-halt-eben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Na ja, das ist halt so." }
+        options: ["Pois é, é assim mesmo.", "Não, isso está errado.", "Que ótimo!"]
+        solution: { index: 0 }
+        tags: [partikel-halt-eben, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das klappt schon." }
+        solution: { accepted: ["Das klappt schon."] }
+        tags: [partikel-halt-eben, listening]
+  - title: "Na estação"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Mensch, du bist ja entspannt.\" — O que a Jana acha do Felipe?" }
+        options: ["Surpresa com a calma dele", "Irritada com a pressa dele", "Acha que ele está doente"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Alguém diz uma bobagem. Você responde, informal:" }
+        options: ["Ach, Quatsch!", "Ach, Mensch!", "Ach, mal!"]
+        solution: { index: 0 }
+        tags: [partikel-doch-ja]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Olha só, às 11 sai um ônibus." }
+        distractors: ["doch", "Bahn"]
+        solution: { accepted: ["Guck mal , um 11 Uhr fährt ein Bus ."] }
+        tags: [partikel-mal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Isso enche o saco." }
+        solution: { accepted: ["Das nervt.", "Das nervt total.", "Das nervt echt."] }
+        tags: [partikel-doch-ja]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "___, mal sehen. (bem… vamos ver)" }
+        options: ["Na ja", "Na und", "Ach so"]
+        solution: { accepted: ["Na ja"] }
+        tags: [partikel-halt-eben]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Eben!* como resposta curta significa…" }
+        options: ["Exatamente!", "Agora há pouco!", "Plano!"]
+        solution: { index: 0 }
+        tags: [partikel-halt-eben]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Mensch, das ist ja toll!" }
+        options: ["Nossa, que ótimo!", "Cara, que horrível!", "Pessoa, isso é tolo."]
+        solution: { index: 0 }
+        tags: [partikel-doch-ja, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Guck mal!" }
+        solution: { accepted: ["Guck mal!"] }
+        tags: [partikel-mal, listening]

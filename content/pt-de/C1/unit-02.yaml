@@ -1,0 +1,262 @@
+course: pt-de
+level: C1
+unit: 2
+status: reviewed
+title: "Arbeit im Wandel"
+goal: "Consigo entender e usar atributos participiais longos em textos sobre o futuro do trabalho"
+grammar:
+  - key: partizip-1
+    note: "Particípio I = infinitivo + *-d*, ação em andamento, voz ativa: *die steigenden Preise* (os preços que sobem), *ein wachsender Markt*. Leva terminação de adjetivo."
+    contrast: "Em português: 'crescente', 'emergente'. *die wachsende Nachfrage* = a demanda crescente."
+  - key: partizip-2-attribut
+    note: "Particípio II como adjetivo = passivo ou concluído: *die entwickelte Software* (o software desenvolvido), *die gestern veröffentlichte Studie* (o estudo publicado ontem)."
+    contrast: "Tudo que vem entre o artigo e o substantivo descreve o substantivo: *die **von der Firma entwickelte** Software*. Leia: artigo … substantivo, depois volte ao meio."
+  - key: partizip-aufloesen
+    note: "Para entender, transforme em relativa: *die von KI erstellten Texte* = *die Texte, die von KI erstellt werden/wurden*."
+    contrast: "Na fala, relativas são mais comuns. Atributos longos aparecem em jornais, relatórios e contratos."
+items:
+  - { kind: phrase, term: "die künstliche Intelligenz", translation: "a inteligência artificial", example: "Die künstliche Intelligenz verändert viele Berufe." }
+  - { kind: phrase, term: "der Arbeitsmarkt", translation: "o mercado de trabalho", example: "Der Arbeitsmarkt verändert sich schnell." }
+  - { kind: phrase, term: "die Fachkräfte", translation: "a mão de obra qualificada", example: "Deutschland sucht Fachkräfte." }
+  - { kind: phrase, term: "die Nachfrage", translation: "a demanda", example: "Die Nachfrage steigt." }
+  - { kind: word, term: "steigenden", translation: "crescentes / que sobem", example: "Die steigenden Preise sind ein Problem." }
+  - { kind: word, term: "wachsende", translation: "crescente", example: "Die wachsende Nachfrage nach Fachkräften." }
+  - { kind: word, term: "entwickelte", translation: "desenvolvido(a)", example: "Die entwickelte Software ist kostenlos." }
+  - { kind: word, term: "erstellten", translation: "criados / gerados", example: "Die von KI erstellten Texte." }
+  - { kind: word, term: "ersetzt", translation: "substitui / substituído", example: "Viele Aufgaben werden ersetzt." }
+  - { kind: word, term: "automatisiert", translation: "automatizado", example: "Routineaufgaben werden automatisiert." }
+  - { kind: word, term: "Routineaufgaben", translation: "tarefas rotineiras", example: "Routineaufgaben übernimmt die Maschine." }
+  - { kind: word, term: "Kompetenzen", translation: "competências", example: "Neue Kompetenzen sind gefragt." }
+  - { kind: word, term: "gefragt", translation: "procurado / em demanda", example: "Kreativität ist gefragt." }
+  - { kind: word, term: "verändert", translation: "transforma / mudou", example: "KI verändert die Arbeitswelt." }
+  - { kind: word, term: "Mangel", translation: "falta / escassez", example: "Es gibt einen Mangel an Pflegekräften." }
+  - { kind: word, term: "umschulen", translation: "requalificar(-se)", example: "Viele müssen sich umschulen lassen." }
+story:
+  title: "Wer hat Angst vor KI?"
+  lines:
+    - { speaker: "Artikel", text: "Die künstliche Intelligenz verändert die Arbeitswelt schneller als erwartet.", translation: "A inteligência artificial transforma o mundo do trabalho mais rápido do que se esperava." }
+    - { speaker: "Artikel", text: "Viele Routineaufgaben werden schon heute automatisiert.", translation: "Muitas tarefas rotineiras já são automatizadas hoje." }
+    - { speaker: "Artikel", text: "Die von KI erstellten Texte sind oft kaum von menschlichen zu unterscheiden.", translation: "Os textos gerados por IA muitas vezes mal se distinguem dos humanos." }
+    - { speaker: "Artikel", text: "Gleichzeitig gibt es einen wachsenden Mangel an Fachkräften im Handwerk und in der Pflege.", translation: "Ao mesmo tempo, há uma falta crescente de profissionais qualificados nos ofícios e na enfermagem." }
+    - { speaker: "Artikel", text: "Die steigende Nachfrage nach Elektrikern zeigt: Nicht jeder Beruf kann ersetzt werden.", translation: "A demanda crescente por eletricistas mostra: nem toda profissão pode ser substituída." }
+    - { speaker: "Artikel", text: "Gefragt sind vor allem Kompetenzen wie Kreativität und Empathie.", translation: "São procuradas principalmente competências como criatividade e empatia." }
+    - { speaker: "Artikel", text: "Wer bereit ist, sich umschulen zu lassen, hat gute Chancen auf dem Arbeitsmarkt.", translation: "Quem está disposto a se requalificar tem boas chances no mercado de trabalho." }
+lessons:
+  - title: "O futuro do trabalho"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["der Arbeitsmarkt", "o mercado de trabalho"], ["die Fachkräfte", "a mão de obra qualificada"], ["die Nachfrage", "a demanda"], ["Mangel", "escassez"]]
+        tags: [partizip-1]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Routineaufgaben", "tarefas rotineiras"], ["Kompetenzen", "competências"], ["gefragt", "procurado"], ["umschulen", "requalificar"]]
+        tags: [partizip-1]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A IA transforma o mundo do trabalho." }
+        solution: { accepted: ["KI verändert die Arbeitswelt.", "Die KI verändert die Arbeitswelt.", "Die künstliche Intelligenz verändert die Arbeitswelt."] }
+        tags: [partizip-1]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Es gibt einen Mangel an Pflegekräften." }
+        options: ["Há falta de profissionais de enfermagem.", "Há enfermeiros demais.", "A enfermagem é bem paga."]
+        solution: { index: 0 }
+        tags: [partizip-1, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A Alemanha procura mão de obra qualificada." }
+        distractors: ["nach", "Fachkraft"]
+        solution: { accepted: ["Deutschland sucht Fachkräfte ."] }
+        tags: [partizip-1]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Kreativität ist sehr ___." }
+        options: ["gefragt", "gefragen", "fragend"]
+        solution: { accepted: ["gefragt"] }
+        tags: [partizip-1]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Routineaufgaben werden automatisiert.* — o que acontece?" }
+        options: ["Tarefas repetitivas passam a ser feitas por máquinas.", "As tarefas ficam mais difíceis.", "As pessoas fazem mais rotina."]
+        solution: { index: 0 }
+        tags: [partizip-1]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Der Arbeitsmarkt verändert sich schnell." }
+        solution: { accepted: ["Der Arbeitsmarkt verändert sich schnell."] }
+        tags: [partizip-1, listening]
+  - title: "Particípio I: crescente"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Die ___ Preise sind ein Problem. (que sobem)" }
+        options: ["steigenden", "gestiegene", "steigen"]
+        solution: { accepted: ["steigenden"] }
+        tags: [partizip-1]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Die ___ Nachfrage nach Fachkräften." }
+        options: ["wachsende", "gewachsen", "wachsend"]
+        solution: { accepted: ["wachsende"] }
+        tags: [partizip-1]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*ein wachsender Markt* significa…" }
+        options: ["um mercado em crescimento", "um mercado que já cresceu", "um mercado pequeno"]
+        solution: { index: 0 }
+        tags: [partizip-1]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Os preços crescentes são um problema." }
+        solution: { accepted: ["Die steigenden Preise sind ein Problem."] }
+        tags: [partizip-1]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A demanda crescente por eletricistas." }
+        distractors: ["wachsend", "für"]
+        solution: { accepted: ["Die wachsende Nachfrage nach Elektrikern ."] }
+        tags: [partizip-1]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die steigenden Preise sind ein Problem." }
+        options: ["Os preços que sobem são um problema.", "Os preços caíram.", "Os preços estão estáveis."]
+        solution: { index: 0 }
+        tags: [partizip-1, listening]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["steigenden", "que sobem"], ["wachsende", "crescente"], ["entwickelte", "desenvolvida"], ["erstellten", "gerados"]]
+        tags: [partizip-1]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Nachfrage steigt." }
+        solution: { accepted: ["Die Nachfrage steigt."] }
+        tags: [partizip-1, listening]
+  - title: "Particípio II: desenvolvido"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*die von der Firma entwickelte Software* =" }
+        options: ["o software que foi desenvolvido pela empresa", "a empresa que desenvolve software", "o software que desenvolve a empresa"]
+        solution: { index: 0 }
+        tags: [partizip-2-attribut]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Die von KI ___ Texte sind kaum zu erkennen." }
+        options: ["erstellten", "erstellenden", "erstellt"]
+        solution: { accepted: ["erstellten"] }
+        tags: [partizip-2-attribut]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Transforme em relativa: *die gestern veröffentlichte Studie*" }
+        options: ["die Studie, die gestern veröffentlicht wurde", "die Studie, die gestern veröffentlicht", "die Studie, die gestern veröffentlichen wird"]
+        solution: { index: 0 }
+        tags: [partizip-aufloesen]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O software desenvolvido é gratuito." }
+        solution: { accepted: ["Die entwickelte Software ist kostenlos.", "Die entwickelte Software ist gratis."] }
+        tags: [partizip-2-attribut]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Os textos gerados por IA." }
+        distractors: ["erstellt", "durch"]
+        solution: { accepted: ["Die von KI erstellten Texte ."] }
+        tags: [partizip-2-attribut]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die von KI erstellten Texte sind oft kaum von menschlichen zu unterscheiden." }
+        options: ["Textos de IA muitas vezes mal se distinguem dos humanos.", "Textos humanos são sempre melhores.", "A IA não escreve textos."]
+        solution: { index: 0 }
+        tags: [partizip-2-attribut, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual é o substantivo principal? *die seit Jahren in Berlin lebenden Familien*" }
+        options: ["Familien", "Jahren", "Berlin"]
+        solution: { index: 0 }
+        explanation: "Artigo *die* … substantivo *Familien*. O meio (*seit Jahren in Berlin lebenden*) descreve as famílias."
+        tags: [partizip-aufloesen]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Routineaufgaben werden automatisiert." }
+        solution: { accepted: ["Routineaufgaben werden automatisiert."] }
+        tags: [partizip-2-attribut, listening]
+  - title: "O artigo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Die steigende Nachfrage nach Elektrikern zeigt: Nicht jeder Beruf kann ersetzt werden.\" — Qual é a ideia?" }
+        options: ["Profissões manuais continuam necessárias", "Eletricistas serão substituídos", "Não há demanda por eletricistas"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Nem toda profissão pode ser substituída." }
+        solution: { accepted: ["Nicht jeder Beruf kann ersetzt werden."] }
+        tags: [partizip-2-attribut]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Viele müssen sich ___ lassen." }
+        options: ["umschulen", "umgeschult", "umzuschulen"]
+        solution: { accepted: ["umschulen"] }
+        tags: [partizip-aufloesen]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Novas competências são procuradas." }
+        distractors: ["werden", "fragen"]
+        solution: { accepted: ["Neue Kompetenzen sind gefragt ."] }
+        tags: [partizip-2-attribut]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Versão com atributo de: *der Bericht, der von der Regierung vorgelegt wurde*" }
+        options: ["der von der Regierung vorgelegte Bericht", "der von der Regierung vorlegende Bericht", "der Bericht von der Regierung vorgelegt"]
+        solution: { index: 0 }
+        tags: [partizip-aufloesen]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die künstliche Intelligenz verändert viele Berufe." }
+        options: ["A inteligência artificial transforma muitas profissões.", "A inteligência artificial cria só empregos novos.", "A IA não afeta profissões."]
+        solution: { index: 0 }
+        tags: [partizip-1, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Muitas tarefas rotineiras já são automatizadas." }
+        solution: { accepted: ["Viele Routineaufgaben werden schon automatisiert.", "Viele Routineaufgaben werden bereits automatisiert.", "Viele Routineaufgaben werden schon heute automatisiert."] }
+        tags: [partizip-2-attribut]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Deutschland sucht Fachkräfte." }
+        solution: { accepted: ["Deutschland sucht Fachkräfte."] }
+        tags: [partizip-1, listening]

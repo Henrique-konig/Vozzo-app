@@ -1,0 +1,267 @@
+course: pt-de
+level: C1
+unit: 5
+status: reviewed
+title: "Hätte ich nur …"
+goal: "Consigo falar de arrependimentos e do que teria acontecido (Konjunktiv II no passado)"
+grammar:
+  - key: k2-vergangenheit
+    note: "Passado irreal = *hätte/wäre* + particípio. *Wenn ich früher angefangen hätte, wäre ich jetzt fertig.* (Se eu tivesse começado antes, estaria pronto agora.)"
+    contrast: "Use *wäre* com os verbos que fazem Perfekt com *sein*: *Ich wäre gekommen* (eu teria vindo), não *hätte gekommen*."
+  - key: k2-modal-vergangenheit
+    note: "Com modal: *hätte* + infinitivo + infinitivo do modal: *Ich hätte das wissen müssen.* (eu deveria ter sabido) *Du hättest anrufen können.* (você poderia ter ligado)."
+    contrast: "Erro clássico: *Ich hätte das gewusst müssen*. Com modal, os dois verbos ficam no infinitivo (*Ersatzinfinitiv*)."
+  - key: wunsch-bedauern
+    note: "Arrependimento sem *wenn*: *Hätte ich nur mehr gelernt!* / *Wenn ich nur mehr gelernt hätte!* Hipótese: *An deiner Stelle hätte ich …*, *Fast wäre ich …* (por pouco eu …)."
+    contrast: "*Fast wäre ich zu spät gekommen* = quase cheguei atrasado (mas não cheguei)."
+items:
+  - { kind: phrase, term: "hätte gemacht", translation: "teria feito", example: "Ich hätte das anders gemacht." }
+  - { kind: phrase, term: "wäre gekommen", translation: "teria vindo", example: "Ich wäre gern gekommen." }
+  - { kind: phrase, term: "hätte wissen müssen", translation: "deveria ter sabido", example: "Ich hätte das wissen müssen." }
+  - { kind: phrase, term: "hättest anrufen können", translation: "poderia ter ligado", example: "Du hättest anrufen können!" }
+  - { kind: word, term: "nur", translation: "(em desejos) ao menos / só", example: "Hätte ich nur mehr Zeit gehabt!" }
+  - { kind: word, term: "fast", translation: "quase / por pouco", example: "Fast wäre ich zu spät gekommen." }
+  - { kind: word, term: "bereue", translation: "me arrependo", example: "Ich bereue nichts." }
+  - { kind: word, term: "Entscheidung", translation: "decisão", example: "Das war die richtige Entscheidung." }
+  - { kind: word, term: "Chance", translation: "chance / oportunidade", example: "Ich habe die Chance verpasst." }
+  - { kind: word, term: "verpasst", translation: "perdido (oportunidade, trem)", example: "Wir haben den Zug verpasst." }
+  - { kind: word, term: "rechtzeitig", translation: "a tempo", example: "Wenn wir rechtzeitig losgefahren wären …" }
+  - { kind: word, term: "losgefahren", translation: "saído / partido (de carro)", example: "Wir sind zu spät losgefahren." }
+  - { kind: word, term: "sonst", translation: "senão / caso contrário", example: "Gut, dass du da warst, sonst wäre ich verloren gewesen." }
+  - { kind: word, term: "zufällig", translation: "por acaso", example: "Wir haben uns zufällig getroffen." }
+  - { kind: word, term: "Schicksal", translation: "destino", example: "Vielleicht war es Schicksal." }
+  - { kind: phrase, term: "im Nachhinein", translation: "olhando para trás / em retrospecto", example: "Im Nachhinein ist man immer klüger." }
+story:
+  title: "Was wäre, wenn …"
+  lines:
+    - { speaker: "Clara", text: "Manchmal denke ich: Was wäre passiert, wenn ich damals in Portugal geblieben wäre?", translation: "Às vezes eu penso: o que teria acontecido se eu tivesse ficado em Portugal naquela época?" }
+    - { speaker: "Max", text: "Bereust du die Entscheidung?", translation: "Você se arrepende da decisão?" }
+    - { speaker: "Clara", text: "Nein, aber im Nachhinein hätte ich manches anders gemacht.", translation: "Não, mas olhando para trás eu teria feito algumas coisas diferente." }
+    - { speaker: "Clara", text: "Hätte ich nur früher Deutsch gelernt! Dann hätte ich die erste Stelle bekommen.", translation: "Se ao menos eu tivesse aprendido alemão antes! Aí teria conseguido o primeiro emprego." }
+    - { speaker: "Max", text: "Aber dann hättest du mich nie kennengelernt. Wir haben uns doch zufällig im Sprachkurs getroffen.", translation: "Mas aí você nunca teria me conhecido. A gente se encontrou por acaso no curso de idiomas, lembra?" }
+    - { speaker: "Clara", text: "Stimmt. Fast wäre ich an dem Tag gar nicht hingegangen.", translation: "É verdade. Por pouco eu nem fui naquele dia." }
+    - { speaker: "Max", text: "Siehst du? Vielleicht war es Schicksal.", translation: "Tá vendo? Talvez tenha sido o destino." }
+lessons:
+  - title: "Teria feito"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich ___ das anders gemacht." }
+        options: ["hätte", "wäre", "würde"]
+        solution: { accepted: ["hätte"] }
+        tags: [k2-vergangenheit]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich ___ gern gekommen, aber ich war krank." }
+        options: ["wäre", "hätte", "würde"]
+        solution: { accepted: ["wäre"] }
+        explanation: "*kommen* faz Perfekt com *sein* → *wäre gekommen*."
+        commonErrorKeys: [perfekt-sein]
+        tags: [k2-vergangenheit]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Se eu tivesse começado antes, estaria pronto agora\":" }
+        options: ["Wenn ich früher angefangen hätte, wäre ich jetzt fertig.", "Wenn ich früher angefangen habe, bin ich jetzt fertig.", "Wenn ich früher anfangen würde, wäre ich fertig gewesen."]
+        solution: { index: 0 }
+        tags: [k2-vergangenheit]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Eu teria feito isso diferente." }
+        solution: { accepted: ["Ich hätte das anders gemacht.", "Das hätte ich anders gemacht."] }
+        tags: [k2-vergangenheit]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Se a gente tivesse saído a tempo…" }
+        distractors: ["hätten", "sind"]
+        solution: { accepted: ["Wenn wir rechtzeitig losgefahren wären …"] }
+        tags: [k2-vergangenheit]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Was wäre passiert, wenn ich in Portugal geblieben wäre?" }
+        options: ["O que teria acontecido se eu tivesse ficado em Portugal?", "O que vai acontecer em Portugal?", "Por que fiquei em Portugal?"]
+        solution: { index: 0 }
+        tags: [k2-vergangenheit, listening]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["hätte gemacht", "teria feito"], ["wäre gekommen", "teria vindo"], ["hätte wissen müssen", "deveria ter sabido"], ["hättest anrufen können", "poderia ter ligado"]]
+        tags: [k2-vergangenheit]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich wäre gern gekommen." }
+        solution: { accepted: ["Ich wäre gern gekommen.", "Ich wäre gerne gekommen."] }
+        tags: [k2-vergangenheit, listening]
+  - title: "Deveria ter…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Eu deveria ter sabido disso\":" }
+        options: ["Ich hätte das wissen müssen.", "Ich hätte das gewusst müssen.", "Ich müsste das gewusst haben gehabt."]
+        solution: { index: 0 }
+        tags: [k2-modal-vergangenheit]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Du hättest anrufen ___!" }
+        options: ["können", "gekonnt", "kannst"]
+        solution: { accepted: ["können"] }
+        tags: [k2-modal-vergangenheit]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você poderia ter ligado!" }
+        solution: { accepted: ["Du hättest anrufen können!", "Sie hätten anrufen können!"] }
+        tags: [k2-modal-vergangenheit]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A gente deveria ter saído antes." }
+        distractors: ["gemusst", "sind"]
+        solution: { accepted: ["Wir hätten früher losfahren müssen ."] }
+        tags: [k2-modal-vergangenheit]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich hätte das wissen müssen." }
+        options: ["Eu deveria ter sabido disso.", "Eu sabia disso.", "Eu preciso saber disso."]
+        solution: { index: 0 }
+        tags: [k2-modal-vergangenheit, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Du hättest nicht so viel essen sollen.* — é…" }
+        options: ["uma crítica: você não deveria ter comido tanto", "um conselho para o futuro", "um elogio"]
+        solution: { index: 0 }
+        tags: [k2-modal-vergangenheit]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Wir haben den Zug ___." }
+        options: ["verpasst", "vermisst", "verloren"]
+        solution: { accepted: ["verpasst"] }
+        explanation: "*verpassen* = perder (trem, chance). *vermissen* = sentir falta."
+        tags: [wunsch-bedauern]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Du hättest anrufen können!" }
+        solution: { accepted: ["Du hättest anrufen können!"] }
+        tags: [k2-modal-vergangenheit, listening]
+  - title: "Se ao menos…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Se ao menos eu tivesse tido mais tempo!\"" }
+        options: ["Hätte ich nur mehr Zeit gehabt!", "Hatte ich nur mehr Zeit!", "Würde ich nur mehr Zeit haben gehabt!"]
+        solution: { index: 0 }
+        tags: [wunsch-bedauern]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "___ wäre ich zu spät gekommen. (por pouco)" }
+        options: ["Fast", "Nur", "Sonst"]
+        solution: { accepted: ["Fast"] }
+        tags: [wunsch-bedauern]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não me arrependo de nada." }
+        solution: { accepted: ["Ich bereue nichts."] }
+        tags: [wunsch-bedauern]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Entscheidung", "decisão"], ["Schicksal", "destino"], ["zufällig", "por acaso"], ["im Nachhinein", "em retrospecto"]]
+        tags: [wunsch-bedauern]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Que bom que você estava lá, senão eu estaria perdido." }
+        distractors: ["hätte", "dann"]
+        solution: { accepted: ["Gut , dass du da warst , sonst wäre ich verloren gewesen ."] }
+        tags: [wunsch-bedauern]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Fast wäre ich an dem Tag gar nicht hingegangen." }
+        options: ["Por pouco eu nem fui naquele dia.", "Eu fui todo dia.", "Eu nunca fui."]
+        solution: { index: 0 }
+        tags: [wunsch-bedauern, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Im Nachhinein ist man immer klüger.* é um ditado que significa…" }
+        options: ["Depois que acontece, é fácil saber o que era certo.", "Quem chega depois é mais inteligente.", "Nunca é tarde para estudar."]
+        solution: { index: 0 }
+        tags: [wunsch-bedauern]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich habe die Chance verpasst." }
+        solution: { accepted: ["Ich habe die Chance verpasst."] }
+        tags: [wunsch-bedauern, listening]
+  - title: "E se…?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Aber dann hättest du mich nie kennengelernt.\" — O que o Max quer dizer?" }
+        options: ["Que a escolha dela teve um lado bom", "Que ela devia ter ficado em Portugal", "Que ele não a conhece"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Se ao menos eu tivesse aprendido alemão antes!" }
+        solution: { accepted: ["Hätte ich nur früher Deutsch gelernt!", "Wenn ich nur früher Deutsch gelernt hätte!", "Hätte ich doch früher Deutsch gelernt!"] }
+        tags: [wunsch-bedauern]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Dann ___ ich die erste Stelle bekommen." }
+        options: ["hätte", "wäre", "habe"]
+        solution: { accepted: ["hätte"] }
+        commonErrorKeys: [bekommen-false-friend]
+        tags: [k2-vergangenheit]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Talvez tenha sido o destino." }
+        distractors: ["ist", "Schicksale"]
+        solution: { accepted: ["Vielleicht war es Schicksal ."] }
+        tags: [wunsch-bedauern]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Nós nos encontramos por acaso." }
+        solution: { accepted: ["Wir haben uns zufällig getroffen.", "Wir trafen uns zufällig."] }
+        tags: [wunsch-bedauern]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Im Nachhinein hätte ich manches anders gemacht." }
+        options: ["Olhando para trás, eu teria feito algumas coisas diferente.", "Daqui pra frente farei tudo diferente.", "Não mudaria nada."]
+        solution: { index: 0 }
+        tags: [k2-vergangenheit, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual frase fala de uma possibilidade que NÃO aconteceu?" }
+        options: ["Ich wäre fast gestürzt.", "Ich bin gestürzt.", "Ich stürze oft."]
+        solution: { index: 0 }
+        tags: [wunsch-bedauern]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich bereue nichts." }
+        solution: { accepted: ["Ich bereue nichts."] }
+        tags: [wunsch-bedauern, listening]

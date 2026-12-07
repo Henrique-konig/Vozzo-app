@@ -1,0 +1,262 @@
+course: pt-de
+level: C1
+unit: 1
+status: reviewed
+title: "Wissenschaft verständlich"
+goal: "Consigo ler e escrever textos acadêmicos transformando verbos em substantivos (Nominalstil)"
+grammar:
+  - key: nominalisierung
+    note: "Textos formais trocam orações por substantivos: *nachdem die Studie abgeschlossen war* → *nach Abschluss der Studie*. Verbo vira substantivo (*-ung*, infinitivo com maiúscula, radical): *untersuchen → die Untersuchung*, *lesen → das Lesen*, *abschließen → der Abschluss*."
+    contrast: "Em português também existe ('após a conclusão do estudo'), mas em alemão acadêmico é muito mais frequente. Na fala, prefira o verbo."
+  - key: genitiv-nominal
+    note: "O que era objeto do verbo vira genitivo: *Man analysiert die Daten* → *die Analyse **der** Daten*. O sujeito entra com *durch* ou *von*: *die Analyse der Daten durch das Team*."
+    contrast: "Não diga *die Analyse von die Daten*: é genitivo (*der Daten*) ou *von* + dativo (*von den Daten*)."
+  - key: praep-nominal
+    note: "Conjunção → preposição: *weil* → *wegen/aufgrund* + gen., *wenn* → *bei* + dat., *obwohl* → *trotz* + gen., *um … zu* → *zur/zum* + dat., *während* (conj.) → *während* + gen."
+    contrast: "*Bei Regen* = quando chove. *Zur Verbesserung* = para melhorar. Curto, denso, típico de relatório."
+items:
+  - { kind: phrase, term: "die Untersuchung", translation: "a investigação / o exame", example: "Die Untersuchung dauerte zwei Jahre." }
+  - { kind: phrase, term: "die Studie", translation: "o estudo (científico)", example: "Laut einer neuen Studie schlafen wir zu wenig." }
+  - { kind: phrase, term: "die Ergebnisse", translation: "os resultados", example: "Die Ergebnisse wurden veröffentlicht." }
+  - { kind: phrase, term: "der Abschluss", translation: "a conclusão", example: "Nach Abschluss der Studie …" }
+  - { kind: phrase, term: "die Analyse", translation: "a análise", example: "Die Analyse der Daten zeigt einen Trend." }
+  - { kind: phrase, term: "die Verbesserung", translation: "a melhoria", example: "Zur Verbesserung der Qualität …" }
+  - { kind: word, term: "aufgrund", translation: "devido a", example: "Aufgrund fehlender Daten …" }
+  - { kind: word, term: "bei", translation: "em caso de / durante", example: "Bei Regen fällt das Fest aus." }
+  - { kind: word, term: "zur", translation: "para a (finalidade)", example: "Zur Verbesserung der Qualität." }
+  - { kind: word, term: "veröffentlicht", translation: "publicado", example: "Die Studie wurde veröffentlicht." }
+  - { kind: word, term: "nachgewiesen", translation: "comprovado", example: "Der Effekt wurde nachgewiesen." }
+  - { kind: word, term: "Zusammenhang", translation: "relação / correlação", example: "Es gibt einen Zusammenhang zwischen Schlaf und Stress." }
+  - { kind: word, term: "Forscher", translation: "pesquisadores", example: "Die Forscher untersuchten 500 Personen." }
+  - { kind: word, term: "Teilnehmer", translation: "participantes", example: "Die Teilnehmer schliefen weniger als sechs Stunden." }
+  - { kind: word, term: "deutlich", translation: "claramente / significativamente", example: "Der Stress stieg deutlich." }
+  - { kind: word, term: "Hinweis", translation: "indício / indicação", example: "Das ist ein Hinweis auf ein Problem." }
+story:
+  title: "Weniger Schlaf, mehr Stress"
+  lines:
+    - { speaker: "Podcast", text: "Willkommen zu „Wissen kompakt“. Heute: eine neue Studie zum Thema Schlaf.", translation: "Bem-vindos ao 'Wissen kompakt'. Hoje: um novo estudo sobre sono." }
+    - { speaker: "Podcast", text: "Die Forscher untersuchten über zwei Jahre hinweg 500 Teilnehmer.", translation: "Os pesquisadores investigaram 500 participantes ao longo de dois anos." }
+    - { speaker: "Podcast", text: "Nach Abschluss der Studie zeigte die Analyse der Daten einen klaren Zusammenhang.", translation: "Após a conclusão do estudo, a análise dos dados mostrou uma relação clara." }
+    - { speaker: "Podcast", text: "Bei weniger als sechs Stunden Schlaf stieg der Stress deutlich.", translation: "Com menos de seis horas de sono, o estresse aumentou significativamente." }
+    - { speaker: "Podcast", text: "Aufgrund der kleinen Stichprobe ist das aber nur ein Hinweis, kein Beweis.", translation: "Mas, devido à amostra pequena, isso é só um indício, não uma prova." }
+    - { speaker: "Podcast", text: "Zur Verbesserung der Schlafqualität empfehlen die Forscher feste Schlafzeiten.", translation: "Para melhorar a qualidade do sono, os pesquisadores recomendam horários fixos para dormir." }
+    - { speaker: "Podcast", text: "Die Ergebnisse wurden im Fachjournal „Sleep“ veröffentlicht.", translation: "Os resultados foram publicados na revista científica 'Sleep'." }
+lessons:
+  - title: "Linguagem científica"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["die Studie", "o estudo"], ["die Ergebnisse", "os resultados"], ["die Untersuchung", "a investigação"], ["die Analyse", "a análise"]]
+        tags: [nominalisierung]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Forscher", "pesquisadores"], ["Teilnehmer", "participantes"], ["Zusammenhang", "correlação"], ["Hinweis", "indício"]]
+        tags: [nominalisierung]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Das ist ein Hinweis, kein Beweis.* — o que isso quer dizer?" }
+        options: ["Indica algo, mas não prova.", "É uma prova definitiva.", "Não tem relação nenhuma."]
+        solution: { index: 0 }
+        tags: [nominalisierung]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Os resultados foram publicados." }
+        solution: { accepted: ["Die Ergebnisse wurden veröffentlicht.", "Die Ergebnisse sind veröffentlicht worden."] }
+        tags: [nominalisierung]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der Effekt wurde nachgewiesen." }
+        options: ["O efeito foi comprovado.", "O efeito foi negado.", "O efeito ainda é desconhecido."]
+        solution: { index: 0 }
+        tags: [nominalisierung, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "O estresse aumentou significativamente." }
+        distractors: ["steigt", "deutliche"]
+        solution: { accepted: ["Der Stress stieg deutlich ."] }
+        tags: [nominalisierung]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Es gibt einen ___ zwischen Schlaf und Stress." }
+        options: ["Zusammenhang", "Zusammenarbeit", "Zusammenfassung"]
+        solution: { accepted: ["Zusammenhang"] }
+        tags: [nominalisierung]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Forscher untersuchten 500 Personen." }
+        solution: { accepted: ["Die Forscher untersuchten 500 Personen.", "Die Forscher untersuchten fünfhundert Personen."] }
+        tags: [nominalisierung, listening]
+  - title: "Verbo → substantivo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["die Untersuchung", "untersuchen"], ["der Abschluss", "abschließen"], ["die Verbesserung", "verbessern"], ["die Analyse", "analysieren"]]
+        tags: [nominalisierung]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*Nachdem die Studie abgeschlossen war, …* em estilo nominal:" }
+        options: ["Nach Abschluss der Studie …", "Nach dem Abschließen von die Studie …", "Nachdem Abschluss die Studie …"]
+        solution: { index: 0 }
+        tags: [nominalisierung]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Die Analyse ___ Daten zeigt einen Trend." }
+        options: ["der", "die", "den"]
+        solution: { accepted: ["der"] }
+        tags: [genitiv-nominal]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Das Team analysiert die Daten.* → nominal:" }
+        options: ["die Analyse der Daten durch das Team", "die Analyse des Teams der Daten durch", "das Analysieren das Team die Daten"]
+        solution: { index: 0 }
+        tags: [genitiv-nominal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A análise dos dados mostra uma tendência." }
+        solution: { accepted: ["Die Analyse der Daten zeigt einen Trend.", "Die Analyse der Daten zeigt eine Tendenz."] }
+        tags: [genitiv-nominal]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A investigação durou dois anos." }
+        distractors: ["dauert", "Untersuchen"]
+        solution: { accepted: ["Die Untersuchung dauerte zwei Jahre ."] }
+        tags: [nominalisierung]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Nach Abschluss der Studie zeigte die Analyse der Daten einen klaren Zusammenhang." }
+        options: ["Após a conclusão do estudo, a análise mostrou uma relação clara.", "Antes do estudo já havia uma relação clara.", "O estudo não terminou."]
+        solution: { index: 0 }
+        tags: [genitiv-nominal, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Studie wurde veröffentlicht." }
+        solution: { accepted: ["Die Studie wurde veröffentlicht."] }
+        tags: [nominalisierung, listening]
+  - title: "Conjunção → preposição"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*Wenn es regnet, fällt das Fest aus.* em estilo nominal:" }
+        options: ["Bei Regen fällt das Fest aus.", "Wegen Regen wenn fällt das Fest aus.", "Mit Regnen fällt das Fest aus."]
+        solution: { index: 0 }
+        tags: [praep-nominal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ fehlender Daten konnte keine Aussage gemacht werden." }
+        options: ["Aufgrund", "Bei", "Zur"]
+        solution: { accepted: ["Aufgrund"] }
+        tags: [praep-nominal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "___ Verbesserung der Qualität wurden neue Regeln eingeführt." }
+        options: ["Zur", "Zum", "Für die"]
+        solution: { accepted: ["Zur"] }
+        tags: [praep-nominal]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["weil", "aufgrund"], ["wenn", "bei"], ["obwohl", "trotz"], ["um … zu", "zur / zum"]]
+        tags: [praep-nominal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Para melhorar a qualidade do sono, recomendam-se horários fixos." }
+        solution: { accepted: ["Zur Verbesserung der Schlafqualität werden feste Schlafzeiten empfohlen.", "Zur Verbesserung der Schlafqualität empfiehlt man feste Schlafzeiten."] }
+        tags: [praep-nominal]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Em caso de chuva, a festa é cancelada." }
+        distractors: ["wenn", "regnet"]
+        solution: { accepted: ["Bei Regen fällt das Fest aus ."] }
+        tags: [praep-nominal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Aufgrund der kleinen Stichprobe ist das nur ein Hinweis." }
+        options: ["Devido à amostra pequena, é só um indício.", "Apesar da amostra pequena, é uma prova.", "A amostra foi grande demais."]
+        solution: { index: 0 }
+        tags: [praep-nominal, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Bei Regen fällt das Fest aus." }
+        solution: { accepted: ["Bei Regen fällt das Fest aus."] }
+        tags: [praep-nominal, listening]
+  - title: "O podcast"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Aufgrund der kleinen Stichprobe ist das aber nur ein Hinweis, kein Beweis.\" — Qual é a limitação do estudo?" }
+        options: ["A amostra é pequena", "Durou pouco tempo", "Não foi publicado"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "O que os pesquisadores recomendam?" }
+        options: ["Horários fixos para dormir", "Dormir menos", "Tomar remédio para dormir"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Segundo um estudo novo, dormimos pouco demais." }
+        solution: { accepted: ["Laut einer neuen Studie schlafen wir zu wenig."] }
+        commonErrorKeys: [verb-second]
+        tags: [nominalisierung]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Die Teilnehmer ___ weniger als sechs Stunden." }
+        options: ["schliefen", "schlafte", "geschlafen"]
+        solution: { accepted: ["schliefen"] }
+        tags: [nominalisierung]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Isso é um indício de um problema." }
+        distractors: ["für", "Hinweise"]
+        solution: { accepted: ["Das ist ein Hinweis auf ein Problem ."] }
+        tags: [nominalisierung]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Num e-mail a um amigo, qual soa mais natural?" }
+        options: ["Weil es geregnet hat, sind wir zu Hause geblieben.", "Aufgrund des Regens erfolgte unser Verbleib zu Hause.", "Bei Regenfall Verbleib zu Hause."]
+        solution: { index: 0 }
+        explanation: "Estilo nominal é para textos formais. Com amigos, use verbos."
+        tags: [nominalisierung]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Bei weniger als sechs Stunden Schlaf stieg der Stress deutlich." }
+        options: ["Com menos de seis horas de sono, o estresse subiu muito.", "Com mais de seis horas de sono, o estresse caiu.", "O sono não influencia o estresse."]
+        solution: { index: 0 }
+        tags: [praep-nominal, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Ergebnisse wurden veröffentlicht." }
+        solution: { accepted: ["Die Ergebnisse wurden veröffentlicht."] }
+        tags: [nominalisierung, listening]

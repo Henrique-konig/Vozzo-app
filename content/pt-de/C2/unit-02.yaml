@@ -1,0 +1,266 @@
+course: pt-de
+level: C2
+unit: 2
+status: reviewed
+title: "Moin, Servus, Grüezi"
+goal: "Reconheço as principais variações regionais do alemão e sei qual é o padrão"
+grammar:
+  - key: gruesse-regional
+    note: "Cumprimentos: norte *Moin* (a qualquer hora), sul e Áustria *Grüß Gott* / *Servus*, Suíça *Grüezi*. O padrão neutro continua sendo *Guten Tag* / *Hallo*."
+    contrast: "*Moin* não é só 'bom dia' (*Morgen*): no norte se diz *Moin* até à noite."
+  - key: wortschatz-regional
+    note: "Mesma coisa, palavras diferentes: pãozinho = *Brötchen* (padrão) / *Semmel* (sul, Áustria) / *Schrippe* (Berlim); janeiro = *Januar* / *Jänner* (Áustria); tomate = *Tomate* / *Paradeiser* (Áustria)."
+    contrast: "No curso usamos o padrão da Alemanha (*Hochdeutsch*). Reconheça as variantes, mas não precisa usá-las."
+  - key: grammatik-regional
+    note: "No sul e na Áustria, verbos de posição fazem Perfekt com *sein*: *Ich bin gesessen* (sul) × *Ich habe gesessen* (norte/padrão). Na Suíça não existe *ß*: escreve-se *Strasse*."
+    contrast: "As duas formas estão certas na sua região. Em provas como Goethe/TestDaF, as variantes austríaca e suíça também são aceitas."
+items:
+  - { kind: word, term: "Moin", translation: "oi (norte da Alemanha)", example: "Moin! Alles klar?" }
+  - { kind: phrase, term: "Grüß Gott", translation: "bom dia (sul / Áustria)", example: "Grüß Gott, was darf es sein?" }
+  - { kind: word, term: "Servus", translation: "oi / tchau (Baviera, Áustria)", example: "Servus, bis morgen!" }
+  - { kind: word, term: "Grüezi", translation: "olá (Suíça, formal)", example: "Grüezi mitenand!" }
+  - { kind: word, term: "Brötchen", translation: "pãozinho (padrão)", example: "Drei Wörter für ein Brötchen!" }
+  - { kind: word, term: "Semmel", translation: "pãozinho (sul / Áustria)", example: "Zwei Semmeln, bitte." }
+  - { kind: word, term: "Schrippe", translation: "pãozinho (Berlim)", example: "Eine Schrippe mit Käse." }
+  - { kind: word, term: "Jänner", translation: "janeiro (Áustria)", example: "Im Jänner ist es kalt." }
+  - { kind: word, term: "Paradeiser", translation: "tomate (Áustria)", example: "Ein Kilo Paradeiser." }
+  - { kind: word, term: "Hochdeutsch", translation: "alemão padrão", example: "Sprechen Sie bitte Hochdeutsch." }
+  - { kind: word, term: "Dialekt", translation: "dialeto", example: "Mein Opa spricht nur Dialekt." }
+  - { kind: word, term: "Schwyzerdütsch", translation: "alemão suíço (falado)", example: "Schwyzerdütsch ist schwer zu verstehen." }
+  - { kind: word, term: "Plattdeutsch", translation: "baixo-alemão (norte)", example: "Im Norden spricht man noch Plattdeutsch." }
+  - { kind: word, term: "Bayern", translation: "Baviera", example: "In Bayern sagt man Servus." }
+  - { kind: word, term: "Österreich", translation: "Áustria", example: "In Österreich sagt man Jänner." }
+  - { kind: phrase, term: "die Schweiz", translation: "a Suíça", example: "In der Schweiz gibt es kein ß." }
+story:
+  title: "Eine Reise durch den Sprachraum"
+  lines:
+    - { speaker: "Ana", text: "In Hamburg hat mich der Bäcker abends um acht mit „Moin“ begrüßt!", translation: "Em Hamburgo o padeiro me cumprimentou com 'Moin' às oito da noite!" }
+    - { speaker: "Tobias", text: "Klar, im Norden sagt man Moin den ganzen Tag. In München hörst du eher Servus oder Grüß Gott.", translation: "Claro, no norte se diz Moin o dia todo. Em Munique você ouve mais Servus ou Grüß Gott." }
+    - { speaker: "Ana", text: "Und in Wien wollte ich Brötchen kaufen, aber da heißen sie Semmeln.", translation: "E em Viena eu quis comprar Brötchen, mas lá se chamam Semmeln." }
+    - { speaker: "Tobias", text: "Genau. Und in Berlin sind es Schrippen. Drei Wörter für ein Brötchen!", translation: "Isso. E em Berlim são Schrippen. Três palavras para um pãozinho!" }
+    - { speaker: "Ana", text: "In Zürich habe ich fast nichts verstanden. Alle haben Schwyzerdütsch gesprochen.", translation: "Em Zurique eu quase não entendi nada. Todos falavam alemão suíço." }
+    - { speaker: "Tobias", text: "Keine Sorge, die meisten Schweizer wechseln ins Hochdeutsche, wenn du fragst.", translation: "Fica tranquila, a maioria dos suíços muda para o alemão padrão se você pedir." }
+    - { speaker: "Ana", text: "Gut zu wissen. Dann bleibe ich beim Hochdeutsch, und erkenne den Rest.", translation: "Bom saber. Então fico com o alemão padrão e reconheço o resto." }
+lessons:
+  - title: "Saudações regionais"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["Moin", "norte da Alemanha"], ["Servus", "Baviera / Áustria"], ["Grüezi", "Suíça"], ["Grüß Gott", "sul / Áustria"]]
+        tags: [gruesse-regional]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "São 20h em Hamburgo. O padeiro diz…" }
+        options: ["Moin!", "Grüezi!", "Guten Morgen!"]
+        solution: { index: 0 }
+        tags: [gruesse-regional]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Qual cumprimento funciona em qualquer região?" }
+        options: ["Guten Tag", "Moin", "Grüezi"]
+        solution: { index: 0 }
+        tags: [gruesse-regional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Servus, bis morgen!" }
+        options: ["Tchau, até amanhã! (sul)", "Bom dia, tudo bem? (norte)", "Obrigado, de nada!"]
+        solution: { index: 0 }
+        tags: [gruesse-regional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Na Baviera se diz Servus." }
+        solution: { accepted: ["In Bayern sagt man Servus."] }
+        commonErrorKeys: [verb-second]
+        tags: [gruesse-regional]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Tchau, até logo! (padrão)" }
+        distractors: ["Servus", "später"]
+        solution: { accepted: ["Tschüss , bis bald !"] }
+        tags: [gruesse-regional]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "___, was darf es sein? (numa loja em Viena)" }
+        options: ["Grüß Gott", "Moin", "Tschüss"]
+        solution: { accepted: ["Grüß Gott"] }
+        tags: [gruesse-regional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Moin! Alles klar?" }
+        solution: { accepted: ["Moin! Alles klar?"] }
+        tags: [gruesse-regional, listening]
+  - title: "Mesma coisa, outro nome"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["Semmel", "pãozinho (sul)"], ["Schrippe", "pãozinho (Berlim)"], ["Jänner", "janeiro (Áustria)"], ["Paradeiser", "tomate (Áustria)"]]
+        tags: [wortschatz-regional]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Num mercado de Viena você vê *Paradeiser*. É…" }
+        options: ["tomate", "batata", "maçã"]
+        solution: { index: 0 }
+        tags: [wortschatz-regional]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Qual é a palavra padrão da Alemanha para pãozinho?" }
+        options: ["Brötchen", "Semmel", "Schrippe"]
+        solution: { index: 0 }
+        tags: [wortschatz-regional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Dois pãezinhos, por favor. (em Munique)" }
+        solution: { accepted: ["Zwei Semmeln, bitte.", "Zwei Semmeln bitte."] }
+        tags: [wortschatz-regional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Im Jänner ist es kalt." }
+        options: ["Em janeiro faz frio. (Áustria)", "Em junho faz calor.", "No inverno é bom."]
+        solution: { index: 0 }
+        tags: [wortschatz-regional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Um pãozinho com queijo. (Berlim)" }
+        distractors: ["Semmel", "dem"]
+        solution: { accepted: ["Eine Schrippe mit Käse ."] }
+        tags: [wortschatz-regional]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "In ___ sagt man Jänner." }
+        options: ["Österreich", "Bayern", "Hamburg"]
+        solution: { accepted: ["Österreich"] }
+        tags: [wortschatz-regional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Zwei Semmeln, bitte." }
+        solution: { accepted: ["Zwei Semmeln, bitte."] }
+        tags: [wortschatz-regional, listening]
+  - title: "Dialetos e padrão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["Hochdeutsch", "alemão padrão"], ["Dialekt", "dialeto"], ["Schwyzerdütsch", "alemão suíço"], ["Plattdeutsch", "baixo-alemão"]]
+        tags: [grammatik-regional]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Em Munique alguém diz *Ich bin gesessen.* Isso é…" }
+        options: ["Correto no sul (no padrão do norte: ich habe gesessen)", "Sempre errado", "Passado de 'ser'"]
+        solution: { index: 0 }
+        commonErrorKeys: [perfekt-sein]
+        tags: [grammatik-regional]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Como se escreve 'rua' num texto suíço?" }
+        options: ["Strasse", "Straße", "Strase"]
+        solution: { index: 0 }
+        tags: [grammatik-regional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Fale alemão padrão, por favor. (formal)" }
+        solution: { accepted: ["Sprechen Sie bitte Hochdeutsch.", "Bitte sprechen Sie Hochdeutsch."] }
+        commonErrorKeys: [sie-formal]
+        tags: [grammatik-regional]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Meu avô só fala dialeto." }
+        distractors: ["spreche", "Dialekte"]
+        solution: { accepted: ["Mein Opa spricht nur Dialekt ."] }
+        tags: [grammatik-regional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Im Norden spricht man noch Plattdeutsch." }
+        options: ["No norte ainda se fala baixo-alemão.", "No norte ninguém fala dialeto.", "No sul se fala baixo-alemão."]
+        solution: { index: 0 }
+        tags: [grammatik-regional, listening]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "In der ___ gibt es kein ß." }
+        options: ["Schweiz", "Österreich", "Bayern"]
+        solution: { accepted: ["Schweiz"] }
+        items: ["die Schweiz"]
+        tags: [grammatik-regional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Mein Opa spricht nur Dialekt." }
+        solution: { accepted: ["Mein Opa spricht nur Dialekt."] }
+        tags: [grammatik-regional, listening]
+  - title: "A viagem da Ana"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Die meisten Schweizer wechseln ins Hochdeutsche, wenn du fragst.\" — O que fazer na Suíça se não entender?" }
+        options: ["Pedir para falarem alemão padrão", "Falar inglês sempre", "Aprender suíço antes de ir"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Quantas palavras para 'pãozinho' a história menciona?" }
+        options: ["Três", "Duas", "Uma"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O alemão suíço é difícil de entender." }
+        solution: { accepted: ["Schwyzerdütsch ist schwer zu verstehen.", "Schweizerdeutsch ist schwer zu verstehen."] }
+        tags: [grammatik-regional]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "No norte se diz Moin o dia todo." }
+        distractors: ["Morgen", "sagen"]
+        solution: { accepted: ["Im Norden sagt man Moin den ganzen Tag ."] }
+        tags: [gruesse-regional]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Grüezi mitenand!* — onde você ouviria isso?" }
+        options: ["Na Suíça", "Em Berlim", "Em Hamburgo"]
+        solution: { index: 0 }
+        tags: [gruesse-regional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "In der Schweiz gibt es kein ß." }
+        options: ["Na Suíça não existe ß.", "Na Suíça o ß é obrigatório.", "Na Áustria não existe ß."]
+        solution: { index: 0 }
+        tags: [grammatik-regional, listening]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "In Berlin heißen Brötchen ___." }
+        options: ["Schrippen", "Semmeln", "Paradeiser"]
+        solution: { accepted: ["Schrippen"] }
+        tags: [wortschatz-regional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "In Bayern sagt man Servus." }
+        solution: { accepted: ["In Bayern sagt man Servus."] }
+        tags: [gruesse-regional, listening]

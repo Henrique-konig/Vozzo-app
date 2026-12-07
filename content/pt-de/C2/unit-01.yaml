@@ -1,0 +1,266 @@
+course: pt-de
+level: C2
+unit: 1
+status: reviewed
+title: "Redewendungen"
+goal: "Entendo e uso expressões idiomáticas que os alemães falam no dia a dia"
+grammar:
+  - key: idiom-meaning
+    note: "Expressões idiomáticas não se traduzem palavra por palavra: *Ich drücke dir die Daumen* (aperto os polegares) = torço por você. *Das ist nicht mein Bier* = não é problema meu."
+    contrast: "Muitas têm equivalente em português com outra imagem: *Tomaten auf den Augen haben* (tomates nos olhos) = não enxergar o óbvio."
+  - key: idiom-form
+    note: "A forma é fixa: não troque palavras. *Da steppt der Bär* (o urso sapateia = a festa está animada) — nunca *der Bär tanzt*. Os verbos se conjugam normalmente: *Er hat Schwein gehabt.*"
+    contrast: "Mudar uma palavra quebra a expressão e soa estranho, como dizer 'chover gatos' em vez de 'chover canivetes'."
+  - key: idiom-register
+    note: "Registro: algumas são coloquiais (*Bock haben* = estar a fim), outras neutras (*ins Fettnäpfchen treten* = dar uma gafe). Em e-mail formal, evite as coloquiais."
+    contrast: "*Ich habe keinen Bock* com o chefe soa como 'não tô a fim' — informal demais."
+items:
+  - { kind: phrase, term: "die Daumen drücken", translation: "torcer (por alguém)", example: "Ich drücke dir die Daumen!" }
+  - { kind: phrase, term: "Tomaten auf den Augen", translation: "não enxergar o óbvio", example: "Hast du Tomaten auf den Augen?" }
+  - { kind: phrase, term: "nicht mein Bier", translation: "não é problema meu", example: "Das ist nicht mein Bier." }
+  - { kind: phrase, term: "Schwein gehabt", translation: "ter sorte", example: "Da hast du Schwein gehabt!" }
+  - { kind: phrase, term: "ins Fettnäpfchen treten", translation: "dar uma gafe", example: "Ich bin voll ins Fettnäpfchen getreten." }
+  - { kind: phrase, term: "Bock haben", translation: "estar a fim (coloquial)", example: "Hast du Bock auf Kino?" }
+  - { kind: phrase, term: "auf den Keks gehen", translation: "encher o saco", example: "Du gehst mir auf den Keks!" }
+  - { kind: phrase, term: "steppt der Bär", translation: "a festa está bombando", example: "Heute Abend steppt der Bär!" }
+  - { kind: phrase, term: "Ich verstehe nur Bahnhof", translation: "não entendo nada", example: "Ich verstehe nur Bahnhof." }
+  - { kind: phrase, term: "um den heißen Brei reden", translation: "enrolar / fazer rodeios", example: "Red nicht um den heißen Brei!" }
+  - { kind: phrase, term: "Hals- und Beinbruch", translation: "boa sorte (merda!)", example: "Hals- und Beinbruch für die Prüfung!" }
+  - { kind: phrase, term: "die Nase voll", translation: "de saco cheio", example: "Ich habe die Nase voll vom Regen." }
+  - { kind: phrase, term: "Das ist mir Wurst", translation: "tanto faz para mim", example: "Pizza oder Pasta? Das ist mir Wurst." }
+  - { kind: phrase, term: "jemandem einen Bären aufbinden", translation: "contar uma lorota a alguém", example: "Du willst mir einen Bären aufbinden!" }
+  - { kind: phrase, term: "alles in Butter", translation: "tudo certo", example: "Keine Sorge, alles in Butter." }
+  - { kind: phrase, term: "den Nagel auf den Kopf getroffen", translation: "acertar em cheio", example: "Du hast den Nagel auf den Kopf getroffen." }
+story:
+  title: "Der erste Arbeitstag"
+  lines:
+    - { speaker: "Nora", text: "Und, wie war dein erster Tag? Ich habe dir die Daumen gedrückt!", translation: "E aí, como foi seu primeiro dia? Eu torci por você!" }
+    - { speaker: "Gabriel", text: "Na ja … Ich bin gleich ins Fettnäpfchen getreten. Ich habe die Chefin geduzt.", translation: "Bem… dei uma gafe logo de cara. Chamei a chefe de 'du'." }
+    - { speaker: "Nora", text: "Oh nein! Und?", translation: "Ah não! E aí?" }
+    - { speaker: "Gabriel", text: "Sie hat gelacht. Da habe ich Schwein gehabt. Aber im Meeting habe ich nur Bahnhof verstanden.", translation: "Ela riu. Tive sorte. Mas na reunião eu não entendi nada." }
+    - { speaker: "Nora", text: "Das ist normal. Die reden oft um den heißen Brei.", translation: "Isso é normal. Eles costumam enrolar bastante." }
+    - { speaker: "Gabriel", text: "Ein Kollege hat mir erzählt, dass man freitags im Anzug kommen muss.", translation: "Um colega me disse que na sexta é obrigatório ir de terno." }
+    - { speaker: "Nora", text: "Der wollte dir einen Bären aufbinden! Hast du Bock auf ein Bier? Heute Abend steppt der Bär in der Altstadt.", translation: "Ele quis te contar uma lorota! Tá a fim de uma cerveja? Hoje à noite a festa tá bombando no centro histórico." }
+lessons:
+  - title: "Sorte e azar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Ich drücke dir die Daumen!* significa…" }
+        options: ["Vou torcer por você!", "Vou apertar sua mão!", "Você vai se machucar!"]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Da hast du Schwein gehabt!* significa…" }
+        options: ["Você teve sorte!", "Você comeu porco!", "Você foi sujo!"]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Desejando boa sorte antes de uma prova (como 'merda!' no teatro):" }
+        options: ["Hals- und Beinbruch!", "Gute Besserung!", "Guten Appetit!"]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vou torcer por você! (informal)" }
+        solution: { accepted: ["Ich drücke dir die Daumen!", "Ich drück dir die Daumen!"] }
+        tags: [idiom-meaning]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Keine Sorge, alles in Butter." }
+        options: ["Fica tranquilo, está tudo certo.", "Cuidado, tem manteiga.", "Está tudo errado."]
+        solution: { index: 0 }
+        tags: [idiom-meaning, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Você teve sorte!" }
+        distractors: ["Glück", "bist"]
+        solution: { accepted: ["Da hast du Schwein gehabt !"] }
+        tags: [idiom-form]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["die Daumen drücken", "torcer"], ["Schwein gehabt", "teve sorte"], ["alles in Butter", "tudo certo"], ["Hals- und Beinbruch", "boa sorte"]]
+        tags: [idiom-meaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich drücke dir die Daumen!" }
+        solution: { accepted: ["Ich drücke dir die Daumen!"] }
+        tags: [idiom-meaning, listening]
+  - title: "Gafes e confusões"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Você falou algo constrangedor sem querer. Você…" }
+        options: ["bist ins Fettnäpfchen getreten", "hast Schwein gehabt", "hast Bock gehabt"]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Ich verstehe nur Bahnhof.* significa…" }
+        options: ["Não entendo nada.", "Só entendo de trens.", "Entendi a estação."]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Hast du ___ auf den Augen? Das Schild ist doch direkt vor dir!" }
+        options: ["Tomaten", "Kartoffeln", "Gurken"]
+        solution: { accepted: ["Tomaten"] }
+        tags: [idiom-form]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não entendo nada. (expressão idiomática)" }
+        solution: { accepted: ["Ich verstehe nur Bahnhof."] }
+        tags: [idiom-meaning]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Dei uma gafe feia." }
+        distractors: ["habe", "Fettnapf"]
+        solution: { accepted: ["Ich bin voll ins Fettnäpfchen getreten ."] }
+        items: ["ins Fettnäpfchen treten"]
+        commonErrorKeys: [perfekt-sein]
+        tags: [idiom-form]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Red nicht um den heißen Brei!" }
+        options: ["Para de enrolar!", "Não fale da comida quente!", "Não esquente a sopa!"]
+        solution: { index: 0 }
+        tags: [idiom-meaning, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Du willst mir einen Bären aufbinden!* =" }
+        options: ["Você está tentando me enganar!", "Você quer me dar um urso!", "Você quer me amarrar!"]
+        solution: { index: 0 }
+        items: ["jemandem einen Bären aufbinden"]
+        tags: [idiom-meaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich verstehe nur Bahnhof." }
+        solution: { accepted: ["Ich verstehe nur Bahnhof."] }
+        tags: [idiom-meaning, listening]
+  - title: "Saco cheio, tanto faz"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["die Nase voll", "de saco cheio"], ["Das ist mir Wurst", "tanto faz"], ["auf den Keks gehen", "encher o saco"], ["nicht mein Bier", "não é problema meu"]]
+        tags: [idiom-meaning]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Ich habe die ___ voll vom Regen." }
+        options: ["Nase", "Hand", "Tasche"]
+        solution: { accepted: ["Nase"] }
+        tags: [idiom-form]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Pizza oder Pasta? Das ist mir ___." }
+        options: ["Wurst", "Käse", "Brot"]
+        solution: { accepted: ["Wurst"] }
+        tags: [idiom-form]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não é problema meu." }
+        solution: { accepted: ["Das ist nicht mein Bier.", "Das ist nicht mein Problem."] }
+        tags: [idiom-meaning]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Você está me enchendo o saco!" }
+        distractors: ["mich", "Kekse"]
+        solution: { accepted: ["Du gehst mir auf den Keks !"] }
+        tags: [idiom-form]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Num e-mail para a chefe, qual NÃO usar?" }
+        options: ["Ich habe keinen Bock auf das Projekt.", "Ich habe leider keine Zeit.", "Das passt mir gut."]
+        solution: { index: 0 }
+        tags: [idiom-register]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das ist mir Wurst." }
+        options: ["Tanto faz para mim.", "Eu quero salsicha.", "Isso é péssimo."]
+        solution: { index: 0 }
+        tags: [idiom-meaning, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich habe die Nase voll." }
+        solution: { accepted: ["Ich habe die Nase voll."] }
+        tags: [idiom-meaning, listening]
+  - title: "Festa e acertos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Der wollte dir einen Bären aufbinden!\" — O que a Nora acha da regra do terno?" }
+        options: ["Que era mentira do colega", "Que é verdade", "Que o Gabriel deve comprar um terno"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Heute Abend steppt der Bär!* =" }
+        options: ["Hoje à noite a festa vai bombar!", "Hoje à noite tem um urso dançando.", "Hoje à noite está frio."]
+        solution: { index: 0 }
+        tags: [idiom-meaning]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você acertou em cheio." }
+        solution: { accepted: ["Du hast den Nagel auf den Kopf getroffen.", "Sie haben den Nagel auf den Kopf getroffen."] }
+        tags: [idiom-meaning]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Tá a fim de ir ao cinema?" }
+        distractors: ["Lust", "für"]
+        solution: { accepted: ["Hast du Bock auf Kino ?"] }
+        tags: [idiom-register]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual está certo?" }
+        options: ["Da steppt der Bär.", "Da tanzt der Bär.", "Da steppt die Bärin."]
+        solution: { index: 0 }
+        explanation: "Expressão fixa: não troque palavras."
+        tags: [idiom-form]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Du hast den Nagel auf den Kopf getroffen." }
+        options: ["Você acertou em cheio.", "Você bateu a cabeça.", "Você pregou o quadro."]
+        solution: { index: 0 }
+        tags: [idiom-meaning, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["Bock haben", "estar a fim"], ["steppt der Bär", "festa bombando"], ["um den heißen Brei reden", "enrolar"], ["Tomaten auf den Augen", "não ver o óbvio"]]
+        tags: [idiom-meaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Heute Abend steppt der Bär!" }
+        solution: { accepted: ["Heute Abend steppt der Bär!"] }
+        tags: [idiom-meaning, listening]
