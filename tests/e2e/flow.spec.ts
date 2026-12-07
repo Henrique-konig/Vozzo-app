@@ -160,3 +160,29 @@ test("pronunciation falls back to record-and-compare without speech recognition 
   await page.getByRole("button", { name: "Próxima" }).click();
   await expect(page.getByText(/^2\//)).toBeVisible();
 });
+
+test("placement at A2 → A2 path opens right away, A1 stays free", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByLabel("E-mail de teste").fill(`e2e-pl-${Date.now()}@teste.dev`);
+  await page.getByRole("button", { name: "Entrar (teste)" }).click();
+  await page.getByRole("button", { name: "Trabalho em TI" }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Fazer teste de nivelamento" }).click();
+  for (let i = 0; i < 30; i++) {
+    const btn = page.getByRole("button", { name: "Responder" });
+    await expect(btn.or(page.getByText("Seu nível estimado"))).toBeVisible();
+    if (!(await btn.isVisible())) break;
+    const prev = await page.locator('section[data-state="open"]').getAttribute("data-exercise");
+    await answerCorrectly(page);
+    await page.waitForTimeout(450);
+    await btn.click();
+    await expect(page.locator(`section[data-exercise="${prev}"]`)).toHaveCount(0);
+  }
+  await expect(page.getByText("A2", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Ir para a trilha" }).click();
+  await expect(page.getByRole("link", { name: "Ontem eu trabalhei", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Fui, comi, comprei (bloqueada)" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cumprimentos", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: "Ontem eu trabalhei", exact: true }).click();
+  await expect(page.locator('section[data-state="open"]')).toHaveCount(1);
+});

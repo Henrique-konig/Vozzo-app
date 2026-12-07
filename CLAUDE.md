@@ -30,3 +30,4 @@ App PWA de idiomas (PT-BR → EN), Next.js 16 + Prisma 7 + Neon Free + Better Au
 - FILL_BLANK com opções e WORD_BANK são exatos (sem "quase"). O teste `scripts/build-content.test.ts` garante que toda resposta oficial é aceita e toda opção errada é recusada.
 - D9 tandem não feito: todo usuário hoje é brasileiro aprendendo inglês, então não existe par do outro lado. Só faz sentido com o curso en-pt.
 - `/admin/usage` só para `ADMIN_EMAILS`. Acompanhar o tamanho do banco (Neon Free = 512 MB).
+- Desbloqueio (`domain/unlock.ts`): lição abre se a anterior foi feita OU se o `estimatedLevel` (nivelamento/prova) está acima dela. A primeira lição do seu nível abre na hora. Trilha, lição diária e `startAttempt` usam `lessonPath()`; não duplicar a regra.
