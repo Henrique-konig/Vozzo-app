@@ -3,10 +3,11 @@
 Aprenda inglês do zero (A1) ao avançado (C2) com lições diárias curtas, prova semanal com nível CEFR, mapa da sua memória (FSRS) e foco nos **erros típicos de brasileiros**. Sem vidas, sem bloqueios. Custo zero de infraestrutura.
 
 ## O que tem
-- Trilha A1 com 7 tipos de exercício, XP, sequência com congelamento, 42 conquistas.
+- Trilha A1 (6 unidades, 223 exercícios) com 7 tipos de exercício, XP, sequência com congelamento, 42 conquistas.
 - Revisão espaçada (FSRS) com mapa de memória transparente e caderno de "erros de brasileiro".
 - Prova semanal com nível CEFR, radar de habilidades e card para compartilhar; teste de nivelamento.
-- Diário corrigido (LanguageTool), pronúncia (Web Speech), aprender com texto importado.
+- Diário corrigido (LanguageTool), pronúncia (Web Speech; grava e compara no Firefox), aprender com texto importado.
+- Rede instável no meio da lição: a resposta é reenviada quando a conexão volta.
 - Perfil público, seguir pessoas, lembretes por push (PWA instalável).
 - Admin: `/admin/usage` (e-mails em `ADMIN_EMAILS`).
 
