@@ -1,0 +1,89 @@
+"use client";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { animate, motion, useReducedMotion } from "motion/react";
+import confetti from "canvas-confetti";
+import { Snowflake, Target, Trophy, Zap } from "lucide-react";
+import { buttonVariants } from "../ui/button";
+import { StreakFlame } from "../gamification/streak-flame";
+
+export type Summary = {
+  xp: { total: number; awarded: number; base: number; firstTry: number; perfect: number; combo: number; accuracy: number; isPerfect: boolean };
+  activity: {
+    streak: { current: number; firstToday: boolean; freezeEarned: boolean; milestone: number | null; reset: boolean };
+    dailyXp: number;
+    newAchievements: { id: string; title: string; description: string; tier: string }[];
+  };
+};
+
+export function Celebration({ summary }: { summary: Summary }) {
+  const reduce = useReducedMotion();
+  const [xp, setXp] = useState(0);
+  const { streak } = summary.activity;
+
+  useEffect(() => {
+    const c = animate(0, summary.xp.awarded, { duration: reduce ? 0 : 1.2, ease: "easeOut", onUpdate: (v) => setXp(Math.round(v)) });
+    if (!reduce) {
+      confetti({ particleCount: summary.xp.isPerfect ? 160 : 90, spread: 80, origin: { y: 0.35 }, colors: ["#7c5cff", "#ff8a3d", "#22c55e", "#ffd166"] });
+      if (streak.milestone) setTimeout(() => confetti({ particleCount: 220, spread: 120, startVelocity: 45, origin: { y: 0.5 } }), 700);
+    }
+    return () => c.stop();
+  }, [summary, reduce, streak.milestone]);
+
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 px-5 py-10 text-center">
+      <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-4xl font-extrabold">
+        {summary.xp.isPerfect ? "Lição perfeita!" : "Lição concluída!"}
+      </motion.h1>
+
+      {streak.firstToday && (
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="grid justify-items-center gap-2">
+          <StreakFlame status="lit" count={streak.current} size={88} ignite className="text-6xl" />
+          <p className="font-semibold">
+            {streak.milestone ? `${streak.milestone} dias seguidos! Marco histórico 🎉` : streak.reset ? "Nova sequência começando — bora!" : `${streak.current} ${streak.current === 1 ? "dia" : "dias"} de sequência`}
+          </p>
+          {streak.freezeEarned && (
+            <p className="inline-flex items-center gap-1 text-sm text-lang-en">
+              <Snowflake className="size-4" /> Você ganhou um protetor de sequência!
+            </p>
+          )}
+        </motion.div>
+      )}
+
+      <div className="grid w-full grid-cols-2 gap-3">
+        <Stat icon={<Zap className="size-5 fill-brand text-brand" />} label="XP ganho" value={`+${xp}`} />
+        <Stat icon={<Target className="size-5 text-success" />} label="Precisão" value={`${Math.round(summary.xp.accuracy * 100)}%`} />
+      </div>
+
+      {summary.activity.newAchievements.length > 0 && (
+        <div className="grid w-full gap-2">
+          {summary.activity.newAchievements.map((a, i) => (
+            <motion.div key={a.id} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.25 }} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 text-left shadow-card">
+              <Trophy className="size-8 shrink-0 text-fire" />
+              <div>
+                <p className="font-bold">{a.title}</p>
+                <p className="text-sm text-muted">{a.description}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
+
+      <Link href="/learn" className={buttonVariants({ size: "lg", className: "w-full" })} autoFocus>
+        Continuar
+      </Link>
+    </div>
+  );
+}
+
+function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+  return (
+    <div className="rounded-xl border-2 border-border bg-surface p-4">
+      <p className="flex items-center justify-center gap-1 text-sm font-semibold text-muted">
+        {icon}
+        {label}
+      </p>
+      <p className="mt-1 font-display text-3xl font-extrabold tabular-nums">{value}</p>
+    </div>
+  );
+}
