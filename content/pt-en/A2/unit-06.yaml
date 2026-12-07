@@ -1,0 +1,305 @@
+course: pt-en
+level: A2
+unit: 6
+status: reviewed
+title: "Experiências"
+goal: "Consigo contar o que já fiz (ou nunca fiz) na vida e perguntar sobre isso"
+grammar:
+  - key: present-perfect
+    note: "Experiência de vida, sem dizer quando: *have/has* + particípio. *I have visited Chile*, *She has seen that movie*. Particípios comuns: *been, seen, eaten, done, had, made, taken*."
+    contrast: "Em português usamos o passado ('Já fui ao Chile'). Em inglês, sem data, use *have been*: *I've been to Chile*."
+  - key: ever-never
+    note: "Pergunta: *Have you ever...?* (você já...?). Resposta: *Yes, I have* / *No, I haven't* / *I've never...*"
+    contrast: "Depois de *have*, nunca o passado simples: *Have you ever went* está errado; é *Have you ever been*."
+  - key: perfect-vs-past
+    note: "Com data ou momento definido, volta o passado simples: *I've been to Chile* (experiência), mas *I went to Chile in 2022* (quando)."
+items:
+  - { kind: word, term: "ever", translation: "alguma vez / já", example: "Have you ever been to Japan?" }
+  - { kind: word, term: "been", translation: "estado / ido (particípio de be)", example: "I've been to Argentina twice." }
+  - { kind: word, term: "seen", translation: "visto (particípio de see)", example: "Have you seen this movie?" }
+  - { kind: word, term: "eaten", translation: "comido (particípio de eat)", example: "I've never eaten sushi." }
+  - { kind: word, term: "done", translation: "feito (particípio de do)", example: "Have you done your homework?" }
+  - { kind: word, term: "tried", translation: "experimentado / tentado", example: "Have you tried this cake?" }
+  - { kind: word, term: "already", translation: "já", example: "I've already seen it." }
+  - { kind: word, term: "yet", translation: "ainda (negativa) / já (pergunta)", example: "I haven't finished yet." }
+  - { kind: word, term: "once", translation: "uma vez", example: "I've been there once." }
+  - { kind: word, term: "twice", translation: "duas vezes", example: "She has visited Paris twice." }
+  - { kind: phrase, term: "in my life", translation: "na minha vida", example: "I've never done that in my life." }
+  - { kind: word, term: "snow", translation: "neve", example: "Have you ever seen snow?" }
+  - { kind: word, term: "concert", translation: "show / concerto", example: "I've been to a great concert." }
+  - { kind: word, term: "ridden", translation: "andado / montado (particípio de ride)", example: "I've never ridden a horse." }
+  - { kind: word, term: "met", translation: "conhecido (particípio de meet)", example: "Have you ever met a famous person?" }
+  - { kind: word, term: "experience", translation: "experiência", example: "It was an amazing experience." }
+story:
+  title: "Nunca vi neve"
+  lines:
+    - { speaker: "Leo", text: "Have you ever been to Canada?", translation: "Você já foi ao Canadá?" }
+    - { speaker: "Bia", text: "No, I haven't. But I've been to Chile twice.", translation: "Não. Mas já fui ao Chile duas vezes." }
+    - { speaker: "Leo", text: "Cool! Have you ever seen snow?", translation: "Legal! Você já viu neve?" }
+    - { speaker: "Bia", text: "Yes! I saw snow in Chile in 2022. It was an amazing experience.", translation: "Sim! Vi neve no Chile em 2022. Foi uma experiência incrível." }
+    - { speaker: "Leo", text: "I've never seen snow in my life.", translation: "Nunca vi neve na vida." }
+    - { speaker: "Bia", text: "You have to go! Have you bought your tickets yet?", translation: "Você precisa ir! Já comprou as passagens?" }
+    - { speaker: "Leo", text: "Not yet!", translation: "Ainda não!" }
+lessons:
+  - title: "Já fiz isso"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["see", "seen"], ["eat", "eaten"], ["do", "done"], ["be", "been"], ["meet", "met"]]
+        tags: [present-perfect]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu já fui ao Chile.\" (experiência, sem data)" }
+        options: ["I've been to Chile.", "I've went to Chile.", "I'm been to Chile."]
+        solution: { index: 0 }
+        commonErrorKeys: [perfect-participle]
+        tags: [present-perfect]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She has ___ that movie three times. (see)" }
+        options: ["seen", "saw", "see"]
+        solution: { accepted: ["seen"] }
+        commonErrorKeys: [perfect-participle]
+        tags: [present-perfect]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I ___ visited Paris twice." }
+        options: ["have", "has", "am"]
+        solution: { accepted: ["have"] }
+        tags: [present-perfect]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I've been to Argentina twice." }
+        options: ["Já fui à Argentina duas vezes.", "Vou à Argentina duas vezes.", "Morei na Argentina dois anos."]
+        solution: { index: 0 }
+        tags: [present-perfect, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ela já visitou Lisboa duas vezes." }
+        distractors: ["have", "visit"]
+        solution: { accepted: ["She has visited Lisbon twice ."] }
+        commonErrorKeys: [third-person-s]
+        tags: [present-perfect]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu já estive lá uma vez." }
+        solution: { accepted: ["I've been there once.", "I have been there once.", "I've already been there once."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [present-perfect]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I've been to a great concert." }
+        solution: { accepted: ["I've been to a great concert.", "I have been to a great concert."] }
+        tags: [present-perfect, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós já fizemos isso." }
+        solution: { accepted: ["We've already done it.", "We have already done it.", "We've already done that.", "We have already done that.", "We've done it.", "We have done it.", "We've done that.", "We have done that."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [present-perfect]
+  - title: "Você já...?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Você já foi ao Japão?\"" }
+        options: ["Have you ever been to Japan?", "Have you ever went to Japan?", "Did you ever be in Japan?"]
+        solution: { index: 0 }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Resposta curta para \"Have you ever tried sushi?\"" }
+        options: ["Yes, I have.", "Yes, I tried.", "Yes, I did have."]
+        solution: { index: 0 }
+        tags: [ever-never]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Have you ___ seen snow?" }
+        options: ["ever", "already", "yet"]
+        solution: { accepted: ["ever"] }
+        tags: [ever-never]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você já conheceu uma pessoa famosa?" }
+        distractors: ["knew", "Did"]
+        solution: { accepted: ["Have you ever met a famous person ?"] }
+        explanation: "'Conhecer' alguém pela primeira vez é *meet* (*met*), não *know*."
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Have you ever seen snow?" }
+        options: ["Você já viu neve?", "Você vai ver neve?", "Você gosta de neve?"]
+        solution: { index: 0 }
+        tags: [ever-never, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você já experimentou este bolo?" }
+        solution: { accepted: ["Have you ever tried this cake?", "Have you tried this cake?", "Have you tasted this cake?", "Have you ever tasted this cake?"] }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["ever", "alguma vez"], ["once", "uma vez"], ["twice", "duas vezes"], ["experience", "experiência"]]
+        tags: [ever-never]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Have you ever been to Canada?" }
+        solution: { accepted: ["Have you ever been to Canada?"] }
+        tags: [ever-never, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele já comeu comida tailandesa?" }
+        solution: { accepted: ["Has he ever eaten Thai food?", "Has he ever had Thai food?", "Has he ever tried Thai food?", "Has he eaten Thai food?", "Has he had Thai food?", "Has he tried Thai food?"] }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+  - title: "Nunca na vida"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu nunca comi sushi.\"" }
+        options: ["I've never eaten sushi.", "I've never ate sushi.", "I never have eaten sushi."]
+        solution: { index: 0 }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I've never ___ a horse. (ride)" }
+        options: ["ridden", "rode", "ride"]
+        solution: { accepted: ["ridden"] }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I've never seen snow in my life." }
+        options: ["Nunca vi neve na vida.", "Vi neve uma vez na vida.", "Quero ver neve na vida."]
+        solution: { index: 0 }
+        tags: [ever-never, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ela nunca andou de avião." }
+        distractors: ["didn't", "have"]
+        solution: { accepted: ["She has never flown ."] }
+        explanation: "*Fly → flew → flown*. *She has never flown* = ela nunca voou/andou de avião."
+        tags: [ever-never]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Resposta curta negativa para \"Have you been to Peru?\"" }
+        options: ["No, I haven't.", "No, I didn't.", "No, I'm not."]
+        solution: { index: 0 }
+        tags: [ever-never]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu nunca fiz isso na minha vida." }
+        solution: { accepted: ["I've never done that in my life.", "I have never done that in my life.", "I've never done this in my life.", "I have never done this in my life.", "I've never done it in my life.", "I have never done it in my life."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I've never ridden a horse." }
+        solution: { accepted: ["I've never ridden a horse.", "I have never ridden a horse."] }
+        tags: [ever-never, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["ride", "ridden"], ["fly", "flown"], ["take", "taken"], ["write", "written"]]
+        tags: [present-perfect]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós nunca vimos um show tão bom." }
+        solution: { accepted: ["We've never seen such a good concert.", "We have never seen such a good concert.", "We've never seen such a good show.", "We have never seen such a good show.", "We've never been to such a good concert.", "We have never been to such a good concert."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [ever-never]
+  - title: "Já, ainda, quando"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu ainda não terminei.\"" }
+        options: ["I haven't finished yet.", "I haven't finished already.", "I didn't finish still."]
+        solution: { index: 0 }
+        explanation: "Negativa com *yet* no final: *I haven't finished yet*."
+        tags: [present-perfect]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I've ___ seen it. No spoilers! (já)" }
+        options: ["already", "yet", "ever"]
+        solution: { accepted: ["already"] }
+        tags: [present-perfect]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Com data definida: \"Fui ao Chile em 2022.\"" }
+        options: ["I went to Chile in 2022.", "I've been to Chile in 2022.", "I have gone to Chile in 2022."]
+        solution: { index: 0 }
+        explanation: "Com quando (*in 2022*, *yesterday*, *last week*), use o passado simples."
+        tags: [perfect-vs-past]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "We ___ that movie last night. (see)" }
+        options: ["saw", "have seen", "seen"]
+        solution: { accepted: ["saw"] }
+        explanation: "*Last night* é momento definido: passado simples (*saw*)."
+        tags: [perfect-vs-past]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Have you bought your tickets yet?" }
+        options: ["Você já comprou as passagens?", "Você vai comprar as passagens?", "Você perdeu as passagens?"]
+        solution: { index: 0 }
+        tags: [present-perfect, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu já vi esse filme." }
+        distractors: ["saw", "yet"]
+        solution: { accepted: ["I've already seen this movie .", "I have already seen this movie .", "I've already seen that movie .", "I have already seen that movie ."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [present-perfect]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ainda não!" }
+        solution: { accepted: ["Not yet!"] }
+        tags: [present-perfect]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "It was an amazing experience." }
+        solution: { accepted: ["It was an amazing experience."] }
+        tags: [perfect-vs-past, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Já estive em Londres, mas fui a Paris só ano passado." }
+        solution: { accepted: ["I've been to London, but I only went to Paris last year.", "I have been to London, but I only went to Paris last year.", "I've been to London, but I went to Paris only last year.", "I have been to London, but I went to Paris only last year.", "I've been to London, but I didn't go to Paris until last year."] }
+        commonErrorKeys: [perfect-participle]
+        tags: [perfect-vs-past]
