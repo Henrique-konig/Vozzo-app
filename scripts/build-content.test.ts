@@ -1,5 +1,7 @@
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { checkAnswer, type Answer } from "../src/server/domain/answer-check";
+import type { Exercise } from "../src/server/content/types";
 import { build } from "./build-content";
 
 describe("build-content", () => {
@@ -8,6 +10,34 @@ describe("build-content", () => {
     expect(errors).toEqual([]);
     expect(Object.keys(out.units).length).toBeGreaterThanOrEqual(3);
     for (const ex of Object.values(out.exercises)) expect(ex.tags.length).toBeGreaterThan(0);
+  });
+
+  it("every official answer is graded correct, and every wrong option is graded wrong", () => {
+    const { out } = build();
+    const bad: string[] = [];
+    for (const ex of Object.values(out.exercises) as Exercise[]) {
+      let right: Answer;
+      const wrong: Answer[] = [];
+      switch (ex.type) {
+        case "MULTIPLE_CHOICE":
+        case "LISTEN_SELECT":
+          right = { index: ex.solution.index };
+          ex.options.forEach((_, i) => i !== ex.solution.index && wrong.push({ index: i }));
+          break;
+        case "MATCH_PAIRS":
+          right = { pairs: ex.pairs };
+          break;
+        case "WORD_BANK":
+          right = { tokens: ex.solution.accepted[0].split(" ") };
+          break;
+        default:
+          right = { text: ex.solution.accepted[0] };
+          if (ex.type === "FILL_BLANK") for (const o of ex.options ?? []) if (!ex.solution.accepted.includes(o)) wrong.push({ text: o });
+      }
+      if (checkAnswer(ex, right).result !== "correct") bad.push(`${ex.id}: official answer not correct`);
+      for (const w of wrong) if (checkAnswer(ex, w).result !== "wrong") bad.push(`${ex.id}: wrong option ${JSON.stringify(w)} accepted`);
+    }
+    expect(bad).toEqual([]);
   });
 
   it("every item is practiced and every exercise id is unique", () => {
@@ -20,6 +50,12 @@ describe("build-content", () => {
     const { errors } = build(join(import.meta.dirname, "__fixtures__/bad"));
     expect(errors.join("\n")).toMatch(/tags: every exercise needs at least one tag/);
     expect(errors.join("\n")).toMatch(/FILL_BLANK prompt needs ___/);
+  });
+
+  it("repeated labels in pairs or options are errors", () => {
+    const { errors } = build(join(import.meta.dirname, "__fixtures__/dup"));
+    expect(errors.join("\n")).toMatch(/MATCH_PAIRS com rótulos repetidos/);
+    expect(errors.join("\n")).toMatch(/opções repetidas/);
   });
 
   it("broken YAML is reported with the file name", () => {
