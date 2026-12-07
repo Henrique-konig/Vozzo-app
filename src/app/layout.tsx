@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   description: "Lições diárias curtas, prova semanal com nível CEFR, mapa da sua memória e foco nos erros típicos de brasileiros. Sem vidas, sem bloqueios.",
   applicationName: "Vozzo",
   appleWebApp: { capable: true, title: "Vozzo", statusBarStyle: "default" },
+  icons: { icon: "/icons/192", apple: "/icons/apple" },
 };
 
 export const viewport: Viewport = {
