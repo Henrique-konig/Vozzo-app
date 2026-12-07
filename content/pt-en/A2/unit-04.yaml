@@ -1,0 +1,301 @@
+course: pt-en
+level: A2
+unit: 4
+status: reviewed
+title: "Compras e comparações"
+goal: "Consigo comparar produtos, perguntar preço e escolher o melhor"
+grammar:
+  - key: comparatives
+    note: "Palavra curta: *-er* + *than*: *cheaper than*, *bigger than*. Palavra longa: *more* + *than*: *more expensive than*. Irregulares: *good → better*, *bad → worse*."
+    contrast: "Em português é sempre 'mais': 'mais barato'. Em inglês, *more cheaper* junta as duas formas e está errado."
+  - key: superlatives
+    note: "O maior/o melhor: *the* + *-est* (*the cheapest*, *the biggest*) ou *the most* + palavra longa (*the most expensive*). Irregulares: *the best*, *the worst*."
+  - key: shopping-phrases
+    note: "*How much is it?* ou *How much does it cost?* · *Can I try it on?* (posso provar?) · *I'll take it* (vou levar) · *Do you have it in a smaller size?*"
+    contrast: "Não misture: *How much is it cost?* está errado."
+items:
+  - { kind: word, term: "cheap", translation: "barato", example: "This shirt is cheap." }
+  - { kind: word, term: "expensive", translation: "caro", example: "That phone is too expensive." }
+  - { kind: word, term: "cheaper", translation: "mais barato", example: "This one is cheaper." }
+  - { kind: word, term: "better", translation: "melhor", example: "This model is better." }
+  - { kind: phrase, term: "the best", translation: "o melhor", example: "It's the best pizza in town." }
+  - { kind: word, term: "than", translation: "do que", example: "She is taller than me." }
+  - { kind: word, term: "size", translation: "tamanho", example: "Do you have a smaller size?" }
+  - { kind: phrase, term: "try on", translation: "provar (roupa)", example: "Can I try it on?" }
+  - { kind: phrase, term: "I'll take it", translation: "vou levar", example: "It's perfect. I'll take it." }
+  - { kind: word, term: "shirt", translation: "camisa", example: "I need a new shirt." }
+  - { kind: word, term: "shoes", translation: "sapatos / tênis", example: "These shoes are too small." }
+  - { kind: word, term: "discount", translation: "desconto", example: "Is there a discount?" }
+  - { kind: phrase, term: "credit card", translation: "cartão de crédito", example: "Can I pay by credit card?" }
+  - { kind: word, term: "cash", translation: "dinheiro (vivo)", example: "I don't have cash." }
+  - { kind: word, term: "receipt", translation: "recibo / nota", example: "Can I have the receipt?" }
+  - { kind: word, term: "too", translation: "demais (antes de adjetivo)", example: "It's too big." }
+  - { kind: word, term: "cost", translation: "custar", example: "How much does it cost?" }
+story:
+  title: "Na loja"
+  lines:
+    - { speaker: "Clerk", text: "Hi! Can I help you?", translation: "Oi! Posso ajudar?" }
+    - { speaker: "Bia", text: "Yes, how much is this jacket?", translation: "Sim, quanto custa esta jaqueta?" }
+    - { speaker: "Clerk", text: "It's ninety dollars. That one is cheaper: sixty.", translation: "Noventa dólares. Aquela é mais barata: sessenta." }
+    - { speaker: "Bia", text: "Hmm, but this one is better. Can I try it on?", translation: "Hum, mas esta é melhor. Posso provar?" }
+    - { speaker: "Clerk", text: "Sure. The fitting room is over there.", translation: "Claro. O provador é ali." }
+    - { speaker: "Bia", text: "It's a little too big. Do you have a smaller size?", translation: "Está um pouco grande demais. Tem um tamanho menor?" }
+    - { speaker: "Clerk", text: "Here you are. And there's a ten percent discount today.", translation: "Aqui está. E hoje tem dez por cento de desconto." }
+    - { speaker: "Bia", text: "Perfect! I'll take it.", translation: "Perfeito! Vou levar." }
+lessons:
+  - title: "Mais barato, mais caro"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["cheap", "barato"], ["expensive", "caro"], ["cheaper", "mais barato"], ["better", "melhor"]]
+        tags: [comparatives]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Este é mais barato.\"" }
+        options: ["This one is cheaper.", "This one is more cheaper.", "This one is more cheap."]
+        solution: { index: 0 }
+        commonErrorKeys: [more-er]
+        tags: [comparatives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "The laptop is ___ than the tablet. (expensive)" }
+        options: ["more expensive", "expensiver", "more expensiver"]
+        solution: { accepted: ["more expensive"] }
+        commonErrorKeys: [more-er]
+        tags: [comparatives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She is taller ___ me." }
+        options: ["than", "that", "then"]
+        solution: { accepted: ["than"] }
+        explanation: "'Do que' é *than*. *Then* = então; *that* = que/aquele."
+        tags: [comparatives]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "This one is better." }
+        options: ["Este é melhor.", "Este é maior.", "Este é mais barato."]
+        solution: { index: 0 }
+        tags: [comparatives, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Meu celular é melhor que o seu.\"" }
+        options: ["My phone is better than yours.", "My phone is more good than yours.", "My phone is gooder than yours."]
+        solution: { index: 0 }
+        commonErrorKeys: [more-er]
+        tags: [comparatives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O apartamento é maior que a casa." }
+        distractors: ["more", "that"]
+        solution: { accepted: ["The apartment is bigger than the house ."] }
+        commonErrorKeys: [more-er]
+        tags: [comparatives]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "This shirt is cheaper than that one." }
+        solution: { accepted: ["This shirt is cheaper than that one."] }
+        tags: [comparatives, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O ônibus é mais barato que o táxi." }
+        solution: { accepted: ["The bus is cheaper than the taxi.", "The bus is cheaper than a taxi.", "Taking the bus is cheaper than taking a taxi."] }
+        commonErrorKeys: [more-er]
+        tags: [comparatives]
+  - title: "O melhor de todos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"É a melhor pizza da cidade.\"" }
+        options: ["It's the best pizza in town.", "It's the most best pizza in town.", "It's the better pizza in town."]
+        solution: { index: 0 }
+        commonErrorKeys: [more-er]
+        tags: [superlatives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "This is the ___ hotel in the city. (cheap)" }
+        options: ["cheapest", "most cheap", "cheaper"]
+        solution: { accepted: ["cheapest"] }
+        tags: [superlatives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "It's the ___ restaurant on the street. (expensive)" }
+        options: ["most expensive", "expensivest", "more expensive"]
+        solution: { accepted: ["most expensive"] }
+        tags: [superlatives]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "It was the worst day of my life." }
+        options: ["Foi o pior dia da minha vida.", "Foi o melhor dia da minha vida.", "Foi um dia normal na minha vida."]
+        solution: { index: 0 }
+        tags: [superlatives, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["good", "better"], ["bad", "worse"], ["big", "bigger"], ["easy", "easier"]]
+        tags: [comparatives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela é a pessoa mais alta da equipe." }
+        distractors: ["more", "of"]
+        solution: { accepted: ["She is the tallest person on the team .", "She is the tallest person in the team ."] }
+        tags: [superlatives]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Qual é o mais barato?" }
+        solution: { accepted: ["Which is the cheapest?", "Which one is the cheapest?", "What is the cheapest?", "What's the cheapest?", "Which one's the cheapest?"] }
+        tags: [superlatives]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "This is the best coffee in town." }
+        solution: { accepted: ["This is the best coffee in town."] }
+        tags: [superlatives, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Este é o celular mais caro da loja." }
+        solution: { accepted: ["This is the most expensive phone in the store.", "This is the most expensive phone in the shop.", "This one is the most expensive phone in the store.", "This one is the most expensive phone in the shop."] }
+        tags: [superlatives]
+  - title: "Posso provar?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["shirt", "camisa"], ["shoes", "sapatos"], ["size", "tamanho"], ["try on", "provar"]]
+        tags: [shopping-phrases]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Posso provar?\" (roupa)" }
+        options: ["Can I try it on?", "Can I prove it?", "Can I taste it?"]
+        solution: { index: 0 }
+        explanation: "*Prove* = comprovar. *Taste* = provar comida. Roupa: *try on*."
+        tags: [shopping-phrases, false-friend]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "It's ___ big. I need a smaller size. (grande demais)" }
+        options: ["too", "very", "to"]
+        solution: { accepted: ["too"] }
+        explanation: "*Too* + adjetivo = demais (problema). *Very* = muito (sem problema)."
+        tags: [shopping-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Do you have a smaller size?" }
+        options: ["Tem um tamanho menor?", "Tem um tamanho maior?", "Tem em outra cor?"]
+        solution: { index: 0 }
+        tags: [shopping-phrases, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Estes sapatos são pequenos demais." }
+        distractors: ["very", "is"]
+        solution: { accepted: ["These shoes are too small ."] }
+        tags: [shopping-phrases]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Está perfeito. Vou levar." }
+        solution: { accepted: ["It's perfect. I'll take it.", "It is perfect. I will take it.", "It's perfect, I'll take it.", "It's perfect. I'm going to take it."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [shopping-phrases, will]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual está certa?" }
+        options: ["These shoes are too small.", "This shoes is too small.", "These shoes is too small."]
+        solution: { index: 0 }
+        tags: [shopping-phrases]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can I try it on?" }
+        solution: { accepted: ["Can I try it on?"] }
+        tags: [shopping-phrases, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu preciso de uma camisa nova." }
+        solution: { accepted: ["I need a new shirt."] }
+        commonErrorKeys: [adjective-order]
+        tags: [shopping-phrases]
+  - title: "Pagando"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Quanto custa?\"" }
+        options: ["How much does it cost?", "How much is it cost?", "How many it costs?"]
+        solution: { index: 0 }
+        commonErrorKeys: [how-much-is-cost]
+        tags: [shopping-phrases]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["cash", "dinheiro vivo"], ["credit card", "cartão de crédito"], ["receipt", "recibo"], ["discount", "desconto"]]
+        tags: [shopping-phrases]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Can I pay by credit card?" }
+        options: ["Posso pagar no cartão de crédito?", "Posso pagar em dinheiro?", "Posso parcelar?"]
+        solution: { index: 0 }
+        tags: [shopping-phrases, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Can I pay ___ card?" }
+        options: ["by", "with the", "in"]
+        solution: { accepted: ["by"] }
+        explanation: "*Pay by card*, mas *pay in cash*."
+        tags: [shopping-phrases]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Tem desconto?" }
+        distractors: ["Have", "has"]
+        solution: { accepted: ["Is there a discount ?"] }
+        commonErrorKeys: [there-have]
+        tags: [shopping-phrases, there-is-are]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu não tenho dinheiro vivo." }
+        solution: { accepted: ["I don't have cash.", "I do not have cash.", "I don't have any cash.", "I have no cash."] }
+        tags: [shopping-phrases]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Pode me dar o recibo?" }
+        solution: { accepted: ["Can I have the receipt?", "Could I have the receipt?", "Can you give me the receipt?", "Could you give me the receipt?", "Can I get the receipt?"] }
+        commonErrorKeys: [i-want-polite]
+        tags: [shopping-phrases, can-i-have]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How much does it cost?" }
+        solution: { accepted: ["How much does it cost?"] }
+        tags: [shopping-phrases, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quanto custam esses sapatos?" }
+        solution: { accepted: ["How much are these shoes?", "How much do these shoes cost?", "How much are those shoes?", "How much do those shoes cost?"] }
+        commonErrorKeys: [how-much-is-cost]
+        tags: [shopping-phrases]

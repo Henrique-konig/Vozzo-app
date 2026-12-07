@@ -1,0 +1,304 @@
+course: pt-en
+level: A2
+unit: 5
+status: reviewed
+title: "Saúde"
+goal: "Consigo dizer o que sinto, entender conselhos e marcar uma consulta"
+grammar:
+  - key: symptoms-have
+    note: "Sintoma usa *have*: *I have a headache*, *I have a fever*, *I have a cold*. Estado usa *be*: *I'm sick*, *I'm tired*, *I'm hungry*."
+    contrast: "'Estou com dor de cabeça' não é *I'm with headache*. Em inglês você TEM o sintoma: *I have a headache*."
+  - key: should
+    note: "Conselho: *should* + verbo: *You should rest*. Negativa: *shouldn't*. Pergunta: *Should I go to the doctor?*"
+    contrast: "Sem *to* depois de *should*: *You should rest* (não *should to rest*)."
+  - key: have-to
+    note: "Obrigação: *have to* / *has to*: *I have to work*. Falta de obrigação: *don't have to* (não precisa)."
+    contrast: "*You don't have to* = você não precisa. Proibição é *You mustn't* / *You can't*."
+items:
+  - { kind: word, term: "headache", translation: "dor de cabeça", example: "I have a terrible headache." }
+  - { kind: word, term: "fever", translation: "febre", example: "She has a fever." }
+  - { kind: word, term: "sick", translation: "doente / enjoado", example: "I'm sick today." }
+  - { kind: phrase, term: "sore throat", translation: "dor de garganta", example: "I have a sore throat." }
+  - { kind: word, term: "cough", translation: "tosse / tossir", example: "He has a bad cough." }
+  - { kind: word, term: "medicine", translation: "remédio", example: "Take this medicine twice a day." }
+  - { kind: word, term: "rest", translation: "descansar / descanso", example: "You should rest." }
+  - { kind: word, term: "should", translation: "deveria", example: "You should drink more water." }
+  - { kind: phrase, term: "have to", translation: "ter que", example: "I have to go to work." }
+  - { kind: word, term: "appointment", translation: "consulta / horário marcado", example: "I have a doctor's appointment." }
+  - { kind: word, term: "hungry", translation: "com fome", example: "I'm hungry. Let's eat." }
+  - { kind: word, term: "thirsty", translation: "com sede", example: "I'm thirsty." }
+  - { kind: word, term: "hurt", translation: "doer / machucar", example: "My back hurts." }
+  - { kind: word, term: "back", translation: "costas", example: "My back hurts." }
+  - { kind: word, term: "stomach", translation: "estômago / barriga", example: "My stomach hurts." }
+  - { kind: phrase, term: "feel better", translation: "melhorar / sentir-se melhor", example: "I hope you feel better soon." }
+  - { kind: phrase, term: "get well soon", translation: "melhoras", example: "Get well soon!" }
+story:
+  title: "Com febre"
+  lines:
+    - { speaker: "Leo", text: "Bia, you look tired. Are you OK?", translation: "Bia, você parece cansada. Tudo bem?" }
+    - { speaker: "Bia", text: "Not really. I have a headache and a sore throat.", translation: "Não muito. Estou com dor de cabeça e dor de garganta." }
+    - { speaker: "Leo", text: "Do you have a fever?", translation: "Você está com febre?" }
+    - { speaker: "Bia", text: "I think so. But I have to finish this report.", translation: "Acho que sim. Mas tenho que terminar esse relatório." }
+    - { speaker: "Leo", text: "You don't have to finish it today. You should go home and rest.", translation: "Você não precisa terminar hoje. Devia ir para casa descansar." }
+    - { speaker: "Bia", text: "You're right. Thanks, Leo.", translation: "Você tem razão. Obrigada, Leo." }
+    - { speaker: "Leo", text: "Get well soon!", translation: "Melhoras!" }
+lessons:
+  - title: "Estou com dor de cabeça"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["headache", "dor de cabeça"], ["fever", "febre"], ["sore throat", "dor de garganta"], ["cough", "tosse"]]
+        tags: [symptoms-have]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Estou com dor de cabeça.\"" }
+        options: ["I have a headache.", "I'm with headache.", "I am with a headache."]
+        solution: { index: 0 }
+        commonErrorKeys: [estar-com]
+        tags: [symptoms-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She ___ a fever." }
+        options: ["has", "is", "is with"]
+        solution: { accepted: ["has"] }
+        commonErrorKeys: [estar-com]
+        tags: [symptoms-have]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I have a sore throat." }
+        options: ["Estou com dor de garganta.", "Estou com dor de dente.", "Estou com tosse."]
+        solution: { index: 0 }
+        tags: [symptoms-have, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ele está com uma tosse forte." }
+        distractors: ["with", "is"]
+        solution: { accepted: ["He has a bad cough .", "He has a strong cough ."] }
+        commonErrorKeys: [estar-com, third-person-s]
+        tags: [symptoms-have]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Estou com fome.\"" }
+        options: ["I'm hungry.", "I'm with hunger.", "I have hungry."]
+        solution: { index: 0 }
+        commonErrorKeys: [estar-com]
+        tags: [symptoms-have]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou doente hoje." }
+        solution: { accepted: ["I'm sick today.", "I am sick today.", "I'm ill today.", "I am ill today.", "Today I'm sick.", "Today I am sick."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [symptoms-have]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I have a terrible headache." }
+        solution: { accepted: ["I have a terrible headache."] }
+        tags: [symptoms-have, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou com sede." }
+        solution: { accepted: ["I'm thirsty.", "I am thirsty."] }
+        commonErrorKeys: [estar-com]
+        tags: [symptoms-have]
+  - title: "Dói aqui"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["back", "costas"], ["stomach", "barriga"], ["hurt", "doer"], ["medicine", "remédio"]]
+        tags: [body]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Minhas costas doem.\"" }
+        options: ["My back hurts.", "My back hurt me is.", "I have hurt back."]
+        solution: { index: 0 }
+        explanation: "*Back* é singular em inglês: *my back hurts* (com *-s*)."
+        commonErrorKeys: [third-person-s]
+        tags: [body]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "My stomach ___. (dói)" }
+        options: ["hurts", "hurt", "is hurt"]
+        solution: { accepted: ["hurts"] }
+        commonErrorKeys: [third-person-s]
+        tags: [body]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Take this medicine twice a day." }
+        options: ["Tome este remédio duas vezes por dia.", "Tome este remédio uma vez por dia.", "Não tome este remédio hoje."]
+        solution: { index: 0 }
+        tags: [body, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Onde dói?" }
+        distractors: ["hurt", "pain"]
+        solution: { accepted: ["Where does it hurt ?"] }
+        commonErrorKeys: [make-do-question]
+        tags: [body, do-does]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Minha barriga dói." }
+        solution: { accepted: ["My stomach hurts.", "My belly hurts.", "I have a stomachache.", "I have a stomach ache."] }
+        commonErrorKeys: [third-person-s]
+        tags: [body]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Remédio\" em inglês" }
+        options: ["medicine", "remedy shop", "drugstore"]
+        solution: { index: 0 }
+        explanation: "*Drugstore* / *pharmacy* é a farmácia, o lugar. O remédio é *medicine*."
+        tags: [body]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My back hurts." }
+        solution: { accepted: ["My back hurts."] }
+        tags: [body, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tenho uma consulta médica amanhã." }
+        solution: { accepted: ["I have a doctor's appointment tomorrow.", "I have a medical appointment tomorrow.", "I have an appointment with the doctor tomorrow.", "Tomorrow I have a doctor's appointment."] }
+        commonErrorKeys: [article-a-an]
+        tags: [body]
+  - title: "Você deveria descansar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Você deveria descansar.\"" }
+        options: ["You should rest.", "You should to rest.", "You should resting."]
+        solution: { index: 0 }
+        tags: [should]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "You ___ drink more water. (deveria)" }
+        options: ["should", "should to", "have"]
+        solution: { accepted: ["should"] }
+        tags: [should]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "You ___ work today. You're sick! (não deveria)" }
+        options: ["shouldn't", "don't should", "should not to"]
+        solution: { accepted: ["shouldn't"] }
+        tags: [should]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu deveria ir ao médico?" }
+        distractors: ["Do", "to"]
+        solution: { accepted: ["Should I go to the doctor ?", "Should I see a doctor ?"] }
+        tags: [should]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "You should go home and rest." }
+        options: ["Você devia ir para casa descansar.", "Você vai para casa descansar.", "Você foi para casa descansar."]
+        solution: { index: 0 }
+        tags: [should, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você deveria dormir mais." }
+        solution: { accepted: ["You should sleep more.", "You should get more sleep."] }
+        tags: [should]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["rest", "descansar"], ["feel better", "melhorar"], ["get well soon", "melhoras"], ["should", "deveria"]]
+        tags: [should]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I hope you feel better soon." }
+        solution: { accepted: ["I hope you feel better soon."] }
+        tags: [should, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você não deveria comer tanto açúcar." }
+        solution: { accepted: ["You shouldn't eat so much sugar.", "You should not eat so much sugar.", "You shouldn't eat that much sugar.", "You shouldn't eat too much sugar."] }
+        tags: [should]
+  - title: "Tenho que / não preciso"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu tenho que trabalhar amanhã.\"" }
+        options: ["I have to work tomorrow.", "I have work tomorrow to.", "I must to work tomorrow."]
+        solution: { index: 0 }
+        tags: [have-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She ___ to take her medicine at 8." }
+        options: ["has", "have", "is"]
+        solution: { accepted: ["has"] }
+        commonErrorKeys: [third-person-s]
+        tags: [have-to]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"You don't have to come\" significa…" }
+        options: ["Você não precisa vir.", "Você não pode vir.", "Você não deve vir de jeito nenhum."]
+        solution: { index: 0 }
+        explanation: "*Don't have to* = não é obrigatório. Proibição é *mustn't* ou *can't*."
+        tags: [have-to]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I have to finish this report." }
+        options: ["Tenho que terminar este relatório.", "Terminei este relatório.", "Não preciso terminar este relatório."]
+        solution: { index: 0 }
+        tags: [have-to, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você não precisa terminar hoje." }
+        distractors: ["haven't", "must"]
+        solution: { accepted: ["You don't have to finish today .", "You don't have to finish it today ."] }
+        tags: [have-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ you have to work on Saturday?" }
+        options: ["Do", "Have", "Are"]
+        solution: { accepted: ["Do"] }
+        commonErrorKeys: [make-do-question]
+        tags: [have-to, do-does]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela tem que descansar." }
+        solution: { accepted: ["She has to rest.", "She needs to rest."] }
+        commonErrorKeys: [third-person-s]
+        tags: [have-to]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "You don't have to come today." }
+        solution: { accepted: ["You don't have to come today.", "You do not have to come today."] }
+        tags: [have-to, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu não preciso trabalhar amanhã." }
+        solution: { accepted: ["I don't have to work tomorrow.", "I do not have to work tomorrow.", "I don't need to work tomorrow.", "Tomorrow I don't have to work."] }
+        tags: [have-to]
