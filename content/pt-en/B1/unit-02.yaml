@@ -1,0 +1,303 @@
+course: pt-en
+level: B1
+unit: 2
+status: reviewed
+title: "Desde quando?"
+goal: "Consigo dizer há quanto tempo faço algo e perguntar isso a alguém"
+grammar:
+  - key: perfect-duration
+    note: "Algo que começou no passado e continua agora: *have/has* + particípio. *I have lived here for five years*, *She has worked at the bank since 2021*."
+    contrast: "Em português usamos o presente ('Moro aqui há cinco anos'). Em inglês o presente simples fica errado: *I live here for five years*. Use *I've lived here for five years*."
+  - key: for-since
+    note: "*for* + duração (*for two years*, *for a long time*). *since* + ponto de partida (*since 2020*, *since Monday*, *since I was a kid*)."
+    contrast: "'Há dois anos' com o verbo no presente vira *for two years*. Com o verbo no passado ('Mudei há dois anos') vira *two years ago*."
+  - key: how-long
+    note: "Pergunta de duração: *How long have you lived here?*, *How long has she known him?*"
+    contrast: "'Quanto tempo' é só *How long*. *How long time* e *How much time do you live here* não existem nesse sentido."
+items:
+  - { kind: word, term: "since", translation: "desde", example: "I've lived here since 2020." }
+  - { kind: word, term: "for", translation: "há / por (duração)", example: "She has worked here for two years." }
+  - { kind: phrase, term: "how long", translation: "quanto tempo", example: "How long have you lived here?" }
+  - { kind: word, term: "lived", translation: "morado (particípio de live)", example: "We've lived in this city for ten years." }
+  - { kind: word, term: "known", translation: "conhecido (particípio de know)", example: "I've known her since school." }
+  - { kind: phrase, term: "a long time", translation: "muito tempo", example: "I haven't seen him for a long time." }
+  - { kind: word, term: "recently", translation: "recentemente", example: "Have you been busy recently?" }
+  - { kind: phrase, term: "so far", translation: "até agora", example: "So far, so good." }
+  - { kind: phrase, term: "these days", translation: "ultimamente / hoje em dia", example: "I'm very busy these days." }
+  - { kind: word, term: "company", translation: "empresa", example: "She has worked for this company for five years." }
+  - { kind: word, term: "hobby", translation: "passatempo", example: "Painting has been my hobby since I was a kid." }
+  - { kind: word, term: "guitar", translation: "violão / guitarra", example: "He has played the guitar for three years." }
+  - { kind: word, term: "neighbor", translation: "vizinho", example: "My neighbor has had that dog for twelve years." }
+  - { kind: phrase, term: "in ages", translation: "há séculos", example: "I haven't seen you in ages!" }
+  - { kind: word, term: "still", translation: "ainda", example: "Do you still live in Curitiba?" }
+story:
+  title: "Encontro no aeroporto"
+  lines:
+    - { speaker: "Rafa", text: "Júlia? I haven't seen you in ages!", translation: "Júlia? Não te vejo há séculos!" }
+    - { speaker: "Júlia", text: "Rafa! Do you still live in Curitiba?", translation: "Rafa! Você ainda mora em Curitiba?" }
+    - { speaker: "Rafa", text: "No, I've lived in Lisbon since 2022. And you?", translation: "Não, moro em Lisboa desde 2022. E você?" }
+    - { speaker: "Júlia", text: "I'm in São Paulo. I've worked for a tech company for three years.", translation: "Estou em São Paulo. Trabalho numa empresa de tecnologia há três anos." }
+    - { speaker: "Rafa", text: "How long have you known Bruno? I saw your photos.", translation: "Há quanto tempo você conhece o Bruno? Vi suas fotos." }
+    - { speaker: "Júlia", text: "For a long time! Since college. We got married recently.", translation: "Há muito tempo! Desde a faculdade. A gente casou recentemente." }
+    - { speaker: "Rafa", text: "Congratulations! How is married life so far?", translation: "Parabéns! E a vida de casada até agora?" }
+lessons:
+  - title: "Moro aqui há..."
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["since", "desde"], ["company", "empresa"], ["neighbor", "vizinho"], ["recently", "recentemente"], ["still", "ainda"]]
+        tags: [perfect-duration]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu moro aqui há cinco anos.\"" }
+        options: ["I've lived here for five years.", "I live here for five years.", "I'm living here since five years."]
+        solution: { index: 0 }
+        commonErrorKeys: [since-present]
+        tags: [perfect-duration]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We have ___ in this city for ten years." }
+        options: ["lived", "live", "living"]
+        solution: { accepted: ["lived"] }
+        commonErrorKeys: [perfect-participle]
+        tags: [perfect-duration]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "He ___ worked at the bank since 2021." }
+        options: ["has", "have", "is"]
+        solution: { accepted: ["has"] }
+        tags: [perfect-duration]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "She has worked for this company for five years." }
+        options: ["Ela trabalha nesta empresa há cinco anos.", "Ela trabalhou nesta empresa cinco anos atrás.", "Ela vai trabalhar nesta empresa por cinco anos."]
+        solution: { index: 0 }
+        tags: [perfect-duration, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu conheço ela desde a escola." }
+        distractors: ["know", "for"]
+        solution: { accepted: ["I have known her since school ."] }
+        commonErrorKeys: [since-present]
+        tags: [perfect-duration]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele toca violão há três anos." }
+        solution: { accepted: ["He has played the guitar for three years.", "He's played the guitar for three years.", "He has played guitar for three years.", "He's played guitar for three years.", "He has been playing the guitar for three years.", "He has been playing guitar for three years."] }
+        commonErrorKeys: [since-present]
+        tags: [perfect-duration]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My neighbor has had that dog for twelve years." }
+        solution: { accepted: ["My neighbor has had that dog for twelve years.", "My neighbor has had that dog for 12 years."] }
+        tags: [perfect-duration, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós moramos em Lisboa desde 2022." }
+        solution: { accepted: ["We have lived in Lisbon since 2022.", "We've lived in Lisbon since 2022.", "We have been living in Lisbon since 2022.", "We've been living in Lisbon since 2022."] }
+        commonErrorKeys: [since-present]
+        tags: [perfect-duration]
+  - title: "For ou since?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Complete: I've worked here ___ 2019." }
+        options: ["since", "for", "ago"]
+        solution: { index: 0 }
+        explanation: "2019 é ponto de partida, então *since*."
+        tags: [for-since]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She has studied English ___ six months." }
+        options: ["for", "since", "ago"]
+        solution: { accepted: ["for"] }
+        tags: [for-since]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I haven't seen him ___ Monday." }
+        options: ["since", "for", "during"]
+        solution: { accepted: ["since"] }
+        tags: [for-since]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Eu me mudei pra cá há dois anos.\" (mudança já terminou)" }
+        options: ["I moved here two years ago.", "I've moved here for two years.", "I moved here since two years."]
+        solution: { index: 0 }
+        explanation: "Ação pontual no passado com 'há' vira *ago* e passado simples."
+        commonErrorKeys: [ago-ha]
+        tags: [for-since]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I haven't seen him for a long time." }
+        options: ["Não vejo ele há muito tempo.", "Vi ele faz pouco tempo.", "Não vou ver ele por muito tempo."]
+        solution: { index: 0 }
+        tags: [for-since, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Pintar é meu passatempo desde que eu era criança." }
+        distractors: ["for", "is"]
+        solution: { accepted: ["Painting has been my hobby since I was a kid ."] }
+        tags: [for-since]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não te vejo há séculos!" }
+        solution: { accepted: ["I haven't seen you in ages!", "I haven't seen you for ages!", "I have not seen you in ages!", "I have not seen you for ages!", "I haven't seen you in ages", "I haven't seen you for ages"] }
+        tags: [for-since]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I've known her since school." }
+        solution: { accepted: ["I've known her since school.", "I have known her since school."] }
+        tags: [for-since, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela trabalha nessa empresa há muito tempo." }
+        solution: { accepted: ["She has worked for this company for a long time.", "She's worked for this company for a long time.", "She has worked at this company for a long time.", "She's worked at this company for a long time.", "She has worked for that company for a long time.", "She has worked at that company for a long time.", "She has been working for this company for a long time.", "She has been working at this company for a long time."] }
+        commonErrorKeys: [since-present]
+        tags: [for-since]
+  - title: "Há quanto tempo?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Há quanto tempo você mora aqui?\"" }
+        options: ["How long have you lived here?", "How long time do you live here?", "How much time you live here?"]
+        solution: { index: 0 }
+        commonErrorKeys: [how-long-time]
+        tags: [how-long]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "How long ___ she known him?" }
+        options: ["has", "have", "does"]
+        solution: { accepted: ["has"] }
+        tags: [how-long]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "\"How long have you worked here?\" Qual resposta combina?" }
+        options: ["For about a year.", "Since a year.", "A year ago."]
+        solution: { index: 0 }
+        tags: [how-long]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["how long", "quanto tempo"], ["so far", "até agora"], ["these days", "ultimamente"], ["in ages", "há séculos"]]
+        tags: [how-long]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "How long have you known Bruno?" }
+        options: ["Há quanto tempo você conhece o Bruno?", "Quando você conheceu o Bruno?", "Você conhece bem o Bruno?"]
+        solution: { index: 0 }
+        tags: [how-long, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Há quanto tempo vocês estão casados?" }
+        distractors: ["time", "are"]
+        solution: { accepted: ["How long have you been married ?"] }
+        commonErrorKeys: [how-long-time]
+        tags: [how-long]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Há quanto tempo você estuda inglês?" }
+        solution: { accepted: ["How long have you studied English?", "How long have you been studying English?", "How long have you studied English", "How long have you been studying English"] }
+        commonErrorKeys: [how-long-time]
+        tags: [how-long]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How long have you lived here?" }
+        solution: { accepted: ["How long have you lived here?"] }
+        tags: [how-long, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Até agora, tudo bem." }
+        solution: { accepted: ["So far, so good.", "So far so good.", "So far, so good", "So far, everything is fine.", "So far, everything is good."] }
+        tags: [how-long]
+  - title: "Ainda e ultimamente"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Você ainda mora em Curitiba?\"" }
+        options: ["Do you still live in Curitiba?", "Do you yet live in Curitiba?", "Do you already live in Curitiba?"]
+        solution: { index: 0 }
+        explanation: "*still* = algo que continua. *yet* aparece em negativas e perguntas sobre algo esperado (*not yet*)."
+        tags: [perfect-duration]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I'm very busy these ___." }
+        options: ["days", "times", "moments"]
+        solution: { accepted: ["days"] }
+        tags: [perfect-duration]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"I've lived in Lisbon since 2022.\" A pessoa ainda mora em Lisboa?" }
+        options: ["Sim, mora lá desde 2022.", "Não, morou lá só em 2022.", "Vai se mudar para lá em 2022."]
+        solution: { index: 0 }
+        tags: [perfect-duration]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Have you been busy recently?" }
+        options: ["Você tem andado ocupado ultimamente?", "Você estava ocupado ontem?", "Você vai estar ocupado logo?"]
+        solution: { index: 0 }
+        tags: [perfect-duration, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu trabalho numa empresa de tecnologia há três anos." }
+        distractors: ["since", "work"]
+        solution: { accepted: ["I have worked for a tech company for three years ."] }
+        commonErrorKeys: [since-present]
+        tags: [perfect-duration]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu estou muito ocupado ultimamente." }
+        solution: { accepted: ["I'm very busy these days.", "I am very busy these days.", "I've been very busy recently.", "I have been very busy recently.", "I've been very busy lately.", "I have been very busy lately.", "I've been very busy these days."] }
+        tags: [perfect-duration]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Do you still live in Curitiba?" }
+        solution: { accepted: ["Do you still live in Curitiba?"] }
+        tags: [perfect-duration, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós nos conhecemos há dez anos." }
+        solution: { accepted: ["We've known each other for ten years.", "We have known each other for ten years.", "We've known each other for 10 years.", "We have known each other for 10 years."] }
+        explanation: "'Nos conhecemos há dez anos' (e continuamos nos conhecendo) = *have known each other for*. Se for o primeiro encontro: *We met ten years ago*."
+        commonErrorKeys: [since-present]
+        tags: [for-since]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela mora aqui desde que era criança." }
+        solution: { accepted: ["She has lived here since she was a kid.", "She's lived here since she was a kid.", "She has lived here since she was a child.", "She's lived here since she was a child.", "She has been living here since she was a kid.", "She has been living here since she was a child."] }
+        commonErrorKeys: [since-present]
+        tags: [for-since]
