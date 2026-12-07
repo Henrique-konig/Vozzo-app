@@ -3,7 +3,7 @@
 Aprenda inglês do zero (A1) ao avançado (C2) com lições diárias curtas, prova semanal com nível CEFR, mapa da sua memória (FSRS) e foco nos **erros típicos de brasileiros**. Sem vidas, sem bloqueios. Custo zero de infraestrutura.
 
 ## O que tem
-- Trilha A1 + A2 + B1 (18 unidades, 655 exercícios) com 7 tipos de exercício; o nivelamento libera direto o seu nível, XP, sequência com congelamento, 42 conquistas.
+- Trilha A1 → B2 (24 unidades, 871 exercícios) com 7 tipos de exercício; o nivelamento libera direto o seu nível, XP, sequência com congelamento, 42 conquistas.
 - Revisão espaçada (FSRS) com mapa de memória transparente e caderno de "erros de brasileiro".
 - Prova semanal com nível CEFR, radar de habilidades e card para compartilhar; teste de nivelamento.
 - Diário corrigido (LanguageTool), pronúncia (Web Speech; grava e compara no Firefox), aprender com texto importado.

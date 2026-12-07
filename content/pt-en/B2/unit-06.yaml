@@ -1,0 +1,294 @@
+course: pt-en
+level: B2
+unit: 6
+status: reviewed
+title: "Por outro lado..."
+goal: "Consigo argumentar, contrastar ideias e ligar frases como num texto bem escrito"
+grammar:
+  - key: contrast-clause
+    note: "*although / even though* + frase: *Although it was cheap, I didn't buy it*. *despite / in spite of* + substantivo ou *-ing*: *Despite the rain, we went out*, *in spite of being tired*."
+    contrast: "Nada de *despite of*. E não junte *although* com *but* na mesma frase ('Embora..., mas...'): escolha um dos dois."
+  - key: sentence-linkers
+    note: "Ligando frases: *However,* (porém), *Therefore,* (portanto), *Moreover,* / *Besides,* (além disso), *On the other hand,* (por outro lado). Normalmente no começo, com vírgula."
+    contrast: "*however* não junta duas frases com vírgula como o 'mas': *It's cheap. However, it's slow.* (ou *It's cheap, but it's slow*)."
+  - key: comparison-result
+    note: "*whereas / unlike* (comparando), *as a result* (como resultado), *so that* (para que), *instead of* + *-ing* (em vez de)."
+items:
+  - { kind: word, term: "although", translation: "embora", example: "Although it was cheap, I didn't buy it." }
+  - { kind: phrase, term: "even though", translation: "mesmo que / apesar de que", example: "Even though I was tired, I went to the party." }
+  - { kind: word, term: "despite", translation: "apesar de", example: "Despite the rain, we went out." }
+  - { kind: phrase, term: "in spite of", translation: "apesar de", example: "She came in spite of being sick." }
+  - { kind: word, term: "however", translation: "porém / no entanto", example: "It's cheap. However, it's slow." }
+  - { kind: word, term: "therefore", translation: "portanto", example: "Prices went up. Therefore, sales went down." }
+  - { kind: word, term: "moreover", translation: "além disso (formal)", example: "Moreover, the plan is too expensive." }
+  - { kind: phrase, term: "on the other hand", translation: "por outro lado", example: "On the other hand, it's very safe." }
+  - { kind: word, term: "whereas", translation: "enquanto (contraste)", example: "I like the city, whereas my wife prefers the beach." }
+  - { kind: word, term: "unlike", translation: "diferente de / ao contrário de", example: "Unlike my brother, I hate football." }
+  - { kind: phrase, term: "as a result", translation: "como resultado", example: "As a result, the project was delayed." }
+  - { kind: phrase, term: "so that", translation: "para que", example: "I left early so that I wouldn't miss the bus." }
+  - { kind: phrase, term: "instead of", translation: "em vez de", example: "Let's take the train instead of driving." }
+  - { kind: word, term: "besides", translation: "além disso / além de", example: "Besides, it's too late now." }
+  - { kind: word, term: "remote", translation: "remoto", example: "I prefer remote work." }
+  - { kind: word, term: "commute", translation: "trajeto (casa-trabalho)", example: "My commute takes an hour." }
+story:
+  title: "Home office ou escritório?"
+  lines:
+    - { speaker: "Ana", text: "I prefer remote work. My commute takes an hour.", translation: "Prefiro trabalho remoto. Meu trajeto leva uma hora." }
+    - { speaker: "Caio", text: "I see your point. However, I miss my colleagues.", translation: "Entendo seu ponto. Porém, sinto falta dos colegas." }
+    - { speaker: "Ana", text: "Even though I like them, I'm more productive at home.", translation: "Mesmo gostando deles, rendo mais em casa." }
+    - { speaker: "Caio", text: "Unlike you, I get distracted at home. Besides, my apartment is tiny.", translation: "Diferente de você, eu me distraio em casa. Além disso, meu apartamento é minúsculo." }
+    - { speaker: "Ana", text: "On the other hand, you save money on transport.", translation: "Por outro lado, você economiza com transporte." }
+    - { speaker: "Caio", text: "True. Despite that, I'd rather go to the office.", translation: "É verdade. Apesar disso, prefiro ir ao escritório." }
+    - { speaker: "Ana", text: "Well, the company offers both. Therefore, we're both happy!", translation: "Bom, a empresa oferece os dois. Portanto, estamos os dois felizes!" }
+lessons:
+  - title: "Embora, apesar de"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["although", "embora"], ["despite", "apesar de"], ["however", "porém"], ["therefore", "portanto"], ["commute", "trajeto"]]
+        tags: [contrast-clause]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Apesar da chuva, nós saímos.\"" }
+        options: ["Despite the rain, we went out.", "Despite of the rain, we went out.", "Although the rain, we went out."]
+        solution: { index: 0 }
+        commonErrorKeys: [despite-of]
+        tags: [contrast-clause]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ it was cheap, I didn't buy it." }
+        options: ["Although", "Despite", "However"]
+        solution: { accepted: ["Although"] }
+        explanation: "Antes de frase com sujeito e verbo: *although*. *despite* pede substantivo ou *-ing*."
+        tags: [contrast-clause]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "She came in spite ___ being sick." }
+        options: ["of", "that", "to"]
+        solution: { accepted: ["of"] }
+        tags: [contrast-clause]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certa?" }
+        options: ["Although it was late, we kept working.", "Although it was late, but we kept working.", "Despite it was late, we kept working."]
+        solution: { index: 0 }
+        commonErrorKeys: [despite-of]
+        tags: [contrast-clause]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Even though I was tired, I went to the party." }
+        options: ["Mesmo cansado, fui à festa.", "Como estava cansado, não fui à festa.", "Fui à festa e fiquei cansado."]
+        solution: { index: 0 }
+        tags: [contrast-clause, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Apesar disso, prefiro ir ao escritório." }
+        distractors: ["of", "Although"]
+        solution: { accepted: ["Despite that , I would rather go to the office ."] }
+        commonErrorKeys: [despite-of]
+        tags: [contrast-clause]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Despite the rain, we went out." }
+        solution: { accepted: ["Despite the rain, we went out.", "Despite the rain we went out."] }
+        tags: [contrast-clause, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Embora fosse barato, eu não comprei." }
+        solution: { accepted: ["Although it was cheap, I didn't buy it.", "Although it was cheap, I did not buy it.", "Even though it was cheap, I didn't buy it.", "Although it was cheap I didn't buy it.", "I didn't buy it, although it was cheap.", "I didn't buy it even though it was cheap."] }
+        commonErrorKeys: [despite-of]
+        tags: [contrast-clause]
+  - title: "Porém, portanto, além disso"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"É barato. Porém, é lento.\"" }
+        options: ["It's cheap. However, it's slow.", "It's cheap. Therefore, it's slow.", "It's cheap. Moreover, it's slow."]
+        solution: { index: 0 }
+        tags: [sentence-linkers]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Prices went up. ___, sales went down." }
+        options: ["Therefore", "However", "Although"]
+        solution: { accepted: ["Therefore"] }
+        tags: [sentence-linkers]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The plan is risky. ___, it's too expensive." }
+        options: ["Moreover", "However", "Unlike"]
+        solution: { accepted: ["Moreover"] }
+        explanation: "As duas ideias apontam para o mesmo lado (contra o plano): *Moreover* soma argumentos."
+        tags: [sentence-linkers]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The office is far. On the other hand, it's very modern.\" O que a pessoa faz?" }
+        options: ["Mostra um ponto negativo e um positivo.", "Dá dois pontos negativos.", "Conclui que o escritório é ruim."]
+        solution: { index: 0 }
+        tags: [sentence-linkers]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I see your point. However, I miss my colleagues." }
+        options: ["Entendo seu ponto. Porém, sinto falta dos colegas.", "Entendo seu ponto, então volto ao escritório.", "Vejo meus colegas todo dia."]
+        solution: { index: 0 }
+        tags: [sentence-linkers, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Além disso, agora já é tarde demais." }
+        distractors: ["However", "Moreover"]
+        solution: { accepted: ["Besides , it is too late now ."] }
+        tags: [sentence-linkers]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Por outro lado, é muito seguro." }
+        solution: { accepted: ["On the other hand, it's very safe.", "On the other hand, it is very safe.", "On the other hand it's very safe."] }
+        tags: [sentence-linkers]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Prices went up. Therefore, sales went down." }
+        solution: { accepted: ["Prices went up. Therefore, sales went down.", "Prices went up. Therefore sales went down."] }
+        tags: [sentence-linkers, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A empresa oferece os dois. Portanto, estamos felizes." }
+        solution: { accepted: ["The company offers both. Therefore, we're happy.", "The company offers both. Therefore, we are happy.", "The company offers both. So we're happy.", "The company offers both, so we're happy.", "The company offers both. Therefore we're happy."] }
+        tags: [sentence-linkers]
+  - title: "Enquanto, ao contrário de"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Diferente do meu irmão, eu odeio futebol.\"" }
+        options: ["Unlike my brother, I hate football.", "Different my brother, I hate football.", "Whereas my brother, I hate football."]
+        solution: { index: 0 }
+        tags: [comparison-result]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I like the city, ___ my wife prefers the beach." }
+        options: ["whereas", "unlike", "despite"]
+        solution: { accepted: ["whereas"] }
+        tags: [comparison-result]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Let's take the train instead of ___." }
+        options: ["driving", "drive", "to drive"]
+        solution: { accepted: ["driving"] }
+        tags: [comparison-result]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["whereas", "enquanto"], ["unlike", "ao contrário de"], ["instead of", "em vez de"], ["as a result", "como resultado"]]
+        tags: [comparison-result]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "As a result, the project was delayed." }
+        options: ["Como resultado, o projeto atrasou.", "Mesmo assim, o projeto saiu no prazo.", "Por isso, cancelaram o projeto."]
+        solution: { index: 0 }
+        tags: [comparison-result, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Saí cedo para não perder o ônibus." }
+        distractors: ["for", "not"]
+        solution: { accepted: ["I left early so that I wouldn't miss the bus ."] }
+        tags: [comparison-result]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Prefiro trabalho remoto." }
+        solution: { accepted: ["I prefer remote work.", "I prefer working remotely.", "I prefer to work remotely.", "I prefer remote working."] }
+        tags: [comparison-result]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My commute takes an hour." }
+        solution: { accepted: ["My commute takes an hour.", "My commute takes one hour."] }
+        tags: [comparison-result, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Em vez de reclamar, vamos resolver o problema." }
+        solution: { accepted: ["Instead of complaining, let's solve the problem.", "Instead of complaining, let us solve the problem.", "Instead of complaining, let's fix the problem.", "Let's solve the problem instead of complaining.", "Let's fix the problem instead of complaining."] }
+        tags: [comparison-result]
+  - title: "Argumentando"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Although remote work saves time, some people feel lonely. Therefore, many companies offer both options.\" Qual é a conclusão?" }
+        options: ["Muitas empresas oferecem as duas opções.", "Todo mundo prefere o remoto.", "O remoto deixa as pessoas mais produtivas."]
+        solution: { index: 0 }
+        tags: [sentence-linkers]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ being tired, he finished the report." }
+        options: ["Despite", "Although", "However"]
+        solution: { accepted: ["Despite"] }
+        tags: [contrast-clause]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual conector mostra CONSEQUÊNCIA?" }
+        options: ["as a result", "whereas", "even though"]
+        solution: { index: 0 }
+        tags: [comparison-result]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Unlike you, I get distracted at home." }
+        options: ["Diferente de você, eu me distraio em casa.", "Assim como você, me distraio em casa.", "Você me distrai em casa."]
+        solution: { index: 0 }
+        tags: [comparison-result, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Mesmo gostando deles, rendo mais em casa." }
+        distractors: ["Despite", "but"]
+        solution: { accepted: ["Even though I like them , I am more productive at home ."] }
+        tags: [contrast-clause]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Como resultado, o projeto atrasou." }
+        solution: { accepted: ["As a result, the project was delayed.", "As a result, the project got delayed.", "As a result the project was delayed.", "As a result, the project was late."] }
+        tags: [comparison-result]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Besides, it's too late now." }
+        solution: { accepted: ["Besides, it's too late now.", "Besides, it is too late now.", "Besides it's too late now."] }
+        tags: [sentence-linkers, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Mesmo estando doente, ela veio." }
+        solution: { accepted: ["Even though she was sick, she came.", "Although she was sick, she came.", "Despite being sick, she came.", "In spite of being sick, she came.", "She came even though she was sick.", "She came despite being sick.", "She came in spite of being sick.", "Even though she was ill, she came."] }
+        commonErrorKeys: [despite-of]
+        tags: [contrast-clause]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu gosto da cidade, enquanto minha esposa prefere a praia." }
+        solution: { accepted: ["I like the city, whereas my wife prefers the beach.", "I like the city, while my wife prefers the beach.", "I like the city whereas my wife prefers the beach.", "I like the city but my wife prefers the beach.", "I like the city, but my wife prefers the beach."] }
+        tags: [comparison-result]

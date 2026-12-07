@@ -1,0 +1,297 @@
+course: pt-en
+level: B2
+unit: 3
+status: reviewed
+title: "O apartamento que eu vi"
+goal: "Consigo descrever pessoas, coisas e lugares juntando frases com who, which, whose e where"
+grammar:
+  - key: relative-defining
+    note: "Para dizer de qual pessoa/coisa se fala: *who* (pessoas), *which* (coisas), *that* (os dois), *whose* (de quem), *where* (lugar). *The woman who called you*, *the flat which has a balcony*, *the man whose car was stolen*, *the city where I was born*."
+    contrast: "'O homem que' não é *the man what*. *what* significa 'o que' e não vem depois de substantivo."
+  - key: relative-omission
+    note: "Quando o pronome é objeto, dá para omitir: *The flat (that) I saw was great*. Quando é sujeito, não: *The man who lives here* (o *who* fica)."
+  - key: relative-non-defining
+    note: "Informação extra, entre vírgulas: *My landlord, who lives upstairs, is very nice*. Aqui não se usa *that*."
+    contrast: "Em português a vírgula também muda o sentido; em inglês, além disso, a vírgula proíbe o *that*."
+items:
+  - { kind: word, term: "who", translation: "que / quem (pessoas)", example: "The woman who called you is my boss." }
+  - { kind: word, term: "which", translation: "que / o qual (coisas)", example: "The flat which has a balcony is more expensive." }
+  - { kind: word, term: "whose", translation: "cujo / de quem", example: "That's the man whose car was stolen." }
+  - { kind: word, term: "where", translation: "onde", example: "This is the café where we met." }
+  - { kind: word, term: "landlord", translation: "dono do imóvel / senhorio", example: "My landlord lives upstairs." }
+  - { kind: word, term: "roommate", translation: "colega de apartamento", example: "I'm looking for a roommate." }
+  - { kind: word, term: "rent", translation: "aluguel / alugar", example: "The rent is too high." }
+  - { kind: word, term: "recommend", translation: "recomendar", example: "Can you recommend a good place?" }
+  - { kind: word, term: "view", translation: "vista", example: "The view from the balcony is amazing." }
+  - { kind: word, term: "balcony", translation: "varanda / sacada", example: "I want a flat with a balcony." }
+  - { kind: word, term: "furnished", translation: "mobiliado", example: "Is the apartment furnished?" }
+  - { kind: word, term: "owner", translation: "dono", example: "The owner wants to sell it." }
+  - { kind: word, term: "deposit", translation: "caução / depósito", example: "You have to pay a deposit." }
+  - { kind: word, term: "contract", translation: "contrato", example: "I signed the contract yesterday." }
+  - { kind: word, term: "quiet", translation: "tranquilo / silencioso", example: "It's a quiet street." }
+  - { kind: word, term: "mentioned", translation: "mencionou / falou de", example: "Is this the flat you mentioned?" }
+story:
+  title: "Caçando apartamento"
+  lines:
+    - { speaker: "Bia", text: "Is this the flat you mentioned?", translation: "Esse é o apartamento que você falou?" }
+    - { speaker: "Nando", text: "Yes! The owner, who lives upstairs, is very nice.", translation: "É! A dona, que mora no andar de cima, é muito gente boa." }
+    - { speaker: "Bia", text: "I love the balcony. The view is amazing.", translation: "Amei a varanda. A vista é incrível." }
+    - { speaker: "Nando", text: "And it's furnished. The other flat that I saw was empty.", translation: "E é mobiliado. O outro apartamento que eu vi estava vazio." }
+    - { speaker: "Bia", text: "What about the rent?", translation: "E o aluguel?" }
+    - { speaker: "Nando", text: "It's fine, but you have to pay a deposit, which is a bit high.", translation: "É ok, mas tem que pagar uma caução, que é meio alta." }
+    - { speaker: "Bia", text: "Well, I know a guy whose sister is a lawyer. She can check the contract.", translation: "Bom, conheço um cara cuja irmã é advogada. Ela pode olhar o contrato." }
+lessons:
+  - title: "Who ou which?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["landlord", "senhorio"], ["roommate", "colega de apartamento"], ["rent", "aluguel"], ["balcony", "varanda"], ["view", "vista"]]
+        tags: [relative-defining]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"A mulher que te ligou é minha chefe.\"" }
+        options: ["The woman who called you is my boss.", "The woman what called you is my boss.", "The woman which called you is my boss."]
+        solution: { index: 0 }
+        commonErrorKeys: [relative-what]
+        tags: [relative-defining]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "The flat ___ has a balcony is more expensive." }
+        options: ["which", "who", "what"]
+        solution: { accepted: ["which"] }
+        commonErrorKeys: [relative-what]
+        tags: [relative-defining]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I'm looking for a roommate ___ doesn't smoke." }
+        options: ["who", "which", "where"]
+        solution: { accepted: ["who"] }
+        tags: [relative-defining]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The view from the balcony is amazing." }
+        options: ["A vista da varanda é incrível.", "A varanda tem uma vista feia.", "Da varanda não se vê nada."]
+        solution: { index: 0 }
+        tags: [relative-defining, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Esse é o café onde a gente se conheceu." }
+        distractors: ["which", "what"]
+        solution: { accepted: ["This is the café where we met ."] }
+        tags: [relative-defining]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O aluguel é caro demais." }
+        solution: { accepted: ["The rent is too expensive.", "The rent is too high.", "The rent's too high.", "The rent is way too expensive."] }
+        tags: [relative-defining]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can you recommend a good place?" }
+        solution: { accepted: ["Can you recommend a good place?"] }
+        tags: [relative-defining, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Conheço uma pessoa que fala cinco línguas." }
+        solution: { accepted: ["I know a person who speaks five languages.", "I know someone who speaks five languages.", "I know a person that speaks five languages.", "I know someone that speaks five languages.", "I know somebody who speaks five languages."] }
+        commonErrorKeys: [relative-what]
+        tags: [relative-defining]
+  - title: "Whose e where"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Esse é o homem cujo carro foi roubado.\"" }
+        options: ["That's the man whose car was stolen.", "That's the man who car was stolen.", "That's the man who's car was stolen."]
+        solution: { index: 0 }
+        explanation: "*whose* = cujo. *who's* = *who is*."
+        tags: [relative-defining]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "This is the city ___ I was born." }
+        options: ["where", "which", "whose"]
+        solution: { accepted: ["where"] }
+        tags: [relative-defining]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I know a guy ___ sister is a lawyer." }
+        options: ["whose", "who", "who's"]
+        solution: { accepted: ["whose"] }
+        tags: [relative-defining]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "\"You have to pay a deposit.\" O que precisa ser pago?" }
+        options: ["Uma caução.", "O primeiro aluguel.", "A taxa de limpeza."]
+        solution: { index: 0 }
+        tags: [relative-defining]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Is the apartment furnished?" }
+        options: ["O apartamento é mobiliado?", "O apartamento está pronto?", "O apartamento é grande?"]
+        solution: { index: 0 }
+        tags: [relative-defining, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Conheço um cara cuja irmã é advogada." }
+        distractors: ["who", "what"]
+        solution: { accepted: ["I know a guy whose sister is a lawyer ."] }
+        tags: [relative-defining]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "É uma rua tranquila." }
+        solution: { accepted: ["It's a quiet street.", "It is a quiet street.", "It's a calm street.", "It's a peaceful street."] }
+        tags: [relative-defining]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "That's the man whose car was stolen." }
+        solution: { accepted: ["That's the man whose car was stolen.", "That is the man whose car was stolen."] }
+        tags: [relative-defining, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Essa é a cidade onde eu nasci." }
+        solution: { accepted: ["This is the city where I was born.", "That's the city where I was born.", "This is the city I was born in.", "That is the city where I was born.", "This is the town where I was born."] }
+        tags: [relative-defining]
+  - title: "O livro que eu li"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Em qual frase dá para tirar o *that*?" }
+        options: ["The flat that I saw was great.", "The man that lives here is nice.", "The car that broke down is mine."]
+        solution: { index: 0 }
+        explanation: "Só dá para omitir quando o pronome é objeto (*I saw the flat*). Se ele é o sujeito do verbo (*the man lives*), fica."
+        tags: [relative-omission]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Is this the flat ___ mentioned?" }
+        options: ["you", "what you", "which you it"]
+        solution: { accepted: ["you"] }
+        tags: [relative-omission]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certa?" }
+        options: ["The book I read was boring.", "The book what I read was boring.", "The book I read it was boring."]
+        solution: { index: 0 }
+        explanation: "Não repita o objeto: *the book I read*, não *the book I read it*."
+        commonErrorKeys: [relative-what]
+        tags: [relative-omission]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["owner", "dono"], ["deposit", "caução"], ["contract", "contrato"], ["furnished", "mobiliado"]]
+        tags: [relative-omission]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The other flat that I saw was empty." }
+        options: ["O outro apartamento que eu vi estava vazio.", "Eu vi que o outro apartamento estava cheio.", "O outro apartamento eu ainda não vi."]
+        solution: { index: 0 }
+        tags: [relative-omission, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O filme que a gente viu foi ótimo." }
+        distractors: ["what", "it"]
+        solution: { accepted: ["The movie we watched was great ."] }
+        commonErrorKeys: [relative-what]
+        tags: [relative-omission]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu assinei o contrato ontem." }
+        solution: { accepted: ["I signed the contract yesterday.", "Yesterday I signed the contract.", "I signed the contract yesterday"] }
+        tags: [relative-omission]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Is this the flat you mentioned?" }
+        solution: { accepted: ["Is this the flat you mentioned?", "Is this the flat that you mentioned?"] }
+        tags: [relative-omission, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O livro que você me deu é ótimo." }
+        solution: { accepted: ["The book you gave me is great.", "The book that you gave me is great.", "The book which you gave me is great.", "The book you gave me is excellent.", "The book that you gave me is excellent."] }
+        commonErrorKeys: [relative-what]
+        tags: [relative-omission]
+  - title: "Informação extra"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certa?" }
+        options: ["My landlord, who lives upstairs, is very nice.", "My landlord, that lives upstairs, is very nice.", "My landlord, what lives upstairs, is very nice."]
+        solution: { index: 0 }
+        explanation: "Entre vírgulas (informação extra), nada de *that*."
+        tags: [relative-non-defining]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "You have to pay a deposit, ___ is a bit high." }
+        options: ["which", "that", "what"]
+        solution: { accepted: ["which"] }
+        tags: [relative-non-defining]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"My sister, who lives in Paris, is a chef.\" Quantas irmãs a pessoa provavelmente tem?" }
+        options: ["Uma; a vírgula indica informação extra.", "Várias; ela fala da que mora em Paris.", "Nenhuma."]
+        solution: { index: 0 }
+        explanation: "Sem vírgulas (*My sister who lives in Paris*) daria a entender que há outras irmãs."
+        tags: [relative-non-defining]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The owner, who lives upstairs, is very nice." }
+        options: ["A dona, que mora no andar de cima, é muito simpática.", "A dona mora em cima e é muito chata.", "O dono vai se mudar para cima."]
+        solution: { index: 0 }
+        tags: [relative-non-defining, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Meu chefe, que é de Recife, fala muito rápido." }
+        distractors: ["that", "which"]
+        solution: { accepted: ["My boss , who is from Recife , speaks very fast ."] }
+        tags: [relative-non-defining]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou procurando um colega de apartamento." }
+        solution: { accepted: ["I'm looking for a roommate.", "I am looking for a roommate.", "I'm looking for a flatmate.", "I am looking for a flatmate."] }
+        tags: [relative-non-defining]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The owner wants to sell it." }
+        solution: { accepted: ["The owner wants to sell it."] }
+        tags: [relative-non-defining, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O apartamento, que tem uma varanda, é mais caro." }
+        solution: { accepted: ["The apartment, which has a balcony, is more expensive.", "The flat, which has a balcony, is more expensive.", "The apartment, which has a balcony, is pricier.", "The flat, which has a balcony, is pricier."] }
+        tags: [relative-non-defining]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Minha mãe, que é professora, adora ler." }
+        solution: { accepted: ["My mother, who is a teacher, loves reading.", "My mother, who is a teacher, loves to read.", "My mom, who is a teacher, loves reading.", "My mom, who is a teacher, loves to read.", "My mum, who is a teacher, loves reading."] }
+        tags: [relative-non-defining]

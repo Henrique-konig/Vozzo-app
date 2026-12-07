@@ -1,0 +1,303 @@
+course: pt-en
+level: B2
+unit: 1
+status: reviewed
+title: "Se eu tivesse..."
+goal: "Consigo falar do que poderia ter acontecido, de arrependimentos e de erros do passado"
+grammar:
+  - key: third-conditional
+    note: "Passado que não aconteceu: *If* + *had* + particípio, *would have* + particípio. *If I had left earlier, I would have arrived on time*."
+    contrast: "Em português: 'Se eu tivesse saído antes, teria chegado'. Nada de *would* na parte do *if*: *If I would have known* está errado; é *If I had known*."
+  - key: should-have
+    note: "Crítica ou arrependimento: *should have* + particípio (deveria ter). *You should have called me*, *I shouldn't have said that*."
+    contrast: "Depois de *have*, particípio: *should have gone*, não *should have went*. E *should of* é só como soa; escreve-se *should have* (*should've*)."
+  - key: mixed-conditional
+    note: "Passado com efeito no presente: *If I had studied medicine, I would be a doctor now*."
+items:
+  - { kind: phrase, term: "would have", translation: "teria", example: "I would have helped you." }
+  - { kind: word, term: "regret", translation: "arrepender-se / arrependimento", example: "I regret not calling her." }
+  - { kind: word, term: "mistake", translation: "erro", example: "It was a big mistake." }
+  - { kind: word, term: "chance", translation: "chance / oportunidade", example: "They gave me another chance." }
+  - { kind: word, term: "warn", translation: "avisar (de perigo)", example: "You should have warned me." }
+  - { kind: word, term: "realize", translation: "perceber / se dar conta", example: "I didn't realize it was so late." }
+  - { kind: word, term: "missed", translation: "perdeu (perdi)", example: "I missed the interview." }
+  - { kind: word, term: "traffic", translation: "trânsito", example: "There was a lot of traffic." }
+  - { kind: word, term: "earlier", translation: "mais cedo", example: "We should have left earlier." }
+  - { kind: word, term: "otherwise", translation: "senão / caso contrário", example: "Hurry up, otherwise we'll be late." }
+  - { kind: word, term: "luckily", translation: "felizmente / por sorte", example: "Luckily, nobody was hurt." }
+  - { kind: word, term: "blame", translation: "culpar", example: "Don't blame yourself." }
+  - { kind: word, term: "interview", translation: "entrevista", example: "How was the interview?" }
+  - { kind: word, term: "prepared", translation: "preparado", example: "This time I'll be prepared." }
+  - { kind: word, term: "nervous", translation: "nervoso", example: "I was too nervous to speak." }
+  - { kind: word, term: "lucky", translation: "sortudo / com sorte", example: "You were lucky." }
+story:
+  title: "A entrevista perdida"
+  lines:
+    - { speaker: "Lia", text: "So, how was the interview?", translation: "E aí, como foi a entrevista?" }
+    - { speaker: "Marcos", text: "I missed it! There was a lot of traffic.", translation: "Perdi! Tinha muito trânsito." }
+    - { speaker: "Lia", text: "Oh no. If you had left earlier, you would have arrived on time.", translation: "Ah não. Se você tivesse saído mais cedo, teria chegado na hora." }
+    - { speaker: "Marcos", text: "I know. I should have called them, but I didn't realize my phone was dead.", translation: "Eu sei. Eu deveria ter ligado pra eles, mas não percebi que meu celular estava sem bateria." }
+    - { speaker: "Lia", text: "Don't blame yourself. Did they give you another chance?", translation: "Não se culpe. Eles te deram outra chance?" }
+    - { speaker: "Marcos", text: "Luckily, yes. It's on Monday.", translation: "Por sorte, sim. É na segunda." }
+    - { speaker: "Lia", text: "Great! Leave home early this time, otherwise you'll be nervous.", translation: "Ótimo! Sai cedo de casa dessa vez, senão você vai ficar nervoso." }
+lessons:
+  - title: "Se eu tivesse saído antes"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["traffic", "trânsito"], ["interview", "entrevista"], ["mistake", "erro"], ["earlier", "mais cedo"], ["nervous", "nervoso"]]
+        tags: [third-conditional]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Se você tivesse saído mais cedo, teria chegado na hora.\"" }
+        options: ["If you had left earlier, you would have arrived on time.", "If you would have left earlier, you would arrive on time.", "If you left earlier, you will arrive on time."]
+        solution: { index: 0 }
+        commonErrorKeys: [if-would]
+        tags: [third-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "If I had known, I ___ have helped you." }
+        options: ["would", "will", "had"]
+        solution: { accepted: ["would"] }
+        tags: [third-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "If she ___ studied, she would have passed." }
+        options: ["had", "would have", "has"]
+        solution: { accepted: ["had"] }
+        commonErrorKeys: [if-would]
+        tags: [third-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I would have helped you." }
+        options: ["Eu teria te ajudado.", "Eu vou te ajudar.", "Eu te ajudava."]
+        solution: { index: 0 }
+        tags: [third-conditional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Se eu soubesse, eu teria vindo." }
+        distractors: ["knew", "will"]
+        solution: { accepted: ["If I had known , I would have come ."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [third-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tinha muito trânsito." }
+        solution: { accepted: ["There was a lot of traffic.", "There was lots of traffic.", "There was a lot of traffic", "The traffic was very bad.", "There was heavy traffic."] }
+        tags: [third-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How was the interview?" }
+        solution: { accepted: ["How was the interview?"] }
+        tags: [third-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu tivesse estudado, teria passado." }
+        solution: { accepted: ["If I had studied, I would have passed.", "If I'd studied, I would have passed.", "If I had studied, I'd have passed.", "If I'd studied, I'd have passed.", "If I had studied I would have passed.", "I would have passed if I had studied."] }
+        commonErrorKeys: [if-would, modal-perfect]
+        tags: [third-conditional]
+  - title: "Eu deveria ter..."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Você deveria ter me avisado.\"" }
+        options: ["You should have warned me.", "You should warned me.", "You should have warn me."]
+        solution: { index: 0 }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We should have ___ earlier." }
+        options: ["left", "leave", "leaving"]
+        solution: { accepted: ["left"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "You should have ___ to the doctor." }
+        options: ["gone", "went", "go"]
+        solution: { accepted: ["gone"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está escrito certo?" }
+        options: ["I should have called.", "I should of called.", "I should had called."]
+        solution: { index: 0 }
+        explanation: "*should've* soa como 'should of', mas a escrita é *should have*."
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I shouldn't have said that." }
+        options: ["Eu não deveria ter dito aquilo.", "Eu não disse aquilo.", "Eu não vou dizer aquilo."]
+        solution: { index: 0 }
+        tags: [should-have, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu deveria ter ligado pra eles." }
+        distractors: ["of", "call"]
+        solution: { accepted: ["I should have called them ."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não se culpe." }
+        solution: { accepted: ["Don't blame yourself.", "Do not blame yourself.", "Don't blame yourself"] }
+        tags: [should-have]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "You should have warned me." }
+        solution: { accepted: ["You should have warned me.", "You should've warned me."] }
+        tags: [should-have, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós deveríamos ter saído mais cedo." }
+        solution: { accepted: ["We should have left earlier.", "We should've left earlier.", "We should have gone earlier.", "We should have left sooner.", "We should've left sooner."] }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
+  - title: "E se fosse diferente?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Se eu tivesse feito medicina, eu seria médico hoje.\"" }
+        options: ["If I had studied medicine, I would be a doctor now.", "If I studied medicine, I would have been a doctor now.", "If I would study medicine, I am a doctor now."]
+        solution: { index: 0 }
+        explanation: "Causa no passado (*had studied*), efeito no presente (*would be ... now*)."
+        tags: [mixed-conditional]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "If I hadn't missed the bus, I ___ be at work now." }
+        options: ["would", "will", "had"]
+        solution: { accepted: ["would"] }
+        tags: [mixed-conditional]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"If she had taken the job, she would live in London now.\" Ela mora em Londres?" }
+        options: ["Não, ela não aceitou o emprego.", "Sim, ela aceitou o emprego.", "Ela vai se mudar para Londres."]
+        solution: { index: 0 }
+        tags: [mixed-conditional]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["regret", "arrepender-se"], ["blame", "culpar"], ["warn", "avisar"], ["realize", "perceber"]]
+        tags: [mixed-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I didn't realize it was so late." }
+        options: ["Não percebi que era tão tarde.", "Não sabia que você chegaria tarde.", "Não realizei nada até tarde."]
+        solution: { index: 0 }
+        explanation: "*realize* = perceber, se dar conta. 'Realizar' (fazer) é *carry out* ou *achieve*."
+        tags: [mixed-conditional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu me arrependo de não ter ligado pra ela." }
+        distractors: ["to", "call"]
+        solution: { accepted: ["I regret not calling her ."] }
+        explanation: "*regret* + *-ing*: *regret not calling*."
+        tags: [mixed-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Foi um erro grande." }
+        solution: { accepted: ["It was a big mistake.", "It was a huge mistake.", "It was a big mistake", "That was a big mistake.", "It was a serious mistake."] }
+        tags: [mixed-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Luckily, nobody was hurt." }
+        solution: { accepted: ["Luckily, nobody was hurt.", "Luckily nobody was hurt.", "Luckily, no one was hurt."] }
+        tags: [mixed-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu não tivesse perdido o ônibus, eu estaria no trabalho agora." }
+        solution: { accepted: ["If I hadn't missed the bus, I would be at work now.", "If I had not missed the bus, I would be at work now.", "If I hadn't missed the bus, I'd be at work now.", "If I hadn't missed the bus I would be at work now.", "I would be at work now if I hadn't missed the bus."] }
+        tags: [mixed-conditional]
+  - title: "Outra chance"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Corre, senão vamos nos atrasar.\"" }
+        options: ["Hurry up, otherwise we'll be late.", "Hurry up, although we'll be late.", "Hurry up, unless we'll be late."]
+        solution: { index: 0 }
+        tags: [third-conditional]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "This time I'll be ___." }
+        options: ["prepared", "prepare", "preparing"]
+        solution: { accepted: ["prepared"] }
+        tags: [third-conditional]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"If you hadn't warned me, I would have made a mistake.\" O que aconteceu?" }
+        options: ["Fui avisado e não errei.", "Não fui avisado e errei.", "Errei mesmo depois do aviso."]
+        solution: { index: 0 }
+        tags: [third-conditional]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "They gave me another chance." }
+        options: ["Eles me deram outra chance.", "Eles me deram outro emprego.", "Eu dei outra chance a eles."]
+        solution: { index: 0 }
+        tags: [third-conditional, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você teve sorte." }
+        distractors: ["had", "luck"]
+        solution: { accepted: ["You were lucky ."] }
+        explanation: "'Ter sorte' = *be lucky*."
+        tags: [third-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu perdi a entrevista." }
+        solution: { accepted: ["I missed the interview.", "I missed the interview", "I missed my interview."] }
+        tags: [third-conditional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I was too nervous to speak." }
+        solution: { accepted: ["I was too nervous to speak."] }
+        tags: [third-conditional, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se você tivesse me contado, eu teria te ajudado." }
+        solution: { accepted: ["If you had told me, I would have helped you.", "If you'd told me, I would have helped you.", "If you had told me, I'd have helped you.", "If you'd told me, I'd have helped you.", "If you had told me I would have helped you.", "I would have helped you if you had told me."] }
+        commonErrorKeys: [if-would, modal-perfect]
+        tags: [third-conditional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu não deveria ter dito aquilo." }
+        solution: { accepted: ["I shouldn't have said that.", "I should not have said that.", "I shouldn't have said that"] }
+        commonErrorKeys: [modal-perfect]
+        tags: [should-have]
