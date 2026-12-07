@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Brain, NotebookPen } from "lucide-react";
+import { Brain, FileText, Mic, NotebookPen } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Md } from "@/lib/md";
@@ -33,6 +33,17 @@ export default async function ReviewPage() {
           Ver mapa da memória
         </Link>
       </div>
+      <nav aria-label="Prática livre" className="grid grid-cols-3 gap-3">
+        {[
+          { href: "/journal", label: "Diário", icon: NotebookPen },
+          { href: "/speak", label: "Pronúncia", icon: Mic },
+          { href: "/import", label: "Importar", icon: FileText },
+        ].map((l) => (
+          <Link key={l.href} href={l.href} className={buttonVariants({ variant: "outline", className: "h-auto flex-col py-3" })}>
+            <l.icon className="size-6 text-brand" aria-hidden /> {l.label}
+          </Link>
+        ))}
+      </nav>
       {mem.forgettingTomorrow > 0 && (
         <p className="rounded-xl bg-brand-soft p-4 font-semibold text-brand">Amanhã você vai começar a esquecer {mem.forgettingTomorrow} {mem.forgettingTomorrow === 1 ? "palavra" : "palavras"}. Uma revisão rápida hoje segura todas.</p>
       )}
