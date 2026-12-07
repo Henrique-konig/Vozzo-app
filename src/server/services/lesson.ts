@@ -1,0 +1,156 @@
+import "server-only";
+import { db } from "../db";
+import { commonErrorsFor, content, courseLessons, getExercise, getLesson } from "../content";
+import { toPublic, type PublicExercise } from "../content/public";
+import { checkAnswer, type Answer } from "../domain/answer-check";
+import { localDate } from "../domain/dates";
+import { gradeFor, newCard, review } from "../domain/srs";
+import { cappedReviewXp, isSuspicious, lessonXp, type ScoredAnswer } from "../domain/xp";
+import { applyActivity, type ActivityResult } from "./progress";
+
+export type AttemptKind = "lesson" | "daily" | "review";
+export class LessonError extends Error {}
+
+export async function completedLessonIds(userId: string, courseId: string): Promise<Set<string>> {
+  const rows = await db.lessonAttempt.findMany({
+    where: { userId, courseId, kind: "lesson", completedAt: { not: null } },
+    select: { lessonId: true },
+    distinct: ["lessonId"],
+  });
+  return new Set(rows.map((r) => r.lessonId!).filter(Boolean));
+}
+
+/** A lesson is open when it's the first one or the previous one was completed. */
+export function isUnlocked(lessonId: string, courseId: string, done: Set<string>): boolean {
+  const order = courseLessons(courseId);
+  const i = order.findIndex((l) => l.id === lessonId);
+  return i === 0 || (i > 0 && done.has(order[i - 1].id));
+}
+
+export async function startAttempt(userId: string, opts: { kind: AttemptKind; courseId: string; lessonId?: string; exerciseIds?: string[] }) {
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { accent: true } });
+  let exerciseIds = opts.exerciseIds ?? [];
+  if (opts.kind === "lesson") {
+    const lesson = opts.lessonId ? getLesson(opts.lessonId) : undefined;
+    if (!lesson || !lesson.id.startsWith(`${opts.courseId}.`)) throw new LessonError("Lição não encontrada");
+    if (!isUnlocked(lesson.id, opts.courseId, await completedLessonIds(userId, opts.courseId))) throw new LessonError("Complete a lição anterior primeiro");
+    exerciseIds = lesson.exerciseIds;
+  }
+  if (!exerciseIds.length || exerciseIds.some((id) => !getExercise(id))) throw new LessonError("Nada para praticar agora");
+
+  const attempt = await db.lessonAttempt.create({
+    data: { userId, courseId: opts.courseId, lessonId: opts.lessonId ?? null, kind: opts.kind, exerciseIds },
+  });
+  const exercises: PublicExercise[] = exerciseIds.map((id) => toPublic(getExercise(id), opts.courseId, user.accent));
+  return { attemptId: attempt.id, exercises };
+}
+
+export async function submitAnswer(userId: string, args: { attemptId: string; exerciseId: string; answer: Answer; timeMs: number }) {
+  const attempt = await db.lessonAttempt.findUnique({ where: { id: args.attemptId } });
+  if (!attempt || attempt.userId !== userId) throw new LessonError("Tentativa não encontrada");
+  if (attempt.completedAt) throw new LessonError("Lição já concluída");
+  if (!(attempt.exerciseIds as string[]).includes(args.exerciseId)) throw new LessonError("Exercício fora desta lição");
+
+  const ex = getExercise(args.exerciseId);
+  const outcome = checkAnswer(ex, args.answer, commonErrorsFor(attempt.courseId));
+  const firstTry = !(await db.exerciseAnswer.findFirst({ where: { attemptId: attempt.id, exerciseId: ex.id }, select: { id: true } }));
+  const suspicious = isSuspicious(ex.type, args.timeMs);
+  const now = new Date();
+
+  await db.$transaction(async (tx) => {
+    await tx.exerciseAnswer.create({
+      data: {
+        attemptId: attempt.id,
+        exerciseId: ex.id,
+        answer: args.answer,
+        result: outcome.result,
+        errorKey: outcome.errorKey,
+        timeMs: Math.max(0, Math.round(args.timeMs)),
+        suspicious,
+      },
+    });
+    if (!firstTry || suspicious) return;
+    // SRS: one review per item per first attempt.
+    for (const itemId of ex.itemIds) {
+      const existing = await tx.reviewCard.findUnique({ where: { userId_itemId: { userId, itemId } } });
+      if (existing?.suspended) continue;
+      const next = review(existing ?? newCard(now), gradeFor(outcome.result, true), now);
+      const wrong = outcome.result === "wrong" ? 1 : 0;
+      await tx.reviewCard.upsert({
+        where: { userId_itemId: { userId, itemId } },
+        create: { userId, itemId, ...next, wrongCount: wrong },
+        update: { ...next, wrongCount: { increment: wrong } },
+      });
+    }
+  });
+
+  const err = outcome.errorKey ? commonErrorsFor(attempt.courseId).find((e) => e.key === outcome.errorKey) : undefined;
+  return {
+    ...outcome,
+    firstTry,
+    explanation: ex.explanation,
+    commonError: err && { title: err.title, explanation: err.explanation },
+  };
+}
+
+export type LessonSummary = {
+  xp: ReturnType<typeof lessonXp> & { awarded: number };
+  activity: ActivityResult;
+  mistakes: { exerciseId: string; correctAnswer?: string }[];
+};
+
+export async function completeAttempt(userId: string, attemptId: string): Promise<LessonSummary> {
+  const attempt = await db.lessonAttempt.findUnique({ where: { id: attemptId }, include: { answers: { orderBy: { createdAt: "asc" } } } });
+  if (!attempt || attempt.userId !== userId) throw new LessonError("Tentativa não encontrada");
+  if (attempt.completedAt) throw new LessonError("Lição já concluída");
+  const ids = attempt.exerciseIds as string[];
+  const answeredOk = new Set(attempt.answers.filter((a) => a.result !== "wrong").map((a) => a.exerciseId));
+  const answered = new Set(attempt.answers.map((a) => a.exerciseId));
+  // D8: errors never block; but every exercise must have been attempted.
+  if (ids.some((id) => !answered.has(id))) throw new LessonError("Responda todos os exercícios");
+
+  const seen = new Set<string>();
+  const scored: ScoredAnswer[] = attempt.answers.map((a) => {
+    const firstTry = !seen.has(a.exerciseId);
+    seen.add(a.exerciseId);
+    return { exerciseId: a.exerciseId, result: a.result as ScoredAnswer["result"], firstTry, suspicious: a.suspicious };
+  });
+  const xp = lessonXp(scored);
+  const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true } });
+  const now = new Date();
+  const today = localDate(now, user.timezone);
+  const minutes = Math.max(1, Math.round((now.getTime() - attempt.startedAt.getTime()) / 60000));
+
+  return db.$transaction(async (tx) => {
+    let awarded = xp.total;
+    let reviewXp = 0;
+    if (attempt.kind === "review") {
+      const day = await tx.dailyActivity.findUnique({ where: { userId_localDate: { userId, localDate: today } } });
+      awarded = cappedReviewXp(xp.total, day?.reviewXp ?? 0);
+      reviewXp = awarded;
+    }
+    // Guard against double completion in a race.
+    const { count } = await tx.lessonAttempt.updateMany({
+      where: { id: attempt.id, completedAt: null },
+      data: { completedAt: now, accuracy: xp.accuracy, xpEarned: awarded, perfect: xp.isPerfect },
+    });
+    if (count === 0) throw new LessonError("Lição já concluída");
+    const activity = await applyActivity(tx, {
+      userId,
+      courseId: attempt.courseId,
+      xp: awarded,
+      reviewXp,
+      minutes: Math.min(minutes, 60),
+      countsForStreak: attempt.kind !== "review",
+      at: now,
+      timezone: user.timezone,
+      today,
+    });
+    const mistakes = ids
+      .filter((id) => scored.some((s) => s.exerciseId === id && s.firstTry && s.result === "wrong"))
+      .map((exerciseId) => ({ exerciseId }));
+    return { xp: { ...xp, awarded }, activity, mistakes: answeredOk.size ? mistakes : [] };
+  });
+}
+
+export { content };

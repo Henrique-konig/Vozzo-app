@@ -1,0 +1,165 @@
+# D2 — "Erros de brasileiro". Patterns são regex aplicadas à resposta ERRADA normalizada
+# (minúsculas, sem pontuação, contrações expandidas: "I'm" vira "i am").
+course: pt-en
+errors:
+  - key: age-have
+    category: literal-translation
+    title: "Idade usa *be*, não *have*"
+    explanation: "Em português a gente 'tem' 20 anos. Em inglês você 'é' 20 anos: *I am 20* ou *I am 20 years old*."
+    wrong: ["I have 20 years"]
+    right: ["I am 20", "I am 20 years old"]
+    patterns: ["\\b(have|has|had) (\\d+|\\w+teen|twenty|thirty|forty|fifty)( \\w+)? years?\\b"]
+  - key: there-have
+    category: literal-translation
+    title: "'Tem' (existir) é *there is / there are*"
+    explanation: "'Tem um café aqui perto' não é *have*. Para dizer que algo existe, use *there is* (singular) ou *there are* (plural)."
+    wrong: ["Have a café near here"]
+    right: ["There is a café near here"]
+    patterns: ["^(have|has) (a|an|some|many|\\d+)\\b"]
+  - key: subject-omitted
+    category: grammar
+    title: "Inglês sempre precisa de sujeito"
+    explanation: "Em português dá para dizer só 'Sou do Brasil' ou 'Está frio'. Em inglês o sujeito é obrigatório: *I am from Brazil*, *It is cold*."
+    wrong: ["Am from Brazil", "Is cold"]
+    right: ["I am from Brazil", "It is cold"]
+    patterns: ["^(am|is|are|was|like|work|live|speak)\\b(?! (you|he|she|it|we|they|i|there|this|that|the|a)\\b)"]
+  - key: pretend-intend
+    category: false-friend
+    title: "*Pretend* não é 'pretender'"
+    explanation: "*Pretend* = fingir. 'Pretender' (ter a intenção) é *intend* ou *plan to*."
+    wrong: ["I pretend to travel"]
+    right: ["I plan to travel", "I intend to travel"]
+    patterns: ["\\bpretend(s|ed)? to\\b"]
+  - key: push-pull
+    category: false-friend
+    title: "*Push* é empurrar"
+    explanation: "Na porta, *push* = empurre e *pull* = puxe. 'Puxar' parece *push*, mas é o contrário."
+    wrong: ["Push the door (querendo dizer puxe)"]
+    right: ["Pull the door"]
+    patterns: []
+  - key: actually-currently
+    category: false-friend
+    title: "*Actually* não é 'atualmente'"
+    explanation: "*Actually* = na verdade. 'Atualmente' é *currently* ou *nowadays*."
+    wrong: ["Actually I work in a bank (querendo dizer atualmente)"]
+    right: ["Currently I work in a bank"]
+    patterns: ["^actually\\b"]
+  - key: library-bookstore
+    category: false-friend
+    title: "*Library* é biblioteca"
+    explanation: "'Livraria' (loja de livros) é *bookstore* (EUA) ou *bookshop* (Reino Unido). *Library* = biblioteca."
+    wrong: ["I bought a book at the library"]
+    right: ["I bought a book at the bookstore"]
+    patterns: ["\\bbought .* library\\b"]
+  - key: parents-relatives
+    category: false-friend
+    title: "*Parents* são só pai e mãe"
+    explanation: "'Parentes' (família em geral) é *relatives*. *Parents* = pai e mãe."
+    wrong: ["I visited my parents (querendo dizer parentes)"]
+    right: ["I visited my relatives"]
+    patterns: []
+  - key: adjective-plural
+    category: grammar
+    title: "Adjetivo em inglês não vai para o plural"
+    explanation: "Em português 'casas grandes'. Em inglês o adjetivo não muda: *big houses*, nunca *bigs houses*."
+    wrong: ["They are bigs houses"]
+    right: ["They are big houses"]
+    patterns: ["\\b(bigs|smalls|goods|news|olds|reds|blues|greats|nices|beautifuls|expensives|cheaps)\\b \\w+s\\b"]
+  - key: adjective-order
+    category: grammar
+    title: "Adjetivo vem antes do substantivo"
+    explanation: "Português: 'café quente'. Inglês: *hot coffee* — o adjetivo vem primeiro."
+    wrong: ["A coffee hot"]
+    right: ["A hot coffee"]
+    patterns: ["\\b(coffee|tea|water|car|house|book|city|dog|cat) (hot|cold|big|small|good|new|old|red|blue|black|white|nice)\\b$"]
+  - key: article-a-an
+    category: grammar
+    title: "*An* antes de som de vogal"
+    explanation: "Use *an* antes de som de vogal (*an apple*, *an hour*) e *a* antes de som de consoante (*a banana*, *a university*)."
+    wrong: ["a apple", "an banana"]
+    right: ["an apple", "a banana"]
+    patterns: ["\\ba (apple|orange|egg|hour|umbrella|engineer|actor|artist|idea|onion|island|english)\\b", "\\ban (banana|coffee|tea|cake|sandwich|water|juice|teacher|doctor|student|book|car|dog)\\b"]
+  - key: profession-article
+    category: grammar
+    title: "Profissão leva artigo"
+    explanation: "Português: 'Sou professor'. Inglês precisa de *a/an*: *I am a teacher*, *She is an engineer*."
+    wrong: ["I am teacher"]
+    right: ["I am a teacher"]
+    patterns: ["\\b(am|is|are) (teacher|doctor|student|developer|nurse|lawyer|engineer|designer|programmer|waiter|chef|artist|actor|driver)\\b"]
+  - key: third-person-s
+    category: grammar
+    title: "He/she/it: verbo ganha -s"
+    explanation: "No presente, com *he*, *she* e *it* o verbo leva -s: *she works*, *he likes*, *it costs*."
+    wrong: ["She work in a bank"]
+    right: ["She works in a bank"]
+    patterns: ["\\b(he|she|it|my \\w+) (work|like|live|speak|want|need|have|go|do|cost|study|drink|eat)\\b"]
+  - key: married-with
+    category: preposition
+    title: "*Married to*, não *married with*"
+    explanation: "'Casado com' em inglês é *married to*: *She is married to Paul*."
+    wrong: ["She is married with Paul"]
+    right: ["She is married to Paul"]
+    patterns: ["\\bmarried with\\b"]
+  - key: depend-of
+    category: preposition
+    title: "*Depend on*, não *depend of*"
+    explanation: "'Depende de' vira *depends on*: *It depends on the weather*."
+    wrong: ["It depends of you"]
+    right: ["It depends on you"]
+    patterns: ["\\bdepends? of\\b"]
+  - key: arrive-in-at
+    category: preposition
+    title: "*Arrive in/at*, nunca *arrive to*"
+    explanation: "Use *arrive in* para cidades e países e *arrive at* para lugares específicos. Nunca *arrive to*."
+    wrong: ["I arrived to London"]
+    right: ["I arrived in London"]
+    patterns: ["\\barrived? to\\b"]
+  - key: make-do-question
+    category: grammar
+    title: "Pergunta no presente precisa de *do/does*"
+    explanation: "'Você gosta de café?' vira *Do you like coffee?*. Não dá para só subir a entonação como em português."
+    wrong: ["You like coffee?"]
+    right: ["Do you like coffee?"]
+    patterns: ["^(you|they|we) (like|want|have|speak|live|work|need)\\b"]
+  - key: how-much-is-cost
+    category: grammar
+    title: "*How much is it?* — sem *cost* junto de *is*"
+    explanation: "Diga *How much is it?* ou *How much does it cost?*. Misturar (*How much is it cost?*) está errado."
+    wrong: ["How much is it cost?"]
+    right: ["How much is it?", "How much does it cost?"]
+    patterns: ["\\bhow much (is|are) (it|this|that|the \\w+) cost\\b"]
+  - key: i-want-polite
+    category: literal-translation
+    title: "Para pedir, *Can I have...?* soa melhor que *I want*"
+    explanation: "'Eu quero um café' em inglês soa ríspido. Peça com *Can I have a coffee, please?* ou *I'd like a coffee*."
+    wrong: ["I want a coffee"]
+    right: ["Can I have a coffee, please?", "I would like a coffee"]
+    patterns: ["^i want (a|an|some|the|one|two)\\b"]
+  - key: name-is-called
+    category: literal-translation
+    title: "'Me chamo' é *My name is* / *I am*"
+    explanation: "Traduzir 'eu me chamo' ao pé da letra (*I call me*) não funciona. Diga *My name is Ana* ou *I am Ana*."
+    wrong: ["I call me Ana"]
+    right: ["My name is Ana", "I am Ana"]
+    patterns: ["\\bi call (me|myself)\\b", "\\bme call\\b"]
+  - key: pron-extra-i
+    category: pronunciation
+    title: "Sem 'i' extra no fim da palavra"
+    explanation: "Brasileiro tende a falar 'dógui', 'clubi'. Em inglês a palavra termina na consoante: *dog*, *club*, *Facebook*."
+    wrong: ["dógui"]
+    right: ["dog"]
+    patterns: []
+  - key: pron-th
+    category: pronunciation
+    title: "O som de *th*"
+    explanation: "*Th* não é 'f', 'd' nem 't'. Coloque a ponta da língua entre os dentes e sopre: *think*, *three*, *this*."
+    wrong: ["fink", "tree (para three)"]
+    right: ["think", "three"]
+    patterns: []
+  - key: pron-ed
+    category: pronunciation
+    title: "*-ed* quase nunca é 'éd'"
+    explanation: "*Worked* soa 'workt', *played* soa 'pleid'. Só se fala 'id' depois de t/d: *wanted*, *needed*."
+    wrong: ["work-ed"]
+    right: ["workt"]
+    patterns: []

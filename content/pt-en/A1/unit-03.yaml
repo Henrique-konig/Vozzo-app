@@ -1,0 +1,321 @@
+course: pt-en
+level: A1
+unit: 3
+status: reviewed
+title: "Sobre mim"
+goal: "Consigo falar minha idade, de onde sou e o que faço"
+grammar:
+  - key: age-be
+    note: "Idade usa *to be*: *I'm 25* ou *I'm 25 years old*. Para perguntar: *How old are you?*"
+    contrast: "Em português 'tenho 25 anos'. Em inglês você 'é' 25 anos — *I have 25 years* é o erro de brasileiro mais clássico."
+  - key: be-from
+    note: "Origem: *I'm from Brazil*, *Where are you from?*"
+    contrast: "A preposição *from* vai no fim da pergunta: *Where are you from?*"
+  - key: job-article
+    note: "Profissão leva *a/an*: *I'm a teacher*, *She's an engineer*."
+    contrast: "Em português 'sou professor' não tem artigo. Em inglês, sem *a* fica errado."
+  - key: he-she-is
+    note: "*He is* (ele é), *she is* (ela é), *it is*. Contrações: *he's*, *she's*, *it's*."
+items:
+  - { kind: phrase, term: "how old are you", translation: "quantos anos você tem", example: "How old are you? I'm 30." }
+  - { kind: word, term: "years old", translation: "anos (de idade)", example: "I'm 20 years old." }
+  - { kind: phrase, term: "where are you from", translation: "de onde você é", example: "Where are you from? I'm from Brazil." }
+  - { kind: word, term: "Brazil", translation: "Brasil", example: "I'm from Brazil." }
+  - { kind: word, term: "Brazilian", translation: "brasileiro(a)", example: "She's Brazilian." }
+  - { kind: word, term: "teacher", translation: "professor(a)", example: "I'm a teacher." }
+  - { kind: word, term: "student", translation: "estudante", example: "He's a student." }
+  - { kind: word, term: "developer", translation: "desenvolvedor(a)", example: "She's a developer." }
+  - { kind: word, term: "engineer", translation: "engenheiro(a)", example: "He's an engineer." }
+  - { kind: word, term: "doctor", translation: "médico(a)", example: "My mother is a doctor." }
+  - { kind: word, term: "brother", translation: "irmão", example: "I have a brother." }
+  - { kind: word, term: "sister", translation: "irmã", example: "My sister is 15." }
+  - { kind: word, term: "mother", translation: "mãe", example: "My mother is a teacher." }
+  - { kind: word, term: "father", translation: "pai", example: "My father is from Recife." }
+  - { kind: word, term: "work", translation: "trabalhar", example: "I work in São Paulo." }
+  - { kind: word, term: "live", translation: "morar / viver", example: "I live in Curitiba." }
+  - { kind: word, term: "he", translation: "ele", example: "He is my brother." }
+  - { kind: word, term: "she", translation: "ela", example: "She is a doctor." }
+story:
+  title: "Na entrevista"
+  lines:
+    - { speaker: "Emma", text: "So, tell me about you. Where are you from?", translation: "Então, me fale de você. De onde você é?" }
+    - { speaker: "Rafa", text: "I'm from Brazil. I live in Belo Horizonte.", translation: "Sou do Brasil. Moro em Belo Horizonte." }
+    - { speaker: "Emma", text: "How old are you?", translation: "Quantos anos você tem?" }
+    - { speaker: "Rafa", text: "I'm twenty-six years old.", translation: "Tenho vinte e seis anos." }
+    - { speaker: "Emma", text: "And what do you do?", translation: "E o que você faz?" }
+    - { speaker: "Rafa", text: "I'm a developer. I work with websites.", translation: "Sou desenvolvedor. Trabalho com sites." }
+lessons:
+  - title: "Idade"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu tenho 20 anos.\"" }
+        options: ["I have 20 years.", "I'm 20 years old.", "I'm 20 years."]
+        solution: { index: 1 }
+        commonErrorKeys: [age-have]
+        explanation: "Idade em inglês usa *be*: *I'm 20* ou *I'm 20 years old*."
+        tags: [age-be]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu tenho 30 anos." }
+        solution: { accepted: ["I'm 30 years old.", "I am 30 years old.", "I'm 30.", "I am 30.", "I'm thirty years old.", "I am thirty years old.", "I'm thirty.", "I am thirty."] }
+        commonErrorKeys: [age-have]
+        tags: [age-be, numbers]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Quantos anos você tem?" }
+        distractors: ["have", "many", "is"]
+        solution: { accepted: ["How old are you ?"] }
+        commonErrorKeys: [age-have]
+        tags: [age-be]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "My sister ___ 15 years old." }
+        options: ["is", "has", "are"]
+        solution: { accepted: ["is"] }
+        commonErrorKeys: [age-have]
+        tags: [age-be, he-she-is]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I'm twenty-six years old." }
+        options: ["Tenho 26 anos.", "Tenho 36 anos.", "Tenho 16 anos."]
+        solution: { index: 0 }
+        tags: [age-be, numbers, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Minha mãe tem 50 anos." }
+        solution: { accepted: ["My mother is 50 years old.", "My mother is 50.", "My mom is 50 years old.", "My mom is 50.", "My mum is 50 years old.", "My mum is 50.", "My mother is fifty years old.", "My mother is fifty."] }
+        commonErrorKeys: [age-have, third-person-s]
+        tags: [age-be, family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How old are you?" }
+        solution: { accepted: ["How old are you?"] }
+        tags: [age-be, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["mother", "mãe"], ["father", "pai"], ["brother", "irmão"], ["sister", "irmã"]]
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"How old is your brother?\" — o que perguntaram?" }
+        options: ["A idade do seu irmão", "Onde seu irmão mora", "O nome do seu irmão"]
+        solution: { index: 0 }
+        tags: [age-be, family]
+  - title: "De onde você é?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Where are you from?\" significa…" }
+        options: ["De onde você é?", "Onde você está?", "Aonde você vai?"]
+        solution: { index: 0 }
+        tags: [be-from]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu sou do Brasil." }
+        solution: { accepted: ["I'm from Brazil.", "I am from Brazil."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [be-from]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "De onde você é?" }
+        distractors: ["of", "is", "do"]
+        solution: { accepted: ["Where are you from ?"] }
+        tags: [be-from]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She is ___ Argentina." }
+        options: ["from", "of", "in"]
+        solution: { accepted: ["from"] }
+        tags: [be-from, he-she-is]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Ela é brasileira.\"" }
+        options: ["She's Brazilian.", "She's brazilian.", "She's Brazil."]
+        solution: { index: 0 }
+        explanation: "Nacionalidades em inglês começam com letra maiúscula: *Brazilian*."
+        tags: [be-from]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu moro em Curitiba." }
+        solution: { accepted: ["I live in Curitiba."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [live-work]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I'm from Brazil. I live in Belo Horizonte." }
+        options: ["Sou do Brasil. Moro em Belo Horizonte.", "Moro no Brasil, mas sou de Belo Horizonte.", "Vou para Belo Horizonte."]
+        solution: { index: 0 }
+        tags: [be-from, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele é de Portugal, mas mora no Brasil." }
+        solution: { accepted: ["He's from Portugal, but he lives in Brazil.", "He is from Portugal, but he lives in Brazil.", "He's from Portugal but he lives in Brazil.", "He is from Portugal but he lives in Brazil."] }
+        commonErrorKeys: [third-person-s, subject-omitted]
+        explanation: "Com *he/she* o verbo ganha -s: *he lives*. E o sujeito se repete: *but he lives*."
+        tags: [be-from, live-work, he-she-is]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Where are you from?" }
+        solution: { accepted: ["Where are you from?"] }
+        tags: [be-from, listening]
+  - title: "Trabalho"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["teacher", "professor"], ["student", "estudante"], ["developer", "desenvolvedor"], ["doctor", "médico"], ["engineer", "engenheiro"]]
+        tags: [jobs]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu sou professor.\"" }
+        options: ["I'm teacher.", "I'm a teacher.", "I'm an teacher."]
+        solution: { index: 1 }
+        commonErrorKeys: [profession-article]
+        tags: [job-article]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She's ___ engineer." }
+        options: ["a", "an"]
+        solution: { accepted: ["an"] }
+        commonErrorKeys: [article-a-an, profession-article]
+        tags: [job-article, a-an]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu sou desenvolvedor." }
+        solution: { accepted: ["I'm a developer.", "I am a developer.", "I'm a programmer.", "I am a programmer.", "I'm a software developer.", "I am a software developer."] }
+        commonErrorKeys: [profession-article]
+        tags: [job-article, tech]
+        tracks: [tech]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Minha irmã é médica." }
+        solution: { accepted: ["My sister is a doctor.", "My sister's a doctor."] }
+        commonErrorKeys: [profession-article]
+        tags: [job-article, family]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O que você faz?" }
+        distractors: ["are", "make", "is"]
+        solution: { accepted: ["What do you do ?"] }
+        explanation: "Para perguntar a profissão: *What do you do?* (literalmente 'o que você faz?')."
+        tags: [jobs]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I'm a developer. I work with websites." }
+        options: ["Sou desenvolvedor. Trabalho com sites.", "Sou designer. Faço sites.", "Sou estudante. Estudo sites."]
+        solution: { index: 0 }
+        tags: [jobs, listening]
+        tracks: [tech]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "He ___ in a hospital." }
+        options: ["works", "work", "working"]
+        solution: { accepted: ["works"] }
+        commonErrorKeys: [third-person-s]
+        tags: [live-work, he-she-is]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela trabalha em um banco." }
+        solution: { accepted: ["She works in a bank.", "She works at a bank."] }
+        commonErrorKeys: [third-person-s, subject-omitted]
+        tags: [live-work, he-she-is]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "What do you do?" }
+        solution: { accepted: ["What do you do?"] }
+        tags: [jobs, listening]
+  - title: "Me apresentando"
+    exercises:
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele é meu irmão. Ele tem 18 anos." }
+        distractors: ["has", "have", "she"]
+        solution: { accepted: ["He's my brother . He's 18 years old .", "He is my brother . He is 18 years old ."] }
+        commonErrorKeys: [age-have]
+        tags: [age-be, family, he-she-is]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu nome é Rafa. Eu tenho 26 anos e sou do Brasil." }
+        solution: { accepted: ["My name is Rafa. I'm 26 years old and I'm from Brazil.", "My name is Rafa. I am 26 years old and I am from Brazil.", "My name is Rafa. I'm 26 and I'm from Brazil.", "My name is Rafa. I am 26 and I am from Brazil.", "My name's Rafa. I'm 26 years old and I'm from Brazil.", "I'm Rafa. I'm 26 years old and I'm from Brazil."] }
+        commonErrorKeys: [age-have, subject-omitted]
+        tags: [age-be, be-from, my-name-is]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"My father is a doctor and my mother is an engineer.\" — Qual é a profissão da mãe?" }
+        options: ["Engenheira", "Médica", "Professora"]
+        solution: { index: 0 }
+        tags: [reading, family, jobs]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ is my sister. She's a student." }
+        options: ["She", "He", "It"]
+        solution: { accepted: ["She"] }
+        tags: [he-she-is]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meu pai mora em Recife e trabalha como professor." }
+        solution: { accepted: ["My father lives in Recife and works as a teacher.", "My dad lives in Recife and works as a teacher.", "My father lives in Recife and he works as a teacher.", "My dad lives in Recife and he works as a teacher.", "My father lives in Recife and he is a teacher.", "My father lives in Recife and is a teacher."] }
+        commonErrorKeys: [third-person-s, profession-article]
+        tags: [live-work, family, job-article]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "So, tell me about you." }
+        options: ["Então, me fale de você.", "Então, me diga seu nome.", "Então, você mora aqui?"]
+        solution: { index: 0 }
+        tags: [listening]
+        tracks: [job-interview]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "She's a teacher and she lives in Brazil." }
+        solution: { accepted: ["She's a teacher and she lives in Brazil.", "She is a teacher and she lives in Brazil."] }
+        tags: [listening, he-she-is]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual frase está correta?" }
+        options: ["My brother have 12 years.", "My brother has 12 years.", "My brother is 12."]
+        solution: { index: 2 }
+        commonErrorKeys: [age-have]
+        tags: [age-be]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu sou estudante e tenho uma irmã." }
+        solution: { accepted: ["I'm a student and I have a sister.", "I am a student and I have a sister."] }
+        commonErrorKeys: [profession-article, subject-omitted]
+        tags: [job-article, family]

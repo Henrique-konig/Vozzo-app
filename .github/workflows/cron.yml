@@ -1,0 +1,19 @@
+# Free scheduler: GitHub Actions calls protected endpoints on the Vercel app.
+# Needs repository secrets APP_URL (https://<app>.vercel.app) and CRON_SECRET (same as Vercel env).
+name: Cron
+on:
+  schedule:
+    - cron: "5 * * * *" # hourly: streak reminders for users whose local hour matches
+  workflow_dispatch:
+
+jobs:
+  reminders:
+    runs-on: ubuntu-latest
+    if: ${{ vars.CRON_ENABLED == 'true' }}
+    steps:
+      - name: Send push reminders (and daily cleanup at 03:05 UTC)
+        run: |
+          curl -fsS -X POST "${{ secrets.APP_URL }}/api/cron/reminders" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          if [ "$(date -u +%H)" = "03" ]; then
+            curl -fsS -X POST "${{ secrets.APP_URL }}/api/cron/prune" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          fi

@@ -1,0 +1,146 @@
+import type { CommonError, Exercise } from "../content/types";
+
+export type AnswerResult = "correct" | "almost" | "wrong";
+export type Answer = { text?: string; tokens?: string[]; index?: number; pairs?: [string, string][] };
+export type HighlightToken = { word: string; status: "ok" | "typo" | "accent" };
+export type CheckOutcome = {
+  result: AnswerResult;
+  correctAnswer: string;
+  highlight?: HighlightToken[];
+  note?: "accent" | "typo";
+  errorKey?: string;
+};
+
+const EN_CONTRACTIONS: Record<string, string> = {
+  "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are",
+  "he's": "he is", "she's": "she is", "it's": "it is", "that's": "that is", "what's": "what is",
+  "there's": "there is", "here's": "here is", "where's": "where is", "who's": "who is", "how's": "how is",
+  "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have",
+  "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will", "we'll": "we will", "they'll": "they will", "it'll": "it will",
+  "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would",
+  "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not",
+  "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not",
+  "can't": "cannot", "couldn't": "could not", "won't": "will not", "wouldn't": "would not",
+  "shouldn't": "should not", "mustn't": "must not", "let's": "let us",
+};
+
+const stripAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** Case, spaces, punctuation, typographic apostrophes, contractions. Keeps accents. */
+export function normalize(input: string, lang = "en"): string {
+  let s = input
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[’‘`´]/g, "'")
+    .replace(/[“”«»"]/g, "")
+    .replace(/[.,!?;:¡¿…()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (lang === "en") {
+    s = s
+      .split(" ")
+      .map((w) => EN_CONTRACTIONS[w] ?? w)
+      .join(" ")
+      .replace(/\bcan not\b/g, "cannot");
+  }
+  return s;
+}
+
+export function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+
+type Match = { result: AnswerResult; highlight?: HighlightToken[]; note?: "accent" | "typo" };
+
+/** Compare a typed text with one accepted answer. */
+export function compareText(user: string, accepted: string, lang = "en"): Match {
+  const u = normalize(user, lang);
+  const a = normalize(accepted, lang);
+  if (u === a) return { result: "correct" };
+
+  const uw = u.split(" ");
+  const aw = a.split(" ");
+  if (uw.length !== aw.length) return { result: "wrong" };
+
+  let typos = 0;
+  const highlight: HighlightToken[] = [];
+  for (let i = 0; i < aw.length; i++) {
+    if (uw[i] === aw[i]) {
+      highlight.push({ word: aw[i], status: "ok" });
+    } else if (stripAccents(uw[i]) === stripAccents(aw[i])) {
+      highlight.push({ word: aw[i], status: "accent" });
+    } else if (aw[i].length >= 4 && levenshtein(stripAccents(uw[i]), stripAccents(aw[i])) <= 1) {
+      typos++;
+      highlight.push({ word: aw[i], status: "typo" });
+    } else {
+      return { result: "wrong" };
+    }
+  }
+  const maxTypos = Math.max(1, Math.floor(aw.length / 4));
+  if (typos > maxTypos) return { result: "wrong" };
+  return { result: "almost", highlight, note: typos > 0 ? "typo" : "accent" };
+}
+
+const rank: Record<AnswerResult, number> = { correct: 2, almost: 1, wrong: 0 };
+
+export function detectCommonError(answer: string, catalog: CommonError[], preferredKeys: string[] = [], lang = "en"): string | undefined {
+  const text = normalize(answer, lang);
+  const ordered = [...catalog].sort((x, y) => Number(preferredKeys.includes(y.key)) - Number(preferredKeys.includes(x.key)));
+  for (const e of ordered) {
+    if (e.patterns.some((p) => new RegExp(p, "i").test(text))) return e.key;
+  }
+  return undefined;
+}
+
+/** Display string of the expected answer (first accepted / chosen option). */
+export function expectedAnswer(ex: Exercise): string {
+  switch (ex.type) {
+    case "MULTIPLE_CHOICE":
+    case "LISTEN_SELECT":
+      return ex.options[ex.solution.index];
+    case "MATCH_PAIRS":
+      return ex.pairs.map(([a, b]) => `${a} = ${b}`).join(" · ");
+    default:
+      return ex.solution.accepted[0];
+  }
+}
+
+export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[] = [], lang = "en"): CheckOutcome {
+  const correctAnswer = expectedAnswer(ex);
+  switch (ex.type) {
+    case "MULTIPLE_CHOICE":
+    case "LISTEN_SELECT":
+      return { result: answer.index === ex.solution.index ? "correct" : "wrong", correctAnswer };
+    case "MATCH_PAIRS": {
+      const want = new Set(ex.pairs.map(([a, b]) => `${a}\u0000${b}`));
+      const got = answer.pairs ?? [];
+      const ok = got.length === want.size && got.every(([a, b]) => want.has(`${a}\u0000${b}`));
+      return { result: ok ? "correct" : "wrong", correctAnswer };
+    }
+    default: {
+      const typed = ex.type === "WORD_BANK" ? (answer.tokens ?? []).join(" ") : (answer.text ?? "");
+      if (!typed.trim()) return { result: "wrong", correctAnswer };
+      let best: Match & { accepted: string } = { result: "wrong", accepted: correctAnswer };
+      for (const acc of ex.solution.accepted) {
+        const m = compareText(typed, acc, lang);
+        if (rank[m.result] > rank[best.result]) best = { ...m, accepted: acc };
+        if (best.result === "correct") break;
+      }
+      // Word bank tokens are exact; a near-miss there is a real mistake.
+      if (ex.type === "WORD_BANK" && best.result === "almost") best = { result: "wrong", accepted: correctAnswer };
+      const errorKey = best.result === "wrong" ? detectCommonError(typed, catalog, ex.commonErrorKeys, lang) : undefined;
+      return { result: best.result, correctAnswer: best.accepted, highlight: best.highlight, note: best.note, errorKey };
+    }
+  }
+}

@@ -1,0 +1,361 @@
+// Vozzo — only USER data lives here. Course content lives in content/ (YAML),
+// compiled to JSON at build time, and is referenced by stable string ids
+// (courseId "pt-en", lessonId "pt-en.A1.u03.l02", itemId "pt-en.word.coffee").
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum CefrLevel {
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+enum CardState {
+  NEW
+  LEARNING
+  REVIEW
+  RELEARNING
+}
+
+// ---------- Auth (Better Auth core tables + app fields on User) ----------
+
+model User {
+  id            String   @id
+  name          String // display name
+  email         String   @unique
+  emailVerified Boolean  @default(false)
+  image         String? // avatar URL (Google/GitHub) — DiceBear fallback in UI
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  username       String  @unique // public profile slug [a-z0-9_]{3,20}
+  bio            String? @db.VarChar(160)
+  timezone       String  @default("America/Sao_Paulo")
+  nativeLanguage String  @default("pt")
+  isPublic       Boolean @default(true)
+  dailyXpGoal    Int     @default(30)
+  goal           String? // D4: travel | job-interview | tech | exchange | ...
+  accent         String  @default("en-US") // D6
+  soundOn        Boolean @default(true)
+  reminderHour   Int? // 0-23 local hour for push reminder
+  onboarded      Boolean @default(false)
+
+  sessions      Session[]
+  accounts      Account[]
+  enrollments   Enrollment[]
+  attempts      LessonAttempt[]
+  cards         ReviewCard[]
+  activities    DailyActivity[]
+  streak        Streak?
+  achievements  UserAchievement[]
+  examAttempts  ExamAttempt[]
+  following     Follow[]               @relation("Follower")
+  followers     Follow[]               @relation("Following")
+  pushSubs      PushSubscription[]
+  journal       JournalEntry[]
+  pronunciation PronunciationAttempt[]
+  imports       ImportedSource[]
+  aiUsage       AiUsage[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// ---------- Learning ----------
+
+model Enrollment {
+  userId         String
+  courseId       String
+  estimatedLevel CefrLevel @default(A1)
+  placementDone  Boolean   @default(false)
+  totalXp        Int       @default(0)
+  createdAt      DateTime  @default(now())
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, courseId])
+}
+
+model LessonAttempt {
+  id          String           @id @default(cuid())
+  userId      String
+  courseId    String
+  lessonId    String? // null = generated (daily/review/placement)
+  kind        String // "lesson" | "daily" | "review" | "placement"
+  exerciseIds Json // string[] — order served
+  startedAt   DateTime         @default(now())
+  completedAt DateTime?
+  accuracy    Float?
+  xpEarned    Int              @default(0)
+  perfect     Boolean          @default(false)
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers     ExerciseAnswer[]
+
+  @@index([userId, completedAt])
+}
+
+// Pruned after 30 days (scripts/prune-answers.ts). Summary stays in LessonAttempt.
+model ExerciseAnswer {
+  id         String        @id @default(cuid())
+  attemptId  String
+  exerciseId String
+  answer     Json
+  result     String // "correct" | "almost" | "wrong"
+  errorKey   String? // D2 common error matched
+  timeMs     Int
+  suspicious Boolean       @default(false)
+  createdAt  DateTime      @default(now())
+  attempt    LessonAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+  @@index([createdAt])
+}
+
+model ReviewCard {
+  id            String    @id @default(cuid())
+  userId        String
+  itemId        String
+  due           DateTime
+  stability     Float
+  difficulty    Float
+  elapsedDays   Int
+  scheduledDays Int
+  learningSteps Int       @default(0)
+  reps          Int
+  lapses        Int
+  state         CardState
+  lastReview    DateTime?
+  pinned        Boolean   @default(false) // D1 "quero aprender esta"
+  suspended     Boolean   @default(false) // D1 "já sei"
+  wrongCount    Int       @default(0) // mistake notebook
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, itemId])
+  @@index([userId, due])
+}
+
+model DailyActivity {
+  userId     String
+  localDate  String // "YYYY-MM-DD" in user's timezone
+  xp         Int     @default(0)
+  lessons    Int     @default(0)
+  reviewXp   Int     @default(0) // capped per day
+  minutes    Int     @default(0)
+  freezeUsed Boolean @default(false)
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, localDate])
+}
+
+model Streak {
+  userId         String  @id
+  current        Int     @default(0)
+  longest        Int     @default(0)
+  lastActiveDate String? // "YYYY-MM-DD"
+  freezes        Int     @default(0) // max 2
+  user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserAchievement {
+  userId        String
+  achievementId String // key from content/achievements.ts
+  progress      Int       @default(0)
+  unlockedAt    DateTime?
+  seen          Boolean   @default(false)
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, achievementId])
+}
+
+model ExamAttempt {
+  id          String     @id @default(cuid())
+  userId      String
+  courseId    String
+  kind        String     @default("weekly") // "weekly" | "placement"
+  isoWeek     String // "2026-W50" in user's timezone ("placement" for placement)
+  exerciseIds Json
+  answers     Json? // [{ exerciseId, result, skill }]
+  startedAt   DateTime   @default(now())
+  finishedAt  DateTime?
+  score       Float?
+  levelBefore CefrLevel
+  levelAfter  CefrLevel?
+  skillScores Json?
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId, isoWeek])
+}
+
+model Follow {
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+  follower    User     @relation("Follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following   User     @relation("Following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+  @@index([followingId])
+}
+
+model PushSubscription {
+  id       String @id @default(cuid())
+  userId   String
+  endpoint String @unique
+  p256dh   String
+  auth     String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// ---------- Differentials ----------
+
+model JournalEntry {
+  id           String    @id @default(cuid())
+  userId       String
+  courseId     String
+  localDate    String
+  original     String
+  corrected    String?
+  feedback     Json? // [{ offset, length, from, to, explanation, errorKey? }]
+  rewriteDueAt DateTime?
+  rewrittenAt  DateTime?
+  createdAt    DateTime  @default(now())
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId, localDate])
+}
+
+model PronunciationAttempt {
+  id         String   @id @default(cuid())
+  userId     String
+  itemId     String?
+  text       String
+  accent     String
+  overall    Float
+  wordScores Json // [{ word, status: "ok" | "close" | "miss" }]
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model ImportedSource {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  title      String
+  kind       String // "text" | "subtitle" | "article"
+  rawText    String
+  sentences  Json
+  knownRatio Float?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model ExchangeMatch {
+  id        String            @id @default(cuid())
+  userAId   String
+  userBId   String
+  status    String // "pending" | "active" | "ended" | "blocked"
+  createdAt DateTime          @default(now())
+  messages  ExchangeMessage[]
+
+  @@unique([userAId, userBId])
+}
+
+model ExchangeMessage {
+  id         String        @id @default(cuid())
+  matchId    String
+  senderId   String
+  body       String
+  correction Json?
+  createdAt  DateTime      @default(now())
+  match      ExchangeMatch @relation(fields: [matchId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+}
+
+model Report {
+  id           String   @id @default(cuid())
+  reporterId   String
+  targetUserId String
+  reason       String
+  context      Json?
+  status       String   @default("open")
+  createdAt    DateTime @default(now())
+}
+
+model AiUsage {
+  userId    String
+  localDate String
+  feature   String // "journal" | "pronunciation" | "import" | "explain"
+  count     Int    @default(0)
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, localDate, feature])
+}
+
+// Fixed-window rate limit in Postgres (no paid Redis).
+model RateLimit {
+  key         String   @id // "<action>:<userId|ip>"
+  windowStart DateTime
+  count       Int      @default(0)
+}

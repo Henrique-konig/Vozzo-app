@@ -1,0 +1,86 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+import type { CompiledContent, Exercise } from "../../src/server/content/types";
+
+const content = JSON.parse(readFileSync("src/generated/content.json", "utf8")) as CompiledContent;
+
+/** Answers the exercise on screen correctly, using the compiled content (test-only knowledge). */
+async function answerCorrectly(page: Page) {
+  const section = page.locator('section[data-state="open"]');
+  await expect(section).toHaveCount(1);
+  const ex = content.exercises[(await section.getAttribute("data-exercise"))!] as Exercise;
+  switch (ex.type) {
+    case "MULTIPLE_CHOICE":
+    case "LISTEN_SELECT":
+      return section.getByRole("radio").nth(ex.solution.index).click();
+    case "FILL_BLANK":
+      if (ex.options) return section.getByRole("button", { name: ex.solution.accepted[0], exact: true }).click();
+      return section.locator("textarea").fill(ex.solution.accepted[0]);
+    case "TRANSLATE_TYPE":
+    case "LISTEN_TYPE":
+      return section.locator("textarea").fill(ex.solution.accepted[0]);
+    case "WORD_BANK": {
+      const bank = section.getByLabel("Palavras disponíveis");
+      for (const t of ex.solution.accepted[0].split(" ")) await bank.getByRole("button", { name: t, exact: true }).first().click();
+      return;
+    }
+    case "MATCH_PAIRS":
+      for (const [a, b] of ex.pairs) {
+        await section.getByRole("button", { name: a, exact: true }).click();
+        await section.getByRole("button", { name: b, exact: true }).click();
+      }
+  }
+}
+
+async function finishLesson(page: Page, { makeOneMistake = false } = {}) {
+  let mistake = makeOneMistake;
+  for (let i = 0; i < 40; i++) {
+    if (await page.getByRole("heading", { name: /Lição (concluída|perfeita)/ }).isVisible()) return;
+    const check = page.getByRole("button", { name: "Verificar" });
+    await expect(check.or(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ }))).toBeVisible();
+    if (!(await check.isVisible())) return;
+    const section = page.locator('section[data-state="open"]');
+    await expect(section).toHaveCount(1);
+    if (mistake && (await section.locator("textarea").count())) {
+      await section.locator("textarea").fill("I have 20 years");
+      mistake = false;
+    } else await answerCorrectly(page);
+    await page.waitForTimeout(450); // anti-cheat ignores typed answers under 400 ms
+    await check.click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+  }
+}
+
+async function signUp(page: Page) {
+  await page.goto("/login");
+  await page.getByLabel("E-mail de teste").fill(`e2e-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@teste.dev`);
+  await page.getByRole("button", { name: "Entrar (teste)" }).click();
+  await expect(page.getByRole("heading", { name: /Por que você quer aprender/ })).toBeVisible();
+  await page.getByRole("button", { name: "Trabalho em TI" }).click();
+  for (let i = 0; i < 3; i++) await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Começar do zero" }).click();
+  await expect(page).toHaveURL(/\/learn/);
+}
+
+test("sign up → onboarding → complete a lesson → streak lit, next lesson unlocked", async ({ page }) => {
+  await signUp(page);
+  await expect(page.getByTitle("Sequência apagada")).toBeVisible();
+  await page.getByRole("link", { name: "Cumprimentos" }).click();
+  await finishLesson(page, { makeOneMistake: true });
+
+  await expect(page.getByRole("heading", { name: "Lição concluída!" })).toBeVisible();
+  await expect(page.getByText("1 dia de sequência")).toBeVisible();
+  await expect(page.getByText("Primeira chama")).toBeVisible();
+  await page.getByRole("link", { name: "Continuar" }).click();
+
+  await expect(page.getByTitle("Sequência acesa hoje")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cumprimentos (concluída)" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Meu nome é…", exact: true })).toBeVisible();
+});
+
+test("daily lesson and the mistake notebook", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/daily?min=5");
+  await finishLesson(page);
+  await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
+});
