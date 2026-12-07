@@ -191,3 +191,24 @@ errors:
     wrong: ["We discussed about the project"]
     right: ["We discussed the project", "We talked about the project"]
     patterns: ["\\bdiscuss(ed|es|ing)? about\\b"]
+  - key: more-er
+    category: grammar
+    title: "Nada de *more* + *-er* juntos"
+    explanation: "Palavra curta ganha *-er*: *cheaper*, *bigger*. Palavra longa usa *more*: *more expensive*. Nunca os dois: *more cheaper*. Irregulares: *good → better → the best*."
+    wrong: ["more cheaper", "more good", "the most best"]
+    right: ["cheaper", "better", "the best"]
+    patterns: ["\\bmore (cheaper|bigger|smaller|better|worse|easier|faster|older|younger|taller|larger|good|bad|big|small|cheap|easy|fast|old|young|tall)\\b", "\\bthe most (best|worst|biggest|cheapest|smallest|easiest|oldest)\\b"]
+  - key: estar-com
+    category: literal-translation
+    title: "'Estou com dor/fome' não é *I'm with*"
+    explanation: "Sintoma usa *have*: *I have a headache*, *I have a fever*. Fome, sede e sono usam *be* + adjetivo: *I'm hungry*, *I'm thirsty*, *I'm sleepy*."
+    wrong: ["I'm with headache", "I'm with hunger"]
+    right: ["I have a headache", "I'm hungry"]
+    patterns: ["\\bi am with (a |an )?(headache|fever|cold|flu|hunger|thirst|sleep|fear|pain|toothache|stomachache|backache|sore throat)\\b"]
+  - key: perfect-participle
+    category: grammar
+    title: "*Have/has* + particípio (*been, seen, eaten*)"
+    explanation: "Depois de *have/has* vem o particípio, não o passado: *Have you ever been...?* (não *went*), *I have seen* (não *saw*)."
+    wrong: ["Have you ever went to London?", "I have saw it"]
+    right: ["Have you ever been to London?", "I have seen it"]
+    patterns: ["\\b(have|has) (\\w+ )?(ever |never |already |just )?(went|saw|ate|did|was|were|drank|took|came|wrote|spoke)\\b"]
