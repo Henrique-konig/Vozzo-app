@@ -1,0 +1,307 @@
+course: pt-en
+level: A2
+unit: 1
+status: reviewed
+title: "O que você fez?"
+goal: "Consigo contar o que fiz ontem, no fim de semana e nas férias"
+grammar:
+  - key: past-regular
+    note: "Verbo regular no passado ganha *-ed*: *work → worked*, *play → played*, *study → studied*. É igual para todas as pessoas: *I worked*, *she worked*."
+    contrast: "O *-ed* quase nunca soa 'éd': *worked* = 'workt', *played* = 'pleid'. Só soa 'id' depois de t/d: *wanted*, *needed*."
+  - key: past-irregular
+    note: "Os mais comuns são irregulares e precisam ser decorados: *go → went*, *have → had*, *see → saw*, *eat → ate*, *buy → bought*, *get → got*, *make → made*, *take → took*."
+  - key: did-didnt
+    note: "Pergunta e negativa usam *did* + verbo no presente: *Did you go?*, *I didn't go*. O passado já está no *did*."
+    contrast: "Erro clássico: *I didn't went*. Depois de *did/didn't*, o verbo volta à forma básica."
+  - key: ago
+    note: "'Há dois anos' = *two years ago*. O *ago* vem DEPOIS do período. Outros marcadores: *yesterday*, *last week*, *last year*."
+    contrast: "Não traduza 'há' com *have* ou *there are*: *Have two years I moved* está errado."
+items:
+  - { kind: word, term: "yesterday", translation: "ontem", example: "I worked a lot yesterday." }
+  - { kind: phrase, term: "last week", translation: "semana passada", example: "We went to the beach last week." }
+  - { kind: word, term: "ago", translation: "atrás (há ... tempo)", example: "I moved here two years ago." }
+  - { kind: word, term: "went", translation: "foi / fui (passado de go)", example: "She went to Lisbon in May." }
+  - { kind: word, term: "had", translation: "teve / tive (passado de have)", example: "I had a great weekend." }
+  - { kind: word, term: "saw", translation: "viu / vi (passado de see)", example: "We saw a good movie." }
+  - { kind: word, term: "ate", translation: "comeu / comi (passado de eat)", example: "He ate pizza for dinner." }
+  - { kind: word, term: "bought", translation: "comprou / comprei (passado de buy)", example: "I bought a new phone." }
+  - { kind: word, term: "made", translation: "fez / fiz (passado de make)", example: "She made a cake." }
+  - { kind: word, term: "took", translation: "pegou / peguei (passado de take)", example: "I took the bus." }
+  - { kind: word, term: "got", translation: "recebeu / chegou (passado de get)", example: "I got home late." }
+  - { kind: word, term: "worked", translation: "trabalhou / trabalhei", example: "I worked from home yesterday." }
+  - { kind: word, term: "watched", translation: "assistiu / assisti", example: "We watched a series." }
+  - { kind: word, term: "visited", translation: "visitou / visitei", example: "They visited their parents." }
+  - { kind: word, term: "vacation", translation: "férias", example: "How was your vacation?" }
+  - { kind: phrase, term: "how was", translation: "como foi", example: "How was your weekend?" }
+  - { kind: word, term: "moved", translation: "mudou-se / me mudei", example: "I moved to Porto last year." }
+  - { kind: word, term: "tired", translation: "cansado(a)", example: "I was tired after work." }
+story:
+  title: "Segunda de manhã"
+  lines:
+    - { speaker: "Leo", text: "Hi Bia! How was your weekend?", translation: "Oi, Bia! Como foi seu fim de semana?" }
+    - { speaker: "Bia", text: "Great! I went to the beach with my sister.", translation: "Ótimo! Fui à praia com a minha irmã." }
+    - { speaker: "Leo", text: "Nice! Did you swim?", translation: "Legal! Vocês nadaram?" }
+    - { speaker: "Bia", text: "No, the water was cold. We ate fish and watched the sunset.", translation: "Não, a água estava gelada. Comemos peixe e vimos o pôr do sol." }
+    - { speaker: "Bia", text: "And you? What did you do?", translation: "E você? O que você fez?" }
+    - { speaker: "Leo", text: "Nothing special. I didn't go out. I was tired.", translation: "Nada de especial. Não saí. Eu estava cansado." }
+lessons:
+  - title: "Ontem eu trabalhei"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["worked", "trabalhei"], ["watched", "assisti"], ["visited", "visitei"], ["moved", "me mudei"]]
+        tags: [past-regular]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu estudei inglês ontem.\"" }
+        options: ["I studied English yesterday.", "I studyed English yesterday.", "I study English yesterday."]
+        solution: { index: 0 }
+        explanation: "Consoante + *y* vira *-ied*: *study → studied*."
+        tags: [past-regular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We ___ a series last night. (watch)" }
+        options: ["watched", "watch", "watching"]
+        solution: { accepted: ["watched"] }
+        tags: [past-regular]
+      - type: MULTIPLE_CHOICE
+        skill: SPEAKING
+        difficulty: 2
+        prompt: { text: "Como soa *worked*?" }
+        options: ["'workt' (uma sílaba)", "'work-éd' (duas sílabas)", "'work-idi'"]
+        solution: { index: 0 }
+        commonErrorKeys: [pron-ed]
+        tags: [past-regular, pronunciation]
+      - type: MULTIPLE_CHOICE
+        skill: SPEAKING
+        difficulty: 3
+        prompt: { text: "Em qual palavra o *-ed* soa 'id'?" }
+        options: ["wanted", "played", "watched"]
+        solution: { index: 0 }
+        explanation: "Só depois de *t* ou *d*: *wanted*, *needed*, *visited*."
+        commonErrorKeys: [pron-ed]
+        tags: [past-regular, pronunciation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I worked from home yesterday." }
+        options: ["Trabalhei de casa ontem.", "Trabalho de casa todo dia.", "Vou trabalhar de casa amanhã."]
+        solution: { index: 0 }
+        tags: [past-regular, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eles visitaram os pais semana passada." }
+        distractors: ["visit", "parentes"]
+        solution: { accepted: ["They visited their parents last week ."] }
+        commonErrorKeys: [parents-relatives]
+        tags: [past-regular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She moved to Porto last year." }
+        solution: { accepted: ["She moved to Porto last year."] }
+        tags: [past-regular, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu trabalhei muito ontem." }
+        solution: { accepted: ["I worked a lot yesterday.", "I worked hard yesterday.", "Yesterday I worked a lot.", "Yesterday I worked hard."] }
+        tags: [past-regular]
+  - title: "Fui, comi, comprei"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["go", "went"], ["eat", "ate"], ["see", "saw"], ["buy", "bought"], ["have", "had"]]
+        tags: [past-irregular]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ela foi para Lisboa.\"" }
+        options: ["She went to Lisbon.", "She goed to Lisbon.", "She go to Lisbon."]
+        solution: { index: 0 }
+        tags: [past-irregular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I ___ a new phone last week. (buy)" }
+        options: ["bought", "buyed", "brought"]
+        solution: { accepted: ["bought"] }
+        explanation: "*Bought* é de *buy* (comprar). *Brought* é de *bring* (trazer)."
+        tags: [past-irregular]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "We saw a good movie." }
+        options: ["Vimos um filme bom.", "Vemos um filme bom.", "Vamos ver um filme bom."]
+        solution: { index: 0 }
+        tags: [past-irregular, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu peguei o ônibus." }
+        solution: { accepted: ["I took the bus.", "I caught the bus.", "I got the bus."] }
+        tags: [past-irregular]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ele comeu pizza no jantar." }
+        distractors: ["eated", "in"]
+        solution: { accepted: ["He ate pizza for dinner ."] }
+        tags: [past-irregular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I ___ home very late. (get)" }
+        options: ["got", "getted", "gets"]
+        solution: { accepted: ["got"] }
+        tags: [past-irregular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I had a great weekend." }
+        solution: { accepted: ["I had a great weekend."] }
+        tags: [past-irregular, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela fez um bolo para a mãe dela." }
+        solution: { accepted: ["She made a cake for her mother.", "She made a cake for her mom.", "She baked a cake for her mother.", "She baked a cake for her mom."] }
+        tags: [past-irregular, possessives]
+  - title: "Você foi? Não fui."
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu não fui.\"" }
+        options: ["I didn't go.", "I didn't went.", "I not went."]
+        solution: { index: 0 }
+        commonErrorKeys: [didnt-past]
+        tags: [did-didnt]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual pergunta está certa?" }
+        options: ["Did you see the game?", "Did you saw the game?", "You saw the game did?"]
+        solution: { index: 0 }
+        commonErrorKeys: [didnt-past]
+        tags: [did-didnt]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She didn't ___ breakfast today. (have)" }
+        options: ["have", "had", "has"]
+        solution: { accepted: ["have"] }
+        commonErrorKeys: [didnt-past]
+        tags: [did-didnt]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O que você fez no fim de semana?" }
+        distractors: ["made", "done"]
+        solution: { accepted: ["What did you do on the weekend ?", "What did you do at the weekend ?"] }
+        commonErrorKeys: [didnt-past, make-do-question]
+        tags: [did-didnt]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Did you swim?" }
+        options: ["Você nadou?", "Você vai nadar?", "Você sabe nadar?"]
+        solution: { index: 0 }
+        tags: [did-didnt, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Resposta curta para \"Did you like the movie?\"" }
+        options: ["Yes, I did.", "Yes, I liked.", "Yes, I do."]
+        solution: { index: 0 }
+        tags: [did-didnt]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu não saí ontem." }
+        solution: { accepted: ["I didn't go out yesterday.", "I did not go out yesterday.", "Yesterday I didn't go out."] }
+        commonErrorKeys: [didnt-past]
+        tags: [did-didnt]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "What did you do?" }
+        solution: { accepted: ["What did you do?"] }
+        tags: [did-didnt, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você comprou as passagens?" }
+        solution: { accepted: ["Did you buy the tickets?", "Did you get the tickets?"] }
+        commonErrorKeys: [didnt-past]
+        tags: [did-didnt]
+  - title: "Há dois anos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu me mudei para cá há dois anos.\"" }
+        options: ["I moved here two years ago.", "I moved here have two years.", "I moved here there are two years."]
+        solution: { index: 0 }
+        commonErrorKeys: [ago-ha]
+        tags: [ago]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "We met three months ___." }
+        options: ["ago", "before", "last"]
+        solution: { accepted: ["ago"] }
+        commonErrorKeys: [ago-ha]
+        tags: [ago]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["yesterday", "ontem"], ["last week", "semana passada"], ["a year ago", "há um ano"], ["vacation", "férias"]]
+        tags: [ago]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "How was your vacation?" }
+        options: ["Como foram suas férias?", "Onde foram suas férias?", "Quando são suas férias?"]
+        solution: { index: 0 }
+        tags: [ago, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu comecei a trabalhar aqui há um ano." }
+        distractors: ["have", "there"]
+        solution: { accepted: ["I started working here a year ago .", "I started to work here a year ago ."] }
+        commonErrorKeys: [ago-ha]
+        tags: [ago]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela chegou há uma hora." }
+        solution: { accepted: ["She arrived an hour ago.", "She arrived one hour ago.", "She got here an hour ago.", "She came an hour ago."] }
+        commonErrorKeys: [ago-ha, arrive-in-at]
+        tags: [ago]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu estava cansado.\"" }
+        options: ["I was tired.", "I were tired.", "I am tired yesterday."]
+        solution: { index: 0 }
+        explanation: "Passado de *be*: *I/he/she/it was*, *you/we/they were*."
+        tags: [past-irregular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "How was your weekend?" }
+        solution: { accepted: ["How was your weekend?"] }
+        tags: [ago, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós fomos à praia semana passada." }
+        solution: { accepted: ["We went to the beach last week.", "Last week we went to the beach."] }
+        tags: [past-irregular, ago]

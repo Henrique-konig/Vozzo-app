@@ -5,17 +5,15 @@ import { buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { content, DEFAULT_COURSE } from "@/server/content";
-import { completedLessonIds } from "@/server/services/lesson";
+import { lessonPath } from "@/server/services/lesson";
 import { getViewer } from "@/server/services/user";
 
 export const metadata: Metadata = { title: "Aprender" };
 
 export default async function LearnPage() {
   const v = await getViewer();
-  const done = await completedLessonIds(v.user.id, DEFAULT_COURSE);
+  const { done, unlocked, current: currentId } = await lessonPath(v.user.id, DEFAULT_COURSE);
   const course = content.courses[DEFAULT_COURSE];
-  const order = course.unitIds.flatMap((u) => content.units[u].lessonIds);
-  const currentId = order.find((l) => !done.has(l));
   const goalPct = (v.todayXp / v.user.dailyXpGoal) * 100;
 
   return (
@@ -61,7 +59,7 @@ export default async function LearnPage() {
                 const lesson = content.lessons[lessonId];
                 const isDone = done.has(lessonId);
                 const isCurrent = lessonId === currentId;
-                const locked = !isDone && !isCurrent;
+                const locked = !unlocked.has(lessonId);
                 const offset = [0, 60, 0, -60][i % 4];
                 return (
                   <li key={lessonId} style={{ transform: `translateX(${offset}px)` }} className="flex flex-col items-center">
@@ -75,6 +73,7 @@ export default async function LearnPage() {
                         isDone && "border-[color-mix(in_oklch,var(--fire),black_25%)] bg-fire text-white shadow-[0_0_24px_-4px_var(--fire)]",
                         isCurrent && "animate-float border-[color-mix(in_oklch,var(--brand),black_25%)] bg-brand text-brand-fg ring-8 ring-brand-soft",
                         locked && "pointer-events-none border-border bg-surface-2 text-muted",
+                        !isDone && !isCurrent && !locked && "border-[color-mix(in_oklch,var(--brand),black_25%)] bg-brand-soft text-brand",
                       )}
                     >
                       {isDone ? <Check className="size-9" strokeWidth={3} /> : locked ? <Lock className="size-7" /> : <Star className="size-9 fill-current" />}

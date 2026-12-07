@@ -1,0 +1,311 @@
+course: pt-en
+level: A2
+unit: 3
+status: reviewed
+title: "No trabalho"
+goal: "Consigo pedir ajuda, participar de uma reunião simples e escrever um e-mail curto"
+grammar:
+  - key: could-requests
+    note: "Pedido educado: *Can you...?* (neutro), *Could you...?* (mais educado). Para pedir permissão: *Can I...?* / *Could I...?*"
+    contrast: "Em português o tom faz o pedido. Em inglês, *Send me the file* soa ríspido; prefira *Could you send me the file?*"
+  - key: work-false-friends
+    note: "*Actually* = na verdade. 'Atualmente' = *currently*. *Meeting* = reunião. *Deadline* = prazo final."
+    contrast: "*Actually I work at a bank* não quer dizer 'atualmente trabalho'. Use *Currently I work at a bank*."
+  - key: work-prepositions
+    note: "*depend on*, *explain something to someone*, *discuss something* (sem *about*), *talk about something*, *work on a project*."
+    contrast: "Os erros vêm da tradução direta: *depend of*, *explain me*, *discuss about*."
+items:
+  - { kind: word, term: "meeting", translation: "reunião", example: "We have a meeting at 3." }
+  - { kind: word, term: "deadline", translation: "prazo final", example: "The deadline is Friday." }
+  - { kind: word, term: "currently", translation: "atualmente", example: "I'm currently working on a new project." }
+  - { kind: word, term: "actually", translation: "na verdade", example: "Actually, I don't agree." }
+  - { kind: word, term: "could", translation: "poderia", example: "Could you help me?" }
+  - { kind: phrase, term: "depends on", translation: "depende de", example: "It depends on the client." }
+  - { kind: word, term: "explain", translation: "explicar", example: "Can you explain it to me?" }
+  - { kind: word, term: "discuss", translation: "discutir / debater", example: "Let's discuss the budget." }
+  - { kind: word, term: "schedule", translation: "agenda / cronograma", example: "Let me check my schedule." }
+  - { kind: word, term: "team", translation: "equipe / time", example: "Our team is very small." }
+  - { kind: word, term: "boss", translation: "chefe", example: "My boss is on vacation." }
+  - { kind: word, term: "attached", translation: "em anexo", example: "The report is attached." }
+  - { kind: phrase, term: "work on", translation: "trabalhar em (projeto)", example: "I'm working on the website." }
+  - { kind: word, term: "available", translation: "disponível", example: "Are you available tomorrow?" }
+  - { kind: word, term: "busy", translation: "ocupado(a)", example: "Sorry, I'm busy right now." }
+  - { kind: phrase, term: "let me know", translation: "me avise", example: "Let me know if you have questions." }
+  - { kind: word, term: "issue", translation: "problema / questão", example: "We found an issue in the app." }
+  - { kind: word, term: "agree", translation: "concordar", example: "I agree with you." }
+story:
+  title: "Daily da equipe"
+  lines:
+    - { speaker: "Sam", text: "Morning, team! Bia, what are you working on?", translation: "Bom dia, equipe! Bia, no que você está trabalhando?" }
+    - { speaker: "Bia", text: "I'm currently fixing an issue in the login page.", translation: "Atualmente estou corrigindo um problema na página de login." }
+    - { speaker: "Sam", text: "Great. Will it be ready by Friday? That's the deadline.", translation: "Ótimo. Fica pronto até sexta? É o prazo." }
+    - { speaker: "Bia", text: "It depends on the backend team. Could you talk to them?", translation: "Depende da equipe de backend. Você poderia falar com eles?" }
+    - { speaker: "Sam", text: "Sure. Let's discuss it in the meeting at three.", translation: "Claro. Vamos discutir isso na reunião das três." }
+    - { speaker: "Bia", text: "Perfect. I'll send you the report. It's attached to the ticket.", translation: "Perfeito. Vou te mandar o relatório. Está anexado ao chamado." }
+lessons:
+  - title: "Você poderia me ajudar?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Qual pedido é o mais educado?" }
+        options: ["Could you send me the file?", "Send me the file.", "You send me the file?"]
+        solution: { index: 0 }
+        tracks: [tech, job-interview]
+        tags: [could-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ I leave early today? (posso)" }
+        options: ["Can", "Do", "Am"]
+        solution: { accepted: ["Can"] }
+        tags: [could-requests]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você poderia me ajudar?" }
+        distractors: ["Do", "helps"]
+        solution: { accepted: ["Could you help me ?"] }
+        tags: [could-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Are you available tomorrow?" }
+        options: ["Você está disponível amanhã?", "Você está ocupado amanhã?", "Você vem amanhã?"]
+        solution: { index: 0 }
+        tags: [could-requests, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["available", "disponível"], ["busy", "ocupado"], ["boss", "chefe"], ["team", "equipe"]]
+        tags: [work]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Desculpa, estou ocupado agora." }
+        solution: { accepted: ["Sorry, I'm busy right now.", "Sorry, I am busy right now.", "Sorry, I'm busy now.", "Sorry, I am busy now."] }
+        commonErrorKeys: [subject-omitted]
+        tracks: [tech]
+        tags: [work]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Could you help me with this?" }
+        solution: { accepted: ["Could you help me with this?"] }
+        tags: [could-requests, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Me avise se tiver dúvidas.\"" }
+        options: ["Let me know if you have questions.", "Advise me if you have doubts.", "Let me knowing if you have questions."]
+        solution: { index: 0 }
+        explanation: "*Let me know* é o jeito natural. *Doubt* em inglês é mais 'incerteza'; para perguntas, use *questions*."
+        tags: [work]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você poderia falar com eles?" }
+        solution: { accepted: ["Could you talk to them?", "Could you speak to them?", "Could you speak with them?", "Could you talk with them?"] }
+        tracks: [tech]
+        tags: [could-requests]
+  - title: "Na verdade × atualmente"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Atualmente eu trabalho num banco.\"" }
+        options: ["Currently I work at a bank.", "Actually I work at a bank.", "Actual I work in a bank."]
+        solution: { index: 0 }
+        commonErrorKeys: [actually-currently]
+        tags: [work-false-friends, false-friend]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Actually, I don't agree\" significa…" }
+        options: ["Na verdade, eu não concordo.", "Atualmente, eu não concordo.", "Eu nunca concordo."]
+        solution: { index: 0 }
+        commonErrorKeys: [actually-currently]
+        tags: [work-false-friends, false-friend]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["meeting", "reunião"], ["deadline", "prazo final"], ["schedule", "agenda"], ["issue", "problema"]]
+        tags: [work]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I'm ___ working on a new project. (atualmente)" }
+        options: ["currently", "actually", "actual"]
+        solution: { accepted: ["currently"] }
+        commonErrorKeys: [actually-currently]
+        tags: [work-false-friends]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The deadline is Friday." }
+        options: ["O prazo é sexta.", "A reunião é sexta.", "A entrega foi sexta."]
+        solution: { index: 0 }
+        tags: [work, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Temos uma reunião às três." }
+        distractors: ["meet", "in"]
+        solution: { accepted: ["We have a meeting at three .", "We have a meeting at 3 ."] }
+        tracks: [tech, job-interview]
+        tags: [work, time-at]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Atualmente eu moro em Lisboa." }
+        solution: { accepted: ["Currently I live in Lisbon.", "I currently live in Lisbon.", "Currently, I live in Lisbon.", "Nowadays I live in Lisbon.", "These days I live in Lisbon."] }
+        commonErrorKeys: [actually-currently]
+        tags: [work-false-friends]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Let me check my schedule." }
+        solution: { accepted: ["Let me check my schedule."] }
+        tags: [work, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Encontramos um problema no app." }
+        solution: { accepted: ["We found an issue in the app.", "We found a problem in the app.", "We found a bug in the app.", "We found an issue with the app.", "We found a problem with the app.", "We found a bug with the app."] }
+        commonErrorKeys: [article-a-an]
+        tracks: [tech]
+        tags: [work, past-irregular]
+  - title: "Depende de, explicar, discutir"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Depende do cliente.\"" }
+        options: ["It depends on the client.", "It depends of the client.", "Depends of the client."]
+        solution: { index: 0 }
+        commonErrorKeys: [depend-of]
+        tags: [work-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "The price depends ___ the size." }
+        options: ["on", "of", "in"]
+        solution: { accepted: ["on"] }
+        commonErrorKeys: [depend-of]
+        tags: [work-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Você pode me explicar isso?\"" }
+        options: ["Can you explain this to me?", "Can you explain me this?", "Can you explain me?"]
+        solution: { index: 0 }
+        commonErrorKeys: [explain-me]
+        tags: [work-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você pode me explicar?" }
+        distractors: ["of", "for"]
+        solution: { accepted: ["Can you explain it to me ?", "Could you explain it to me ?"] }
+        commonErrorKeys: [explain-me]
+        tags: [work-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Vamos discutir o orçamento.\"" }
+        options: ["Let's discuss the budget.", "Let's discuss about the budget.", "Let's discussing the budget."]
+        solution: { index: 0 }
+        commonErrorKeys: [discuss-about]
+        tags: [work-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "It depends on the backend team." }
+        options: ["Depende da equipe de backend.", "É culpa da equipe de backend.", "Fala com a equipe de backend."]
+        solution: { index: 0 }
+        tags: [work-prepositions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós discutimos o projeto ontem." }
+        solution: { accepted: ["We discussed the project yesterday.", "Yesterday we discussed the project.", "We talked about the project yesterday."] }
+        commonErrorKeys: [discuss-about]
+        tracks: [tech, job-interview]
+        tags: [work-prepositions, past-regular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I work on the mobile app." }
+        solution: { accepted: ["I work on the mobile app."] }
+        tags: [work-prepositions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Depende de você." }
+        solution: { accepted: ["It depends on you.", "That depends on you.", "It's up to you."] }
+        commonErrorKeys: [depend-of, subject-omitted]
+        tags: [work-prepositions]
+  - title: "E-mail curto"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Abertura natural de e-mail para um colega" }
+        options: ["Hi Sam,", "Dear Mister Sam,", "Hello my friend Sam!!"]
+        solution: { index: 0 }
+        tags: [email]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "The report is ___. (em anexo)" }
+        options: ["attached", "annexed", "attacked"]
+        solution: { accepted: ["attached"] }
+        explanation: "*Attached* = anexado. Cuidado: *attacked* = atacado."
+        tracks: [tech, job-interview]
+        tags: [email]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["attached", "em anexo"], ["let me know", "me avise"], ["agree", "concordar"], ["could", "poderia"]]
+        tags: [email]
+      - type: WORD_BANK
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu concordo com você." }
+        distractors: ["am", "agreed"]
+        solution: { accepted: ["I agree with you ."] }
+        explanation: "*Agree* é verbo: *I agree*. *I am agree* está errado."
+        tags: [email]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "My boss is on vacation." }
+        options: ["Meu chefe está de férias.", "Meu chefe está viajando a trabalho.", "Meu chefe saiu de licença médica."]
+        solution: { index: 0 }
+        tags: [work, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Eu concordo.\"" }
+        options: ["I agree.", "I am agree.", "I'm agreeing."]
+        solution: { index: 0 }
+        tags: [email]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O relatório está em anexo." }
+        solution: { accepted: ["The report is attached.", "Please find the report attached.", "I attached the report.", "I've attached the report."] }
+        tracks: [tech, job-interview]
+        tags: [email]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Let me know if you have any questions." }
+        solution: { accepted: ["Let me know if you have any questions.", "Let me know if you have any questions"] }
+        tags: [email, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Obrigado pela ajuda. Me avise se precisar de algo." }
+        solution: { accepted: ["Thanks for the help. Let me know if you need anything.", "Thank you for the help. Let me know if you need anything.", "Thanks for your help. Let me know if you need anything.", "Thank you for your help. Let me know if you need anything."] }
+        tags: [email]

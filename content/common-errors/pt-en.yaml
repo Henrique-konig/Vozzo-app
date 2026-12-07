@@ -163,3 +163,31 @@ errors:
     wrong: ["work-ed"]
     right: ["workt"]
     patterns: []
+  - key: didnt-past
+    category: grammar
+    title: "Depois de *didn't*, verbo no presente"
+    explanation: "O passado já está no *did*. Então: *I didn't go* (não *didn't went*), *Did you see?* (não *Did you saw?*)."
+    wrong: ["I didn't went", "Did you saw the movie?"]
+    right: ["I didn't go", "Did you see the movie?"]
+    patterns: ["\\bdid (not )?(\\w+ )?(went|saw|ate|had|made|took|got|came|bought|was|were|did|\\w*[^e\\W]ed)\\b"]
+  - key: ago-ha
+    category: literal-translation
+    title: "'Há dois anos' é *two years ago*"
+    explanation: "Para tempo passado use *ago* DEPOIS do período: *two years ago*, *a week ago*. Nada de *have* ou *there are*."
+    wrong: ["Have two years I moved", "There are two years"]
+    right: ["Two years ago I moved"]
+    patterns: ["^(have|has|there (is|are)) (a|an|one|two|three|four|five|six|\\d+) (years?|months?|weeks?|days?|hours?)\\b"]
+  - key: explain-me
+    category: grammar
+    title: "*Explain it to me*, não *explain me*"
+    explanation: "*Explain* pede *to* antes da pessoa: *Can you explain it to me?* / *Can you explain this to me?*"
+    wrong: ["Can you explain me?"]
+    right: ["Can you explain it to me?"]
+    patterns: ["\\bexplain me\\b"]
+  - key: discuss-about
+    category: preposition
+    title: "*Discuss* não leva *about*"
+    explanation: "'Discutir sobre' é só *discuss*: *We discussed the project*. Com *talk*, sim: *talk about the project*."
+    wrong: ["We discussed about the project"]
+    right: ["We discussed the project", "We talked about the project"]
+    patterns: ["\\bdiscuss(ed|es|ing)? about\\b"]

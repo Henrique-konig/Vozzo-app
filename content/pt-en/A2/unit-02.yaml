@@ -1,0 +1,301 @@
+course: pt-en
+level: A2
+unit: 2
+status: reviewed
+title: "Planos e viagens"
+goal: "Consigo falar dos meus planos e resolver o básico de uma viagem"
+grammar:
+  - key: going-to
+    note: "Plano já decidido: *be going to* + verbo. *I'm going to travel in July.* Na fala vira *gonna*."
+  - key: will
+    note: "Decisão na hora, oferta ou promessa: *will* + verbo. *I'll help you*, *I'll take the window seat*. Negativa: *won't*."
+    contrast: "Em português 'vou' serve para tudo. Em inglês, plano antigo pede *going to*; decisão de agora pede *will*."
+  - key: plan-intend
+    note: "Para 'pretender' (ter a intenção) use *plan to* ou *intend to*: *I plan to visit Chile*."
+    contrast: "*Pretend* é FINGIR. *I pretend to travel* quer dizer 'finjo que viajo'."
+items:
+  - { kind: word, term: "trip", translation: "viagem", example: "How was your trip?" }
+  - { kind: word, term: "flight", translation: "voo", example: "My flight leaves at 10." }
+  - { kind: word, term: "passport", translation: "passaporte", example: "Don't forget your passport." }
+  - { kind: word, term: "luggage", translation: "bagagem", example: "I have only one piece of luggage." }
+  - { kind: phrase, term: "book a hotel", translation: "reservar um hotel", example: "I'm going to book a hotel tonight." }
+  - { kind: word, term: "ticket", translation: "passagem / ingresso", example: "I bought the tickets online." }
+  - { kind: word, term: "airport", translation: "aeroporto", example: "We arrived at the airport early." }
+  - { kind: phrase, term: "check in", translation: "fazer check-in", example: "Where can I check in?" }
+  - { kind: phrase, term: "window seat", translation: "assento na janela", example: "Can I have a window seat?" }
+  - { kind: phrase, term: "going to", translation: "vou / vai (plano)", example: "I'm going to travel next month." }
+  - { kind: word, term: "tomorrow", translation: "amanhã", example: "We're going to leave tomorrow." }
+  - { kind: phrase, term: "next month", translation: "mês que vem", example: "She's going to start a new job next month." }
+  - { kind: phrase, term: "plan to", translation: "pretender / planejar", example: "I plan to visit Chile." }
+  - { kind: word, term: "pretend", translation: "fingir", example: "He pretended to be asleep." }
+  - { kind: word, term: "maybe", translation: "talvez", example: "Maybe I'll go to Japan." }
+  - { kind: word, term: "abroad", translation: "no exterior / para fora", example: "I want to study abroad." }
+  - { kind: word, term: "delayed", translation: "atrasado (voo)", example: "Our flight is delayed." }
+  - { kind: word, term: "gate", translation: "portão (de embarque)", example: "Go to gate 12." }
+story:
+  title: "No aeroporto"
+  lines:
+    - { speaker: "Agent", text: "Good morning. Can I see your passport, please?", translation: "Bom dia. Posso ver seu passaporte, por favor?" }
+    - { speaker: "Bia", text: "Sure, here you are.", translation: "Claro, aqui está." }
+    - { speaker: "Agent", text: "Do you have any luggage to check in?", translation: "Tem bagagem para despachar?" }
+    - { speaker: "Bia", text: "Just one bag. Can I have a window seat?", translation: "Só uma mala. Pode ser assento na janela?" }
+    - { speaker: "Agent", text: "Of course. Your flight is a little delayed. Go to gate 12.", translation: "Claro. Seu voo está um pouco atrasado. Vá para o portão 12." }
+    - { speaker: "Bia", text: "Thanks. I'll get a coffee, then.", translation: "Obrigada. Vou tomar um café, então." }
+lessons:
+  - title: "Vou viajar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Eu vou viajar em julho.\" (plano já decidido)" }
+        options: ["I'm going to travel in July.", "I going to travel in July.", "I'm go to travel in July."]
+        solution: { index: 0 }
+        tags: [going-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She ___ going to start a new job next month." }
+        options: ["is", "are", "will"]
+        solution: { accepted: ["is"] }
+        tags: [going-to]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós vamos sair amanhã." }
+        distractors: ["will", "go"]
+        solution: { accepted: ["We are going to leave tomorrow .", "We're going to leave tomorrow ."] }
+        tags: [going-to]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I'm going to book a hotel tonight." }
+        options: ["Vou reservar um hotel hoje à noite.", "Reservei um hotel ontem à noite.", "Vou procurar um hotel amanhã."]
+        solution: { index: 0 }
+        tags: [going-to, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Pergunta: \"Você vai trabalhar amanhã?\"" }
+        options: ["Are you going to work tomorrow?", "Do you going to work tomorrow?", "You are going work tomorrow?"]
+        solution: { index: 0 }
+        tags: [going-to]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eles vão visitar Portugal no ano que vem." }
+        solution: { accepted: ["They are going to visit Portugal next year.", "They're going to visit Portugal next year.", "Next year they are going to visit Portugal.", "Next year they're going to visit Portugal."] }
+        tags: [going-to]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I'm not ___ to take a trip this year." }
+        options: ["going", "go", "gonna"]
+        solution: { accepted: ["going"] }
+        tags: [going-to]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "We're going to leave tomorrow." }
+        solution: { accepted: ["We're going to leave tomorrow.", "We are going to leave tomorrow."] }
+        tags: [going-to, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O que você vai fazer no fim de semana?" }
+        solution: { accepted: ["What are you going to do on the weekend?", "What are you going to do this weekend?", "What are you going to do at the weekend?"] }
+        tags: [going-to]
+  - title: "Pretender não é pretend"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"He pretended to be asleep\" significa…" }
+        options: ["Ele fingiu que estava dormindo.", "Ele pretendia dormir.", "Ele tentou dormir."]
+        solution: { index: 0 }
+        commonErrorKeys: [pretend-intend]
+        tags: [plan-intend, false-friend]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Eu pretendo estudar fora.\"" }
+        options: ["I plan to study abroad.", "I pretend to study abroad.", "I pretend study outside."]
+        solution: { index: 0 }
+        commonErrorKeys: [pretend-intend]
+        tags: [plan-intend, false-friend]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["pretend", "fingir"], ["plan to", "pretender"], ["abroad", "no exterior"], ["maybe", "talvez"]]
+        tags: [plan-intend]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "We ___ to move to Canada next year. (pretendemos)" }
+        options: ["plan", "pretend", "attend"]
+        solution: { accepted: ["plan"] }
+        commonErrorKeys: [pretend-intend]
+        tags: [plan-intend]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu pretendo visitar o Chile." }
+        solution: { accepted: ["I plan to visit Chile.", "I intend to visit Chile.", "I'm planning to visit Chile.", "I am planning to visit Chile."] }
+        commonErrorKeys: [pretend-intend]
+        tags: [plan-intend]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I want to study abroad." }
+        options: ["Quero estudar no exterior.", "Quero estudar lá fora no jardim.", "Quero estudar a bordo."]
+        solution: { index: 0 }
+        tags: [plan-intend, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela pretende trabalhar no exterior." }
+        distractors: ["pretends", "outside"]
+        solution: { accepted: ["She plans to work abroad .", "She intends to work abroad ."] }
+        commonErrorKeys: [pretend-intend, third-person-s]
+        tags: [plan-intend]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Maybe I'll go to Japan." }
+        solution: { accepted: ["Maybe I'll go to Japan.", "Maybe I will go to Japan."] }
+        tags: [plan-intend, will, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele fingiu que não me viu." }
+        solution: { accepted: ["He pretended not to see me.", "He pretended he didn't see me.", "He pretended that he didn't see me."] }
+        commonErrorKeys: [didnt-past]
+        tags: [plan-intend, did-didnt]
+  - title: "Decidi agora: will"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O telefone tocou. Você decide na hora: \"Eu atendo!\"" }
+        options: ["I'll get it!", "I'm going to get it!", "I get it!"]
+        solution: { index: 0 }
+        explanation: "Decisão no momento da fala: *will* (*I'll*)."
+        tags: [will]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Plano feito há semanas: \"Vou me casar em maio.\"" }
+        options: ["I'm going to get married in May.", "I'll get married in May.", "I get married in May."]
+        solution: { index: 0 }
+        explanation: "Plano já decidido: *going to*."
+        commonErrorKeys: [married-with]
+        tags: [going-to, will]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Don't worry, I ___ help you." }
+        options: ["will", "am", "going"]
+        solution: { accepted: ["will"] }
+        tags: [will]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I won't be late." }
+        options: ["Não vou me atrasar.", "Eu quero chegar tarde.", "Eu não estava atrasado."]
+        solution: { index: 0 }
+        tags: [will, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Vou tomar um café, então." }
+        distractors: ["going", "do"]
+        solution: { accepted: ["I'll get a coffee , then .", "I'll have a coffee , then ."] }
+        tags: [will]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu te ligo amanhã." }
+        solution: { accepted: ["I'll call you tomorrow.", "I will call you tomorrow.", "I'll phone you tomorrow."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [will]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Negativa de *will*" }
+        options: ["won't", "willn't", "don't will"]
+        solution: { index: 0 }
+        tags: [will]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'll help you with your luggage." }
+        solution: { accepted: ["I'll help you with your luggage.", "I will help you with your luggage."] }
+        tags: [will, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Talvez eu vá ao Japão." }
+        solution: { accepted: ["Maybe I'll go to Japan.", "Maybe I will go to Japan.", "I might go to Japan."] }
+        tags: [will]
+  - title: "No aeroporto"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["flight", "voo"], ["luggage", "bagagem"], ["passport", "passaporte"], ["gate", "portão"], ["ticket", "passagem"]]
+        tags: [travel]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Our flight is delayed." }
+        options: ["Nosso voo está atrasado.", "Nosso voo foi cancelado.", "Nosso voo está lotado."]
+        solution: { index: 0 }
+        tags: [travel]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Go to gate twelve." }
+        options: ["Vá para o portão doze.", "Vá para o portão vinte.", "Vá para a fila doze."]
+        solution: { index: 0 }
+        tags: [travel, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Pode ser assento na janela?" }
+        distractors: ["window's", "chair"]
+        solution: { accepted: ["Can I have a window seat ?"] }
+        commonErrorKeys: [i-want-polite]
+        tags: [travel, can-i-have]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Where can I ___ in? (fazer check-in)" }
+        options: ["check", "make", "do"]
+        solution: { accepted: ["check"] }
+        tags: [travel]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Não esqueça seu passaporte." }
+        solution: { accepted: ["Don't forget your passport.", "Do not forget your passport."] }
+        tags: [travel]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Chegamos ao aeroporto cedo.\"" }
+        options: ["We arrived at the airport early.", "We arrived to the airport early.", "We arrived in the airport early."]
+        solution: { index: 0 }
+        commonErrorKeys: [arrive-in-at]
+        tags: [travel, place-prepositions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My flight leaves at ten." }
+        solution: { accepted: ["My flight leaves at ten.", "My flight leaves at 10."] }
+        tags: [travel, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu só tenho uma mala." }
+        solution: { accepted: ["I only have one bag.", "I have only one bag.", "I just have one bag.", "I only have one suitcase.", "I have only one suitcase.", "I only have one piece of luggage.", "I have only one piece of luggage."] }
+        explanation: "*Luggage* é incontável: diga *one bag*, *one suitcase* ou *one piece of luggage*, nunca *one luggage*."
+        tags: [travel]
