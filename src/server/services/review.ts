@@ -4,7 +4,7 @@ import { content, courseLessons } from "../content";
 import { expectedAnswer } from "../domain/answer-check";
 import { buildDailyLesson } from "../domain/daily-lesson";
 import { isMastered, retrievability } from "../domain/srs";
-import { completedLessonIds } from "./lesson";
+import { completedLessonIds, lessonPath } from "./lesson";
 
 /** itemId → exercise ids from lessons the user has already seen (or unit 1). */
 function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
@@ -17,10 +17,9 @@ function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
 }
 
 export async function dailyExerciseIds(userId: string, courseId: string, minutes: 5 | 10 | 15, now = new Date()) {
-  const done = await completedLessonIds(userId, courseId);
-  const order = courseLessons(courseId);
-  const seenLessons = new Set(order.filter((l) => done.has(l.id)).map((l) => l.id));
-  const nextLesson = order.find((l) => !done.has(l.id));
+  const { done, current } = await lessonPath(userId, courseId);
+  const seenLessons = new Set(courseLessons(courseId).filter((l) => done.has(l.id)).map((l) => l.id));
+  const nextLesson = current ? content.lessons[current] : undefined;
   const cards = await db.reviewCard.findMany({
     where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, OR: [{ due: { lte: now } }, { pinned: true }] },
     orderBy: { due: "asc" },

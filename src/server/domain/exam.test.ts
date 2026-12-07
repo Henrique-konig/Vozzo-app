@@ -53,6 +53,10 @@ describe("placementNext", () => {
   it("stops at the level when failing", () => {
     expect(placementNext({ level: "A1", answers: answers("A1", 2) }, ["A1", "A2"])).toEqual({ done: true, estimated: "A1" });
   });
+  it("passing A1 then failing A2 places at A2 (the level to study next)", () => {
+    const s = { level: "A2" as const, answers: [...answers("A1", 5), ...answers("A2", 1)] };
+    expect(placementNext(s, ["A1", "A2"])).toEqual({ done: true, estimated: "A2" });
+  });
   it("stops at the highest level with content", () => {
     expect(placementNext({ level: "A1", answers: answers("A1", 5) }, ["A1"])).toEqual({ done: true, estimated: "A1" });
   });
