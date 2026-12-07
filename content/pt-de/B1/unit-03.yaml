@@ -1,0 +1,266 @@
+course: pt-de
+level: B1
+unit: 3
+status: reviewed
+title: "Gefühle und Freizeit"
+goal: "Consigo falar de sentimentos, interesses e planos com verbos reflexivos"
+grammar:
+  - key: reflexive
+    note: "Reflexivos levam pronome: *ich freue mich, du freust dich, er/sie freut sich, wir freuen uns, ihr freut euch, sie/Sie freuen sich*."
+    contrast: "Muitos não são reflexivos em português: *sich beeilen* (apressar-se ok), mas *sich erinnern* = lembrar, *sich treffen* = encontrar-se."
+  - key: verb-prepositions
+    note: "Verbos com preposição fixa: *sich freuen **auf*** (algo futuro), *sich freuen **über*** (algo que aconteceu), *sich interessieren **für***, *Angst haben **vor***, *warten **auf***."
+    contrast: "Decore o verbo junto com a preposição, como uma palavra só. A preposição raramente bate com o português."
+  - key: worauf-darauf
+    note: "Perguntar por coisas: *Worauf wartest du?* — *Darauf.* Para pessoas: *Auf wen wartest du?* — *Auf meine Schwester.*"
+    contrast: "*wo(r)-* + preposição para coisas; preposição + *wen/wem* para pessoas."
+items:
+  - { kind: phrase, term: "freue mich", translation: "fico feliz / estou ansioso", example: "Ich freue mich auf das Wochenende." }
+  - { kind: phrase, term: "interessiere mich", translation: "me interesso", example: "Ich interessiere mich für Musik." }
+  - { kind: phrase, term: "ärgere mich", translation: "fico irritado", example: "Ich ärgere mich über den Stau." }
+  - { kind: phrase, term: "erinnere mich", translation: "me lembro", example: "Ich erinnere mich an den Urlaub." }
+  - { kind: phrase, term: "treffen uns", translation: "nos encontramos", example: "Wir treffen uns um acht." }
+  - { kind: phrase, term: "beeil dich", translation: "anda logo / apresse-se", example: "Beeil dich, der Zug fährt gleich!" }
+  - { kind: word, term: "warte", translation: "espero", example: "Ich warte auf den Bus." }
+  - { kind: word, term: "Angst", translation: "medo", example: "Sie hat Angst vor Hunden." }
+  - { kind: word, term: "worauf", translation: "pelo quê / com o quê", example: "Worauf freust du dich?" }
+  - { kind: word, term: "darauf", translation: "nisso / por isso", example: "Ich freue mich darauf." }
+  - { kind: word, term: "glücklich", translation: "feliz", example: "Ich bin glücklich." }
+  - { kind: word, term: "traurig", translation: "triste", example: "Er ist traurig." }
+  - { kind: word, term: "nervös", translation: "nervoso", example: "Vor der Prüfung bin ich nervös." }
+  - { kind: word, term: "langweilig", translation: "chato / entediante", example: "Der Film war langweilig." }
+  - { kind: phrase, term: "die Prüfung", translation: "a prova", example: "Vor der Prüfung bin ich nervös." }
+  - { kind: phrase, term: "der Stau", translation: "o engarrafamento", example: "Ich ärgere mich über den Stau." }
+story:
+  title: "Endlich Wochenende"
+  lines:
+    - { speaker: "Jonas", text: "Endlich Freitag! Ich freue mich so auf das Wochenende.", translation: "Finalmente sexta! Estou tão ansioso pelo fim de semana." }
+    - { speaker: "Lara", text: "Ich auch. Wir treffen uns doch am Samstag, oder?", translation: "Eu também. A gente vai se encontrar no sábado, né?" }
+    - { speaker: "Jonas", text: "Ja, um acht vor dem Kino. Interessierst du dich für Science-Fiction?", translation: "Sim, às oito em frente ao cinema. Você se interessa por ficção científica?" }
+    - { speaker: "Lara", text: "Eigentlich nicht. Der letzte Film war total langweilig.", translation: "Na verdade não. O último filme foi super chato." }
+    - { speaker: "Jonas", text: "Dieser ist anders, versprochen! Erinnerst du dich an den Film mit dem Roboter?", translation: "Esse é diferente, prometo! Lembra do filme com o robô?" }
+    - { speaker: "Lara", text: "Ja, der war gut. Okay, ich komme mit. Aber sei pünktlich!", translation: "Sim, esse foi bom. Ok, eu vou. Mas seja pontual!" }
+    - { speaker: "Jonas", text: "Keine Sorge. Ich ärgere mich selbst, wenn ich warten muss.", translation: "Fica tranquila. Eu mesmo fico irritado quando tenho que esperar." }
+lessons:
+  - title: "Sentimentos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["glücklich", "feliz"], ["traurig", "triste"], ["nervös", "nervoso"], ["langweilig", "chato"]]
+        tags: [feelings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"O filme foi chato\":" }
+        options: ["Der Film war langweilig.", "Der Film war lang.", "Der Film war traurig."]
+        solution: { index: 0 }
+        tags: [feelings]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Antes da prova eu fico nervoso." }
+        solution: { accepted: ["Vor der Prüfung bin ich nervös.", "Ich bin vor der Prüfung nervös."] }
+        commonErrorKeys: [verb-second]
+        tags: [feelings]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Sie hat Angst vor Hunden." }
+        options: ["Ela tem medo de cachorros.", "Ela tem dois cachorros.", "Ela gosta de cachorros."]
+        solution: { index: 0 }
+        tags: [verb-prepositions, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Sie hat Angst ___ Hunden." }
+        options: ["vor", "von", "für"]
+        solution: { accepted: ["vor"] }
+        tags: [verb-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ele está triste." }
+        distractors: ["hat", "traurige"]
+        solution: { accepted: ["Er ist traurig ."] }
+        tags: [feelings]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Prüfung", "a prova"], ["der Stau", "o engarrafamento"], ["Angst", "medo"], ["warte", "espero"]]
+        tags: [feelings]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich bin glücklich." }
+        solution: { accepted: ["Ich bin glücklich."] }
+        tags: [feelings, listening]
+  - title: "Reflexivos"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ich freue ___ auf den Urlaub." }
+        options: ["mich", "mir", "sich"]
+        solution: { accepted: ["mich"] }
+        tags: [reflexive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Wir treffen ___ um acht." }
+        options: ["uns", "sich", "euch"]
+        solution: { accepted: ["uns"] }
+        tags: [reflexive]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Você se lembra?\" (informal):" }
+        options: ["Erinnerst du dich?", "Erinnerst du mich?", "Erinnerst dich du?"]
+        solution: { index: 0 }
+        tags: [reflexive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu me interesso por música." }
+        solution: { accepted: ["Ich interessiere mich für Musik."] }
+        tags: [reflexive, verb-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Beeil dich, der Zug fährt gleich!" }
+        options: ["Anda logo, o trem já vai sair!", "Calma, o trem está atrasado!", "O trem já saiu!"]
+        solution: { index: 0 }
+        tags: [reflexive, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu me lembro das férias." }
+        distractors: ["mir", "von"]
+        solution: { accepted: ["Ich erinnere mich an den Urlaub ."] }
+        tags: [reflexive, verb-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "*sie freuen sich* — qual é o pronome para *ihr*?" }
+        options: ["ihr freut euch", "ihr freut sich", "ihr freut uns"]
+        solution: { index: 0 }
+        tags: [reflexive]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wir treffen uns um acht." }
+        solution: { accepted: ["Wir treffen uns um acht."] }
+        tags: [reflexive, listening]
+  - title: "auf, über, für"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você está ansioso pela viagem (que ainda vai acontecer):" }
+        options: ["Ich freue mich auf die Reise.", "Ich freue mich über die Reise.", "Ich freue mich für die Reise."]
+        solution: { index: 0 }
+        explanation: "*auf* = algo futuro. *über* = algo que já aconteceu/recebeu."
+        tags: [verb-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você ganhou um presente e ficou feliz:" }
+        options: ["Ich freue mich über das Geschenk.", "Ich freue mich auf das Geschenk.", "Ich freue mich an das Geschenk."]
+        solution: { index: 0 }
+        tags: [verb-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ärgere mich ___ den Stau." }
+        options: ["über", "auf", "für"]
+        solution: { accepted: ["über"] }
+        tags: [verb-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich ___ auf den Bus." }
+        options: ["warte", "warten", "wartet"]
+        solution: { accepted: ["warte"] }
+        tags: [verb-prepositions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estou ansioso pelo fim de semana." }
+        solution: { accepted: ["Ich freue mich auf das Wochenende.", "Ich freue mich aufs Wochenende."] }
+        tags: [verb-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Fico irritado com o trânsito." }
+        distractors: ["mir", "auf"]
+        solution: { accepted: ["Ich ärgere mich über den Stau ."] }
+        tags: [verb-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ich interessiere mich für Musik." }
+        options: ["Eu me interesso por música.", "Eu toco música.", "Eu não gosto de música."]
+        solution: { index: 0 }
+        tags: [verb-prepositions, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich warte auf den Bus." }
+        solution: { accepted: ["Ich warte auf den Bus."] }
+        tags: [verb-prepositions, listening]
+  - title: "Worauf? Darauf!"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Pelo que você está ansioso?\":" }
+        options: ["Worauf freust du dich?", "Was freust du dich?", "Auf was freust dich du?"]
+        solution: { index: 0 }
+        tags: [worauf-darauf]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Freust du dich auf den Urlaub? — Ja, ich freue mich sehr ___." }
+        options: ["darauf", "worauf", "auf ihn"]
+        solution: { accepted: ["darauf"] }
+        tags: [worauf-darauf]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Perguntando por uma pessoa: \"Por quem você está esperando?\"" }
+        options: ["Auf wen wartest du?", "Worauf wartest du?", "Wer wartest du?"]
+        solution: { index: 0 }
+        tags: [worauf-darauf]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Eigentlich nicht. Der letzte Film war total langweilig.\" — O que a Lara acha de ficção científica?" }
+        options: ["Não se interessa muito", "Ama", "Nunca viu"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você se interessa por ficção científica? (informal)" }
+        solution: { accepted: ["Interessierst du dich für Science-Fiction?"] }
+        tags: [reflexive, verb-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Pelo que você está esperando?" }
+        distractors: ["was", "darauf"]
+        solution: { accepted: ["Worauf wartest du ?"] }
+        tags: [worauf-darauf]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich freue mich darauf." }
+        options: ["Estou ansioso por isso.", "Estou irritado com isso.", "Eu me lembro disso."]
+        solution: { index: 0 }
+        tags: [worauf-darauf, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Worauf freust du dich?" }
+        solution: { accepted: ["Worauf freust du dich?"] }
+        tags: [worauf-darauf, listening]

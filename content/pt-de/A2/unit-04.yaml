@@ -1,0 +1,268 @@
+course: pt-de
+level: A2
+unit: 4
+status: reviewed
+title: "Einkaufen"
+goal: "Consigo comprar roupas, dizer o que gosto e descrever coisas com adjetivos"
+grammar:
+  - key: gefallen-dativ
+    note: "*gefallen* (agradar), *passen* (servir) e *stehen* (ficar bem) funcionam como 'agradar' em português: a coisa é o sujeito, a pessoa vai no dativo. *Die Jacke gefällt mir.* = A jaqueta me agrada."
+    contrast: "Não diga *Ich gefalle die Jacke* (= eu agrado a jaqueta). Pense: 'a jaqueta agrada **a mim**' → *mir*."
+  - key: adjective-endings-nom
+    note: "Depois de *der/die/das* o adjetivo termina em *-e* (*der rote Pullover*). Depois de *ein* ele mostra o gênero: *ein roter Pullover*, *eine rote Jacke*, *ein rotes Hemd*."
+    contrast: "Depois do verbo *sein* o adjetivo não muda: *Der Pullover ist rot.* Sem terminação."
+  - key: zu-teuer
+    note: "*zu* + adjetivo = 'demais': *zu teuer* (caro demais), *zu groß*. Para comparar: *billiger* (mais barato), *größer* (maior)."
+    contrast: "*zu teuer* não é 'muito caro' educado: é 'caro demais, não vou levar'. Para 'muito' use *sehr*."
+items:
+  - { kind: phrase, term: "die Jacke", translation: "a jaqueta", example: "Die Jacke gefällt mir." }
+  - { kind: phrase, term: "der Pullover", translation: "o suéter", example: "Der rote Pullover ist schön." }
+  - { kind: phrase, term: "das Hemd", translation: "a camisa", example: "Ein weißes Hemd, bitte." }
+  - { kind: phrase, term: "die Hose", translation: "a calça", example: "Die Hose passt mir nicht." }
+  - { kind: phrase, term: "die Schuhe", translation: "os sapatos", example: "Die Schuhe sind zu klein." }
+  - { kind: phrase, term: "die Größe", translation: "o tamanho", example: "Welche Größe haben Sie?" }
+  - { kind: phrase, term: "die Kasse", translation: "o caixa", example: "Die Kasse ist dort." }
+  - { kind: phrase, term: "die Umkleidekabine", translation: "o provador", example: "Wo ist die Umkleidekabine?" }
+  - { kind: word, term: "gefällt", translation: "agrada", example: "Das Hemd gefällt mir." }
+  - { kind: word, term: "passt", translation: "serve (roupa)", example: "Die Hose passt mir." }
+  - { kind: word, term: "anprobieren", translation: "experimentar (roupa)", example: "Kann ich das anprobieren?" }
+  - { kind: word, term: "teuer", translation: "caro", example: "Das ist zu teuer." }
+  - { kind: word, term: "billig", translation: "barato", example: "Die Schuhe sind billig." }
+  - { kind: word, term: "rot", translation: "vermelho", example: "Der Pullover ist rot." }
+  - { kind: word, term: "schwarz", translation: "preto", example: "Eine schwarze Jacke." }
+  - { kind: word, term: "weiß", translation: "branco", example: "Ein weißes Hemd." }
+story:
+  title: "Im Kleidergeschäft"
+  lines:
+    - { speaker: "Verkäuferin", text: "Kann ich Ihnen helfen?", translation: "Posso ajudar?" }
+    - { speaker: "Leo", text: "Ja, ich suche eine schwarze Jacke.", translation: "Sim, estou procurando uma jaqueta preta." }
+    - { speaker: "Verkäuferin", text: "Welche Größe haben Sie?", translation: "Qual é o seu tamanho?" }
+    - { speaker: "Leo", text: "M. Kann ich die Jacke anprobieren?", translation: "M. Posso experimentar a jaqueta?" }
+    - { speaker: "Verkäuferin", text: "Natürlich. Die Umkleidekabine ist dort hinten.", translation: "Claro. O provador fica lá no fundo." }
+    - { speaker: "Leo", text: "Die Jacke gefällt mir, aber sie ist zu teuer.", translation: "Gosto da jaqueta, mas ela é cara demais." }
+    - { speaker: "Verkäuferin", text: "Diese hier ist billiger und passt Ihnen auch gut.", translation: "Esta aqui é mais barata e também serve bem em você." }
+lessons:
+  - title: "Roupas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Jacke", "a jaqueta"], ["der Pullover", "o suéter"], ["das Hemd", "a camisa"], ["die Hose", "a calça"]]
+        tags: [clothes]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Você quer experimentar uma roupa. Pergunta:" }
+        options: ["Kann ich das anprobieren?", "Kann ich das bezahlen?", "Kann ich das kochen?"]
+        solution: { index: 0 }
+        tags: [clothes]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Wo ist die Umkleidekabine?" }
+        options: ["Onde fica o provador?", "Onde fica o caixa?", "Onde fica a saída?"]
+        solution: { index: 0 }
+        tags: [clothes, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Schuhe", "os sapatos"], ["die Größe", "o tamanho"], ["die Kasse", "o caixa"], ["teuer", "caro"]]
+        tags: [clothes]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Qual é o seu tamanho? (formal)" }
+        solution: { accepted: ["Welche Größe haben Sie?", "Was für eine Größe haben Sie?"] }
+        commonErrorKeys: [sie-formal]
+        tags: [clothes]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O caixa é ali." }
+        distractors: ["der", "hier"]
+        solution: { accepted: ["Die Kasse ist dort ."] }
+        tags: [clothes]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Schuhe sind billig." }
+        solution: { accepted: ["Die Schuhe sind billig."] }
+        tags: [clothes, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*Kann ich Ihnen helfen?* — quem costuma dizer isso numa loja?" }
+        options: ["O vendedor", "O cliente", "O motorista"]
+        solution: { index: 0 }
+        tags: [culture]
+  - title: "Gefällt mir!"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu gosto da jaqueta\" (ela me agrada):" }
+        options: ["Die Jacke gefällt mir.", "Ich gefalle die Jacke.", "Die Jacke gefällt ich."]
+        solution: { index: 0 }
+        explanation: "A jaqueta é o sujeito; você vai no dativo: *mir*."
+        tags: [gefallen-dativ]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das Hemd ___ mir." }
+        options: ["gefällt", "gefallen", "gefalle"]
+        solution: { accepted: ["gefällt"] }
+        tags: [gefallen-dativ]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Die Hose passt ___ nicht." }
+        options: ["mir", "mich", "ich"]
+        solution: { accepted: ["mir"] }
+        tags: [gefallen-dativ]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A camisa me agrada." }
+        solution: { accepted: ["Das Hemd gefällt mir.", "Mir gefällt das Hemd."] }
+        tags: [gefallen-dativ]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Hose passt mir nicht." }
+        options: ["A calça não me serve.", "A calça não me agrada.", "A calça não está aqui."]
+        solution: { index: 0 }
+        tags: [gefallen-dativ, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Os sapatos me agradam." }
+        distractors: ["gefällt", "mich"]
+        solution: { accepted: ["Die Schuhe gefallen mir ."] }
+        explanation: "Plural (*die Schuhe*) → *gefallen*."
+        tags: [gefallen-dativ]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Ela gosta do suéter\":" }
+        options: ["Der Pullover gefällt ihr.", "Der Pullover gefällt sie.", "Sie gefällt der Pullover."]
+        solution: { index: 0 }
+        explanation: "*sie* (ela) no dativo é *ihr*."
+        tags: [gefallen-dativ]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Jacke gefällt mir." }
+        solution: { accepted: ["Die Jacke gefällt mir."] }
+        tags: [gefallen-dativ, listening]
+  - title: "Cores e adjetivos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["rot", "vermelho"], ["schwarz", "preto"], ["weiß", "branco"], ["billig", "barato"]]
+        tags: [colors]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ich suche eine schwarz___ Jacke." }
+        options: ["e", "er", "es"]
+        solution: { accepted: ["e"] }
+        explanation: "*eine* (feminino) → *schwarze*."
+        tags: [adjective-endings-nom]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["ein roter Pullover", "ein rote Pullover", "ein rotes Pullover"]
+        solution: { index: 0 }
+        explanation: "*der Pullover* é masculino; depois de *ein* o adjetivo leva *-er*."
+        tags: [adjective-endings-nom]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual está certo?" }
+        options: ["ein weißes Hemd", "ein weiße Hemd", "ein weißer Hemd"]
+        solution: { index: 0 }
+        tags: [adjective-endings-nom]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Der Pullover ist ___." }
+        options: ["rot", "rote", "roter"]
+        solution: { accepted: ["rot"] }
+        explanation: "Depois de *sein*, sem terminação."
+        tags: [adjective-endings-nom]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O suéter vermelho é bonito." }
+        solution: { accepted: ["Der rote Pullover ist schön.", "Der rote Pullover ist hübsch."] }
+        tags: [adjective-endings-nom]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ein weißes Hemd, bitte." }
+        options: ["Uma camisa branca, por favor.", "Uma camisa preta, por favor.", "Um suéter branco, por favor."]
+        solution: { index: 0 }
+        tags: [colors, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Eine schwarze Jacke." }
+        solution: { accepted: ["Eine schwarze Jacke."] }
+        tags: [colors, listening]
+  - title: "Caro demais"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*Das ist zu teuer.* Significa…" }
+        options: ["Isso é caro demais.", "Isso é muito barato.", "Isso é bem bonito."]
+        solution: { index: 0 }
+        tags: [zu-teuer]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Os sapatos são pequenos demais." }
+        solution: { accepted: ["Die Schuhe sind zu klein."] }
+        tags: [zu-teuer]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Diese Jacke ist ___. (mais barata)" }
+        options: ["billiger", "billig", "zu billig"]
+        solution: { accepted: ["billiger"] }
+        tags: [zu-teuer]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Gosto da jaqueta, mas ela é cara demais." }
+        distractors: ["sehr", "mich"]
+        solution: { accepted: ["Die Jacke gefällt mir , aber sie ist zu teuer ."] }
+        tags: [zu-teuer, gefallen-dativ]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Diese hier ist billiger und passt Ihnen auch gut.\" — O que a vendedora diz da outra jaqueta?" }
+        options: ["É mais barata e serve bem", "É mais cara e mais bonita", "Está esgotada"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estou procurando uma jaqueta preta." }
+        solution: { accepted: ["Ich suche eine schwarze Jacke."] }
+        tags: [adjective-endings-nom]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das ist zu teuer." }
+        options: ["Isso é caro demais.", "Isso é barato.", "Isso é grande demais."]
+        solution: { index: 0 }
+        tags: [zu-teuer, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Kann ich das anprobieren?" }
+        solution: { accepted: ["Kann ich das anprobieren?"] }
+        tags: [clothes, listening]

@@ -90,6 +90,10 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       audio: audioHash(it.term),
     }));
     for (const it of items) {
+      // The slug drops accents, so "hätte" and "hatte" would share one id (and one progress record).
+      const prev = out.items[it.id];
+      const letters = (t: string) => t.toLowerCase().replace(/[^\p{L}]/gu, "");
+      if (prev && letters(prev.term) !== letters(it.term)) fail(file, `"${it.term}" e "${prev.term}" geram o mesmo id ${it.id}`);
       // A track reuses a word the CEFR path already teaches (same id, same progress); it doesn't redefine it.
       if (out.items[it.id] && u.track) continue;
       if (out.items[it.id]) warnings.push(`… item ${it.id} redefinido em ${relative(ROOT, file)}`);
