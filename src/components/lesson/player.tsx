@@ -6,6 +6,7 @@ import { CheckCircle2, X, XCircle } from "lucide-react";
 import { Button } from "../ui/button";
 import { Progress } from "../ui/progress";
 import { cn } from "@/lib/utils";
+import { Md } from "@/lib/md";
 import { sounds } from "@/lib/sound";
 import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction } from "@/server/actions/lesson";
 import { ExerciseView } from "./exercises";
@@ -167,11 +168,11 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
             )}
             {feedback.commonError && (
               <div className="mt-2 rounded-xl bg-surface p-3 text-sm">
-                <p className="font-bold">🇧🇷 {feedback.commonError.title}</p>
-                <p className="text-muted">{feedback.commonError.explanation}</p>
+                <p className="font-bold">🇧🇷 <Md text={feedback.commonError.title} /></p>
+                <p className="text-muted"><Md text={feedback.commonError.explanation} /></p>
               </div>
             )}
-            {feedback.explanation && !feedback.commonError && <p className="text-sm text-muted">{feedback.explanation}</p>}
+            {feedback.explanation && !feedback.commonError && <p className="text-sm text-muted"><Md text={feedback.explanation} /></p>}
           </motion.div>
         )}
         <Button className="w-full" size="lg" variant={feedback ? (ok ? "success" : "danger") : "primary"} disabled={busy || (!feedback && !answer)} onClick={feedback ? next : check}>
