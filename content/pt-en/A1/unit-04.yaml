@@ -1,0 +1,310 @@
+course: pt-en
+level: A1
+unit: 4
+status: reviewed
+title: "Minha rotina"
+goal: "Consigo contar o que faço no dia a dia e perguntar a rotina de alguém"
+grammar:
+  - key: present-simple-s
+    note: "No presente, *he/she/it* ganham *-s* no verbo: *I work*, mas *she works*. *Have* vira *has*; *go* vira *goes*."
+    contrast: "Em português o verbo muda para quase todo mundo. Em inglês só muda na 3ª pessoa do singular, e é justamente aí que brasileiro esquece: *She work* está errado."
+  - key: do-does
+    note: "Pergunta no presente usa *do* (I/you/we/they) ou *does* (he/she/it): *Do you work?*, *Does she work?*. Com *does*, o verbo volta sem *-s*: *Does she work?* (não *works*)."
+    contrast: "Em português basta mudar a entonação ('Você trabalha?'). Em inglês *You work?* soa informal demais ou errado; use *Do you work?*"
+  - key: time-at
+    note: "Horário usa *at*: *at 7 o'clock*, *at noon*. Dias usam *on*: *on Monday*. Partes do dia: *in the morning*, mas *at night*."
+items:
+  - { kind: phrase, term: "wake up", translation: "acordar", example: "I wake up at seven." }
+  - { kind: phrase, term: "get up", translation: "levantar (da cama)", example: "She gets up early." }
+  - { kind: phrase, term: "take a shower", translation: "tomar banho", example: "I take a shower in the morning." }
+  - { kind: word, term: "breakfast", translation: "café da manhã", example: "I have breakfast at eight." }
+  - { kind: word, term: "lunch", translation: "almoço", example: "We have lunch at noon." }
+  - { kind: word, term: "dinner", translation: "jantar", example: "They have dinner at home." }
+  - { kind: phrase, term: "go to work", translation: "ir para o trabalho", example: "He goes to work by bus." }
+  - { kind: phrase, term: "go to bed", translation: "ir dormir", example: "I go to bed at eleven." }
+  - { kind: word, term: "every day", translation: "todo dia", example: "I study English every day." }
+  - { kind: word, term: "always", translation: "sempre", example: "She always drinks coffee." }
+  - { kind: word, term: "usually", translation: "geralmente", example: "I usually walk to work." }
+  - { kind: word, term: "never", translation: "nunca", example: "He never eats breakfast." }
+  - { kind: word, term: "early", translation: "cedo", example: "I get up early." }
+  - { kind: word, term: "late", translation: "tarde (atrasado)", example: "He goes to bed late." }
+  - { kind: phrase, term: "what time", translation: "que horas / a que horas", example: "What time do you wake up?" }
+  - { kind: word, term: "o'clock", translation: "em ponto (horas)", example: "It's six o'clock." }
+  - { kind: word, term: "Monday", translation: "segunda-feira", example: "I go to the gym on Monday." }
+  - { kind: word, term: "weekend", translation: "fim de semana", example: "I sleep late on the weekend." }
+  - { kind: word, term: "study", translation: "estudar", example: "She studies at night." }
+story:
+  title: "Uma segunda-feira"
+  lines:
+    - { speaker: "Leo", text: "What time do you wake up on Monday?", translation: "A que horas você acorda na segunda?" }
+    - { speaker: "Bia", text: "I wake up at six. I take a shower and have breakfast.", translation: "Acordo às seis. Tomo banho e tomo café da manhã." }
+    - { speaker: "Leo", text: "Wow, early! Do you go to work by bus?", translation: "Nossa, cedo! Você vai para o trabalho de ônibus?" }
+    - { speaker: "Bia", text: "No, I usually walk. My office is near.", translation: "Não, geralmente vou a pé. Meu escritório é perto." }
+    - { speaker: "Leo", text: "And your sister? Does she work too?", translation: "E sua irmã? Ela trabalha também?" }
+    - { speaker: "Bia", text: "She studies. She never gets up before nine!", translation: "Ela estuda. Ela nunca levanta antes das nove!" }
+lessons:
+  - title: "De manhã"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["wake up", "acordar"], ["breakfast", "café da manhã"], ["lunch", "almoço"], ["dinner", "jantar"]]
+        tags: [routine]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"tomar banho\"?" }
+        options: ["take a shower", "take a bath room", "make a shower"]
+        solution: { index: 0 }
+        tags: [routine]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "I wake up early." }
+        options: ["Eu acordo cedo.", "Eu acordo tarde.", "Eu durmo cedo."]
+        solution: { index: 0 }
+        tags: [routine, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu acordo às sete." }
+        solution: { accepted: ["I wake up at seven.", "I wake up at 7.", "I wake up at seven o'clock.", "I wake up at 7 o'clock.", "I get up at seven.", "I get up at 7."] }
+        commonErrorKeys: [subject-omitted]
+        tags: [routine, time-at]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu tomo café da manhã em casa." }
+        distractors: ["take", "do"]
+        solution: { accepted: ["I have breakfast at home .", "I eat breakfast at home ."] }
+        explanation: "Para refeições, o mais natural é *have*: *have breakfast*, *have lunch*."
+        tags: [routine]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I have lunch ___ noon." }
+        options: ["at", "in", "on"]
+        solution: { accepted: ["at"] }
+        tags: [time-at]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I take a shower in the morning." }
+        solution: { accepted: ["I take a shower in the morning."] }
+        tags: [routine, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"De manhã\" em inglês é…" }
+        options: ["in the morning", "on the morning", "at the morning"]
+        solution: { index: 0 }
+        tags: [time-at]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu tomo banho e tomo café da manhã." }
+        solution: { accepted: ["I take a shower and have breakfast.", "I take a shower and I have breakfast.", "I take a shower and eat breakfast.", "I shower and have breakfast."] }
+        tags: [routine]
+  - title: "Ele e ela: com -s"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Ela trabalha\"" }
+        options: ["She works", "She work", "She working"]
+        solution: { index: 0 }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "He ___ up at six. (get)" }
+        options: ["gets", "get", "getting"]
+        solution: { accepted: ["gets"] }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "My sister ___ at night. (study)" }
+        options: ["studies", "studys", "study"]
+        solution: { accepted: ["studies"] }
+        explanation: "Consoante + *y* vira *-ies*: *study → studies*."
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Ele tem um irmão\"" }
+        options: ["He has a brother.", "He have a brother.", "He haves a brother."]
+        solution: { index: 0 }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Ela bebe café todo dia." }
+        solution: { accepted: ["She drinks coffee every day.", "She has coffee every day."] }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s, routine]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "He goes to work by bus." }
+        options: ["Ele vai para o trabalho de ônibus.", "Ele vai para a escola de ônibus.", "Ele vai para o trabalho a pé."]
+        solution: { index: 0 }
+        tags: [present-simple-s, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Meu pai vai dormir tarde." }
+        distractors: ["go", "lately"]
+        solution: { accepted: ["My father goes to bed late ."] }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s, routine]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "She gets up early." }
+        solution: { accepted: ["She gets up early."] }
+        tags: [present-simple-s, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu irmão trabalha em São Paulo." }
+        solution: { accepted: ["My brother works in São Paulo.", "My brother works in Sao Paulo."] }
+        commonErrorKeys: [third-person-s]
+        tags: [present-simple-s]
+  - title: "Perguntas com do/does"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Você trabalha?\"" }
+        options: ["Do you work?", "You work?", "Are you work?"]
+        solution: { index: 0 }
+        commonErrorKeys: [make-do-question]
+        tags: [do-does]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ she live in Recife?" }
+        options: ["Does", "Do", "Is"]
+        solution: { accepted: ["Does"] }
+        commonErrorKeys: [make-do-question]
+        tags: [do-does]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual está certa?" }
+        options: ["Does he work here?", "Does he works here?", "Do he work here?"]
+        solution: { index: 0 }
+        explanation: "Com *does*, o verbo fica sem *-s*: *Does he work?*"
+        commonErrorKeys: [make-do-question]
+        tags: [do-does]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você gosta de chá?" }
+        distractors: ["Are", "likes"]
+        solution: { accepted: ["Do you like tea ?"] }
+        commonErrorKeys: [make-do-question]
+        tags: [do-does]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "What time do you wake up?" }
+        options: ["A que horas você acorda?", "A que horas você dorme?", "Que dia você acorda cedo?"]
+        solution: { index: 0 }
+        tags: [do-does, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você estuda inglês todo dia?" }
+        solution: { accepted: ["Do you study English every day?"] }
+        commonErrorKeys: [make-do-question]
+        tags: [do-does]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Resposta curta para \"Do you work?\"" }
+        options: ["Yes, I do.", "Yes, I work do.", "Yes, I am."]
+        solution: { index: 0 }
+        tags: [do-does]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Does he have lunch at home?" }
+        solution: { accepted: ["Does he have lunch at home?"] }
+        tags: [do-does, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A que horas ela vai para o trabalho?" }
+        solution: { accepted: ["What time does she go to work?", "When does she go to work?"] }
+        commonErrorKeys: [make-do-question]
+        tags: [do-does, time-at]
+  - title: "Horas e frequência"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["always", "sempre"], ["usually", "geralmente"], ["never", "nunca"], ["every day", "todo dia"], ["weekend", "fim de semana"]]
+        tags: [frequency]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Onde vai o *always*?" }
+        options: ["She always drinks coffee.", "She drinks always coffee.", "Always she drinks coffee."]
+        solution: { index: 0 }
+        explanation: "Advérbios de frequência vêm antes do verbo principal: *She always drinks*. Mas depois de *be*: *She is always late*."
+        tags: [frequency, word-order]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I go to the gym ___ Monday." }
+        options: ["on", "in", "at"]
+        solution: { accepted: ["on"] }
+        tags: [time-at]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "It's seven o'clock." }
+        options: ["São sete horas.", "São onze horas.", "São sete e meia."]
+        solution: { index: 0 }
+        tags: [time-at, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu nunca tomo café da manhã." }
+        solution: { accepted: ["I never have breakfast.", "I never eat breakfast."] }
+        tags: [frequency, routine]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu durmo tarde no fim de semana." }
+        distractors: ["in", "lately"]
+        solution: { accepted: ["I sleep late on the weekend .", "I sleep late at the weekend ."] }
+        explanation: "Inglês americano: *on the weekend*. Britânico: *at the weekend*."
+        tags: [routine, time-at]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "I go to bed ___ night." }
+        options: ["at", "in", "on"]
+        solution: { accepted: ["at"] }
+        explanation: "Exceção: *in the morning*, *in the afternoon*, mas *at night*."
+        tags: [time-at]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I usually walk to work." }
+        solution: { accepted: ["I usually walk to work."] }
+        tags: [frequency, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela sempre estuda à noite." }
+        solution: { accepted: ["She always studies at night.", "She always studies in the evening."] }
+        commonErrorKeys: [third-person-s]
+        tags: [frequency, present-simple-s]

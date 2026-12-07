@@ -9,12 +9,24 @@ import { enforce } from "../services/rate-limit";
 import { importText, savePronunciation, writeJournal } from "../services/practice";
 import { run } from "./result";
 
-export async function writeJournalAction(text: string) {
+const ltMatches = z
+  .array(
+    z.object({
+      offset: z.number().int().min(0),
+      length: z.number().int().min(0).max(1500),
+      message: z.string().max(500),
+      replacements: z.array(z.object({ value: z.string().max(200) })).max(5),
+    }),
+  )
+  .max(200)
+  .nullable();
+
+export async function writeJournalAction(text: string, matches: unknown = null) {
   return run(async () => {
     const userId = await requireUserId();
     const t = z.string().trim().min(10, "Escreva pelo menos uma frase").max(1500).parse(text);
     await enforce(`journal:${userId}`, 10, 86400);
-    const r = await writeJournal(userId, DEFAULT_COURSE, t);
+    const r = await writeJournal(userId, DEFAULT_COURSE, t, ltMatches.parse(matches));
     revalidatePath("/journal");
     return r;
   });

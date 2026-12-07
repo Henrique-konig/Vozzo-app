@@ -6,7 +6,22 @@ import { writeJournalAction } from "@/server/actions/practice";
 
 type Result = Extract<Awaited<ReturnType<typeof writeJournalAction>>, { ok: true }>["data"];
 
-export function JournalForm() {
+/** Browser-side check: each learner uses their own LanguageTool quota (the API allows CORS). */
+async function checkInBrowser(url: string, text: string): Promise<unknown> {
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      body: new URLSearchParams({ text, language: "en-US", motherTongue: "pt-BR" }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    return ((await res.json()) as { matches?: unknown }).matches ?? null;
+  } catch {
+    return null; // offline, blocked or slow: the server tries instead
+  }
+}
+
+export function JournalForm({ checkerUrl }: { checkerUrl: string }) {
   const [text, setText] = useState("");
   const [res, setRes] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -15,7 +30,8 @@ export function JournalForm() {
   function submit(e: React.FormEvent) {
     e.preventDefault();
     start(async () => {
-      const r = await writeJournalAction(text);
+      const t = text.trim();
+      const r = await writeJournalAction(t, await checkInBrowser(checkerUrl, t));
       setError(r.ok ? null : r.error);
       if (r.ok) setRes(r.data);
     });
@@ -42,7 +58,8 @@ export function JournalForm() {
       {res && (
         <div className="grid gap-3 rounded-2xl border-2 border-border p-4">
           {res.xp > 0 && <p className="font-bold text-brand">+{res.xp} XP</p>}
-          {!res.fixes.length && !res.brErrors.length ? (
+          {!res.grammarChecked && <p className="text-sm text-muted">O corretor de gramática está fora do ar. Salvamos seu texto e checamos só os erros de brasileiro. Envie de novo mais tarde para a correção completa.</p>}
+          {res.grammarChecked && !res.fixes.length && !res.brErrors.length ? (
             <p className="font-semibold text-success">Nenhum erro encontrado. Muito bem!</p>
           ) : (
             <>

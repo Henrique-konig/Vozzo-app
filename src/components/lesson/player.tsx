@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useOffline } from "next/offline";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, X, XCircle } from "lucide-react";
 import { Button } from "../ui/button";
@@ -34,6 +35,7 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const offline = useOffline();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [combo, setCombo] = useState(0);
   const shownAt = useRef(0);
@@ -44,7 +46,7 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
     if (started.current) return;
     started.current = true;
     (async () => {
-      const r = start.kind === "lesson" ? await startLessonAction(start.lessonId) : start.kind === "daily" ? await startDailyAction(start.minutes) : await startReviewAction();
+      const r = await (start.kind === "lesson" ? startLessonAction(start.lessonId) : start.kind === "daily" ? startDailyAction(start.minutes) : startReviewAction());
       if (!r.ok) return setError(r.error);
       setAttemptId(r.data.attemptId);
       setQueue(r.data.exercises);
@@ -58,7 +60,8 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
   const check = useCallback(async () => {
     if (!attemptId || !current || !answer || busy || feedback) return;
     setBusy(true);
-    const r = await submitAnswerAction({ attemptId, exerciseId: current.id, answer, timeMs: performance.now() - shownAt.current });
+    const timeMs = performance.now() - shownAt.current;
+    const r = await submitAnswerAction({ attemptId, exerciseId: current.id, answer, timeMs });
     setBusy(false);
     if (!r.ok) return setError(r.error);
     setFeedback(r.data);
@@ -147,6 +150,9 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
       </AnimatePresence>
 
       {error && <p className="text-center text-danger">{error}</p>}
+      <p role="status" aria-live="polite" className={offline ? "rounded-xl bg-fire/10 p-3 text-center font-semibold" : "sr-only"}>
+        {offline ? "Sem conexão. Sua resposta vai ser enviada assim que a internet voltar." : ""}
+      </p>
 
       <div className={cn("-mx-5 mt-4 border-t-2 px-5 py-5 transition-colors", feedback ? (ok ? "border-success bg-success-soft" : "border-danger bg-danger-soft") : "border-border")}>
         {feedback && (

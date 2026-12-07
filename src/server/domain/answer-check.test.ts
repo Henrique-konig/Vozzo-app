@@ -82,6 +82,14 @@ describe("checkAnswer", () => {
     expect(checkAnswer(ex, { tokens: ["I", "likes", "coffee"] }).result).toBe("wrong");
   });
 
+  it("fill-blank chips are exact (picking 'get' for 'gets' is wrong), typed fill-blank tolerates typos", () => {
+    const chips = { ...base, type: "FILL_BLANK", prompt: { text: "He ___ up." }, options: ["gets", "get"], solution: { accepted: ["gets"] } } as Exercise;
+    expect(checkAnswer(chips, { text: "gets" }).result).toBe("correct");
+    expect(checkAnswer(chips, { text: "get" }).result).toBe("wrong");
+    const typed = { ...base, type: "FILL_BLANK", prompt: { text: "I like ___." }, solution: { accepted: ["chocolate"] } } as Exercise;
+    expect(checkAnswer(typed, { text: "chocolat" }).result).toBe("almost");
+  });
+
   it("empty answer is wrong", () => {
     expect(checkAnswer(translate(["Hi"]), { text: "  " }).result).toBe("wrong");
   });

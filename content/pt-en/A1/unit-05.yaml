@@ -1,0 +1,306 @@
+course: pt-en
+level: A1
+unit: 5
+status: reviewed
+title: "Pela cidade"
+goal: "Consigo perguntar onde fica um lugar e entender o caminho"
+grammar:
+  - key: there-is-are
+    note: "Para dizer que algo existe num lugar: *there is* (singular) e *there are* (plural). Pergunta: *Is there a bank near here?*"
+    contrast: "Em português usamos 'tem' ('Tem um banco aqui perto?'). Traduzir com *have* (*Have a bank near here?*) é um dos erros mais comuns de brasileiro."
+  - key: place-prepositions
+    note: "*next to* (ao lado de), *near* (perto de), *across from* (em frente a, do outro lado), *between* (entre), *on the corner* (na esquina)."
+    contrast: "*In front of* é 'na frente de' (colado). Para 'do outro lado da rua', o natural é *across from*."
+  - key: imperative-directions
+    note: "Para dar direções, use o verbo puro: *Go straight*, *Turn left*, *Turn right*. Para ser educado: *Excuse me, where is...?*"
+items:
+  - { kind: word, term: "bank", translation: "banco", example: "Is there a bank near here?" }
+  - { kind: word, term: "pharmacy", translation: "farmácia", example: "The pharmacy is next to the bank." }
+  - { kind: word, term: "supermarket", translation: "supermercado", example: "There is a supermarket on the corner." }
+  - { kind: word, term: "library", translation: "biblioteca", example: "I study at the library." }
+  - { kind: word, term: "bookstore", translation: "livraria", example: "I buy books at the bookstore." }
+  - { kind: word, term: "hospital", translation: "hospital", example: "The hospital is far from here." }
+  - { kind: phrase, term: "bus stop", translation: "ponto de ônibus", example: "Where is the bus stop?" }
+  - { kind: word, term: "street", translation: "rua", example: "It's on this street." }
+  - { kind: phrase, term: "there is", translation: "tem / há (singular)", example: "There is a park here." }
+  - { kind: phrase, term: "there are", translation: "tem / há (plural)", example: "There are two restaurants." }
+  - { kind: word, term: "near", translation: "perto (de)", example: "My house is near the park." }
+  - { kind: word, term: "far", translation: "longe", example: "Is it far?" }
+  - { kind: phrase, term: "next to", translation: "ao lado de", example: "The bank is next to the pharmacy." }
+  - { kind: phrase, term: "across from", translation: "em frente a (do outro lado)", example: "The hotel is across from the station." }
+  - { kind: phrase, term: "turn left", translation: "vire à esquerda", example: "Turn left on Main Street." }
+  - { kind: phrase, term: "turn right", translation: "vire à direita", example: "Turn right at the bank." }
+  - { kind: phrase, term: "go straight", translation: "siga reto", example: "Go straight for two blocks." }
+  - { kind: phrase, term: "excuse me", translation: "com licença", example: "Excuse me, where is the station?" }
+  - { kind: word, term: "station", translation: "estação", example: "The station is on the left." }
+story:
+  title: "Perdida no centro"
+  lines:
+    - { speaker: "Bia", text: "Excuse me, is there a pharmacy near here?", translation: "Com licença, tem uma farmácia aqui perto?" }
+    - { speaker: "Man", text: "Yes, there is. It's next to the bank.", translation: "Tem, sim. Fica ao lado do banco." }
+    - { speaker: "Bia", text: "Is it far?", translation: "É longe?" }
+    - { speaker: "Man", text: "No. Go straight and turn left on Oak Street.", translation: "Não. Siga reto e vire à esquerda na Oak Street." }
+    - { speaker: "Bia", text: "And is there a bus stop?", translation: "E tem ponto de ônibus?" }
+    - { speaker: "Man", text: "There are two. One is across from the pharmacy.", translation: "Tem dois. Um fica em frente à farmácia." }
+    - { speaker: "Bia", text: "Thank you so much!", translation: "Muito obrigada!" }
+lessons:
+  - title: "Lugares"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["bank", "banco"], ["pharmacy", "farmácia"], ["supermarket", "supermercado"], ["street", "rua"], ["station", "estação"]]
+        tags: [places]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Library\" é…" }
+        options: ["biblioteca", "livraria", "laboratório"]
+        solution: { index: 0 }
+        commonErrorKeys: [library-bookstore]
+        tags: [places, false-friend]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Onde você COMPRA livros?" }
+        options: ["at the bookstore", "at the library", "at the bank"]
+        solution: { index: 0 }
+        explanation: "*Bookstore* é livraria (compra). *Library* é biblioteca (empresta)."
+        commonErrorKeys: [library-bookstore]
+        tags: [places, false-friend]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "bus stop" }
+        options: ["ponto de ônibus", "estação de trem", "parada obrigatória"]
+        solution: { index: 0 }
+        tags: [places, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu estudo na biblioteca." }
+        solution: { accepted: ["I study at the library.", "I study in the library."] }
+        commonErrorKeys: [library-bookstore]
+        tags: [places]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Com licença, onde fica a estação?" }
+        distractors: ["stay", "permission"]
+        solution: { accepted: ["Excuse me , where is the station ?"] }
+        tags: [places, imperative-directions]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "I buy food at the ___." }
+        options: ["supermarket", "library", "hospital"]
+        solution: { accepted: ["supermarket"] }
+        tags: [places]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Where is the bank?" }
+        solution: { accepted: ["Where is the bank?"] }
+        tags: [places, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O hospital é longe daqui." }
+        solution: { accepted: ["The hospital is far from here.", "The hospital is far away from here.", "The hospital is far away."] }
+        tags: [places]
+  - title: "Tem um banco aqui perto?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"Tem um parque aqui.\"" }
+        options: ["There is a park here.", "Have a park here.", "It has a park here."]
+        solution: { index: 0 }
+        commonErrorKeys: [there-have]
+        tags: [there-is-are]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "There ___ two restaurants on this street." }
+        options: ["are", "is", "have"]
+        solution: { accepted: ["are"] }
+        commonErrorKeys: [there-have]
+        tags: [there-is-are]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "There ___ a pharmacy on the corner." }
+        options: ["is", "are", "has"]
+        solution: { accepted: ["is"] }
+        commonErrorKeys: [there-have]
+        tags: [there-is-are]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Tem um banco aqui perto?\"" }
+        options: ["Is there a bank near here?", "Have a bank near here?", "There is a bank near here?"]
+        solution: { index: 0 }
+        explanation: "Na pergunta, inverta: *Is there...?* / *Are there...?*"
+        commonErrorKeys: [there-have]
+        tags: [there-is-are]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Tem um supermercado na esquina." }
+        distractors: ["Have", "in"]
+        solution: { accepted: ["There is a supermarket on the corner ."] }
+        commonErrorKeys: [there-have]
+        tags: [there-is-are, place-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "There are two bus stops." }
+        options: ["Tem dois pontos de ônibus.", "Tem um ponto de ônibus.", "Não tem ponto de ônibus."]
+        solution: { index: 0 }
+        tags: [there-is-are, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tem uma farmácia aqui perto?" }
+        solution: { accepted: ["Is there a pharmacy near here?", "Is there a pharmacy nearby?", "Is there a pharmacy around here?"] }
+        commonErrorKeys: [there-have]
+        tags: [there-is-are]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Resposta curta para \"Is there a bank near here?\"" }
+        options: ["Yes, there is.", "Yes, it has.", "Yes, there are."]
+        solution: { index: 0 }
+        tags: [there-is-are]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Is there a hospital near here?" }
+        solution: { accepted: ["Is there a hospital near here?"] }
+        tags: [there-is-are, listening]
+  - title: "Ao lado, perto, em frente"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["next to", "ao lado de"], ["near", "perto de"], ["far", "longe"], ["across from", "em frente a"]]
+        tags: [place-prepositions]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"O banco fica ao lado da farmácia.\"" }
+        options: ["The bank is next to the pharmacy.", "The bank is next the pharmacy.", "The bank is beside of the pharmacy."]
+        solution: { index: 0 }
+        tags: [place-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "My house is ___ the park. It's a 2-minute walk." }
+        options: ["near", "far", "between"]
+        solution: { accepted: ["near"] }
+        tags: [place-prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "The hotel is across from the station." }
+        options: ["O hotel fica em frente à estação.", "O hotel fica dentro da estação.", "O hotel fica longe da estação."]
+        solution: { index: 0 }
+        tags: [place-prepositions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "É longe?" }
+        solution: { accepted: ["Is it far?", "Is it far away?"] }
+        commonErrorKeys: [subject-omitted]
+        explanation: "Inglês precisa do sujeito: *Is it far?* (não *Is far?*)."
+        tags: [place-prepositions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A biblioteca fica entre o banco e o hospital." }
+        distractors: ["among", "stays"]
+        solution: { accepted: ["The library is between the bank and the hospital ."] }
+        tags: [place-prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The station is ___ this street." }
+        options: ["on", "at", "in"]
+        solution: { accepted: ["on"] }
+        explanation: "Em inglês americano, rua leva *on*: *on Main Street*, *on this street*."
+        tags: [place-prepositions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The pharmacy is next to the bank." }
+        solution: { accepted: ["The pharmacy is next to the bank."] }
+        tags: [place-prepositions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu escritório é perto da estação." }
+        solution: { accepted: ["My office is near the station.", "My office is close to the station.", "My office is near to the station."] }
+        tags: [place-prepositions]
+  - title: "Como eu chego lá?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["turn left", "vire à esquerda"], ["turn right", "vire à direita"], ["go straight", "siga reto"], ["excuse me", "com licença"]]
+        tags: [imperative-directions]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Na porta está escrito PUSH. Você…" }
+        options: ["empurra", "puxa", "aperta a campainha"]
+        solution: { index: 0 }
+        commonErrorKeys: [push-pull]
+        tags: [false-friend, imperative-directions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Turn right at the bank." }
+        options: ["Vire à direita no banco.", "Vire à esquerda no banco.", "Siga reto até o banco."]
+        solution: { index: 0 }
+        tags: [imperative-directions, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Siga reto e vire à esquerda." }
+        distractors: ["to", "direct"]
+        solution: { accepted: ["Go straight and turn left ."] }
+        tags: [imperative-directions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Go straight ___ two blocks." }
+        options: ["for", "by", "to"]
+        solution: { accepted: ["for"] }
+        tags: [imperative-directions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Com licença, onde fica o ponto de ônibus?" }
+        solution: { accepted: ["Excuse me, where is the bus stop?", "Excuse me, where's the bus stop?"] }
+        tags: [imperative-directions, places]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Cheguei em Londres ontem.\"" }
+        options: ["I arrived in London yesterday.", "I arrived to London yesterday.", "I arrived at London yesterday."]
+        solution: { index: 0 }
+        explanation: "Cidade e país: *arrive in*. Lugar específico (aeroporto, estação): *arrive at*. Nunca *arrive to*."
+        commonErrorKeys: [arrive-in-at]
+        tags: [place-prepositions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Go straight and turn right." }
+        solution: { accepted: ["Go straight and turn right."] }
+        tags: [imperative-directions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vire à direita. A estação fica à esquerda." }
+        solution: { accepted: ["Turn right. The station is on the left.", "Turn right. The station is on your left.", "Turn right, the station is on the left.", "Turn right and the station is on the left."] }
+        tags: [imperative-directions, places]

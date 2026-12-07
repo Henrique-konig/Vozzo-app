@@ -137,8 +137,9 @@ export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[]
         if (rank[m.result] > rank[best.result]) best = { ...m, accepted: acc };
         if (best.result === "correct") break;
       }
-      // Word bank tokens are exact; a near-miss there is a real mistake.
-      if (ex.type === "WORD_BANK" && best.result === "almost") best = { result: "wrong", accepted: correctAnswer };
+      // Picked (not typed) answers are exact: word bank tokens and fill-blank chips. A near-miss there is a real mistake.
+      const picked = ex.type === "WORD_BANK" || (ex.type === "FILL_BLANK" && !!ex.options?.length);
+      if (picked && best.result === "almost") best = { result: "wrong", accepted: correctAnswer };
       const errorKey = best.result === "wrong" ? detectCommonError(typed, catalog, ex.commonErrorKeys, lang) : undefined;
       return { result: best.result, correctAnswer: best.accepted, highlight: best.highlight, note: best.note, errorKey };
     }

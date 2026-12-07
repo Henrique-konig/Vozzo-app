@@ -1,0 +1,305 @@
+course: pt-en
+level: A1
+unit: 6
+status: reviewed
+title: "Família e casa"
+goal: "Consigo apresentar minha família e descrever onde moro"
+grammar:
+  - key: possessives
+    note: "*my* (meu/minha), *your* (seu/sua), *his* (dele), *her* (dela), *our* (nosso), *their* (deles). Não mudam no plural: *my brothers*."
+    contrast: "Em português 'seu irmão' pode ser dele ou dela. Em inglês você escolhe pelo DONO: *his brother* (o irmão dele), *her brother* (o irmão dela)."
+  - key: possessive-s
+    note: "Para dizer 'o carro da Ana', use *'s*: *Ana's car*. O dono vem primeiro."
+    contrast: "Não traduza 'o carro de Ana' como *the car of Ana*. O natural é *Ana's car*."
+  - key: have-has
+    note: "Posse e família usam *have*: *I have two sisters*. Com *he/she/it*: *has*. Pergunta: *Do you have...?*"
+items:
+  - { kind: word, term: "family", translation: "família", example: "I have a big family." }
+  - { kind: word, term: "parents", translation: "pais (pai e mãe)", example: "My parents live in Salvador." }
+  - { kind: word, term: "relatives", translation: "parentes", example: "I visit my relatives at Christmas." }
+  - { kind: word, term: "husband", translation: "marido", example: "Her husband is a doctor." }
+  - { kind: word, term: "wife", translation: "esposa", example: "His wife is from Chile." }
+  - { kind: word, term: "son", translation: "filho", example: "They have a son." }
+  - { kind: word, term: "daughter", translation: "filha", example: "Our daughter is six." }
+  - { kind: word, term: "children", translation: "filhos / crianças", example: "Do you have children?" }
+  - { kind: word, term: "grandmother", translation: "avó", example: "My grandmother cooks very well." }
+  - { kind: word, term: "married", translation: "casado(a)", example: "She is married to Paul." }
+  - { kind: word, term: "house", translation: "casa", example: "I live in a small house." }
+  - { kind: word, term: "apartment", translation: "apartamento", example: "We live in an apartment." }
+  - { kind: word, term: "bedroom", translation: "quarto", example: "There are two bedrooms." }
+  - { kind: word, term: "kitchen", translation: "cozinha", example: "The kitchen is small." }
+  - { kind: word, term: "living room", translation: "sala de estar", example: "We watch TV in the living room." }
+  - { kind: word, term: "bathroom", translation: "banheiro", example: "Where is the bathroom?" }
+  - { kind: word, term: "his", translation: "dele", example: "His name is Leo." }
+  - { kind: word, term: "her", translation: "dela", example: "Her sister is a teacher." }
+  - { kind: word, term: "their", translation: "deles / delas", example: "Their house is near the park." }
+story:
+  title: "Foto de família"
+  lines:
+    - { speaker: "Leo", text: "Is this your family?", translation: "Essa é a sua família?" }
+    - { speaker: "Bia", text: "Yes! These are my parents, and this is my grandmother.", translation: "Sim! Esses são meus pais, e essa é a minha avó." }
+    - { speaker: "Leo", text: "Who is the man with the baby?", translation: "Quem é o homem com o bebê?" }
+    - { speaker: "Bia", text: "That's my brother. He's married to Carla. That's their daughter.", translation: "É meu irmão. Ele é casado com a Carla. Aquela é a filha deles." }
+    - { speaker: "Leo", text: "Do you live with your parents?", translation: "Você mora com seus pais?" }
+    - { speaker: "Bia", text: "No, I have a small apartment. It has one bedroom and a tiny kitchen.", translation: "Não, tenho um apartamento pequeno. Tem um quarto e uma cozinha minúscula." }
+lessons:
+  - title: "Minha família"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["husband", "marido"], ["wife", "esposa"], ["son", "filho"], ["daughter", "filha"], ["grandmother", "avó"]]
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Parents\" é…" }
+        options: ["pai e mãe", "parentes", "padrinhos"]
+        solution: { index: 0 }
+        commonErrorKeys: [parents-relatives]
+        tags: [family, false-friend]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Eu visito meus parentes no Natal.\"" }
+        options: ["I visit my relatives at Christmas.", "I visit my parents at Christmas.", "I visit my parentes at Christmas."]
+        solution: { index: 0 }
+        commonErrorKeys: [parents-relatives]
+        tags: [family, false-friend]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "children" }
+        options: ["filhos", "cozinha", "parentes"]
+        solution: { index: 0 }
+        tags: [family, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu tenho uma família grande." }
+        solution: { accepted: ["I have a big family.", "I have a large family."] }
+        tags: [family, have-has]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "She ___ two children." }
+        options: ["has", "have", "is"]
+        solution: { accepted: ["has"] }
+        commonErrorKeys: [third-person-s]
+        tags: [have-has]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você tem filhos?" }
+        distractors: ["Are", "has"]
+        solution: { accepted: ["Do you have children ?", "Do you have kids ?"] }
+        commonErrorKeys: [make-do-question]
+        tags: [have-has, family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "My parents live in Salvador." }
+        solution: { accepted: ["My parents live in Salvador."] }
+        tags: [family, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela é casada com o Paulo." }
+        solution: { accepted: ["She is married to Paulo.", "She's married to Paulo.", "She is married to Paul.", "She's married to Paul."] }
+        commonErrorKeys: [married-with]
+        tags: [family]
+  - title: "Dele, dela, deles"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"O nome DELE é Leo.\"" }
+        options: ["His name is Leo.", "Her name is Leo.", "He name is Leo."]
+        solution: { index: 0 }
+        tags: [possessives]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ana tem um irmão. \"O irmão dela é médico.\"" }
+        options: ["Her brother is a doctor.", "His brother is a doctor.", "She brother is a doctor."]
+        solution: { index: 0 }
+        explanation: "O irmão é da Ana (mulher), então *her*, mesmo o irmão sendo homem."
+        tags: [possessives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Leo and Carla have a son. ___ son is six." }
+        options: ["Their", "There", "They"]
+        solution: { accepted: ["Their"] }
+        explanation: "*Their* (deles) e *there* (lá) têm o mesmo som, mas são palavras diferentes."
+        tags: [possessives]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["my", "meu/minha"], ["your", "seu/sua"], ["his", "dele"], ["her", "dela"], ["our", "nosso/nossa"]]
+        tags: [possessives]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Her husband is a teacher." }
+        options: ["O marido dela é professor.", "O marido dele é professor.", "O marido é professora."]
+        solution: { index: 0 }
+        tags: [possessives, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "A esposa dele é do Chile." }
+        distractors: ["Her", "of"]
+        solution: { accepted: ["His wife is from Chile ."] }
+        tags: [possessives, family]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nossa filha tem seis anos." }
+        solution: { accepted: ["Our daughter is six.", "Our daughter is six years old.", "Our daughter is 6.", "Our daughter is 6 years old."] }
+        commonErrorKeys: [age-have]
+        tags: [possessives, family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Their house is near the park." }
+        solution: { accepted: ["Their house is near the park."] }
+        tags: [possessives, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O nome dela é Carla." }
+        solution: { accepted: ["Her name is Carla.", "Her name's Carla."] }
+        commonErrorKeys: [name-is-called]
+        tags: [possessives]
+  - title: "O carro da Ana"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "\"O carro da Ana\"" }
+        options: ["Ana's car", "The car of Ana", "Car Ana's"]
+        solution: { index: 0 }
+        tags: [possessive-s]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "This is ___ phone. (o celular do Leo)" }
+        options: ["Leo's", "Leos", "of Leo"]
+        solution: { accepted: ["Leo's"] }
+        tags: [possessive-s]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "A mãe da Bia é professora." }
+        distractors: ["of", "Bia"]
+        solution: { accepted: ["Bia's mother is a teacher ."] }
+        commonErrorKeys: [profession-article]
+        tags: [possessive-s]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "My sister's apartment is small." }
+        options: ["O apartamento da minha irmã é pequeno.", "Minha irmã é pequena.", "O apartamento das minhas irmãs é pequeno."]
+        solution: { index: 0 }
+        tags: [possessive-s, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "A casa do meu pai é grande." }
+        solution: { accepted: ["My father's house is big.", "My father's house is large.", "My dad's house is big.", "My dad's house is large."] }
+        tags: [possessive-s]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual frase tem *'s* de posse (e não *is*)?" }
+        options: ["Ana's bag is red.", "Ana's a doctor.", "She's from Recife."]
+        solution: { index: 0 }
+        explanation: "Em *Ana's a doctor*, o *'s* é *is*. Em *Ana's bag*, é posse (a bolsa da Ana)."
+        tags: [possessive-s]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "This is my brother's car." }
+        solution: { accepted: ["This is my brother's car."] }
+        tags: [possessive-s, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O marido da minha irmã é engenheiro." }
+        solution: { accepted: ["My sister's husband is an engineer."] }
+        commonErrorKeys: [profession-article, article-a-an]
+        tags: [possessive-s, family]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "My ___ house is in Bahia. (a casa dos meus pais)" }
+        options: ["parents'", "parent's", "parents"]
+        solution: { accepted: ["parents'"] }
+        explanation: "Plural terminado em *s*: só o apóstrofo, *my parents' house*."
+        tags: [possessive-s]
+  - title: "Minha casa"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["bedroom", "quarto"], ["kitchen", "cozinha"], ["living room", "sala de estar"], ["bathroom", "banheiro"]]
+        tags: [home]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"apartamento\"?" }
+        options: ["apartment", "department", "apartament"]
+        solution: { index: 0 }
+        tags: [home]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Where is the bathroom?" }
+        options: ["Onde fica o banheiro?", "Onde fica o quarto?", "Onde fica a cozinha?"]
+        solution: { index: 0 }
+        tags: [home, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "There ___ two bedrooms in my apartment." }
+        options: ["are", "is", "have"]
+        solution: { accepted: ["are"] }
+        commonErrorKeys: [there-have]
+        tags: [home, there-is-are]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu moro em um apartamento pequeno." }
+        solution: { accepted: ["I live in a small apartment.", "I live in a small flat."] }
+        commonErrorKeys: [adjective-order]
+        tags: [home]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "A cozinha é pequena." }
+        distractors: ["smalls", "kitchens"]
+        solution: { accepted: ["The kitchen is small ."] }
+        tags: [home]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "We watch TV in the living room." }
+        solution: { accepted: ["We watch TV in the living room.", "We watch tv in the living room."] }
+        tags: [home, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Minha casa tem três quartos.\"" }
+        options: ["My house has three bedrooms.", "My house have three bedrooms.", "In my house have three bedrooms."]
+        solution: { index: 0 }
+        explanation: "Aqui *has* está certo: a casa POSSUI quartos. Também pode: *There are three bedrooms in my house.*"
+        commonErrorKeys: [third-person-s]
+        tags: [home, have-has]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Tem uma cozinha e dois quartos." }
+        solution: { accepted: ["There is a kitchen and two bedrooms.", "There's a kitchen and two bedrooms.", "It has a kitchen and two bedrooms."] }
+        commonErrorKeys: [there-have]
+        tags: [home, there-is-are]

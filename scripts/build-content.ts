@@ -106,6 +106,10 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
         if (src.type === "TRANSLATE_TYPE" && src.solution.accepted.length < 2 && src.difficulty >= 2)
           warnings.push(`… ${relative(ROOT, file)} ${where}: só 1 resposta aceita — considere variações`);
         for (const k of src.commonErrorKeys) if (!known.has(k)) fail(file, `${where}: commonErrorKey desconhecida "${k}"`);
+        // Same label twice = ambiguous buttons and nothing to learn.
+        if (src.type === "MATCH_PAIRS" && new Set(src.pairs.flat()).size !== src.pairs.length * 2)
+          fail(file, `${where}: MATCH_PAIRS com rótulos repetidos`);
+        if ("options" in src && src.options && new Set(src.options).size !== src.options.length) fail(file, `${where}: opções repetidas`);
 
         const id = `${lessonId}.e${String(ei + 1).padStart(2, "0")}`;
         const spoken = src.type === "LISTEN_TYPE" || src.type === "LISTEN_SELECT" ? src.prompt.audioText : targetTexts(src)[0];

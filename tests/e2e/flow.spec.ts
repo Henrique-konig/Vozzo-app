@@ -122,9 +122,41 @@ test("import a text → known ratio, new words, practice link", async ({ page })
   await expect(page.getByRole("heading", { name: "Pronúncia" })).toBeVisible();
   await page.goto("/journal");
   await expect(page.getByRole("heading", { name: "Diário" })).toBeVisible();
-  // LanguageTool is an external free API: either it corrects, or the user gets a friendly retry message.
+  // The browser calls LanguageTool directly; stub it with a real response shape so CI does not depend on it.
+  await page.route("https://api.languagetool.org/**", (r) =>
+    r.fulfill({ json: { matches: [{ offset: 8, length: 3, message: "The pronoun ‘I’ must be used with a non-third-person form of a verb.", replacements: [{ value: "have" }] }] } }),
+  );
   await page.getByLabel("Hoje eu…").fill("Today I has a coffee with my friend.");
   await page.getByRole("button", { name: "Corrigir" }).click();
-  await expect(page.getByText(/Versão corrigida|Nenhum erro|corretor está indisponível/)).toBeVisible();
+  await expect(page.getByText("Today I have a coffee with my friend.").first()).toBeVisible();
+  await expect(page.getByText("+10 XP")).toBeVisible();
   expect((await page.goto("/admin/usage"))?.status()).toBe(404);
+});
+
+test("network drop mid-lesson: answer is sent when the connection returns", async ({ page, context }) => {
+  await signUp(page);
+  await page.goto("/lesson/pt-en.A1.u01.l01");
+  await expect(page.locator('section[data-state="open"]')).toHaveCount(1);
+  await answerCorrectly(page);
+  await page.waitForTimeout(450);
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Verificar" }).click();
+  await expect(page.getByText("Sem conexão. Sua resposta vai ser enviada")).toBeVisible();
+  await context.setOffline(false);
+  await expect(page.getByRole("button", { name: "Continuar" })).toBeVisible();
+  await expect(page.getByText("Sem conexão.")).toHaveCount(0);
+});
+
+test("pronunciation falls back to record-and-compare without speech recognition (Firefox)", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as Record<string, unknown>;
+    delete w.SpeechRecognition;
+    delete w.webkitSpeechRecognition;
+  });
+  await signUp(page);
+  await page.goto("/speak");
+  await expect(page.getByText("Seu navegador não dá nota automática")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Gravar" })).toBeVisible();
+  await page.getByRole("button", { name: "Próxima" }).click();
+  await expect(page.getByText(/^2\//)).toBeVisible();
 });

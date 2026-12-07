@@ -4,6 +4,7 @@ import { Md } from "@/lib/md";
 import { DEFAULT_COURSE, commonErrorsFor } from "@/server/content";
 import type { Correction } from "@/server/domain/journal";
 import { journalEntries } from "@/server/services/practice";
+import { env } from "@/server/env";
 import { getViewer } from "@/server/services/user";
 import { JournalForm } from "./journal-form";
 
@@ -21,7 +22,7 @@ export default async function JournalPage() {
         <h1 className="text-3xl font-bold">Diário</h1>
         <p className="text-muted">Escreva 2–3 frases em inglês sobre o seu dia. Corrigimos e explicamos cada ajuste. A primeira entrada do dia vale XP e conta para a sequência.</p>
       </header>
-      <JournalForm />
+      <JournalForm checkerUrl={env.LANGUAGETOOL_URL} />
       <section aria-labelledby="hist" className="grid gap-4">
         <h2 id="hist" className="text-xl font-bold">Entradas anteriores</h2>
         {!entries.length && <p className="text-muted">Nenhuma entrada ainda.</p>}

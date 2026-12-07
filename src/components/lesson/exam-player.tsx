@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useOffline } from "next/offline";
 import { motion } from "motion/react";
 import { Timer, X } from "lucide-react";
 import { Button } from "../ui/button";
@@ -23,6 +24,7 @@ export function ExamPlayer({ accent }: { accent: string }) {
   const [now, setNow] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const offline = useOffline();
   const started = useRef(false);
 
   const finish = useCallback(
@@ -72,7 +74,8 @@ export function ExamPlayer({ accent }: { accent: string }) {
       </div>
     );
   const current = list[i];
-  if (!current) return <div className="py-20 text-center text-muted">{busy ? "Calculando seu resultado…" : "Preparando a prova…"}</div>;
+  const offlineNote = offline && <p role="status" className="rounded-xl bg-fire/10 p-3 text-center font-semibold">Sem conexão. Sua resposta vai ser enviada assim que a internet voltar.</p>;
+  if (!current) return <div className="grid gap-4 py-20 text-center text-muted">{busy ? "Calculando seu resultado…" : "Preparando a prova…"}{offlineNote}</div>;
 
   const submit = async () => {
     if (!answer || !examId) return;
@@ -116,7 +119,8 @@ export function ExamPlayer({ accent }: { accent: string }) {
         </h1>
         <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={busy} accent={accent} />
       </motion.section>
-      <div className="-mx-5 border-t-2 border-border px-5 py-5">
+      <div className="-mx-5 grid gap-3 border-t-2 border-border px-5 py-5">
+        {offlineNote}
         <Button className="w-full" size="lg" disabled={!answer || busy} onClick={submit}>
           Responder
         </Button>
