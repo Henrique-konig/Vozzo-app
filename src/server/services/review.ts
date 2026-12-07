@@ -18,7 +18,7 @@ function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
 
 export async function dailyExerciseIds(userId: string, courseId: string, minutes: 5 | 10 | 15, now = new Date()) {
   const { done, current } = await lessonPath(userId, courseId);
-  const seenLessons = new Set(courseLessons(courseId).filter((l) => done.has(l.id)).map((l) => l.id));
+  const seenLessons = done; // CEFR path and professional tracks
   const nextLesson = current ? content.lessons[current] : undefined;
   const cards = await db.reviewCard.findMany({
     where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, OR: [{ due: { lte: now } }, { pinned: true }] },

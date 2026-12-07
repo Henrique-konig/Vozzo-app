@@ -1,0 +1,200 @@
+course: pt-de
+track: office
+level: B1
+unit: 1
+status: reviewed
+title: "Im Büro"
+goal: "Consigo escrever e-mails, marcar reuniões e falar de prazos em alemão"
+grammar:
+  - key: email-de
+    note: "E-mail profissional: abre com *Sehr geehrte Frau Weber,* (formal) ou *Hallo Herr Weber,* (neutro). Fecha com *Mit freundlichen Grüßen* (formal) ou *Viele Grüße*."
+    contrast: "Depois da vírgula da saudação, a primeira palavra do texto começa com minúscula (se não for substantivo): *Sehr geehrte Frau Weber, anbei sende ich…*"
+  - key: termin-de
+    note: "Agendar: *Haben Sie am Dienstag Zeit?*, *Passt Ihnen 15 Uhr?*, *Können wir den Termin verschieben?* (adiar)."
+    contrast: "*der Termin* é compromisso/horário marcado, não 'término'. 'Prazo' é *die Frist*."
+items:
+  - { kind: word, term: "anbei", translation: "em anexo", example: "Anbei sende ich Ihnen den Bericht." }
+  - { kind: phrase, term: "der Termin", translation: "o compromisso / horário marcado", example: "Ich habe um drei einen Termin." }
+  - { kind: phrase, term: "Zeit haben", translation: "ter tempo / estar disponível", example: "Haben Sie am Dienstag Zeit?" }
+  - { kind: word, term: "verschieben", translation: "adiar / remarcar", example: "Können wir den Termin verschieben?" }
+  - { kind: phrase, term: "die Tabelle", translation: "a planilha / tabela", example: "Ich habe die Tabelle aktualisiert." }
+  - { kind: phrase, term: "die Rechnung", translation: "a fatura / conta", example: "Die Rechnung ist noch offen." }
+  - { kind: word, term: "überfällig", translation: "vencido / atrasado", example: "Die Zahlung ist überfällig." }
+  - { kind: phrase, term: "sich melden", translation: "dar retorno / entrar em contato", example: "Ich melde mich nächste Woche." }
+  - { kind: phrase, term: "Mit freundlichen Grüßen", translation: "Atenciosamente", example: "Mit freundlichen Grüßen, Laura Costa" }
+  - { kind: phrase, term: "Sehr geehrte", translation: "Prezada", example: "Sehr geehrte Frau Weber," }
+  - { kind: phrase, term: "Bescheid geben", translation: "avisar", example: "Geben Sie mir bis Freitag Bescheid." }
+  - { kind: phrase, term: "die Besprechung", translation: "a reunião", example: "Die Besprechung beginnt um zehn." }
+story:
+  title: "Montagsmails"
+  lines:
+    - { speaker: "E-Mail", text: "Sehr geehrter Herr Weber,", translation: "Prezado sr. Weber," }
+    - { speaker: "E-Mail", text: "anbei sende ich Ihnen die aktualisierte Tabelle.", translation: "segue em anexo a planilha atualizada." }
+    - { speaker: "E-Mail", text: "Die Rechnung vom März ist leider noch überfällig.", translation: "Infelizmente a fatura de março continua vencida." }
+    - { speaker: "E-Mail", text: "Haben Sie am Dienstag Zeit für eine kurze Besprechung?", translation: "O senhor tem tempo na terça para uma reunião rápida?" }
+    - { speaker: "E-Mail", text: "Bitte geben Sie mir bis Freitag Bescheid.", translation: "Por favor, me avise até sexta." }
+    - { speaker: "E-Mail", text: "Mit freundlichen Grüßen, Laura Costa", translation: "Atenciosamente, Laura Costa" }
+lessons:
+  - title: "E-mails"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["anbei", "em anexo"], ["die Tabelle", "a planilha"], ["die Rechnung", "a fatura"], ["Bescheid geben", "avisar"]]
+        tags: [office]
+      - type: MULTIPLE_CHOICE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Qual saudação é a mais formal?" }
+        options: ["Sehr geehrte Frau Weber,", "Hey Frau Weber!", "Hallo du,"]
+        solution: { index: 0 }
+        tags: [email-de]
+      - type: MULTIPLE_CHOICE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Despedida formal de e-mail:" }
+        options: ["Mit freundlichen Grüßen", "Tschüss!", "Küsschen"]
+        solution: { index: 0 }
+        tags: [email-de]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Anbei sende ich Ihnen den Bericht." }
+        options: ["Segue em anexo o relatório.", "Aguardo o relatório.", "O relatório está atrasado."]
+        solution: { index: 0 }
+        tags: [email-de, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Me avise até sexta, por favor. (formal)" }
+        solution: { accepted: ["Bitte geben Sie mir bis Freitag Bescheid.", "Geben Sie mir bitte bis Freitag Bescheid.", "Geben Sie mir bis Freitag Bescheid, bitte."] }
+        tags: [email-de]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu atualizei a planilha." }
+        distractors: ["bin", "aktualisiere"]
+        solution: { accepted: ["Ich habe die Tabelle aktualisiert ."] }
+        tags: [office]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Die Rechnung vom März ist leider noch überfällig.\" — Qual é o problema?" }
+        options: ["A fatura de março não foi paga", "A planilha está errada", "A reunião foi cancelada"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mit freundlichen Grüßen" }
+        solution: { accepted: ["Mit freundlichen Grüßen"] }
+        tags: [email-de, listening]
+  - title: "Reuniões"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Termin", "o compromisso"], ["Zeit haben", "estar disponível"], ["verschieben", "adiar"], ["die Besprechung", "a reunião"]]
+        tags: [termin-de]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "*der Termin* significa…" }
+        options: ["compromisso / horário marcado", "término / fim", "terminal"]
+        solution: { index: 0 }
+        tags: [termin-de]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Können wir den Termin ___?" }
+        options: ["verschieben", "verschoben", "verschiebt"]
+        solution: { accepted: ["verschieben"] }
+        tags: [termin-de]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Passt Ihnen fünfzehn Uhr?" }
+        options: ["15h fica bom para o senhor?", "O senhor chega às 15h?", "A reunião dura 15 minutos?"]
+        solution: { index: 0 }
+        tags: [termin-de, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor tem tempo na terça?" }
+        solution: { accepted: ["Haben Sie am Dienstag Zeit?", "Haben Sie Dienstag Zeit?"] }
+        tags: [termin-de]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Às três eu tenho um compromisso." }
+        distractors: ["Ich", "hat"]
+        solution: { accepted: ["Um drei habe ich einen Termin ."] }
+        commonErrorKeys: [verb-second]
+        tags: [termin-de, verb-second]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Como antecipar? \"Podemos antecipar a reunião?\"" }
+        options: ["Können wir die Besprechung vorziehen?", "Können wir die Besprechung antizipieren?", "Können wir die Besprechung verschieben?"]
+        solution: { index: 0 }
+        explanation: "*vorziehen* = antecipar. *verschieben* = adiar/remarcar."
+        tags: [termin-de]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Besprechung beginnt um zehn." }
+        solution: { accepted: ["Die Besprechung beginnt um zehn.", "Die Besprechung beginnt um 10."] }
+        tags: [termin-de, listening]
+  - title: "Prazos e retorno"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["überfällig", "vencido"], ["sich melden", "dar retorno"], ["Sehr geehrte", "Prezada"], ["Mit freundlichen Grüßen", "Atenciosamente"]]
+        tags: [office]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Die Zahlung ist ___." }
+        options: ["überfällig", "übermorgen", "überall"]
+        solution: { accepted: ["überfällig"] }
+        tags: [office]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu dou retorno semana que vem." }
+        solution: { accepted: ["Ich melde mich nächste Woche.", "Nächste Woche melde ich mich."] }
+        tags: [office]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A fatura ainda está em aberto." }
+        distractors: ["der", "hat"]
+        solution: { accepted: ["Die Rechnung ist noch offen ."] }
+        tags: [office]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Zahlung ist überfällig." }
+        options: ["O pagamento está vencido.", "O pagamento foi feito.", "O pagamento é amanhã."]
+        solution: { index: 0 }
+        tags: [office, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Sehr geehrte Frau Weber, anbei…\" — Por que *anbei* começa com minúscula?" }
+        options: ["Porque continua a frase depois da vírgula da saudação", "Porque é erro de digitação", "Porque é um verbo"]
+        solution: { index: 0 }
+        tags: [email-de]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Podemos remarcar o compromisso?" }
+        solution: { accepted: ["Können wir den Termin verschieben?", "Könnten wir den Termin verschieben?"] }
+        tags: [termin-de]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich melde mich nächste Woche." }
+        solution: { accepted: ["Ich melde mich nächste Woche."] }
+        tags: [office, listening]

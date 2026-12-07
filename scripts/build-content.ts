@@ -77,8 +77,8 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
     }
     const [from, to] = u.course.split("-");
     const lang = to;
-    const course = (out.courses[u.course] ??= { id: u.course, from, to, unitIds: [] });
-    const unitId = `${u.course}.${u.level}.u${String(u.unit).padStart(2, "0")}`;
+    const course = (out.courses[u.course] ??= { id: u.course, from, to, unitIds: [], tracks: {} });
+    const unitId = `${u.course}.${u.track ?? u.level}.u${String(u.unit).padStart(2, "0")}`;
     if (out.units[unitId]) fail(file, `unidade duplicada ${unitId}`);
     const known = new Set((out.commonErrors[u.course] ?? []).map((e) => e.key));
 
@@ -90,6 +90,8 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       audio: audioHash(it.term),
     }));
     for (const it of items) {
+      // A track reuses a word the CEFR path already teaches (same id, same progress); it doesn't redefine it.
+      if (out.items[it.id] && u.track) continue;
       if (out.items[it.id]) warnings.push(`… item ${it.id} redefinido em ${relative(ROOT, file)}`);
       out.items[it.id] = it;
     }
@@ -136,8 +138,10 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       story: u.story && { title: u.story.title, lines: u.story.lines.map((l) => ({ ...l, audio: audioHash(l.text) })) },
       lessonIds,
       itemIds: items.map((i) => i.id),
+      ...(u.track && { track: u.track }),
     };
-    course.unitIds.push(unitId);
+    if (u.track) (course.tracks[u.track] ??= []).push(unitId);
+    else course.unitIds.push(unitId);
   }
 
   for (const c of Object.values(out.courses)) {
@@ -145,6 +149,7 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       const ua = out.units[a], ub = out.units[b];
       return CEFR.indexOf(ua.level) - CEFR.indexOf(ub.level) || ua.number - ub.number;
     });
+    for (const ids of Object.values(c.tracks)) ids.sort((a, b) => out.units[a].number - out.units[b].number);
   }
   for (const c of Object.keys(out.courses)) {
     const dir = join(ROOT, "public/audio", c);

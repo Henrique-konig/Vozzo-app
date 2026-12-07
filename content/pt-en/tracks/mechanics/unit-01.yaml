@@ -1,0 +1,199 @@
+course: pt-en
+track: mechanics
+level: B1
+unit: 1
+status: reviewed
+title: "In the shop"
+goal: "Consigo diagnosticar, explicar o problema e passar orçamento em inglês"
+grammar:
+  - key: need-passive
+    note: "Para dizer o que o carro precisa: *The brakes need replacing* ou *need to be replaced*. *The oil needs changing.*"
+    contrast: "'Precisa trocar o óleo' não é *Need change the oil*: o inglês exige sujeito — *The oil needs changing*."
+  - key: noise-verbs
+    note: "Barulhos: *squeak* (chiar), *grind* (raspar), *knock* (bater), *rattle* (chocalhar). *It makes a squeaking noise when I brake.*"
+    contrast: "Cliente americano descreve o defeito pelo som. Saber esses verbos é metade do diagnóstico."
+items:
+  - { kind: word, term: "brakes", translation: "freios", example: "The brakes need replacing." }
+  - { kind: phrase, term: "brake pads", translation: "pastilhas de freio", example: "The brake pads are worn out." }
+  - { kind: word, term: "engine", translation: "motor", example: "The engine is overheating." }
+  - { kind: word, term: "tire", translation: "pneu", example: "You have a flat tire." }
+  - { kind: phrase, term: "oil change", translation: "troca de óleo", example: "It's time for an oil change." }
+  - { kind: word, term: "battery", translation: "bateria", example: "The battery is dead." }
+  - { kind: word, term: "squeak", translation: "chiar / rangido", example: "It squeaks when I brake." }
+  - { kind: phrase, term: "worn out", translation: "gasto", example: "The tires are worn out." }
+  - { kind: word, term: "estimate", translation: "orçamento", example: "Here's the estimate." }
+  - { kind: word, term: "overheating", translation: "superaquecendo", example: "The car is overheating." }
+  - { kind: phrase, term: "check engine light", translation: "luz de injeção (painel)", example: "The check engine light is on." }
+  - { kind: word, term: "jack", translation: "macaco (ferramenta)", example: "Get the jack from the trunk." }
+story:
+  title: "A noisy car"
+  lines:
+    - { speaker: "Customer", text: "Hi, my car makes a squeaking noise when I brake.", translation: "Oi, meu carro faz um chiado quando eu freio." }
+    - { speaker: "Lucas", text: "OK, let me take a look. Is the check engine light on?", translation: "Certo, vou dar uma olhada. A luz de injeção está acesa?" }
+    - { speaker: "Customer", text: "No, but the engine gets hot on the highway.", translation: "Não, mas o motor esquenta na estrada." }
+    - { speaker: "Lucas", text: "Your brake pads are worn out. They need replacing.", translation: "Suas pastilhas estão gastas. Precisam ser trocadas." }
+    - { speaker: "Lucas", text: "And the engine might be overheating. Here's the estimate.", translation: "E o motor pode estar superaquecendo. Aqui está o orçamento." }
+    - { speaker: "Customer", text: "How long will it take?", translation: "Quanto tempo vai levar?" }
+lessons:
+  - title: "Peças"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["engine", "motor"], ["tire", "pneu"], ["battery", "bateria"], ["brakes", "freios"]]
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"pastilhas de freio\"?" }
+        options: ["brake pads", "brake pills", "stop tablets"]
+        solution: { index: 0 }
+        tags: [mechanics]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Get the ___ from the trunk." }
+        options: ["jack", "check", "tire"]
+        solution: { accepted: ["jack"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "You have a flat tire." }
+        options: ["Seu pneu está furado.", "Seu pneu é novo.", "Seu carro está sem bateria."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A bateria está descarregada." }
+        solution: { accepted: ["The battery is dead.", "The battery is flat."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Está na hora da troca de óleo." }
+        distractors: ["hour", "change"]
+        solution: { accepted: ["It's time for an oil change ."] }
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The check engine light is on.\" — O que o cliente viu?" }
+        options: ["A luz de injeção acesa no painel", "O farol aceso", "O motor pegando fogo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The battery is dead." }
+        solution: { accepted: ["The battery is dead."] }
+        tags: [mechanics, listening]
+  - title: "Diagnóstico"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["squeak", "chiar"], ["worn out", "gasto"], ["overheating", "superaquecendo"], ["check engine light", "luz de injeção"]]
+        tags: [noise-verbs]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Chia quando eu freio.\"" }
+        options: ["It squeaks when I brake.", "It knocks when I brake.", "It sleeps when I brake."]
+        solution: { index: 0 }
+        tags: [noise-verbs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "The tires are worn ___." }
+        options: ["out", "off", "up"]
+        solution: { accepted: ["out"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The engine is overheating." }
+        options: ["O motor está superaquecendo.", "O motor está desligado.", "O motor é novo."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A luz de injeção está acesa." }
+        solution: { accepted: ["The check engine light is on."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Meu carro faz um chiado." }
+        distractors: ["do", "makes"]
+        solution: { accepted: ["My car makes a squeaking noise ."] }
+        tags: [noise-verbs]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Cliente: \"There's a knocking sound from the engine.\" Ele ouve…" }
+        options: ["batidas no motor", "chiado nos freios", "barulho de vidro"]
+        solution: { index: 0 }
+        tags: [noise-verbs]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "It squeaks when I brake." }
+        solution: { accepted: ["It squeaks when I brake."] }
+        tags: [noise-verbs, listening]
+  - title: "Orçamento"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["estimate", "orçamento"], ["oil change", "troca de óleo"], ["brake pads", "pastilhas"], ["jack", "macaco"]]
+        tags: [mechanics]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Os freios precisam ser trocados.\"" }
+        options: ["The brakes need replacing.", "Need replace the brakes.", "The brakes needs replace."]
+        solution: { index: 0 }
+        tags: [need-passive]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "The oil needs ___." }
+        options: ["changing", "change", "changes"]
+        solution: { accepted: ["changing"] }
+        tags: [need-passive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Aqui está o orçamento." }
+        solution: { accepted: ["Here's the estimate.", "Here is the estimate.", "Here's your estimate.", "Here is your estimate."] }
+        tags: [mechanics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quanto tempo vai levar?" }
+        distractors: ["much", "takes"]
+        solution: { accepted: ["How long will it take ?"] }
+        tags: [mechanics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The brake pads are worn out." }
+        options: ["As pastilhas de freio estão gastas.", "As pastilhas são novas.", "O freio está desligado."]
+        solution: { index: 0 }
+        tags: [mechanics, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Lucas: \"Your brake pads are worn out. They need replacing.\" — O que ele recomenda?" }
+        options: ["Trocar as pastilhas", "Trocar o óleo", "Trocar a bateria"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The brakes need replacing." }
+        solution: { accepted: ["The brakes need replacing."] }
+        tags: [need-passive, listening]

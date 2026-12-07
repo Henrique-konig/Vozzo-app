@@ -1,0 +1,199 @@
+course: pt-de
+track: hospitality
+level: A2
+unit: 1
+status: reviewed
+title: "Küche und Rezeption"
+goal: "Consigo trabalhar na cozinha e na recepção de hotel em alemão"
+grammar:
+  - key: konjunktiv-hoeflich
+    note: "Atendimento educado usa o Konjunktiv II: *Möchten Sie…?*, *Könnten Sie hier unterschreiben?*, *Hätten Sie gern…?*"
+    contrast: "*Wollen Sie…?* soa como 'você quer ou não?'. No balcão use *Möchten Sie…?*"
+  - key: kitchen-calls-de
+    note: "Na cozinha: *Ja, Chef!*, *Achtung, heiß!* (cuidado, quente), *Hinter dir!* (atrás de você), *Service, bitte!* (prato pronto para servir)."
+    contrast: "Na cozinha alemã todo mundo se trata por *du*, inclusive o chef. Na recepção, com hóspede, sempre *Sie*."
+items:
+  - { kind: phrase, term: "die Reservierung", translation: "a reserva", example: "Ich habe eine Reservierung auf Silva." }
+  - { kind: phrase, term: "der Zimmerschlüssel", translation: "a chave do quarto", example: "Hier ist Ihr Zimmerschlüssel." }
+  - { kind: phrase, term: "der Gast", translation: "o hóspede / cliente", example: "Der Gast in 204 braucht Handtücher." }
+  - { kind: phrase, term: "die Handtücher", translation: "as toalhas", example: "Könnte ich mehr Handtücher bekommen?" }
+  - { kind: word, term: "unterschreiben", translation: "assinar", example: "Könnten Sie hier unterschreiben?" }
+  - { kind: phrase, term: "Achtung, heiß", translation: "cuidado, quente!", example: "Achtung, heiß! Hinter dir!" }
+  - { kind: phrase, term: "hinter dir", translation: "atrás de você", example: "Hinter dir, Pfanne!" }
+  - { kind: word, term: "schneiden", translation: "cortar", example: "Schneid bitte die Zwiebeln." }
+  - { kind: phrase, term: "der Kühlschrank", translation: "a geladeira", example: "Stell es in den Kühlschrank." }
+  - { kind: phrase, term: "möchten Sie", translation: "o senhor gostaria", example: "Möchten Sie einen Tisch am Fenster?" }
+  - { kind: phrase, term: "die Allergie", translation: "a alergia", example: "Haben Sie eine Allergie?" }
+  - { kind: phrase, term: "die Speisekarte", translation: "o cardápio", example: "Hier ist die Speisekarte." }
+story:
+  title: "Freitagabend"
+  lines:
+    - { speaker: "Gast", text: "Guten Abend, ich habe eine Reservierung auf Silva.", translation: "Boa noite, tenho uma reserva no nome de Silva." }
+    - { speaker: "Ana", text: "Herzlich willkommen! Könnten Sie hier unterschreiben? Hier ist Ihr Zimmerschlüssel.", translation: "Bem-vindo! Pode assinar aqui? Aqui está a chave do quarto." }
+    - { speaker: "Gast", text: "Danke. Ist das Restaurant heute Abend offen?", translation: "Obrigado. O restaurante está aberto hoje à noite?" }
+    - { speaker: "Ana", text: "Ja, bis elf Uhr. Möchten Sie einen Tisch?", translation: "Sim, até as onze. O senhor gostaria de uma mesa?" }
+    - { speaker: "Koch", text: "Service, bitte! Achtung, heiß, hinter dir!", translation: "Serviço, por favor! Cuidado, quente, atrás de você!" }
+    - { speaker: "Lea", text: "Ja, Chef!", translation: "Sim, chef!" }
+lessons:
+  - title: "Recepção"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Reservierung", "a reserva"], ["der Zimmerschlüssel", "a chave do quarto"], ["der Gast", "o hóspede"], ["die Handtücher", "as toalhas"]]
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o jeito educado de oferecer?" }
+        options: ["Möchten Sie einen Tisch am Fenster?", "Willst du Tisch Fenster?", "Nimm einen Tisch am Fenster."]
+        solution: { index: 0 }
+        tags: [konjunktiv-hoeflich]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ Sie hier unterschreiben?" }
+        options: ["Könnten", "Sind", "Haben"]
+        solution: { accepted: ["Könnten"] }
+        tags: [konjunktiv-hoeflich]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Ich habe eine Reservierung auf Silva." }
+        options: ["Tenho uma reserva no nome de Silva.", "Quero cancelar a reserva.", "Silva está no quarto."]
+        solution: { index: 0 }
+        tags: [hospitality, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Aqui está a chave do seu quarto." }
+        solution: { accepted: ["Hier ist Ihr Zimmerschlüssel.", "Hier ist Ihr Schlüssel."] }
+        tags: [hospitality]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O hóspede do 204 precisa de toalhas." }
+        distractors: ["brauchen", "die"]
+        solution: { accepted: ["Der Gast in 204 braucht Handtücher ."] }
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Ana: \"Ja, bis elf Uhr.\" — Até que horas o restaurante abre?" }
+        options: ["23h", "11h da manhã", "Não abre hoje"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Könnten Sie hier unterschreiben?" }
+        solution: { accepted: ["Könnten Sie hier unterschreiben?"] }
+        tags: [konjunktiv-hoeflich, listening]
+  - title: "Cozinha"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["schneiden", "cortar"], ["der Kühlschrank", "a geladeira"], ["Achtung, heiß", "cuidado, quente"], ["hinter dir", "atrás de você"]]
+        tags: [kitchen-calls-de]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Alguém grita *Hinter dir!*. O que fazer?" }
+        options: ["Não se mexer: estão passando atrás de você.", "Virar e conversar.", "Desligar o fogão."]
+        solution: { index: 0 }
+        tags: [kitchen-calls-de, culture]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Stell es in den ___." }
+        options: ["Kühlschrank", "Schlüssel", "Gast"]
+        solution: { accepted: ["Kühlschrank"] }
+        tags: [hospitality]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Service, bitte!" }
+        options: ["Prato pronto para servir!", "Limpar a mesa!", "Nova reserva!"]
+        solution: { index: 0 }
+        tags: [kitchen-calls-de, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Na cozinha, o chef fala com você usando…" }
+        options: ["du", "Sie", "ihr"]
+        solution: { index: 0 }
+        explanation: "Cozinha é ambiente de *du*. Com hóspedes e clientes, *Sie*."
+        tags: [kitchen-calls-de, du-sie]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Corta as cebolas, por favor. (informal)" }
+        solution: { accepted: ["Schneid bitte die Zwiebeln.", "Schneide bitte die Zwiebeln.", "Schneid die Zwiebeln, bitte."] }
+        tags: [hospitality]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Cuidado, quente! Atrás de você!" }
+        distractors: ["kalt", "vor"]
+        solution: { accepted: ["Achtung , heiß ! Hinter dir !"] }
+        tags: [kitchen-calls-de]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Achtung, heiß!" }
+        solution: { accepted: ["Achtung, heiß!", "Achtung heiß"] }
+        tags: [kitchen-calls-de, listening]
+  - title: "No salão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Speisekarte", "o cardápio"], ["die Allergie", "a alergia"], ["möchten Sie", "o senhor gostaria"], ["unterschreiben", "assinar"]]
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Cliente: \"Die Speisekarte, bitte.\" Ele quer…" }
+        options: ["o cardápio", "a conta", "a chave"]
+        solution: { index: 0 }
+        tags: [hospitality]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor tem alguma alergia?" }
+        solution: { accepted: ["Haben Sie eine Allergie?", "Haben Sie Allergien?", "Haben Sie irgendwelche Allergien?"] }
+        tags: [hospitality]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ Sie etwas trinken?" }
+        options: ["Möchten", "Möchtest", "Möchte"]
+        solution: { accepted: ["Möchten"] }
+        tags: [konjunktiv-hoeflich]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Aqui está o cardápio." }
+        distractors: ["sind", "der"]
+        solution: { accepted: ["Hier ist die Speisekarte ."] }
+        tags: [hospitality]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Möchten Sie einen Tisch am Fenster?" }
+        options: ["Gostaria de uma mesa perto da janela?", "A janela está aberta?", "Quer pagar na mesa?"]
+        solution: { index: 0 }
+        tags: [konjunktiv-hoeflich, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu poderia ganhar mais toalhas?" }
+        solution: { accepted: ["Könnte ich mehr Handtücher bekommen?", "Könnte ich noch Handtücher bekommen?", "Kann ich mehr Handtücher bekommen?"] }
+        tags: [konjunktiv-hoeflich]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Haben Sie eine Allergie?" }
+        solution: { accepted: ["Haben Sie eine Allergie?"] }
+        tags: [hospitality, listening]

@@ -1,0 +1,202 @@
+course: pt-de
+track: electrical
+level: B1
+unit: 1
+status: reviewed
+title: "Auf der Baustelle: Elektrik"
+goal: "Consigo falar de instalação, quadro e segurança elétrica em alemão"
+grammar:
+  - key: trade-imperative-sie
+    note: "No trabalho as instruções usam o imperativo com *Sie* ou o infinitivo: *Schalten Sie den Strom ab!* / *Strom abschalten!* (placas e manuais)."
+    contrast: "Placa em alemão com verbo no infinitivo no fim (*Nicht berühren!*) é ordem, não frase incompleta."
+  - key: compound-nouns
+    note: "O alemão junta palavras: *der Strom* (corrente) + *der Kreis* (círculo) = *der Stromkreis* (circuito). O artigo é o da última palavra."
+    contrast: "Em português é 'disjuntor do circuito'. Em alemão vira uma palavra só, e o gênero vem do fim: *die Steckdose* (die Dose)."
+items:
+  - { kind: phrase, term: "der Sicherungsautomat", translation: "o disjuntor", example: "Der Sicherungsautomat hat ausgelöst." }
+  - { kind: phrase, term: "der Sicherungskasten", translation: "o quadro de distribuição", example: "Der Sicherungskasten ist im Keller." }
+  - { kind: phrase, term: "die Steckdose", translation: "a tomada", example: "Die Steckdose funktioniert nicht." }
+  - { kind: phrase, term: "das Kabel", translation: "o cabo / fio", example: "Das Kabel ist zu kurz." }
+  - { kind: phrase, term: "der Schalter", translation: "o interruptor", example: "Der Schalter ist kaputt." }
+  - { kind: phrase, term: "der Kurzschluss", translation: "o curto-circuito", example: "Wir haben einen Kurzschluss." }
+  - { kind: phrase, term: "die Spannung", translation: "a tensão", example: "Prüfen Sie die Spannung." }
+  - { kind: phrase, term: "der Stromkreis", translation: "o circuito", example: "Welcher Stromkreis ist das?" }
+  - { kind: phrase, term: "die Erdung", translation: "o aterramento", example: "Die Erdung fehlt." }
+  - { kind: word, term: "abschalten", translation: "desligar", example: "Schalten Sie den Strom ab!" }
+  - { kind: word, term: "ausgelöst", translation: "desarmou (disjuntor)", example: "Die Sicherung hat ausgelöst." }
+  - { kind: phrase, term: "unter Spannung", translation: "energizado", example: "Vorsicht, das Kabel steht unter Spannung!" }
+story:
+  title: "Erster Tag als Elektriker"
+  lines:
+    - { speaker: "Meister", text: "Morgen! Bei der Kundin löst die Sicherung ständig aus.", translation: "Bom dia! Na casa da cliente o disjuntor desarma o tempo todo." }
+    - { speaker: "Rafa", text: "Welcher Stromkreis ist das?", translation: "Qual é o circuito?" }
+    - { speaker: "Meister", text: "Die Küche. Vielleicht ein Kurzschluss in einer Steckdose.", translation: "A cozinha. Talvez um curto numa tomada." }
+    - { speaker: "Rafa", text: "Gut, ich schalte den Strom ab und prüfe die Spannung.", translation: "Certo, eu desligo a energia e meço a tensão." }
+    - { speaker: "Meister", text: "Und kontrollieren Sie die Erdung!", translation: "E confira o aterramento!" }
+    - { speaker: "Rafa", text: "Mache ich. Sicherheit geht vor!", translation: "Pode deixar. Segurança em primeiro lugar!" }
+lessons:
+  - title: "Peças e ferramentas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["die Steckdose", "a tomada"], ["der Schalter", "o interruptor"], ["das Kabel", "o cabo"], ["der Sicherungskasten", "o quadro"]]
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"o disjuntor\"?" }
+        options: ["der Sicherungsautomat", "die Steckdose", "der Schalter"]
+        solution: { index: 0 }
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "*Steck* + *die Dose*. Qual o artigo de *Steckdose*?" }
+        options: ["die", "der", "das"]
+        solution: { index: 0 }
+        explanation: "Em palavra composta o artigo vem da última parte: *die Dose* → *die Steckdose*."
+        tags: [compound-nouns]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Der Sicherungskasten ist im ___. (porão)" }
+        options: ["Keller", "Kabel", "Schalter"]
+        solution: { accepted: ["Keller"] }
+        tags: [electrical]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Die Steckdose funktioniert nicht." }
+        options: ["A tomada não funciona.", "O interruptor está novo.", "O cabo é curto."]
+        solution: { index: 0 }
+        tags: [electrical, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O interruptor está quebrado." }
+        solution: { accepted: ["Der Schalter ist kaputt.", "Der Lichtschalter ist kaputt."] }
+        tags: [electrical]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O cabo é curto demais." }
+        distractors: ["die", "sehr"]
+        solution: { accepted: ["Das Kabel ist zu kurz ."] }
+        tags: [electrical]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Sicherungskasten ist im Keller." }
+        solution: { accepted: ["Der Sicherungskasten ist im Keller."] }
+        tags: [electrical, listening]
+  - title: "Problemas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Kurzschluss", "o curto-circuito"], ["die Spannung", "a tensão"], ["der Stromkreis", "o circuito"], ["die Erdung", "o aterramento"]]
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"O disjuntor desarmou.\"" }
+        options: ["Die Sicherung hat ausgelöst.", "Die Sicherung ist gefallen.", "Die Sicherung hat geschlafen."]
+        solution: { index: 0 }
+        explanation: "Disjuntor que desarma = *auslösen*. *fallen* é cair no chão."
+        tags: [electrical]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Wir haben einen ___ in der Küche." }
+        options: ["Kurzschluss", "Schalter", "Keller"]
+        solution: { accepted: ["Kurzschluss"] }
+        tags: [electrical]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Sicherung löst ständig aus." }
+        options: ["O disjuntor desarma o tempo todo.", "O disjuntor está desligado.", "O disjuntor é novo."]
+        solution: { index: 0 }
+        tags: [electrical, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Qual circuito é esse?" }
+        solution: { accepted: ["Welcher Stromkreis ist das?", "Welcher Stromkreis ist es?"] }
+        tags: [compound-nouns]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O aterramento está faltando." }
+        distractors: ["der", "ist"]
+        solution: { accepted: ["Die Erdung fehlt ."] }
+        tags: [electrical]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Kundin: \"Wenn ich die Mikrowelle einschalte, geht das Licht aus.\" — Provável causa?" }
+        options: ["O circuito está sobrecarregado e o disjuntor desarma.", "O micro-ondas está fora da tomada.", "Falta uma lâmpada."]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der Sicherungsautomat hat ausgelöst." }
+        solution: { accepted: ["Der Sicherungsautomat hat ausgelöst."] }
+        tags: [electrical, listening]
+  - title: "Segurança"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como dar a ordem \"Desligue a energia!\" (formal)?" }
+        options: ["Schalten Sie den Strom ab!", "Sie schalten den Strom vielleicht.", "Abschalten Sie Strom!"]
+        solution: { index: 0 }
+        explanation: "*abschalten* é separável: no imperativo o *ab* vai para o fim."
+        tags: [trade-imperative-sie, separable-verbs]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Vorsicht, das Kabel steht unter ___!" }
+        options: ["Spannung", "Schalter", "Erdung"]
+        solution: { accepted: ["Spannung"] }
+        tags: [electrical]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["abschalten", "desligar"], ["ausgelöst", "desarmou"], ["unter Spannung", "energizado"], ["der Sicherungsautomat", "o disjuntor"]]
+        tags: [electrical]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meça a tensão! (formal)" }
+        solution: { accepted: ["Prüfen Sie die Spannung!", "Messen Sie die Spannung!"] }
+        tags: [trade-imperative-sie]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu desligo a energia." }
+        distractors: ["abschalte", "an"]
+        solution: { accepted: ["Ich schalte den Strom ab ."] }
+        tags: [separable-verbs]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Kontrollieren Sie die Erdung!" }
+        options: ["Confira o aterramento!", "Desligue o aterramento!", "O aterramento está solto."]
+        solution: { index: 0 }
+        tags: [trade-imperative-sie, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Placa na porta do quadro: *Nicht berühren!* O que significa?" }
+        options: ["Não toque!", "Não abra!", "Não fume!"]
+        solution: { index: 0 }
+        tags: [trade-imperative-sie, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Schalten Sie den Strom ab!" }
+        solution: { accepted: ["Schalten Sie den Strom ab!"] }
+        tags: [trade-imperative-sie, listening]

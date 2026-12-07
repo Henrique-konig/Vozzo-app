@@ -81,6 +81,8 @@ export const unitFileSchema = z.object({
   course: nonEmpty,
   level: cefrSchema,
   unit: z.number().int().min(1),
+  /** Professional track (e.g. "electrical"): its own path, outside the CEFR path and the exams. */
+  track: z.string().regex(/^[a-z-]+$/).optional(),
   status: z.enum(["draft", "reviewed"]),
   title: nonEmpty,
   goal: nonEmpty,

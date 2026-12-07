@@ -1,0 +1,197 @@
+course: pt-en
+track: tech
+level: B1
+unit: 1
+status: reviewed
+title: "On the job: software"
+goal: "Consigo participar da daily, reportar bugs e falar de deploy em inglês"
+grammar:
+  - key: present-continuous-status
+    note: "Na daily, status usa o *present continuous*: *I'm working on the login page*, *I'm still fixing that bug*."
+    contrast: "Não diga *I work on the login* para algo em andamento: soa como rotina permanente."
+  - key: blocked-by
+    note: "Para impedimentos: *I'm blocked by…*, *I'm waiting on…*, *I need a review on…*."
+    contrast: "'Estou travado' não é *I'm locked*: é *I'm blocked* ou *I'm stuck*."
+items:
+  - { kind: word, term: "bug", translation: "defeito / bug", example: "I found a bug in the checkout." }
+  - { kind: word, term: "deploy", translation: "publicar / implantar", example: "We deploy on Fridays." }
+  - { kind: phrase, term: "pull request", translation: "pedido de merge (PR)", example: "Can you review my pull request?" }
+  - { kind: phrase, term: "code review", translation: "revisão de código", example: "The code review took an hour." }
+  - { kind: word, term: "blocked", translation: "bloqueado / impedido", example: "I'm blocked by the API team." }
+  - { kind: word, term: "stuck", translation: "travado (sem saber seguir)", example: "I'm stuck on this test." }
+  - { kind: phrase, term: "working on", translation: "trabalhando em", example: "I'm working on the login page." }
+  - { kind: word, term: "fix", translation: "corrigir / correção", example: "I'll fix it today." }
+  - { kind: word, term: "rollback", translation: "reverter (versão)", example: "We need a rollback now." }
+  - { kind: word, term: "outage", translation: "queda / indisponibilidade", example: "There was an outage last night." }
+  - { kind: phrase, term: "stand-up", translation: "daily (reunião rápida)", example: "See you at stand-up." }
+story:
+  title: "Daily stand-up"
+  lines:
+    - { speaker: "Lead", text: "Morning, everyone. Bruno, what are you working on?", translation: "Bom dia, pessoal. Bruno, no que você está trabalhando?" }
+    - { speaker: "Bruno", text: "I'm still fixing the payment bug.", translation: "Ainda estou corrigindo o bug do pagamento." }
+    - { speaker: "Lead", text: "Any blockers?", translation: "Algum impedimento?" }
+    - { speaker: "Bruno", text: "Yes, I'm waiting on the API team. And I need a review on my pull request.", translation: "Sim, estou esperando o time da API. E preciso de revisão no meu PR." }
+    - { speaker: "Lead", text: "I'll review it after the call. Can we deploy by Thursday?", translation: "Eu reviso depois da chamada. Dá pra publicar até quinta?" }
+    - { speaker: "Bruno", text: "If the review is quick, yes.", translation: "Se a revisão for rápida, sim." }
+lessons:
+  - title: "Na daily"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["deadline", "prazo"], ["stand-up", "daily"], ["fix", "corrigir"], ["working on", "trabalhando em"]]
+        tags: [tech]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Na daily: \"Estou trabalhando na página de login.\"" }
+        options: ["I'm working on the login page.", "I work on the login page.", "I am work in the login page."]
+        solution: { index: 0 }
+        tags: [present-continuous-status]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "I'm still ___ the payment bug." }
+        options: ["fixing", "fix", "fixed"]
+        solution: { accepted: ["fixing"] }
+        tags: [present-continuous-status]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Any blockers?" }
+        options: ["Algum impedimento?", "Alguma pergunta?", "Algum bug novo?"]
+        solution: { index: 0 }
+        tags: [blocked-by, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O prazo é na próxima terça." }
+        solution: { accepted: ["The deadline is next Tuesday.", "The deadline is on Tuesday next week."] }
+        tags: [tech]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Te vejo na daily." }
+        distractors: ["in", "look"]
+        solution: { accepted: ["See you at stand-up ."] }
+        tags: [tech]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Bruno: \"I'm waiting on the API team.\" — Qual é a situação?" }
+        options: ["Ele depende de outro time para continuar.", "Ele está esperando o almoço.", "Ele terminou a tarefa."]
+        solution: { index: 0 }
+        tags: [blocked-by, reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "I'm working on the login page." }
+        solution: { accepted: ["I'm working on the login page.", "I am working on the login page."] }
+        tags: [present-continuous-status, listening]
+  - title: "Bugs e revisão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["bug", "defeito"], ["pull request", "pedido de merge"], ["code review", "revisão de código"], ["stuck", "travado"]]
+        tags: [tech]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Estou travado nesse teste.\"" }
+        options: ["I'm stuck on this test.", "I'm locked in this test.", "I'm closed on this test."]
+        solution: { index: 0 }
+        tags: [blocked-by]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Can you review my pull ___?" }
+        options: ["request", "order", "ask"]
+        solution: { accepted: ["request"] }
+        tags: [tech]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Encontrei um bug no checkout." }
+        solution: { accepted: ["I found a bug in the checkout.", "I found a bug on the checkout."] }
+        tags: [tech]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Preciso de uma revisão no meu PR." }
+        distractors: ["make", "at"]
+        solution: { accepted: ["I need a review on my pull request ."] }
+        tags: [blocked-by]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "The code review took an hour." }
+        options: ["A revisão de código levou uma hora.", "O código levou uma hora para rodar.", "A revisão começa em uma hora."]
+        solution: { index: 0 }
+        tags: [tech, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu corrijo hoje." }
+        solution: { accepted: ["I'll fix it today.", "I will fix it today."] }
+        tags: [tech]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "I'm blocked by the API team." }
+        solution: { accepted: ["I'm blocked by the API team.", "I am blocked by the API team."] }
+        tags: [blocked-by, listening]
+  - title: "Deploy e incidentes"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["deploy", "publicar"], ["rollback", "reverter"], ["outage", "queda"], ["blocked", "bloqueado"]]
+        tags: [tech]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "O site caiu depois da nova versão. O que você pede?" }
+        options: ["We need a rollback now.", "We need a deadline now.", "We need a stand-up now."]
+        solution: { index: 0 }
+        tags: [tech]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "There was an ___ last night." }
+        options: ["outage", "outlet", "output"]
+        solution: { accepted: ["outage"] }
+        tags: [tech]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Can we deploy by Thursday?" }
+        options: ["Dá pra publicar até quinta?", "Podemos testar na quinta?", "Vamos reverter na quinta?"]
+        solution: { index: 0 }
+        tags: [tech, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Nós publicamos às sextas." }
+        solution: { accepted: ["We deploy on Fridays.", "We deploy every Friday."] }
+        tags: [tech]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Estamos fazendo o deploy agora." }
+        distractors: ["deploys", "is"]
+        solution: { accepted: ["We're deploying now ."] }
+        tags: [present-continuous-status]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Mensagem no Slack: \"Heads-up: prod is down, rolling back.\" — O que está acontecendo?" }
+        options: ["Produção caiu e estão revertendo a versão.", "Estão publicando uma versão nova.", "Alguém pediu folga."]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "We need a rollback now." }
+        solution: { accepted: ["We need a rollback now."] }
+        tags: [tech, listening]

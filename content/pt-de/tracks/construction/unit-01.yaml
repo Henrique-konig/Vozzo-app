@@ -1,0 +1,201 @@
+course: pt-de
+track: construction
+level: B1
+unit: 1
+status: reviewed
+title: "Auf dem Bau"
+goal: "Consigo falar de materiais, medidas e segurança na obra em alemão"
+grammar:
+  - key: muessen-duerfen
+    note: "Obrigação: *Sie müssen einen Helm tragen.* Proibição: *Sie dürfen hier nicht rauchen.* (não pode)."
+    contrast: "*Sie müssen nicht* = não precisa. 'Não pode' é *nicht dürfen*. Trocar os dois em obra é perigoso."
+  - key: measures-de
+    note: "Medidas: *Die Wand ist drei Meter hoch* (alta), *zwei Meter lang* (comprida), *zehn Zentimeter dick* (grossa). O adjetivo vem depois da medida."
+    contrast: "Em português 'tem 3 m de altura'. Em alemão: *ist 3 Meter hoch*."
+items:
+  - { kind: phrase, term: "der Helm", translation: "o capacete", example: "Tragen Sie Ihren Helm!" }
+  - { kind: phrase, term: "das Gerüst", translation: "o andaime", example: "Das Gerüst ist nicht sicher." }
+  - { kind: phrase, term: "der Beton", translation: "o concreto", example: "Der Beton muss trocknen." }
+  - { kind: phrase, term: "der Ziegel", translation: "o tijolo", example: "Wir brauchen zweihundert Ziegel." }
+  - { kind: phrase, term: "die Bohrmaschine", translation: "a furadeira", example: "Gib mir die Bohrmaschine." }
+  - { kind: phrase, term: "das Maßband", translation: "a trena", example: "Nimm das Maßband." }
+  - { kind: phrase, term: "die Wasserwaage", translation: "o nível (ferramenta)", example: "Prüf das mit der Wasserwaage." }
+  - { kind: phrase, term: "die Baustelle", translation: "a obra / canteiro", example: "Die Baustelle öffnet um sieben." }
+  - { kind: phrase, term: "der Träger", translation: "a viga", example: "Der Stahlträger ist schwer." }
+  - { kind: phrase, term: "die Warnweste", translation: "o colete refletivo", example: "Zieh die Warnweste an." }
+  - { kind: word, term: "hoch", translation: "alto", example: "Die Wand ist drei Meter hoch." }
+  - { kind: word, term: "dürfen", translation: "poder (permissão)", example: "Hier dürfen Sie nicht rauchen." }
+story:
+  title: "Morgenbesprechung"
+  lines:
+    - { speaker: "Polier", text: "Morgen, Leute! Alle tragen Helm und Warnweste.", translation: "Bom dia, pessoal! Todos de capacete e colete." }
+    - { speaker: "Polier", text: "Heute müssen wir die Wand im zweiten Stock fertig machen.", translation: "Hoje temos que terminar a parede do segundo andar." }
+    - { speaker: "Diego", text: "Wie hoch ist die Wand?", translation: "Qual a altura da parede?" }
+    - { speaker: "Polier", text: "Drei Meter. Und das Gerüst auf der Ostseite dürft ihr nicht benutzen.", translation: "Três metros. E o andaime do lado leste vocês não podem usar." }
+    - { speaker: "Diego", text: "Alles klar. Haben wir genug Ziegel?", translation: "Beleza. Temos tijolo suficiente?" }
+    - { speaker: "Polier", text: "Der Lkw kommt um zehn.", translation: "O caminhão chega às dez." }
+lessons:
+  - title: "Ferramentas e materiais"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["der Ziegel", "o tijolo"], ["der Beton", "o concreto"], ["die Bohrmaschine", "a furadeira"], ["der Träger", "a viga"]]
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"trena\"?" }
+        options: ["das Maßband", "die Wasserwaage", "der Helm"]
+        solution: { index: 0 }
+        tags: [construction]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Prüf das mit der ___." }
+        options: ["Wasserwaage", "Warnweste", "Baustelle"]
+        solution: { accepted: ["Wasserwaage"] }
+        tags: [construction]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Gib mir die Bohrmaschine." }
+        options: ["Me passa a furadeira.", "Me passa o martelo.", "Me passa a trena."]
+        solution: { index: 0 }
+        tags: [construction, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Precisamos de duzentos tijolos." }
+        solution: { accepted: ["Wir brauchen zweihundert Ziegel.", "Wir brauchen 200 Ziegel."] }
+        tags: [construction]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O concreto precisa secar." }
+        distractors: ["zu", "die"]
+        solution: { accepted: ["Der Beton muss trocknen ."] }
+        commonErrorKeys: [modal-zu]
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"Der Stahlträger ist schwer.\" — Do que se fala?" }
+        options: ["Uma viga de aço pesada", "Um tijolo leve", "Uma furadeira nova"]
+        solution: { index: 0 }
+        tags: [reading, compound-nouns]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Nimm das Maßband." }
+        solution: { accepted: ["Nimm das Maßband."] }
+        tags: [construction, listening]
+  - title: "Medidas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["hoch", "alto"], ["die Baustelle", "a obra"], ["die Wasserwaage", "o nível"], ["das Maßband", "a trena"]]
+        tags: [measures-de]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"A parede tem 3 metros de altura.\"" }
+        options: ["Die Wand ist drei Meter hoch.", "Die Wand hat drei Meter Höhe hoch.", "Die Wand ist hoch drei Meter."]
+        solution: { index: 0 }
+        tags: [measures-de]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Das Brett ist zwei Meter ___. (comprido)" }
+        options: ["lang", "hoch", "dick"]
+        solution: { accepted: ["lang"] }
+        tags: [measures-de]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Wand ist drei Meter hoch." }
+        options: ["A parede tem 3 metros de altura.", "A parede tem 3 metros de largura.", "A parede tem 30 tijolos."]
+        solution: { index: 0 }
+        tags: [measures-de, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Qual a altura da parede?" }
+        solution: { accepted: ["Wie hoch ist die Wand?"] }
+        tags: [measures-de]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A obra abre às sete." }
+        distractors: ["am", "der"]
+        solution: { accepted: ["Die Baustelle öffnet um sieben ."] }
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "*zehn Zentimeter dick* descreve…" }
+        options: ["a espessura", "a altura", "o peso"]
+        solution: { index: 0 }
+        tags: [measures-de]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wie hoch ist die Wand?" }
+        solution: { accepted: ["Wie hoch ist die Wand?"] }
+        tags: [measures-de, listening]
+  - title: "Segurança"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["der Helm", "o capacete"], ["die Warnweste", "o colete"], ["das Gerüst", "o andaime"], ["dürfen", "poder"]]
+        tags: [construction]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Aqui o senhor NÃO PODE fumar.\"" }
+        options: ["Hier dürfen Sie nicht rauchen.", "Hier müssen Sie nicht rauchen.", "Hier können Sie nicht zu rauchen."]
+        solution: { index: 0 }
+        explanation: "*nicht müssen* = não precisa. Proibição = *nicht dürfen*."
+        tags: [muessen-duerfen]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Sie ___ einen Helm tragen." }
+        options: ["müssen", "müsst", "muss"]
+        solution: { accepted: ["müssen"] }
+        tags: [muessen-duerfen]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O andaime não é seguro." }
+        solution: { accepted: ["Das Gerüst ist nicht sicher."] }
+        tags: [construction]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Vista o colete refletivo." }
+        distractors: ["ziehst", "auf"]
+        solution: { accepted: ["Zieh die Warnweste an ."] }
+        tags: [construction, separable-verbs]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Heute müssen wir die Wand fertig machen." }
+        options: ["Hoje temos que terminar a parede.", "Hoje não precisamos da parede.", "Hoje começamos a parede."]
+        solution: { index: 0 }
+        tags: [muessen-duerfen, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Polier: \"Das Gerüst auf der Ostseite dürft ihr nicht benutzen.\" — Onde é proibido subir?" }
+        options: ["No andaime do lado leste", "No andaime do lado oeste", "Em qualquer andaime"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Tragen Sie Ihren Helm!" }
+        solution: { accepted: ["Tragen Sie Ihren Helm!"] }
+        tags: [muessen-duerfen, listening]

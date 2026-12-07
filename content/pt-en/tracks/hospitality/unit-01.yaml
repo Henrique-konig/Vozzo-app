@@ -1,0 +1,198 @@
+course: pt-en
+track: hospitality
+level: A2
+unit: 1
+status: reviewed
+title: "Kitchen and front desk"
+goal: "Consigo trabalhar na cozinha e na recepção de hotel em inglês"
+grammar:
+  - key: polite-requests
+    note: "Atendimento educado: *Would you like…?*, *Can I get you…?*, *Could you sign here, please?*, *I'll be right with you.*"
+    contrast: "*Do you want…?* funciona, mas no atendimento soa seco. Prefira *Would you like…?*"
+  - key: kitchen-calls
+    note: "Na cozinha profissional: *Yes, chef!*, *Behind!* (estou passando atrás), *Hot!* (cuidado, quente), *Order up!* (prato pronto), *86 the salmon* (acabou o salmão)."
+    contrast: "Essas chamadas são curtas de propósito: segurança. Não é falta de educação."
+items:
+  - { kind: word, term: "reservation", translation: "reserva", example: "I have a reservation under Silva." }
+  - { kind: phrase, term: "check-in", translation: "check-in / entrada", example: "Check-in is at 3 p.m." }
+  - { kind: phrase, term: "room key", translation: "chave do quarto", example: "Here's your room key." }
+  - { kind: word, term: "guest", translation: "hóspede / cliente", example: "The guest in 204 needs towels." }
+  - { kind: word, term: "towels", translation: "toalhas", example: "Could I get more towels?" }
+  - { kind: phrase, term: "order up", translation: "pedido pronto!", example: "Order up, table five!" }
+  - { kind: word, term: "behind", translation: "atrás (passando!)", example: "Behind! Hot pan!" }
+  - { kind: word, term: "chop", translation: "picar", example: "Chop the onions, please." }
+  - { kind: word, term: "fridge", translation: "geladeira", example: "Put it in the walk-in fridge." }
+  - { kind: phrase, term: "would you like", translation: "o senhor gostaria", example: "Would you like a table by the window?" }
+  - { kind: word, term: "bill", translation: "conta", example: "Can I have the bill, please?" }
+  - { kind: word, term: "allergy", translation: "alergia", example: "Do you have any food allergy?" }
+story:
+  title: "Busy Friday"
+  lines:
+    - { speaker: "Guest", text: "Hi, I have a reservation under Silva.", translation: "Oi, tenho uma reserva no nome de Silva." }
+    - { speaker: "Ana", text: "Welcome! Could you sign here, please? Here's your room key.", translation: "Bem-vindo! Pode assinar aqui, por favor? Aqui está a chave." }
+    - { speaker: "Guest", text: "Thanks. Is the restaurant open tonight?", translation: "Obrigado. O restaurante abre hoje à noite?" }
+    - { speaker: "Ana", text: "Yes, until eleven. Would you like a table?", translation: "Sim, até as onze. O senhor gostaria de uma mesa?" }
+    - { speaker: "Chef", text: "Order up, table five! Behind, hot pan!", translation: "Pedido pronto, mesa cinco! Atrás, panela quente!" }
+    - { speaker: "Cook", text: "Yes, chef!", translation: "Sim, chef!" }
+lessons:
+  - title: "Recepção"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["reservation", "reserva"], ["room key", "chave do quarto"], ["guest", "hóspede"], ["towels", "toalhas"]]
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o jeito mais educado de oferecer?" }
+        options: ["Would you like a table by the window?", "You want table window?", "Take a table by the window."]
+        solution: { index: 0 }
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ you sign here, please?" }
+        options: ["Could", "Do", "Are"]
+        solution: { accepted: ["Could"] }
+        tags: [polite-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "I have a reservation under Silva." }
+        options: ["Tenho uma reserva no nome de Silva.", "Quero cancelar a reserva.", "Silva está no quarto."]
+        solution: { index: 0 }
+        tags: [hospitality, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O check-in é às 3 da tarde." }
+        solution: { accepted: ["Check-in is at 3 p.m.", "Check-in is at three p.m.", "Check-in is at 3 pm.", "Check-in is at three in the afternoon."] }
+        tags: [hospitality]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O hóspede do 204 precisa de toalhas." }
+        distractors: ["need", "towel"]
+        solution: { accepted: ["The guest in 204 needs towels ."] }
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Hóspede: \"Is the restaurant open tonight?\" Ana: \"Yes, until eleven.\" — Até que horas abre?" }
+        options: ["23h", "11h da manhã", "Não abre hoje"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Here's your room key." }
+        solution: { accepted: ["Here's your room key.", "Here is your room key."] }
+        tags: [hospitality, listening]
+  - title: "Cozinha"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["chop", "picar"], ["fridge", "geladeira"], ["order up", "pedido pronto"], ["behind", "atrás"]]
+        tags: [kitchen-calls]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Um cozinheiro grita *Behind!*. O que fazer?" }
+        options: ["Não se mexer: ele está passando atrás de você.", "Virar para trás e conversar.", "Desligar o fogão."]
+        solution: { index: 0 }
+        tags: [kitchen-calls, culture]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "___ the onions, please." }
+        options: ["Chop", "Shop", "Chip"]
+        solution: { accepted: ["Chop"] }
+        tags: [hospitality]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Order up, table five!" }
+        options: ["Pedido pronto, mesa cinco!", "Nova comanda, mesa cinco!", "Limpar a mesa cinco!"]
+        solution: { index: 0 }
+        tags: [kitchen-calls, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "O chef diz *86 the salmon*. O que aconteceu?" }
+        options: ["Acabou o salmão.", "Faça 86 salmões.", "O salmão está no forno."]
+        solution: { index: 0 }
+        tags: [kitchen-calls, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Coloque na geladeira." }
+        solution: { accepted: ["Put it in the fridge.", "Put it in the walk-in fridge."] }
+        tags: [hospitality]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Atrás! Panela quente!" }
+        distractors: ["back", "pot"]
+        solution: { accepted: ["Behind ! Hot pan !"] }
+        tags: [kitchen-calls]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Chop the onions, please." }
+        solution: { accepted: ["Chop the onions, please."] }
+        tags: [hospitality, listening]
+  - title: "No salão"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["bill", "conta"], ["allergy", "alergia"], ["would you like", "o senhor gostaria"], ["check-in", "entrada"]]
+        tags: [hospitality]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Cliente: \"Can I have the bill, please?\" Ele quer…" }
+        options: ["a conta", "o cardápio", "uma nota de dinheiro"]
+        solution: { index: 0 }
+        tags: [hospitality]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor tem alguma alergia alimentar?" }
+        solution: { accepted: ["Do you have any food allergy?", "Do you have any food allergies?", "Do you have a food allergy?"] }
+        tags: [polite-requests]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Can I ___ you something to drink?" }
+        options: ["get", "take", "make"]
+        solution: { accepted: ["get"] }
+        tags: [polite-requests]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Já te atendo." }
+        distractors: ["attend", "go"]
+        solution: { accepted: ["I'll be right with you ."] }
+        tags: [polite-requests]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Would you like a table by the window?" }
+        options: ["Gostaria de uma mesa perto da janela?", "A janela está aberta?", "Quer pagar na mesa?"]
+        solution: { index: 0 }
+        tags: [polite-requests, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Posso pegar mais toalhas?" }
+        solution: { accepted: ["Could I get more towels?", "Can I get more towels?", "Could I have more towels?", "Can I have more towels?"] }
+        tags: [polite-requests]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Can I have the bill, please?" }
+        solution: { accepted: ["Can I have the bill, please?", "Can I have the bill please?"] }
+        tags: [hospitality, listening]

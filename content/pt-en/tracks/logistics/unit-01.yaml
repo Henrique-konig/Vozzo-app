@@ -1,0 +1,198 @@
+course: pt-en
+track: logistics
+level: A2
+unit: 1
+status: reviewed
+title: "In the warehouse"
+goal: "Consigo trabalhar no armazém: estoque, separação, entrega e turno em inglês"
+grammar:
+  - key: there-is-are-stock
+    note: "Estoque: *There are twenty boxes left*, *There's no more tape*, *How many pallets are there?*"
+    contrast: "'Tem 20 caixas' não é *Have 20 boxes*: é *There are 20 boxes*."
+  - key: shift-times
+    note: "Turnos: *I'm on the night shift*, *My shift ends at six*, *Can you cover my shift?* (me cobrir)."
+    contrast: "Na escala, 'pegar o turno de alguém' é *cover someone's shift*."
+items:
+  - { kind: word, term: "warehouse", translation: "armazém / depósito", example: "The warehouse is huge." }
+  - { kind: word, term: "pallet", translation: "palete", example: "Move this pallet to dock 3." }
+  - { kind: word, term: "forklift", translation: "empilhadeira", example: "Only certified staff can drive the forklift." }
+  - { kind: word, term: "shipment", translation: "remessa / carga", example: "The shipment is late." }
+  - { kind: word, term: "inventory", translation: "estoque / inventário", example: "We count the inventory on Mondays." }
+  - { kind: word, term: "dock", translation: "doca", example: "The truck is at dock 2." }
+  - { kind: word, term: "label", translation: "etiqueta", example: "Scan the label first." }
+  - { kind: word, term: "scan", translation: "escanear / bipar", example: "Scan every box." }
+  - { kind: phrase, term: "out of stock", translation: "sem estoque", example: "This item is out of stock." }
+  - { kind: phrase, term: "night shift", translation: "turno da noite", example: "I'm on the night shift this week." }
+  - { kind: phrase, term: "cover my shift", translation: "cobrir meu turno", example: "Can you cover my shift on Friday?" }
+  - { kind: word, term: "damaged", translation: "danificado / avariado", example: "Two boxes arrived damaged." }
+story:
+  title: "Late shipment"
+  lines:
+    - { speaker: "Supervisor", text: "The shipment from Chicago is late. It arrives at dock 2 at ten.", translation: "A carga de Chicago está atrasada. Chega na doca 2 às dez." }
+    - { speaker: "Joana", text: "How many pallets are there?", translation: "Quantos paletes são?" }
+    - { speaker: "Supervisor", text: "Twelve. Scan every label and check for damaged boxes.", translation: "Doze. Bipe todas as etiquetas e veja se tem caixa avariada." }
+    - { speaker: "Joana", text: "OK. Can I use the forklift?", translation: "Certo. Posso usar a empilhadeira?" }
+    - { speaker: "Supervisor", text: "Yes, you're certified. And the blue item is out of stock, so tell sales.", translation: "Sim, você é habilitada. E o item azul está sem estoque, avise as vendas." }
+    - { speaker: "Joana", text: "Will do!", translation: "Pode deixar!" }
+lessons:
+  - title: "No armazém"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["warehouse", "armazém"], ["pallet", "palete"], ["forklift", "empilhadeira"], ["dock", "doca"]]
+        tags: [logistics]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Tem vinte caixas sobrando.\"" }
+        options: ["There are twenty boxes left.", "Have twenty boxes left.", "It has twenty boxes left."]
+        solution: { index: 0 }
+        tags: [there-is-are-stock]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "How many pallets ___ there?" }
+        options: ["are", "is", "have"]
+        solution: { accepted: ["are"] }
+        tags: [there-is-are-stock]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Move this pallet to dock 3." }
+        options: ["Leve este palete para a doca 3.", "Abra a doca 3.", "Conte os paletes da doca 3."]
+        solution: { index: 0 }
+        tags: [logistics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O caminhão está na doca 2." }
+        solution: { accepted: ["The truck is at dock 2.", "The truck is at dock two.", "The truck's at dock 2."] }
+        tags: [logistics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Só funcionários habilitados podem dirigir a empilhadeira." }
+        distractors: ["drives", "must"]
+        solution: { accepted: ["Only certified staff can drive the forklift ."] }
+        tags: [logistics]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "\"The warehouse is huge.\" — Como é o armazém?" }
+        options: ["Enorme", "Pequeno", "Vazio"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Scan every box." }
+        solution: { accepted: ["Scan every box."] }
+        tags: [logistics, listening]
+  - title: "Recebimento"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["shipment", "remessa"], ["label", "etiqueta"], ["scan", "bipar"], ["damaged", "avariado"]]
+        tags: [logistics]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "___ the label first." }
+        options: ["Scan", "Scene", "Skin"]
+        solution: { accepted: ["Scan"] }
+        tags: [logistics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Two boxes arrived damaged." }
+        options: ["Duas caixas chegaram avariadas.", "Duas caixas não chegaram.", "Faltam duas etiquetas."]
+        solution: { index: 0 }
+        tags: [logistics, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A carga está atrasada." }
+        solution: { accepted: ["The shipment is late.", "The shipment is delayed."] }
+        tags: [logistics]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não tem mais fita." }
+        distractors: ["have", "any"]
+        solution: { accepted: ["There's no more tape ."] }
+        tags: [there-is-are-stock]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Supervisor: \"Scan every label and check for damaged boxes.\" — O que fazer?" }
+        options: ["Bipar etiquetas e procurar caixas avariadas", "Jogar fora as caixas", "Trocar as etiquetas"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"inventário\" (contagem de estoque)?" }
+        options: ["inventory", "invention", "invitation"]
+        solution: { index: 0 }
+        tags: [logistics]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "The shipment is late." }
+        solution: { accepted: ["The shipment is late."] }
+        tags: [logistics, listening]
+  - title: "Estoque e turno"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["inventory", "inventário"], ["out of stock", "sem estoque"], ["night shift", "turno da noite"], ["cover my shift", "cobrir meu turno"]]
+        tags: [shift-times]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Um colega pergunta: \"Can you cover my shift on Friday?\" Ele quer…" }
+        options: ["que você trabalhe no lugar dele na sexta", "que você cubra os paletes", "folga na sexta para você"]
+        solution: { index: 0 }
+        tags: [shift-times]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "This item is out of ___." }
+        options: ["stock", "stuck", "stack"]
+        solution: { accepted: ["stock"] }
+        tags: [logistics]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou no turno da noite esta semana." }
+        solution: { accepted: ["I'm on the night shift this week.", "I am on the night shift this week.", "I work the night shift this week."] }
+        tags: [shift-times]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Contamos o estoque às segundas." }
+        distractors: ["in", "counts"]
+        solution: { accepted: ["We count the inventory on Mondays ."] }
+        tags: [logistics]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "My shift ends at six." }
+        options: ["Meu turno termina às seis.", "Meu turno começa às seis.", "Tenho seis turnos."]
+        solution: { index: 0 }
+        tags: [shift-times, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Você pode cobrir meu turno na sexta?" }
+        solution: { accepted: ["Can you cover my shift on Friday?", "Could you cover my shift on Friday?"] }
+        tags: [shift-times]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "This item is out of stock." }
+        solution: { accepted: ["This item is out of stock."] }
+        tags: [logistics, listening]
