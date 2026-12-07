@@ -1,0 +1,264 @@
+course: pt-de
+level: C2
+unit: 3
+status: reviewed
+title: "Als ob es ein Traum wäre"
+goal: "Leio e escrevo textos literários, com comparações irreais e o ritmo da narrativa alemã"
+grammar:
+  - key: als-ob
+    note: "*als ob* / *als wenn* + Konjunktiv II (verbo no fim) = 'como se': *Er tut so, als ob er nichts wüsste.* Variante literária: *als* + verbo logo depois: *Er tat so, **als wüsste** er nichts.*"
+    contrast: "Em português 'como se' pede subjuntivo ('soubesse'). Em alemão é Konjunktiv II: *wüsste, wäre, hätte*."
+  - key: literarisches-praeteritum
+    note: "Romances e contos narram no Präteritum, inclusive verbos que na fala iriam para o Perfekt: *Sie öffnete die Tür. Draußen schneite es.* O Plusquamperfekt marca o que veio antes: *Er hatte lange gewartet.*"
+    contrast: "Se você escrever uma história no Perfekt (*Sie hat die Tür geöffnet*), soa como alguém contando um caso oralmente, não como literatura."
+  - key: stilmittel
+    note: "Recursos de estilo: comparação com *wie* (*kalt wie Eis*), metáfora (*ein Meer von Lichtern*), inversão para ênfase (*Still war es.* em vez de *Es war still.*)."
+    contrast: "A inversão é rara na fala, mas comum na literatura para dar ritmo."
+items:
+  - { kind: phrase, term: "als ob", translation: "como se", example: "Er tut so, als ob er nichts wüsste." }
+  - { kind: word, term: "wüsste", translation: "soubesse", example: "… als wüsste er nichts." }
+  - { kind: phrase, term: "tut so", translation: "finge / faz de conta", example: "Sie tut so, als ob sie schliefe." }
+  - { kind: word, term: "öffnete", translation: "abriu", example: "Sie öffnete die Tür." }
+  - { kind: word, term: "schneite", translation: "nevava", example: "Draußen schneite es." }
+  - { kind: word, term: "flüsterte", translation: "sussurrou", example: "„Komm“, flüsterte sie." }
+  - { kind: word, term: "plötzlich", translation: "de repente", example: "Plötzlich klopfte es." }
+  - { kind: word, term: "still", translation: "silencioso", example: "Still war es im Haus." }
+  - { kind: word, term: "dunkel", translation: "escuro", example: "Es war dunkel und kalt." }
+  - { kind: word, term: "Erinnerung", translation: "lembrança / memória", example: "Die Erinnerung war wie ein Traum." }
+  - { kind: word, term: "Kälte", translation: "o frio", example: "Er spürte die Kälte." }
+  - { kind: word, term: "Sehnsucht", translation: "saudade / anseio", example: "Sie spürte eine tiefe Sehnsucht." }
+  - { kind: word, term: "spürte", translation: "sentiu", example: "Er spürte die Kälte." }
+  - { kind: word, term: "Fenster", translation: "janela", example: "Sie stand am Fenster." }
+  - { kind: word, term: "Lichtern", translation: "luzes (dativo)", example: "ein Meer von Lichtern" }
+  - { kind: word, term: "längst", translation: "há muito tempo / já faz tempo", example: "Er war längst gegangen." }
+story:
+  title: "Der Brief"
+  lines:
+    - { speaker: "Erzähler", text: "Still war es im Haus. Draußen schneite es seit Stunden.", translation: "Silêncio na casa. Lá fora nevava havia horas." }
+    - { speaker: "Erzähler", text: "Marta stand am Fenster und sah auf das Meer von Lichtern unter ihr.", translation: "Marta estava à janela e olhava o mar de luzes abaixo dela." }
+    - { speaker: "Erzähler", text: "Plötzlich klopfte es. Sie öffnete die Tür, doch niemand war da.", translation: "De repente bateram à porta. Ela abriu, mas não havia ninguém." }
+    - { speaker: "Erzähler", text: "Auf dem Boden lag ein Brief. Die Schrift kannte sie, als hätte sie sie gestern erst gesehen.", translation: "No chão havia uma carta. Ela conhecia a letra, como se a tivesse visto ontem mesmo." }
+    - { speaker: "Erzähler", text: "Er war längst gegangen, vor zwanzig Jahren, ohne ein Wort.", translation: "Ele tinha partido havia muito tempo, vinte anos antes, sem uma palavra." }
+    - { speaker: "Erzähler", text: "Sie spürte eine tiefe Sehnsucht, als ob die Zeit stehen geblieben wäre.", translation: "Ela sentiu um anseio profundo, como se o tempo tivesse parado." }
+    - { speaker: "Erzähler", text: "„Endlich“, flüsterte sie, und öffnete den Brief.", translation: "'Finalmente', sussurrou ela, e abriu a carta." }
+lessons:
+  - title: "Como se"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Er tut so, als ob er nichts ___." }
+        options: ["wüsste", "weiß", "wusste"]
+        solution: { accepted: ["wüsste"] }
+        tags: [als-ob]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Versão literária de *als ob er nichts wüsste*:" }
+        options: ["als wüsste er nichts", "als er nichts wüsste", "als ob wüsste er nichts"]
+        solution: { index: 0 }
+        tags: [als-ob]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ela finge que está dormindo. (como se dormisse)" }
+        solution: { accepted: ["Sie tut so, als ob sie schliefe.", "Sie tut so, als ob sie schlafen würde.", "Sie tut so, als schliefe sie."] }
+        tags: [als-ob]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Como se fosse um sonho." }
+        distractors: ["ist", "wie"]
+        solution: { accepted: ["Als ob es ein Traum wäre ."] }
+        tags: [als-ob]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er tut so, als ob er nichts wüsste." }
+        options: ["Ele finge que não sabe nada.", "Ele realmente não sabe nada.", "Ele sabe tudo e diz."]
+        solution: { index: 0 }
+        tags: [als-ob, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Sie spürte eine Sehnsucht, als ob die Zeit stehen geblieben ___." }
+        options: ["wäre", "hätte", "war"]
+        solution: { accepted: ["wäre"] }
+        commonErrorKeys: [perfekt-sein]
+        tags: [als-ob]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Du siehst aus, als hättest du nicht geschlafen.* =" }
+        options: ["Você está com cara de quem não dormiu.", "Você não dormiu, eu vi.", "Você vai dormir agora."]
+        solution: { index: 0 }
+        tags: [als-ob]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Als ob es ein Traum wäre." }
+        solution: { accepted: ["Als ob es ein Traum wäre."] }
+        tags: [als-ob, listening]
+  - title: "Narrando"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["öffnete", "abriu"], ["schneite", "nevava"], ["flüsterte", "sussurrou"], ["spürte", "sentiu"]]
+        tags: [literarisches-praeteritum]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual frase soa como início de romance?" }
+        options: ["Sie öffnete die Tür. Draußen schneite es.", "Sie hat die Tür geöffnet. Draußen hat es geschneit.", "Sie öffnet die Tür, und es schneit draußen, oder?"]
+        solution: { index: 0 }
+        tags: [literarisches-praeteritum]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Er war ___ gegangen, vor zwanzig Jahren." }
+        options: ["längst", "lange", "lang"]
+        solution: { accepted: ["längst"] }
+        tags: [literarisches-praeteritum]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "De repente bateram à porta." }
+        solution: { accepted: ["Plötzlich klopfte es.", "Plötzlich klopfte es an der Tür."] }
+        tags: [literarisches-praeteritum]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ela estava à janela." }
+        distractors: ["steht", "im"]
+        solution: { accepted: ["Sie stand am Fenster ."] }
+        tags: [literarisches-praeteritum]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "„Komm“, flüsterte sie." }
+        options: ["'Venha', ela sussurrou.", "'Venha', ela gritou.", "'Vá embora', ela disse."]
+        solution: { index: 0 }
+        tags: [literarisches-praeteritum, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Er hatte lange gewartet.* — por que o Plusquamperfekt?" }
+        options: ["A espera veio antes do resto da cena", "É presente", "É futuro"]
+        solution: { index: 0 }
+        tags: [literarisches-praeteritum]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Sie öffnete die Tür." }
+        solution: { accepted: ["Sie öffnete die Tür."] }
+        tags: [literarisches-praeteritum, listening]
+  - title: "Estilo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Still war es im Haus.* × *Es war still im Haus.* — a primeira…" }
+        options: ["dá ênfase ao silêncio (estilo literário)", "está errada", "é mais coloquial"]
+        solution: { index: 0 }
+        tags: [stilmittel]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["Sehnsucht", "anseio"], ["Erinnerung", "lembrança"], ["dunkel", "escuro"], ["plötzlich", "de repente"]]
+        tags: [stilmittel]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Unter ihr lag ein Meer von ___." }
+        options: ["Lichtern", "Licht", "Lichte"]
+        solution: { accepted: ["Lichtern"] }
+        tags: [stilmittel]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Estava escuro e frio." }
+        solution: { accepted: ["Es war dunkel und kalt.", "Dunkel und kalt war es."] }
+        tags: [stilmittel]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A lembrança era como um sonho." }
+        distractors: ["als", "ist"]
+        solution: { accepted: ["Die Erinnerung war wie ein Traum ."] }
+        tags: [stilmittel]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Sie spürte eine tiefe Sehnsucht." }
+        options: ["Ela sentiu um anseio profundo.", "Ela sentiu um frio profundo.", "Ela não sentiu nada."]
+        solution: { index: 0 }
+        tags: [stilmittel, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Sehnsucht* é muitas vezes comparada a qual palavra portuguesa?" }
+        options: ["saudade", "tristeza", "raiva"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Still war es im Haus." }
+        solution: { accepted: ["Still war es im Haus."] }
+        tags: [stilmittel, listening]
+  - title: "A carta"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Die Schrift kannte sie, als hätte sie sie gestern erst gesehen.\" — O que isso mostra?" }
+        options: ["Ela reconheceu a letra imediatamente", "Ela nunca viu a letra", "A carta chegou ontem"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Há quanto tempo ele tinha partido?" }
+        options: ["Vinte anos", "Dois dias", "Um ano"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele sentiu o frio." }
+        solution: { accepted: ["Er spürte die Kälte."] }
+        tags: [literarisches-praeteritum]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Die Schrift kannte sie, als ___ sie sie gestern gesehen." }
+        options: ["hätte", "hatte", "wäre"]
+        solution: { accepted: ["hätte"] }
+        tags: [als-ob]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Lá fora nevava." }
+        distractors: ["schneit", "Schnee"]
+        solution: { accepted: ["Draußen schneite es ."] }
+        tags: [literarisches-praeteritum]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Plötzlich klopfte es." }
+        options: ["De repente bateram à porta.", "De repente começou a chover.", "Ninguém bateu."]
+        solution: { index: 0 }
+        tags: [literarisches-praeteritum, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele tinha partido havia muito tempo." }
+        solution: { accepted: ["Er war längst gegangen.", "Er war schon lange gegangen."] }
+        tags: [literarisches-praeteritum]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Draußen schneite es." }
+        solution: { accepted: ["Draußen schneite es."] }
+        tags: [literarisches-praeteritum, listening]

@@ -1,0 +1,264 @@
+course: pt-de
+level: C1
+unit: 3
+status: reviewed
+title: "Stadt oder Land?"
+goal: "Consigo comparar e ligar ideias com conectores de duas partes num debate sobre sociedade"
+grammar:
+  - key: je-desto
+    note: "*je* + comparativo … (verbo no fim), *desto/umso* + comparativo + verbo + sujeito: *Je größer die Stadt ist, desto teurer sind die Mieten.*"
+    contrast: "Em português: 'quanto maior…, mais caro…'. A primeira parte manda o verbo para o fim; a segunda inverte."
+  - key: zweiteilige-konnektoren
+    note: "*sowohl … als auch* (tanto … quanto), *weder … noch* (nem … nem), *nicht nur … sondern auch* (não só … mas também), *entweder … oder* (ou … ou), *zwar … aber* (é verdade que … mas)."
+    contrast: "*weder … noch* já é negativo: não use *nicht* junto. *Ich habe weder Zeit noch Geld.*"
+  - key: society-vocab
+    note: "*die Lebensqualität* (qualidade de vida), *die Infrastruktur*, *der öffentliche Nahverkehr* (transporte público), *die Anonymität*, *die Gemeinschaft* (comunidade), *pendeln* (fazer o trajeto casa-trabalho)."
+    contrast: "*pendeln* é ir e voltar todo dia entre cidades. Quem faz isso é *Pendler*."
+items:
+  - { kind: word, term: "je", translation: "quanto (je … desto)", example: "Je mehr ich lerne, desto besser verstehe ich." }
+  - { kind: word, term: "desto", translation: "tanto mais (je … desto)", example: "Je früher, desto besser." }
+  - { kind: word, term: "sowohl", translation: "tanto (sowohl … als auch)", example: "Sowohl Kinder als auch Erwachsene." }
+  - { kind: word, term: "weder", translation: "nem (weder … noch)", example: "Ich habe weder Zeit noch Geld." }
+  - { kind: word, term: "noch", translation: "nem (2ª parte)", example: "weder Bus noch Bahn" }
+  - { kind: word, term: "sondern", translation: "mas sim", example: "nicht nur billig, sondern auch schön" }
+  - { kind: word, term: "entweder", translation: "ou (entweder … oder)", example: "Entweder du kommst mit, oder du bleibst." }
+  - { kind: word, term: "zwar", translation: "é verdade que (zwar … aber)", example: "Das ist zwar teuer, aber gut." }
+  - { kind: phrase, term: "die Lebensqualität", translation: "a qualidade de vida", example: "Die Lebensqualität auf dem Land ist hoch." }
+  - { kind: phrase, term: "der öffentliche Nahverkehr", translation: "o transporte público local", example: "Der öffentliche Nahverkehr ist gut ausgebaut." }
+  - { kind: phrase, term: "die Gemeinschaft", translation: "a comunidade", example: "Im Dorf ist die Gemeinschaft stark." }
+  - { kind: phrase, term: "die Mieten", translation: "os aluguéis", example: "Die Mieten in München sind hoch." }
+  - { kind: word, term: "pendeln", translation: "ir e voltar (trabalho)", example: "Ich pendle jeden Tag nach Köln." }
+  - { kind: word, term: "Anonymität", translation: "anonimato", example: "In der Großstadt herrscht Anonymität." }
+  - { kind: word, term: "ruhiger", translation: "mais tranquilo", example: "Auf dem Land ist es ruhiger." }
+  - { kind: word, term: "vielfältig", translation: "diverso / variado", example: "Das Kulturangebot ist vielfältig." }
+story:
+  title: "Die Großstadt-Frage"
+  lines:
+    - { speaker: "Lea", text: "Ich ziehe aufs Land. Je länger ich in Berlin wohne, desto gestresster bin ich.", translation: "Vou me mudar para o interior. Quanto mais tempo moro em Berlim, mais estressada fico." }
+    - { speaker: "Rui", text: "Echt? Die Stadt ist zwar laut, aber das Kulturangebot ist so vielfältig.", translation: "Sério? A cidade é barulhenta, é verdade, mas a oferta cultural é tão variada." }
+    - { speaker: "Lea", text: "Ich gehe weder ins Theater noch in Museen. Ich habe nicht nur zu wenig Zeit, sondern auch zu wenig Geld.", translation: "Não vou nem ao teatro nem a museus. Não tenho só pouco tempo, mas também pouco dinheiro." }
+    - { speaker: "Rui", text: "Und die Arbeit? Willst du jeden Tag pendeln?", translation: "E o trabalho? Você quer ir e voltar todo dia?" }
+    - { speaker: "Lea", text: "Entweder ich pendle zweimal pro Woche, oder ich arbeite ganz im Homeoffice.", translation: "Ou vou duas vezes por semana, ou trabalho totalmente de casa." }
+    - { speaker: "Rui", text: "Auf dem Land ist der öffentliche Nahverkehr aber oft schlecht.", translation: "Mas no interior o transporte público muitas vezes é ruim." }
+    - { speaker: "Lea", text: "Stimmt. Dafür sind sowohl die Mieten als auch der Stress niedriger.", translation: "É verdade. Em compensação, tanto os aluguéis quanto o estresse são menores." }
+lessons:
+  - title: "Cidade × interior"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["die Lebensqualität", "a qualidade de vida"], ["die Gemeinschaft", "a comunidade"], ["die Mieten", "os aluguéis"], ["Anonymität", "anonimato"]]
+        tags: [society-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Ich pendle jeden Tag nach Köln.* Significa…" }
+        options: ["Vou e volto de Colônia todo dia (trabalho).", "Moro em Colônia.", "Viajo para Colônia nas férias."]
+        solution: { index: 0 }
+        tags: [society-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "No interior é mais tranquilo." }
+        solution: { accepted: ["Auf dem Land ist es ruhiger.", "Auf dem Land ist es ruhiger als in der Stadt."] }
+        commonErrorKeys: [verb-second]
+        tags: [society-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Der öffentliche Nahverkehr ist gut ausgebaut." }
+        options: ["O transporte público é bem desenvolvido.", "O transporte público é caro.", "Não há transporte público."]
+        solution: { index: 0 }
+        tags: [society-vocab, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "A oferta cultural é variada." }
+        distractors: ["vielfalt", "sind"]
+        solution: { accepted: ["Das Kulturangebot ist vielfältig ."] }
+        tags: [society-vocab]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "In der Großstadt herrscht ___." }
+        options: ["Anonymität", "Gemeinschaft", "Ruhe"]
+        solution: { accepted: ["Anonymität"] }
+        tags: [society-vocab]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["pendeln", "ir e voltar"], ["ruhiger", "mais tranquilo"], ["vielfältig", "variado"], ["der öffentliche Nahverkehr", "o transporte público"]]
+        tags: [society-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Lebensqualität auf dem Land ist hoch." }
+        solution: { accepted: ["Die Lebensqualität auf dem Land ist hoch."] }
+        tags: [society-vocab, listening]
+  - title: "Quanto mais…, mais…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual está certo?" }
+        options: ["Je größer die Stadt ist, desto teurer sind die Mieten.", "Je größer ist die Stadt, desto die Mieten sind teurer.", "Je größer die Stadt ist, desto die Mieten teurer sind."]
+        solution: { index: 0 }
+        tags: [je-desto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Je mehr ich lerne, ___ besser verstehe ich." }
+        options: ["desto", "je", "so"]
+        solution: { accepted: ["desto"] }
+        tags: [je-desto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Je länger ich in Berlin wohne, desto gestresster ___ ich." }
+        options: ["bin", "ich bin", "sein"]
+        solution: { accepted: ["bin"] }
+        tags: [je-desto]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quanto antes, melhor." }
+        solution: { accepted: ["Je früher, desto besser.", "Je eher, desto besser.", "Je früher, umso besser."] }
+        tags: [je-desto]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Quanto mais eu estudo, melhor eu entendo." }
+        distractors: ["so", "verstehen"]
+        solution: { accepted: ["Je mehr ich lerne , desto besser verstehe ich ."] }
+        tags: [je-desto]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Je größer die Stadt ist, desto teurer sind die Mieten." }
+        options: ["Quanto maior a cidade, mais caros os aluguéis.", "As cidades grandes têm aluguéis baratos.", "Os aluguéis não dependem da cidade."]
+        solution: { index: 0 }
+        tags: [je-desto, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Quanto maior a cidade, maior o anonimato." }
+        solution: { accepted: ["Je größer die Stadt ist, desto größer ist die Anonymität.", "Je größer die Stadt, desto größer die Anonymität."] }
+        tags: [je-desto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Je früher, desto besser." }
+        solution: { accepted: ["Je früher, desto besser."] }
+        tags: [je-desto, listening]
+  - title: "nem…nem, tanto…quanto"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["sowohl", "tanto (… quanto)"], ["weder", "nem (… nem)"], ["entweder", "ou (… ou)"], ["zwar", "é verdade que"]]
+        tags: [zweiteilige-konnektoren]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ich habe weder Zeit ___ Geld." }
+        options: ["noch", "oder", "und"]
+        solution: { accepted: ["noch"] }
+        tags: [zweiteilige-konnektoren]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Sowohl Kinder ___ auch Erwachsene lieben das Fest." }
+        options: ["als", "wie", "und"]
+        solution: { accepted: ["als"] }
+        tags: [zweiteilige-konnektoren]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual está ERRADO?" }
+        options: ["Ich habe weder nicht Zeit noch Geld.", "Ich habe weder Zeit noch Geld.", "Er trinkt weder Kaffee noch Tee."]
+        solution: { index: 0 }
+        explanation: "*weder … noch* já nega. Sem *nicht*."
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [zweiteilige-konnektoren]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não é só barato, mas também bonito." }
+        solution: { accepted: ["Es ist nicht nur billig, sondern auch schön.", "Das ist nicht nur billig, sondern auch schön."] }
+        tags: [zweiteilige-konnektoren]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Isso é caro, é verdade, mas é bom." }
+        distractors: ["obwohl", "doch"]
+        solution: { accepted: ["Das ist zwar teuer , aber gut ."] }
+        tags: [zweiteilige-konnektoren]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Entweder du kommst mit, oder du bleibst hier." }
+        options: ["Ou você vem junto, ou fica aqui.", "Você vem e fica aqui.", "Nem você vem, nem fica."]
+        solution: { index: 0 }
+        tags: [zweiteilige-konnektoren, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich habe weder Zeit noch Geld." }
+        solution: { accepted: ["Ich habe weder Zeit noch Geld."] }
+        tags: [zweiteilige-konnektoren, listening]
+  - title: "O debate"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Dafür sind sowohl die Mieten als auch der Stress niedriger.\" — Qual vantagem a Lea vê no interior?" }
+        options: ["Aluguel e estresse menores", "Mais cultura", "Melhor transporte"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Qual é o argumento do Rui a favor da cidade?" }
+        options: ["A oferta cultural variada", "O silêncio", "Os aluguéis baixos"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ou eu vou duas vezes por semana, ou trabalho de casa." }
+        solution: { accepted: ["Entweder ich pendle zweimal pro Woche, oder ich arbeite im Homeoffice.", "Entweder pendle ich zweimal pro Woche, oder ich arbeite im Homeoffice.", "Entweder ich pendle zweimal pro Woche, oder ich arbeite von zu Hause."] }
+        tags: [zweiteilige-konnektoren]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ich habe nicht nur zu wenig Zeit, ___ auch zu wenig Geld." }
+        options: ["sondern", "aber", "oder"]
+        solution: { accepted: ["sondern"] }
+        tags: [zweiteilige-konnektoren]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Tanto os aluguéis quanto o estresse são menores." }
+        distractors: ["wie", "und"]
+        solution: { accepted: ["Sowohl die Mieten als auch der Stress sind niedriger ."] }
+        tags: [zweiteilige-konnektoren]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Landflucht* é…" }
+        options: ["O êxodo do campo para a cidade", "Uma fuga de prisão no interior", "Um voo doméstico"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Stadt ist zwar laut, aber das Kulturangebot ist vielfältig." }
+        options: ["A cidade é barulhenta, mas a cultura é variada.", "A cidade é silenciosa e sem cultura.", "A cultura na cidade é barulhenta."]
+        solution: { index: 0 }
+        tags: [zweiteilige-konnektoren, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Im Dorf ist die Gemeinschaft stark." }
+        solution: { accepted: ["Im Dorf ist die Gemeinschaft stark."] }
+        tags: [society-vocab, listening]

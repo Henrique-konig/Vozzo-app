@@ -1,0 +1,263 @@
+course: pt-de
+level: C2
+unit: 6
+status: reviewed
+title: "Wortspiele und Komposita"
+goal: "Desmonto palavras compostas gigantes e entendo humor e trocadilhos em alemão"
+grammar:
+  - key: komposita
+    note: "Compostos: a ÚLTIMA palavra define o sentido e o gênero: *die Haus + die Tür = **die** Haustür* (porta de casa). *das Fenster + der Platz = **der** Fensterplatz* (lugar na janela)."
+    contrast: "Leia de trás para frente: *Handschuh* = sapato (*Schuh*) da mão (*Hand*) = luva."
+  - key: fugenelemente
+    note: "Às vezes entra uma 'liga' entre as partes: *-s-* (*Arbeit**s**platz*), *-n-* (*Straße**n**bahn*), *-es-* (*Tag**es**zeit*). Não há regra simples; aprenda com a palavra."
+    contrast: "*Arbeitplatz* sem *-s-* é erro comum de quem está aprendendo."
+  - key: wortspiele-humor
+    note: "Humor alemão adora trocadilhos e sentido literal: *Was ist grün und klopft an die Tür? — Ein Klopfsalat.* (*Kopfsalat* = alface, *klopfen* = bater). Também ironia seca: *Na toll.* (= que ótimo… só que não)."
+    contrast: "*Na toll* quase nunca é elogio. O tom faz tudo."
+items:
+  - { kind: phrase, term: "die Haustür", translation: "a porta de casa", example: "Die Haustür ist offen." }
+  - { kind: phrase, term: "der Handschuh", translation: "a luva", example: "Ich habe einen Handschuh verloren." }
+  - { kind: phrase, term: "der Fensterplatz", translation: "o lugar na janela", example: "Ich hätte gern einen Fensterplatz." }
+  - { kind: phrase, term: "der Arbeitsplatz", translation: "o local de trabalho", example: "Mein Arbeitsplatz ist im dritten Stock." }
+  - { kind: phrase, term: "die Tageszeit", translation: "a hora do dia", example: "Zu jeder Tageszeit." }
+  - { kind: phrase, term: "der Kühlschrank", translation: "a geladeira", example: "Die Milch ist im Kühlschrank." }
+  - { kind: phrase, term: "das Lieblingsessen", translation: "a comida preferida", example: "Pizza ist mein Lieblingsessen." }
+  - { kind: phrase, term: "der Kopfsalat", translation: "a alface", example: "Ein Kopfsalat kostet einen Euro." }
+  - { kind: phrase, term: "die Schadenfreude", translation: "alegria pelo azar alheio", example: "Das ist reine Schadenfreude." }
+  - { kind: phrase, term: "der Ohrwurm", translation: "música que gruda na cabeça", example: "Dieses Lied ist ein Ohrwurm." }
+  - { kind: phrase, term: "der Kummerspeck", translation: "peso ganho por comer de tristeza", example: "Nach der Trennung hatte er Kummerspeck." }
+  - { kind: phrase, term: "der Feierabend", translation: "o fim do expediente", example: "Endlich Feierabend!" }
+  - { kind: phrase, term: "na toll", translation: "que ótimo (irônico)", example: "Es regnet schon wieder. Na toll." }
+  - { kind: word, term: "Witz", translation: "piada", example: "Kennst du den Witz?" }
+  - { kind: word, term: "Wortspiel", translation: "trocadilho", example: "Das ist ein Wortspiel." }
+  - { kind: word, term: "Ironie", translation: "ironia", example: "Das war Ironie!" }
+story:
+  title: "Feierabend im Büro"
+  lines:
+    - { speaker: "Kim", text: "Endlich Feierabend! Hast du das Lied von heute Morgen noch im Kopf?", translation: "Finalmente, fim do expediente! Você ainda está com a música de hoje de manhã na cabeça?" }
+    - { speaker: "Lukas", text: "Ja, totaler Ohrwurm. Ich höre es den ganzen Tag.", translation: "Sim, grudou total. Estou ouvindo o dia inteiro." }
+    - { speaker: "Kim", text: "Kennst du den Witz? Was ist grün und klopft an die Tür?", translation: "Conhece a piada? O que é verde e bate na porta?" }
+    - { speaker: "Lukas", text: "Keine Ahnung.", translation: "Não faço ideia." }
+    - { speaker: "Kim", text: "Ein Klopfsalat! Wie Kopfsalat, aber mit klopfen.", translation: "Uma 'bate-face'! Tipo alface (Kopfsalat), mas com 'bater' (klopfen)." }
+    - { speaker: "Lukas", text: "Na toll. Das war der schlechteste Witz des Jahres.", translation: "Que ótimo. Essa foi a pior piada do ano." }
+    - { speaker: "Kim", text: "Ich sehe da ein bisschen Schadenfreude in deinem Lächeln!", translation: "Estou vendo um pouco de 'Schadenfreude' nesse seu sorriso!" }
+lessons:
+  - title: "Montando palavras"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "*Haus* (das) + *Tür* (die) =" }
+        options: ["die Haustür", "das Haustür", "der Haustür"]
+        solution: { index: 0 }
+        explanation: "A última palavra define o gênero: *die Tür* → *die Haustür*."
+        tags: [komposita]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Handschuh* (mão + sapato) é…" }
+        options: ["luva", "meia", "anel"]
+        solution: { index: 0 }
+        tags: [komposita]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ich hätte gern einen ___. (lugar na janela)" }
+        options: ["Fensterplatz", "Platzfenster", "Fenstersplatz"]
+        solution: { accepted: ["Fensterplatz"] }
+        tags: [komposita]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["die Haustür", "a porta de casa"], ["der Handschuh", "a luva"], ["der Kühlschrank", "a geladeira"], ["das Lieblingsessen", "a comida preferida"]]
+        tags: [komposita]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Pizza é minha comida preferida." }
+        solution: { accepted: ["Pizza ist mein Lieblingsessen."] }
+        tags: [komposita]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "O leite está na geladeira." }
+        distractors: ["Kühl", "auf"]
+        solution: { accepted: ["Die Milch ist im Kühlschrank ."] }
+        tags: [komposita]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ich habe einen Handschuh verloren." }
+        options: ["Perdi uma luva.", "Perdi um sapato.", "Achei uma luva."]
+        solution: { index: 0 }
+        tags: [komposita, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Haustür ist offen." }
+        solution: { accepted: ["Die Haustür ist offen."] }
+        tags: [komposita, listening]
+  - title: "A 'liga' -s-, -n-"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual está certo?" }
+        options: ["der Arbeitsplatz", "der Arbeitplatz", "der Arbeitenplatz"]
+        solution: { index: 0 }
+        tags: [fugenelemente]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual está certo?" }
+        options: ["die Tageszeit", "die Tagzeit", "die Tagenzeit"]
+        solution: { index: 0 }
+        tags: [fugenelemente]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ich fahre mit der Straße___bahn." }
+        options: ["n", "s", "es"]
+        solution: { accepted: ["n"] }
+        tags: [fugenelemente]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Meu local de trabalho fica no terceiro andar." }
+        solution: { accepted: ["Mein Arbeitsplatz ist im dritten Stock."] }
+        tags: [fugenelemente]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A qualquer hora do dia." }
+        distractors: ["Tagzeit", "alle"]
+        solution: { accepted: ["Zu jeder Tageszeit ."] }
+        tags: [fugenelemente]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Mein Arbeitsplatz ist im dritten Stock." }
+        options: ["Meu local de trabalho é no terceiro andar.", "Trabalho há três anos.", "Meu escritório é no térreo."]
+        solution: { index: 0 }
+        tags: [fugenelemente, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["der Arbeitsplatz", "o local de trabalho"], ["die Tageszeit", "a hora do dia"], ["der Fensterplatz", "o lugar na janela"], ["der Feierabend", "o fim do expediente"]]
+        tags: [fugenelemente]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Endlich Feierabend!" }
+        solution: { accepted: ["Endlich Feierabend!"] }
+        tags: [fugenelemente, listening]
+  - title: "Palavras intraduzíveis"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["die Schadenfreude", "alegria pelo azar alheio"], ["der Ohrwurm", "música que gruda"], ["der Kummerspeck", "peso da tristeza"], ["der Kopfsalat", "a alface"]]
+        tags: [komposita]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Ohrwurm* (orelha + minhoca) é…" }
+        options: ["música que não sai da cabeça", "dor de ouvido", "fofoca"]
+        solution: { index: 0 }
+        tags: [komposita]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Essa música gruda na cabeça. (use Ohrwurm)" }
+        solution: { accepted: ["Dieses Lied ist ein Ohrwurm.", "Das Lied ist ein Ohrwurm."] }
+        tags: [komposita]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Nach der Trennung hatte er ___." }
+        options: ["Kummerspeck", "Feierabend", "Ohrwurm"]
+        solution: { accepted: ["Kummerspeck"] }
+        tags: [komposita]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Isso é pura Schadenfreude." }
+        distractors: ["reinen", "pur"]
+        solution: { accepted: ["Das ist reine Schadenfreude ."] }
+        tags: [komposita]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Dieses Lied ist ein Ohrwurm." }
+        options: ["Essa música gruda na cabeça.", "Essa música é chata.", "Essa música é nova."]
+        solution: { index: 0 }
+        tags: [komposita, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "*Feierabend* é…" }
+        options: ["o fim do expediente", "uma festa à noite", "um feriado"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das ist reine Schadenfreude." }
+        solution: { accepted: ["Das ist reine Schadenfreude."] }
+        tags: [komposita, listening]
+  - title: "Piadas e ironia"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Was ist grün und klopft an die Tür? — Ein Klopfsalat.\" — A graça está em…" }
+        options: ["trocar Kopf (cabeça) por klopf (bater) em Kopfsalat", "a alface ser azul", "não ter sentido nenhum"]
+        solution: { index: 0 }
+        tags: [wortspiele-humor]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Chove pelo quinto dia seguido e alguém diz *Na toll.* Isso é…" }
+        options: ["ironia: que maravilha (só que não)", "elogio sincero", "pergunta"]
+        solution: { index: 0 }
+        tags: [wortspiele-humor]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você conhece a piada?" }
+        solution: { accepted: ["Kennst du den Witz?", "Kennen Sie den Witz?"] }
+        tags: [wortspiele-humor]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Isso foi ironia!" }
+        distractors: ["ist", "ironisch"]
+        solution: { accepted: ["Das war Ironie !"] }
+        tags: [wortspiele-humor]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Das ist ein ___. (trocadilho)" }
+        options: ["Wortspiel", "Witzwort", "Spielwort"]
+        solution: { accepted: ["Wortspiel"] }
+        tags: [wortspiele-humor]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Es regnet schon wieder. Na toll." }
+        options: ["Está chovendo de novo. Que ótimo… (irônico)", "Está chovendo, que bom!", "Parou de chover."]
+        solution: { index: 0 }
+        tags: [wortspiele-humor, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual é o gênero de *Kopfsalat* (der Kopf + der Salat)?" }
+        options: ["der", "die", "das"]
+        solution: { index: 0 }
+        tags: [komposita]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Kennst du den Witz?" }
+        solution: { accepted: ["Kennst du den Witz?"] }
+        tags: [wortspiele-humor, listening]

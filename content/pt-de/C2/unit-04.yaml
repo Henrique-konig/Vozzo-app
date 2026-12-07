@@ -1,0 +1,262 @@
+course: pt-de
+level: C2
+unit: 4
+status: reviewed
+title: "Amtsdeutsch"
+goal: "Entendo cartas oficiais e formulários, cheios de alternativas à voz passiva"
+grammar:
+  - key: sein-zu
+    note: "*sein* + *zu* + infinitivo = deve/pode ser feito (passiva com obrigação): *Der Antrag ist bis Freitag einzureichen.* (O pedido deve ser entregue até sexta.)"
+    contrast: "Parece ativa, mas é passiva: quem entrega é você. Em cartas oficiais isso é uma ordem educada."
+  - key: sich-lassen-bar
+    note: "Possibilidade: *sich lassen* + infinitivo (*Das Problem lässt sich lösen* = pode ser resolvido) e adjetivos em *-bar* (*lösbar*, *erreichbar*, *machbar*)."
+    contrast: "*-bar* ≈ '-ável/-ível': *lösbar* = solucionável, *unverzichtbar* = indispensável."
+  - key: amts-vocab
+    note: "*der Antrag* (requerimento), *einreichen* (protocolar), *die Frist* (prazo), *der Bescheid* (decisão oficial), *die Unterlagen* (documentos), *Widerspruch einlegen* (recorrer), *gemäß* (conforme)."
+    contrast: "*der Bescheid* não é 'aviso' qualquer: é a decisão formal da repartição, contra a qual cabe *Widerspruch*."
+items:
+  - { kind: phrase, term: "der Antrag", translation: "o requerimento / pedido", example: "Der Antrag ist vollständig auszufüllen." }
+  - { kind: phrase, term: "die Frist", translation: "o prazo", example: "Die Frist endet am 30. Juni." }
+  - { kind: phrase, term: "der Bescheid", translation: "a decisão oficial", example: "Sie erhalten den Bescheid per Post." }
+  - { kind: phrase, term: "die Unterlagen", translation: "os documentos", example: "Bitte reichen Sie alle Unterlagen ein." }
+  - { kind: phrase, term: "Widerspruch einlegen", translation: "recorrer / contestar", example: "Gegen diesen Bescheid können Sie Widerspruch einlegen." }
+  - { kind: word, term: "einzureichen", translation: "a ser entregue", example: "Der Antrag ist bis Freitag einzureichen." }
+  - { kind: word, term: "auszufüllen", translation: "a ser preenchido", example: "Das Formular ist vollständig auszufüllen." }
+  - { kind: word, term: "lässt", translation: "deixa / pode ser (sich lassen)", example: "Das lässt sich ändern." }
+  - { kind: word, term: "lösbar", translation: "solucionável", example: "Das Problem ist lösbar." }
+  - { kind: word, term: "erreichbar", translation: "alcançável / contatável", example: "Wir sind telefonisch erreichbar." }
+  - { kind: word, term: "unverzichtbar", translation: "indispensável", example: "Ein gültiger Pass ist unverzichtbar." }
+  - { kind: word, term: "gemäß", translation: "conforme / de acordo com", example: "gemäß § 5 der Verordnung" }
+  - { kind: word, term: "vollständig", translation: "completo / integralmente", example: "Bitte füllen Sie das Formular vollständig aus." }
+  - { kind: word, term: "fristgerecht", translation: "dentro do prazo", example: "Die Unterlagen wurden fristgerecht eingereicht." }
+  - { kind: word, term: "gültigen", translation: "válido (flexionado)", example: "mit einem gültigen Ausweis" }
+  - { kind: word, term: "Bearbeitung", translation: "processamento / análise", example: "Die Bearbeitung dauert vier Wochen." }
+story:
+  title: "Post vom Amt"
+  lines:
+    - { speaker: "Brief", text: "Sehr geehrte Frau Souza, Ihr Antrag auf Verlängerung der Aufenthaltserlaubnis ist bei uns eingegangen.", translation: "Prezada Sra. Souza, seu pedido de prorrogação da autorização de residência foi recebido." }
+    - { speaker: "Brief", text: "Für die Bearbeitung sind folgende Unterlagen bis zum 15. März einzureichen:", translation: "Para a análise, os seguintes documentos devem ser entregues até 15 de março:" }
+    - { speaker: "Brief", text: "ein gültiger Reisepass, der Mietvertrag und die letzten drei Gehaltsabrechnungen.", translation: "um passaporte válido, o contrato de aluguel e os três últimos holerites." }
+    - { speaker: "Brief", text: "Werden die Unterlagen nicht fristgerecht eingereicht, kann der Antrag abgelehnt werden.", translation: "Se os documentos não forem entregues no prazo, o pedido pode ser negado." }
+    - { speaker: "Brief", text: "Sie erhalten anschließend einen schriftlichen Bescheid.", translation: "Em seguida você receberá uma decisão por escrito." }
+    - { speaker: "Brief", text: "Gegen diesen Bescheid können Sie innerhalb eines Monats Widerspruch einlegen.", translation: "Contra essa decisão você pode recorrer em até um mês." }
+    - { speaker: "Brief", text: "Wir sind montags bis freitags von 8 bis 12 Uhr telefonisch erreichbar. Mit freundlichen Grüßen, Ihre Ausländerbehörde", translation: "Atendemos por telefone de segunda a sexta, das 8 às 12h. Atenciosamente, Departamento de Estrangeiros" }
+lessons:
+  - title: "Documentos e prazos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["der Antrag", "o requerimento"], ["die Frist", "o prazo"], ["der Bescheid", "a decisão oficial"], ["die Unterlagen", "os documentos"]]
+        tags: [amts-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Você não concorda com o *Bescheid*. O que fazer?" }
+        options: ["Widerspruch einlegen", "Einen Antrag stellen auf Urlaub", "Nichts, ist definitiv"]
+        solution: { index: 0 }
+        tags: [amts-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O prazo termina em 30 de junho." }
+        solution: { accepted: ["Die Frist endet am 30. Juni.", "Die Frist läuft am 30. Juni ab."] }
+        tags: [amts-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Bearbeitung dauert vier Wochen." }
+        options: ["A análise leva quatro semanas.", "O pedido foi negado.", "Você tem quatro semanas de prazo."]
+        solution: { index: 0 }
+        tags: [amts-vocab, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Por favor, entregue todos os documentos." }
+        distractors: ["gibt", "Unterlage"]
+        solution: { accepted: ["Bitte reichen Sie alle Unterlagen ein ."] }
+        tags: [amts-vocab]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Die Unterlagen wurden ___ eingereicht. (dentro do prazo)" }
+        options: ["fristgerecht", "vollständig", "erreichbar"]
+        solution: { accepted: ["fristgerecht"] }
+        tags: [amts-vocab]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["gemäß", "conforme"], ["vollständig", "integralmente"], ["Bearbeitung", "análise"], ["Widerspruch einlegen", "recorrer"]]
+        tags: [amts-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Frist endet am Freitag." }
+        solution: { accepted: ["Die Frist endet am Freitag."] }
+        tags: [amts-vocab, listening]
+  - title: "Deve ser feito"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Der Antrag ist bis Freitag einzureichen.* =" }
+        options: ["O pedido deve ser entregue até sexta.", "O pedido foi entregue na sexta.", "O pedido entrega algo na sexta."]
+        solution: { index: 0 }
+        tags: [sein-zu]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Das Formular ist vollständig ___." }
+        options: ["auszufüllen", "zu ausfüllen", "ausgefüllt zu"]
+        solution: { accepted: ["auszufüllen"] }
+        tags: [sein-zu]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Mesma ideia com passiva + modal:" }
+        options: ["Der Antrag muss bis Freitag eingereicht werden.", "Der Antrag hat bis Freitag eingereicht.", "Der Antrag wird bis Freitag einreichen."]
+        solution: { index: 0 }
+        tags: [sein-zu]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O formulário deve ser preenchido integralmente." }
+        solution: { accepted: ["Das Formular ist vollständig auszufüllen.", "Das Formular muss vollständig ausgefüllt werden."] }
+        tags: [sein-zu]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "O pedido deve ser entregue até sexta." }
+        distractors: ["muss", "eingereicht"]
+        solution: { accepted: ["Der Antrag ist bis Freitag einzureichen ."] }
+        tags: [sein-zu]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Unterlagen sind bis zum 15. März einzureichen." }
+        options: ["Os documentos devem ser entregues até 15 de março.", "Os documentos chegaram em 15 de março.", "Não é preciso entregar documentos."]
+        solution: { index: 0 }
+        tags: [sein-zu, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Die Regeln sind zu beachten.* — quem deve respeitar as regras?" }
+        options: ["Você (o leitor)", "As regras", "Ninguém"]
+        solution: { index: 0 }
+        tags: [sein-zu]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Der Antrag ist vollständig auszufüllen." }
+        solution: { accepted: ["Der Antrag ist vollständig auszufüllen."] }
+        tags: [sein-zu, listening]
+  - title: "Pode ser feito"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Das Problem ___ sich lösen." }
+        options: ["lässt", "ist", "wird"]
+        solution: { accepted: ["lässt"] }
+        tags: [sich-lassen-bar]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["lösbar", "solucionável"], ["erreichbar", "contatável"], ["unverzichtbar", "indispensável"], ["lässt", "pode ser (sich lassen)"]]
+        tags: [sich-lassen-bar]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Das Problem ist lösbar.* = *Das Problem …*" }
+        options: ["kann gelöst werden", "muss gelöst werden", "wurde gelöst"]
+        solution: { index: 0 }
+        tags: [sich-lassen-bar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Isso pode ser alterado." }
+        solution: { accepted: ["Das lässt sich ändern.", "Das kann geändert werden.", "Das ist änderbar."] }
+        tags: [sich-lassen-bar]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Atendemos por telefone." }
+        distractors: ["erreichen", "anrufbar"]
+        solution: { accepted: ["Wir sind telefonisch erreichbar ."] }
+        tags: [sich-lassen-bar]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Ein gültiger Pass ist unverzichtbar." }
+        options: ["Um passaporte válido é indispensável.", "O passaporte não é necessário.", "O passaporte venceu."]
+        solution: { index: 0 }
+        tags: [sich-lassen-bar, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Bitte kommen Sie mit einem ___ Ausweis." }
+        options: ["gültigen", "gültig", "gültige"]
+        solution: { accepted: ["gültigen"] }
+        tags: [sich-lassen-bar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das Problem ist lösbar." }
+        solution: { accepted: ["Das Problem ist lösbar."] }
+        tags: [sich-lassen-bar, listening]
+  - title: "A carta do órgão"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Werden die Unterlagen nicht fristgerecht eingereicht, kann der Antrag abgelehnt werden.\" — O risco é…" }
+        options: ["o pedido ser negado se atrasar", "pagar uma multa", "ter que ir pessoalmente"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Quanto tempo a Sra. Souza tem para recorrer do *Bescheid*?" }
+        options: ["Um mês", "Uma semana", "Um ano"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você receberá a decisão pelo correio." }
+        solution: { accepted: ["Sie erhalten den Bescheid per Post.", "Sie bekommen den Bescheid per Post."] }
+        tags: [amts-vocab]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Contra essa decisão você pode recorrer." }
+        distractors: ["einlegt", "für"]
+        solution: { accepted: ["Gegen diesen Bescheid können Sie Widerspruch einlegen ."] }
+        tags: [amts-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Uma carta oficial alemã termina normalmente com…" }
+        options: ["Mit freundlichen Grüßen", "Liebe Grüße und Küsse", "Tschüss!"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Gegen diesen Bescheid können Sie Widerspruch einlegen." }
+        options: ["Você pode recorrer contra esta decisão.", "A decisão é definitiva.", "Você deve pagar esta decisão."]
+        solution: { index: 0 }
+        tags: [amts-vocab, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "___ § 5 der Verordnung ist eine Verlängerung möglich." }
+        options: ["Gemäß", "Wegen", "Trotz"]
+        solution: { accepted: ["Gemäß"] }
+        tags: [amts-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Bitte reichen Sie alle Unterlagen ein." }
+        solution: { accepted: ["Bitte reichen Sie alle Unterlagen ein."] }
+        tags: [amts-vocab, listening]

@@ -1,0 +1,269 @@
+course: pt-de
+level: C2
+unit: 5
+status: reviewed
+title: "Er soll reich sein"
+goal: "Consigo expressar boatos, alegações e graus de certeza com modais subjetivos"
+grammar:
+  - key: sollen-wollen-subjektiv
+    note: "*sollen* = dizem que (boato): *Er soll sehr reich sein.* (Dizem que ele é muito rico.) *wollen* = ele afirma (com dúvida): *Sie will nichts gesehen haben.* (Ela diz que não viu nada — duvido.)"
+    contrast: "Não é obrigação nem vontade aqui! *Er soll im Gefängnis gewesen sein* = dizem que ele esteve preso."
+  - key: vermutung-grade
+    note: "Grau de certeza: *muss* (com certeza, ~95%) > *dürfte* (provavelmente, ~75%) > *könnte* (talvez, ~50%) > *kann nicht* (impossível). *Er muss krank sein. Er dürfte schon zu Hause sein.*"
+    contrast: "*Das dürfte stimmen* não é permissão: é 'isso deve estar certo'."
+  - key: vermutung-vergangenheit
+    note: "Suposição sobre o passado: modal + particípio + *haben/sein*: *Er muss den Zug verpasst haben.* (Ele deve ter perdido o trem.) *Sie dürfte schon angekommen sein.*"
+    contrast: "Igual a 'deve ter feito' em português: *muss gemacht haben*."
+items:
+  - { kind: phrase, term: "soll reich sein", translation: "dizem que é rico", example: "Er soll sehr reich sein." }
+  - { kind: phrase, term: "will gesehen haben", translation: "afirma ter visto (duvidoso)", example: "Sie will ein UFO gesehen haben." }
+  - { kind: word, term: "dürfte", translation: "provavelmente (é/deve ser)", example: "Das dürfte stimmen." }
+  - { kind: phrase, term: "müsste gleich kommen", translation: "deve chegar logo", example: "Er müsste gleich kommen." }
+  - { kind: phrase, term: "muss verpasst haben", translation: "deve ter perdido", example: "Er muss den Zug verpasst haben." }
+  - { kind: word, term: "Lieferwagen", translation: "van / furgão", example: "ein Mann mit einem Lieferwagen" }
+  - { kind: word, term: "vermutlich", translation: "presumivelmente", example: "Vermutlich kommt sie später." }
+  - { kind: word, term: "zweifellos", translation: "sem dúvida", example: "Das ist zweifellos richtig." }
+  - { kind: word, term: "Gerücht", translation: "boato", example: "Das ist nur ein Gerücht." }
+  - { kind: word, term: "Zeugin", translation: "testemunha (f.)", example: "Die Zeugin will nichts gesehen haben." }
+  - { kind: word, term: "Täter", translation: "autor (de crime)", example: "Der Täter soll geflohen sein." }
+  - { kind: word, term: "geflohen", translation: "fugido", example: "Er soll ins Ausland geflohen sein." }
+  - { kind: word, term: "behauptet", translation: "afirma / alega", example: "Er behauptet, unschuldig zu sein." }
+  - { kind: word, term: "unschuldig", translation: "inocente", example: "Sie ist unschuldig." }
+  - { kind: word, term: "Beweis", translation: "prova", example: "Es gibt keinen Beweis." }
+  - { kind: word, term: "Ermittlungen", translation: "investigações", example: "Die Ermittlungen laufen noch." }
+story:
+  title: "Der Diebstahl im Museum"
+  lines:
+    - { speaker: "Reporter", text: "Aus dem Stadtmuseum soll gestern Nacht ein wertvolles Gemälde gestohlen worden sein.", translation: "Do museu municipal teria sido roubado ontem à noite um quadro valioso." }
+    - { speaker: "Reporter", text: "Der Täter dürfte durch ein Fenster eingestiegen sein.", translation: "O ladrão provavelmente entrou por uma janela." }
+    - { speaker: "Reporter", text: "Eine Zeugin will einen Mann mit einem Lieferwagen gesehen haben.", translation: "Uma testemunha afirma ter visto um homem com uma van." }
+    - { speaker: "Reporter", text: "Der Nachtwächter behauptet, nichts gehört zu haben. Er muss geschlafen haben, meinen Kollegen.", translation: "O vigia noturno afirma não ter ouvido nada. Ele deve ter dormido, dizem os colegas." }
+    - { speaker: "Reporter", text: "Laut einem Gerücht soll der Täter bereits ins Ausland geflohen sein.", translation: "Segundo um boato, o ladrão já teria fugido para o exterior." }
+    - { speaker: "Reporter", text: "Die Polizei sagt, es gebe noch keinen Beweis. Die Ermittlungen laufen.", translation: "A polícia diz que ainda não há prova. As investigações continuam." }
+    - { speaker: "Reporter", text: "Das Gemälde könnte mehrere Millionen Euro wert sein.", translation: "O quadro pode valer vários milhões de euros." }
+lessons:
+  - title: "Dizem que…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Er soll sehr reich sein.* =" }
+        options: ["Dizem que ele é muito rico.", "Ele deve ficar rico.", "Ele quer ser rico."]
+        solution: { index: 0 }
+        tags: [sollen-wollen-subjektiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Sie will ein UFO gesehen haben.* =" }
+        options: ["Ela afirma ter visto um OVNI (e eu duvido).", "Ela quer ver um OVNI.", "Ela viu um OVNI, com certeza."]
+        solution: { index: 0 }
+        tags: [sollen-wollen-subjektiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Der Täter ___ ins Ausland geflohen sein. (dizem que)" }
+        options: ["soll", "will", "muss"]
+        solution: { accepted: ["soll"] }
+        tags: [sollen-wollen-subjektiv]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Dizem que ele é muito rico." }
+        solution: { accepted: ["Er soll sehr reich sein."] }
+        items: ["soll reich sein"]
+        tags: [sollen-wollen-subjektiv]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A testemunha afirma não ter visto nada." }
+        distractors: ["soll", "sehen"]
+        solution: { accepted: ["Die Zeugin will nichts gesehen haben ."] }
+        items: ["will gesehen haben"]
+        tags: [sollen-wollen-subjektiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Der Täter soll geflohen sein." }
+        options: ["Dizem que o ladrão fugiu.", "O ladrão deve fugir.", "O ladrão quer fugir."]
+        solution: { index: 0 }
+        tags: [sollen-wollen-subjektiv, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["Gerücht", "boato"], ["Zeugin", "testemunha"], ["Täter", "autor do crime"], ["Beweis", "prova"]]
+        tags: [sollen-wollen-subjektiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er soll sehr reich sein." }
+        solution: { accepted: ["Er soll sehr reich sein."] }
+        items: ["soll reich sein"]
+        tags: [sollen-wollen-subjektiv, listening]
+  - title: "Graus de certeza"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Ordene da MAIOR para a menor certeza:" }
+        options: ["muss > dürfte > könnte", "könnte > muss > dürfte", "dürfte > könnte > muss"]
+        solution: { index: 0 }
+        tags: [vermutung-grade]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Das ___ stimmen. (provavelmente está certo)" }
+        options: ["dürfte", "darf", "durfte"]
+        solution: { accepted: ["dürfte"] }
+        tags: [vermutung-grade]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Er ___ gleich kommen, der Zug ist schon da. (deve)" }
+        options: ["müsste", "musste", "muss nicht"]
+        solution: { accepted: ["müsste"] }
+        tags: [vermutung-grade]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 5
+        pairs: [["vermutlich", "presumivelmente"], ["zweifellos", "sem dúvida"], ["dürfte", "provavelmente"], ["müsste", "deveria"]]
+        tags: [vermutung-grade]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O quadro pode valer milhões." }
+        solution: { accepted: ["Das Gemälde könnte Millionen wert sein.", "Das Bild könnte Millionen wert sein."] }
+        tags: [vermutung-grade]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Presumivelmente ela chega mais tarde." }
+        distractors: ["kommen", "spät"]
+        solution: { accepted: ["Vermutlich kommt sie später ."] }
+        tags: [vermutung-grade]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das dürfte stimmen." }
+        options: ["Isso deve estar certo.", "Isso pode ser permitido.", "Isso está errado."]
+        solution: { index: 0 }
+        tags: [vermutung-grade, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er müsste gleich kommen." }
+        solution: { accepted: ["Er müsste gleich kommen."] }
+        tags: [vermutung-grade, listening]
+  - title: "Deve ter feito"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Ele deve ter perdido o trem\":" }
+        options: ["Er muss den Zug verpasst haben.", "Er musste den Zug verpassen.", "Er hat den Zug verpassen müssen."]
+        solution: { index: 0 }
+        items: ["muss verpasst haben"]
+        tags: [vermutung-vergangenheit]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Sie dürfte schon angekommen ___." }
+        options: ["sein", "haben", "werden"]
+        solution: { accepted: ["sein"] }
+        commonErrorKeys: [perfekt-sein]
+        tags: [vermutung-vergangenheit]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Ele deve ter dormido." }
+        solution: { accepted: ["Er muss geschlafen haben."] }
+        tags: [vermutung-vergangenheit]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "O ladrão provavelmente entrou por uma janela." }
+        distractors: ["hat", "darf"]
+        solution: { accepted: ["Der Täter dürfte durch ein Fenster eingestiegen sein ."] }
+        tags: [vermutung-vergangenheit]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Er kann das nicht gewesen sein.* =" }
+        options: ["Não pode ter sido ele.", "Ele não conseguiu ser isso.", "Ele não pôde estar lá."]
+        solution: { index: 0 }
+        tags: [vermutung-vergangenheit]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Er muss den Zug verpasst haben." }
+        options: ["Ele deve ter perdido o trem.", "Ele teve que perder o trem.", "Ele vai perder o trem."]
+        solution: { index: 0 }
+        tags: [vermutung-vergangenheit, listening]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Er behauptet, ___ zu sein." }
+        options: ["unschuldig", "Täter", "Beweis"]
+        solution: { accepted: ["unschuldig"] }
+        tags: [sollen-wollen-subjektiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Sie muss geschlafen haben." }
+        solution: { accepted: ["Sie muss geschlafen haben."] }
+        tags: [vermutung-vergangenheit, listening]
+  - title: "O roubo no museu"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "\"Der Nachtwächter behauptet, nichts gehört zu haben. Er muss geschlafen haben, meinen Kollegen.\" — O que os colegas acham?" }
+        options: ["Que o vigia dormiu", "Que o vigia é o ladrão", "Que não houve roubo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 5
+        prompt: { text: "Qual informação a reportagem trata como BOATO?" }
+        options: ["Que o ladrão fugiu para o exterior", "Que as investigações continuam", "Que o museu fica na cidade"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Isso é só um boato." }
+        solution: { accepted: ["Das ist nur ein Gerücht."] }
+        tags: [sollen-wollen-subjektiv]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "As investigações ainda estão em andamento." }
+        distractors: ["läuft", "Ermittlung"]
+        solution: { accepted: ["Die Ermittlungen laufen noch ."] }
+        tags: [sollen-wollen-subjektiv]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não há prova." }
+        solution: { accepted: ["Es gibt keinen Beweis.", "Es gibt keine Beweise."] }
+        commonErrorKeys: [kein-nicht-ein]
+        tags: [sollen-wollen-subjektiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Eine Zeugin will einen Mann mit einem Lieferwagen gesehen haben." }
+        options: ["Uma testemunha afirma ter visto um homem com uma van.", "Uma testemunha quer ver o homem.", "O homem viu a testemunha."]
+        solution: { index: 0 }
+        tags: [sollen-wollen-subjektiv, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Por que jornalistas usam *soll* em reportagens policiais?" }
+        options: ["Para não afirmar como fato o que ainda não foi provado", "Para dar ordens à polícia", "Porque é futuro"]
+        solution: { index: 0 }
+        tags: [sollen-wollen-subjektiv]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das ist nur ein Gerücht." }
+        solution: { accepted: ["Das ist nur ein Gerücht."] }
+        tags: [sollen-wollen-subjektiv, listening]
