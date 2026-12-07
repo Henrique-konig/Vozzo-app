@@ -1,0 +1,135 @@
+import "server-only";
+import { db } from "../db";
+import { content, courseLessons } from "../content";
+import { expectedAnswer } from "../domain/answer-check";
+import { buildDailyLesson } from "../domain/daily-lesson";
+import { isMastered, retrievability } from "../domain/srs";
+import { completedLessonIds } from "./lesson";
+
+/** itemId → exercise ids from lessons the user has already seen (or unit 1). */
+function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
+  const map = new Map<string, string[]>();
+  for (const ex of Object.values(content.exercises)) {
+    if (!ex.id.startsWith(`${courseId}.`) || !allowedLessons.has(ex.lessonId)) continue;
+    for (const item of ex.itemIds) map.set(item, [...(map.get(item) ?? []), ex.id]);
+  }
+  return map;
+}
+
+export async function dailyExerciseIds(userId: string, courseId: string, minutes: 5 | 10 | 15, now = new Date()) {
+  const done = await completedLessonIds(userId, courseId);
+  const order = courseLessons(courseId);
+  const seenLessons = new Set(order.filter((l) => done.has(l.id)).map((l) => l.id));
+  const nextLesson = order.find((l) => !done.has(l.id));
+  const cards = await db.reviewCard.findMany({
+    where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, OR: [{ due: { lte: now } }, { pinned: true }] },
+    orderBy: { due: "asc" },
+    take: 200,
+  });
+  const allowed = new Set([...seenLessons, ...(nextLesson ? [nextLesson.id] : [])]);
+  return buildDailyLesson({
+    dueCards: cards.map((c) => ({ itemId: c.itemId, retrievability: retrievability(c, now), wrongCount: c.wrongCount, pinned: c.pinned })),
+    exercisesByItem: exercisesByItem(courseId, allowed),
+    newExercises: nextLesson ? nextLesson.exerciseIds : [],
+    minutes,
+  });
+}
+
+/** Review-only session: due cards only (no new content). */
+export async function reviewExerciseIds(userId: string, courseId: string, now = new Date()) {
+  const done = await completedLessonIds(userId, courseId);
+  const cards = await db.reviewCard.findMany({
+    where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } },
+    orderBy: { due: "asc" },
+    take: 100,
+  });
+  return buildDailyLesson({
+    dueCards: cards.map((c) => ({ itemId: c.itemId, retrievability: retrievability(c, now), wrongCount: c.wrongCount, pinned: c.pinned })),
+    exercisesByItem: exercisesByItem(courseId, done.size ? done : new Set(courseLessons(courseId).slice(0, 1).map((l) => l.id))),
+    newExercises: [],
+    minutes: 10,
+  });
+}
+
+export type MemoryItem = {
+  itemId: string;
+  term: string;
+  translation: string;
+  example?: string;
+  level: string;
+  strength: number; // 0–100
+  due: Date;
+  reps: number;
+  lapses: number;
+  wrongCount: number;
+  mastered: boolean;
+  pinned: boolean;
+  suspended: boolean;
+  audio: string;
+};
+
+/** D1 — the user's memory map. */
+export async function memoryMap(userId: string, courseId: string, now = new Date()) {
+  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } } });
+  const items: MemoryItem[] = cards
+    .filter((c) => content.items[c.itemId])
+    .map((c) => {
+      const it = content.items[c.itemId];
+      return {
+        itemId: c.itemId,
+        term: it.term,
+        translation: it.translation,
+        example: it.example,
+        level: it.level,
+        strength: c.suspended ? 100 : Math.round(retrievability(c, now) * 100),
+        due: c.due,
+        reps: c.reps,
+        lapses: c.lapses,
+        wrongCount: c.wrongCount,
+        mastered: isMastered(c),
+        pinned: c.pinned,
+        suspended: c.suspended,
+        audio: it.audio,
+      };
+    });
+  const tomorrow = new Date(now.getTime() + 86_400_000);
+  const forgettingTomorrow = cards.filter((c) => !c.suspended && retrievability(c, tomorrow) < 0.9 && retrievability(c, now) >= 0.9).length;
+  const byLevel: Record<string, { total: number; mastered: number }> = {};
+  for (const i of items) {
+    byLevel[i.level] ??= { total: 0, mastered: 0 };
+    byLevel[i.level].total++;
+    if (i.mastered) byLevel[i.level].mastered++;
+  }
+  return {
+    items: items.sort((a, b) => a.strength - b.strength),
+    dueNow: cards.filter((c) => !c.suspended && c.due <= now).length,
+    forgettingTomorrow,
+    byLevel,
+  };
+}
+
+/** Mistake notebook grouped by tag (D2/Phase 4). */
+export async function mistakeNotebook(userId: string, courseId: string) {
+  const answers = await db.exerciseAnswer.findMany({
+    where: { result: "wrong", attempt: { userId, courseId } },
+    orderBy: { createdAt: "desc" },
+    take: 300,
+    select: { exerciseId: true, errorKey: true, answer: true, createdAt: true },
+  });
+  const groups = new Map<string, { tag: string; note?: string; contrast?: string; entries: { exerciseId: string; prompt: string; correct: string; given: string; errorKey?: string }[] }>();
+  const grammar = new Map(Object.values(content.units).flatMap((u) => u.grammar.map((g) => [g.key, g] as const)));
+  for (const a of answers) {
+    const ex = content.exercises[a.exerciseId];
+    if (!ex) continue;
+    const tag = ex.tags[0];
+    const g = groups.get(tag) ?? { tag, note: grammar.get(tag)?.note, contrast: grammar.get(tag)?.contrast, entries: [] };
+    if (g.entries.some((e) => e.exerciseId === ex.id)) continue;
+    const given = a.answer as { text?: string; tokens?: string[]; index?: number };
+    const prompt = "prompt" in ex && ex.prompt && "text" in ex.prompt ? ex.prompt.text : "🎧";
+    const correct = expectedAnswer(ex);
+    const givenText = given.text ?? given.tokens?.join(" ") ?? ("options" in ex && given.index !== undefined ? ex.options?.[given.index] : "");
+    g.entries.push({ exerciseId: ex.id, prompt, correct, given: givenText ?? "", errorKey: a.errorKey ?? undefined });
+    groups.set(tag, g);
+  }
+  return [...groups.values()].sort((a, b) => b.entries.length - a.entries.length);
+}
