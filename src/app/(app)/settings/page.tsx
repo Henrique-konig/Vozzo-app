@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Configurações" };
 export default async function SettingsPage() {
   const { user, accent, course } = await getViewer();
   return (
-    <div className="mx-auto grid max-w-xl gap-8">
-      <h1 className="text-3xl font-bold">Configurações</h1>
+    <div className="mx-auto grid max-w-2xl gap-8 md:gap-10">
+      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Configurações</h1>
       <Link href="/courses" className="flex items-center justify-between rounded-2xl border-2 border-border bg-surface p-4 font-semibold hover:bg-surface-2">
         <span>
           <span aria-hidden className="mr-2 text-2xl">{course.flag}</span>

@@ -17,9 +17,9 @@ export default async function JournalPage() {
   const entries = await journalEntries(v.user.id, v.courseId);
   const errors = new Map(commonErrorsFor(v.courseId).map((e) => [e.key, e]));
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
       <header>
-        <h1 className="text-3xl font-bold">Diário</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Diário</h1>
         <p className="text-muted">Escreva 2–3 frases em {v.course.name.toLowerCase()} sobre o seu dia. Corrigimos e explicamos cada ajuste. A primeira entrada do dia vale XP e conta para a sequência.</p>
       </header>
       <JournalForm checkerUrl={env.LANGUAGETOOL_URL} language={v.course.languageTool} lang={v.course.lang} placeholder={v.course.journalPlaceholder} />

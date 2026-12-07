@@ -1,0 +1,67 @@
+course: pt-de
+track: care
+level: A2
+unit: 1
+status: reviewed
+title: "Hausreinigung"
+goal: "Consigo combinar com o cliente o que limpar, pedir produtos e avisar o que terminei"
+grammar:
+  - key: soll-ich
+    note: "Confirmar o serviço: *Soll ich auch den Backofen putzen?*, *Soll ich die Betten neu beziehen?*"
+    contrast: "'Quer que eu limpe?' em alemão é *Soll ich … putzen?*, não *Willst du, dass ich putze?* (correto, mas pesado)."
+  - key: perfekt-schon
+    note: "Avisar o que já fez: *Ich habe schon gesaugt*, *Ich habe die Küche fertig gemacht*."
+    contrast: "*Schon* vem depois do auxiliar: *Ich habe schon gesaugt*."
+items:
+  - { kind: word, term: "staubsaugen", translation: "aspirar", example: "Ich sauge den Teppich." }
+  - { kind: word, term: "wischen", translation: "passar pano", example: "Ich wische den Küchenboden." }
+  - { kind: word, term: "abstauben", translation: "tirar o pó", example: "Soll ich die Regale abstauben?" }
+  - { kind: phrase, term: "die Betten beziehen", translation: "trocar a roupa de cama", example: "Soll ich die Betten neu beziehen?" }
+  - { kind: phrase, term: "die Wäsche", translation: "a roupa (para lavar)", example: "Soll ich auch die Wäsche machen?" }
+  - { kind: phrase, term: "der Reiniger", translation: "o produto de limpeza", example: "Bitte keinen scharfen Reiniger auf dem Holz." }
+  - { kind: phrase, term: "der Schwamm", translation: "a esponja", example: "Wir brauchen einen neuen Schwamm." }
+  - { kind: phrase, term: "die Müllbeutel", translation: "os sacos de lixo", example: "Wo sind die Müllbeutel?" }
+  - { kind: word, term: "blitzsauber", translation: "impecável", example: "Das Bad ist blitzsauber." }
+  - { kind: phrase, term: "den Müll rausbringen", translation: "levar o lixo para fora", example: "Ich bringe den Müll raus." }
+  - { kind: phrase, term: "der Backofen", translation: "o forno", example: "Soll ich auch den Backofen putzen?" }
+  - { kind: phrase, term: "die Wäsche zusammenlegen", translation: "dobrar a roupa", example: "Ich habe die Wäsche zusammengelegt." }
+story:
+  title: "Der erste Tag bei Familie Müller"
+  lines:
+    - { speaker: "Frau Müller", text: "Hallo Rosa. Heute bitte das ganze Haus, aber die Küche zuerst.", translation: "Oi, Rosa. Hoje a casa toda, por favor, mas a cozinha primeiro." }
+    - { speaker: "Rosa", text: "Gut. Soll ich auch den Backofen putzen?", translation: "Certo. Limpo o forno também?" }
+    - { speaker: "Frau Müller", text: "Ja, bitte. Und keinen scharfen Reiniger auf dem Holzboden.", translation: "Sim, por favor. E nada de produto forte no piso de madeira." }
+    - { speaker: "Rosa", text: "Kein Problem. Soll ich die Betten neu beziehen und die Wäsche machen?", translation: "Sem problema. Troco a roupa de cama e lavo a roupa?" }
+    - { speaker: "Frau Müller", text: "Nur die Betten. Die Müllbeutel sind unter der Spüle.", translation: "Só a roupa de cama. Os sacos de lixo estão embaixo da pia." }
+    - { speaker: "Rosa", text: "Fertig! Ich habe schon gesaugt und gewischt. Das Bad ist blitzsauber, und ich bringe jetzt den Müll raus.", translation: "Pronto! Já aspirei e passei pano. O banheiro está impecável, e vou levar o lixo agora." }
+lessons:
+  - title: "Combinando o serviço"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["staubsaugen", "aspirar"], ["wischen", "passar pano"], ["abstauben", "tirar o pó"], ["der Backofen", "o forno"]], items: ["staubsaugen", "wischen", "abstauben", "der Backofen"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Limpo o forno também?\"" }, options: ["Soll ich auch den Backofen putzen?", "Soll ich auch putzen den Backofen?", "Ich soll Backofen putzen auch?"], solution: { index: 0 }, items: ["der Backofen"], tags: [soll-ich] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Soll ich die Regale ___?" }, options: ["abstauben", "staubig", "Staub"], solution: { accepted: ["abstauben"] }, items: ["abstauben"], tags: [soll-ich] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ich sauge den Teppich." }, options: ["Vou aspirar o tapete.", "Vou lavar o tapete.", "Vou tirar o tapete."], solution: { index: 0 }, items: ["staubsaugen"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu passo pano no chão da cozinha." }, solution: { accepted: ["Ich wische den Küchenboden.", "Ich wische den Boden in der Küche."] }, items: ["wischen"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Troco a roupa de cama?" }, distractors: ["Will", "wechseln"], solution: { accepted: ["Soll ich die Betten neu beziehen ?"] }, items: ["die Betten beziehen"], tags: [soll-ich] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Abstauben\" quer dizer…" }, options: ["tirar o pó", "sujar", "pintar"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Soll ich auch den Backofen putzen?" }, solution: { accepted: ["Soll ich auch den Backofen putzen?"] }, items: ["der Backofen"], tags: [soll-ich, listening] }
+  - title: "Produtos e cuidados"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["der Reiniger", "o produto de limpeza"], ["der Schwamm", "a esponja"], ["die Müllbeutel", "os sacos de lixo"], ["die Wäsche", "a roupa para lavar"]], items: ["der Reiniger", "der Schwamm", "die Müllbeutel", "die Wäsche"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Onde estão os sacos de lixo?" }, options: ["Wo sind die Müllbeutel?", "Wo ist die Mülltüten?", "Wohin sind Müll Beutel?"], solution: { index: 0 }, items: ["die Müllbeutel"], tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wir brauchen einen neuen ___." }, options: ["Schwamm", "Schwimm", "Schwan"], solution: { accepted: ["Schwamm"] }, items: ["der Schwamm"], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Bitte keinen scharfen Reiniger auf dem Holz." }, options: ["Nada de produto forte na madeira, por favor.", "Use bastante produto na madeira.", "Não toque na madeira."], solution: { index: 0 }, items: ["der Reiniger"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Lavo a roupa também?" }, solution: { accepted: ["Soll ich auch die Wäsche machen?", "Soll ich die Wäsche auch machen?", "Soll ich auch die Wäsche waschen?"] }, items: ["die Wäsche"], tags: [soll-ich] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Os sacos de lixo estão embaixo da pia." }, distractors: ["ist", "auf"], solution: { accepted: ["Die Müllbeutel sind unter der Spüle ."] }, items: ["die Müllbeutel"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Scharfer Reiniger\" é…" }, options: ["produto de limpeza forte/agressivo", "produto apimentado", "faca de cozinha"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Wir brauchen einen neuen Schwamm." }, solution: { accepted: ["Wir brauchen einen neuen Schwamm."] }, items: ["der Schwamm"], tags: [care, listening] }
+  - title: "Serviço feito"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["blitzsauber", "impecável"], ["den Müll rausbringen", "levar o lixo"], ["die Wäsche zusammenlegen", "dobrar a roupa"], ["die Betten beziehen", "trocar a roupa de cama"]], items: ["blitzsauber", "den Müll rausbringen", "die Wäsche zusammenlegen", "die Betten beziehen"], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Já aspirei.\"" }, options: ["Ich habe schon gesaugt.", "Ich bin schon gesaugt.", "Ich habe gesaugt schon."], solution: { index: 0 }, tags: [perfekt-schon] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich habe die Wäsche ___." }, options: ["zusammengelegt", "zusammenlegen", "gelegtzusammen"], solution: { accepted: ["zusammengelegt"] }, items: ["die Wäsche zusammenlegen"], tags: [perfekt-schon] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Das Bad ist blitzsauber." }, options: ["O banheiro está impecável.", "O banheiro tem um raio.", "O banheiro está ocupado."], solution: { index: 0 }, items: ["blitzsauber"], tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou levar o lixo para fora." }, solution: { accepted: ["Ich bringe den Müll raus.", "Ich bringe den Müll hinaus."] }, items: ["den Müll rausbringen"], tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Já aspirei e passei pano." }, distractors: ["bin", "wischte"], solution: { accepted: ["Ich habe schon gesaugt und gewischt ."] }, tags: [perfekt-schon] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Blitzsauber\" (literalmente 'limpo como um raio') quer dizer…" }, options: ["completamente limpo", "limpo rápido e mal", "molhado"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich habe schon gesaugt und gewischt." }, solution: { accepted: ["Ich habe schon gesaugt und gewischt."] }, tags: [perfekt-schon, listening] }

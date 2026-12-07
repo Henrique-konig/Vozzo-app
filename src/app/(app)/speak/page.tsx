@@ -12,9 +12,9 @@ export default async function SpeakPage({ searchParams }: { searchParams: Promis
   const sentences = await speakingSentences(v.user.id, v.courseId);
   const list = custom.success ? [{ itemId: undefined, text: custom.data, translation: "" }, ...sentences] : sentences;
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
       <header>
-        <h1 className="text-3xl font-bold">Pronúncia</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Pronúncia</h1>
         <p className="text-muted">Ouça, fale e veja palavra por palavra o que o reconhecimento de voz entendeu.</p>
       </header>
       <SpeakPractice sentences={list} accent={v.accent} />

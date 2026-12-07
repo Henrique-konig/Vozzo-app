@@ -11,15 +11,15 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const v = await getViewer();
   if (!v.user.onboarded) redirect("/onboarding");
   return (
-    <div className="mx-auto flex min-h-dvh max-w-6xl">
-      <aside className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-6 border-r border-border p-5 md:flex">
+    <div className="mx-auto flex min-h-dvh max-w-7xl">
+      <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-8 border-r border-border px-6 py-8 md:flex">
         <Link href="/learn" aria-label="Vozzo — início">
           <Logo />
         </Link>
         <NavLinks variant="side" username={v.user.username} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col pb-20 md:pb-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border bg-bg/80 px-5 py-3 backdrop-blur">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-border bg-bg/80 h-16 px-5 backdrop-blur md:h-20 md:px-10">
           <Link href="/learn" className="md:hidden" aria-label="Início">
             <Logo />
           </Link>
@@ -35,7 +35,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             <ThemeToggle />
           </div>
         </header>
-        <main className="flex-1 px-5 py-6">{children}</main>
+        <main className="flex-1 px-5 py-8 md:px-10 md:py-14">{children}</main>
       </div>
       <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur md:hidden" aria-label="Principal">
         <NavLinks variant="bottom" username={v.user.username} />

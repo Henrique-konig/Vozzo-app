@@ -37,8 +37,8 @@ export default async function UsagePage() {
     ["Banco (Neon Free: 512 MB)", `${mb.toFixed(1)} MB`],
   ];
   return (
-    <div className="mx-auto grid max-w-3xl gap-6">
-      <h1 className="text-3xl font-bold">Uso</h1>
+    <div className="mx-auto grid max-w-4xl gap-8 md:gap-10">
+      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Uso</h1>
       {mb > 400 && <p role="alert" className="rounded-xl bg-danger/10 p-4 font-semibold text-danger">Banco acima de 400 MB. Rode a limpeza (cron prune) ou reduza a retenção antes de bater o limite grátis.</p>}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map(([k, val]) => (

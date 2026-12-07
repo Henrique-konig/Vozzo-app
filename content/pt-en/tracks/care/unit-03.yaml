@@ -1,0 +1,67 @@
+course: pt-en
+track: care
+level: B1
+unit: 3
+status: reviewed
+title: "Caring for an older adult"
+goal: "Consigo ajudar um idoso no dia a dia, controlar remédios e relatar mudanças à família ou à enfermeira"
+grammar:
+  - key: let-me-help
+    note: "Oferecer ajuda respeitando a autonomia: *Let me help you up*, *Take your time*, *Would you like to try by yourself?*"
+    contrast: "Evite falar com idoso como com criança. *Take your time* respeita; *Hurry up* nunca."
+  - key: seems-to
+    note: "Relatar sem diagnosticar: *She seems more tired than usual*, *He seems a bit confused today*."
+    contrast: "Cuidador observa, não dá diagnóstico. *She seems…* é mais seguro que *She has…*"
+items:
+  - { kind: word, term: "pills", translation: "comprimidos", example: "It's time for your pills." }
+  - { kind: phrase, term: "pill organizer", translation: "porta-comprimidos", example: "I fill the pill organizer every Sunday." }
+  - { kind: word, term: "walker", translation: "andador", example: "Use your walker, please." }
+  - { kind: word, term: "wheelchair", translation: "cadeira de rodas", example: "The wheelchair is by the door." }
+  - { kind: phrase, term: "help you up", translation: "te ajudar a levantar", example: "Let me help you up." }
+  - { kind: phrase, term: "take your time", translation: "sem pressa", example: "Take your time, there's no rush." }
+  - { kind: word, term: "dizzy", translation: "tonto", example: "Do you feel dizzy?" }
+  - { kind: word, term: "fall", translation: "queda / cair", example: "She had a fall last month." }
+  - { kind: word, term: "confused", translation: "confuso / desorientado", example: "He seems a bit confused today." }
+  - { kind: phrase, term: "blood pressure", translation: "pressão arterial", example: "I checked his blood pressure." }
+  - { kind: word, term: "appetite", translation: "apetite", example: "She has a good appetite today." }
+  - { kind: phrase, term: "keep an eye on", translation: "ficar de olho em", example: "Keep an eye on her when she walks." }
+story:
+  title: "Mr. Brown's morning"
+  lines:
+    - { speaker: "Joana", text: "Good morning, Mr. Brown. Let me help you up. Take your time.", translation: "Bom dia, Sr. Brown. Deixa eu te ajudar a levantar. Sem pressa." }
+    - { speaker: "Mr. Brown", text: "Thank you, dear. I feel a little dizzy.", translation: "Obrigado, querida. Estou um pouco tonto." }
+    - { speaker: "Joana", text: "Sit for a minute. I'll check your blood pressure. Then use your walker, please.", translation: "Senta um minutinho. Vou medir sua pressão. Depois use o andador, por favor." }
+    - { speaker: "Joana", text: "It's time for your pills. I filled the pill organizer on Sunday.", translation: "Hora dos seus comprimidos. Enchi o porta-comprimidos no domingo." }
+    - { speaker: "Joana (phone)", text: "Hi, Sarah. Your dad seems more tired than usual and a bit confused. His appetite is low.", translation: "Oi, Sarah. Seu pai parece mais cansado que o normal e um pouco confuso. Está com pouco apetite." }
+    - { speaker: "Sarah", text: "Thank you, Joana. Please keep an eye on him. He had a fall last month.", translation: "Obrigada, Joana. Por favor, fica de olho nele. Ele caiu mês passado." }
+lessons:
+  - title: "Mobilidade"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["walker", "andador"], ["wheelchair", "cadeira de rodas"], ["help you up", "te ajudar a levantar"], ["take your time", "sem pressa"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual frase respeita o ritmo do idoso?" }, options: ["Take your time, there's no rush.", "Hurry up, please.", "Faster, we're late."], solution: { index: 0 }, tags: [let-me-help] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Let me help you ___." }, options: ["up", "on", "stand"], solution: { accepted: ["up"] }, tags: [let-me-help] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Use your walker, please." }, options: ["Use o andador, por favor.", "Chame o enfermeiro, por favor.", "Caminhe mais rápido, por favor."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A cadeira de rodas está perto da porta." }, solution: { accepted: ["The wheelchair is by the door.", "The wheelchair is near the door.", "The wheelchair is next to the door."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela caiu mês passado." }, distractors: ["falled", "did"], solution: { accepted: ["She had a fall last month ."] }, explanation: "*She fell last month* também está certo. Em relatório de cuidado é comum *have a fall*.", tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Would you like to try by yourself?\" A cuidadora está…" }, options: ["incentivando a autonomia", "se recusando a ajudar", "pedindo para ele sair"], solution: { index: 0 }, tags: [let-me-help] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Let me help you up." }, solution: { accepted: ["Let me help you up."] }, tags: [let-me-help, listening] }
+  - title: "Remédios e sinais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["pills", "comprimidos"], ["pill organizer", "porta-comprimidos"], ["blood pressure", "pressão arterial"], ["dizzy", "tonto"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Hora do remédio. Você diz:" }, options: ["It's time for your pills.", "It's hour of your remedy.", "Is time to your medicine."], solution: { index: 0 }, tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "I checked his blood ___." }, options: ["pressure", "press", "tension"], solution: { accepted: ["pressure"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Do you feel dizzy?" }, options: ["Você está tonto?", "Você está com sono?", "Você está com fome?"], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu encho o porta-comprimidos todo domingo." }, solution: { accepted: ["I fill the pill organizer every Sunday.", "I fill up the pill organizer every Sunday."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Medi a pressão dele." }, distractors: ["measure", "her"], solution: { accepted: ["I checked his blood pressure ."] }, tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Remédio\" em inglês com idoso: qual palavra NÃO serve?" }, options: ["remedy (soa como simpatia caseira)", "medication", "pills"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "It's time for your pills." }, solution: { accepted: ["It's time for your pills.", "It is time for your pills."] }, tags: [care, listening] }
+  - title: "Relatando à família"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["confused", "confuso"], ["appetite", "apetite"], ["keep an eye on", "ficar de olho em"], ["fall", "queda"]], tags: [care] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Relatar sem dar diagnóstico:" }, options: ["She seems more tired than usual.", "She has depression.", "She is sick of the heart."], solution: { index: 0 }, tags: [seems-to] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "He ___ a bit confused today." }, options: ["seems", "seem", "is seeming"], solution: { accepted: ["seems"] }, tags: [seems-to] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Keep an eye on her when she walks." }, options: ["Fica de olho nela quando ela andar.", "Olha nos olhos dela quando ela andar.", "Anda com ela de mão dada."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Ela está com bom apetite hoje." }, solution: { accepted: ["She has a good appetite today.", "She's got a good appetite today."] }, tags: [care] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Seu pai parece mais cansado que o normal." }, distractors: ["seem", "then"], solution: { accepted: ["Your dad seems more tired than usual ."] }, tags: [seems-to] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que a cuidadora diz \"seems\" e não \"is\"?" }, options: ["Porque ela observa, quem diagnostica é o médico.", "Porque \"seems\" é mais formal.", "Porque é passado."], solution: { index: 0 }, tags: [seems-to] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "He seems a bit confused today." }, solution: { accepted: ["He seems a bit confused today."] }, tags: [seems-to, listening] }

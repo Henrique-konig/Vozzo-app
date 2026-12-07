@@ -18,8 +18,8 @@ export default async function ReviewPage() {
   const errors = new Map(commonErrorsFor(v.courseId).map((e) => [e.key, e]));
 
   return (
-    <div className="mx-auto grid max-w-2xl gap-6">
-      <h1 className="text-3xl font-bold">Revisão</h1>
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
+      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Revisão</h1>
       <div className="grid grid-cols-3 gap-3 text-center">
         <Card className="p-4"><p className="font-display text-3xl font-extrabold text-success">{mastered}</p><p className="text-sm text-muted">dominadas</p></Card>
         <Card className="p-4"><p className="font-display text-3xl font-extrabold text-fire">{weakening}</p><p className="text-sm text-muted">enfraquecendo</p></Card>

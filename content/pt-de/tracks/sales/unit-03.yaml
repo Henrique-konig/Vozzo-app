@@ -1,0 +1,67 @@
+course: pt-de
+track: sales
+level: B2
+unit: 3
+status: reviewed
+title: "Zusatzverkauf, Ziele und Telefon"
+goal: "Consigo sugerir produtos sem forçar, falar de metas com a equipe e atender pedido por telefone"
+grammar:
+  - key: passt-gut-zu
+    note: "Sugerir sem pressionar: *Der Gürtel passt gut zu den Schuhen*, *Dazu würde ich Ihnen … empfehlen*."
+    contrast: "*Sie müssen das kaufen* soa agressivo. *Ich würde Ihnen … empfehlen* é a forma educada."
+  - key: schon-bisher
+    note: "Resultado até agora: *Wir haben schon 80 Prozent vom Ziel erreicht*, *Ich habe bisher fünf verkauft*."
+    contrast: "Em alemão o Perfekt cobre o 'já fizemos': *Wir haben schon … erreicht*."
+items:
+  - { kind: phrase, term: "passt gut zu", translation: "combina com", example: "Der Gürtel passt gut zu den Schuhen." }
+  - { kind: word, term: "empfehlen", translation: "recomendar", example: "Dazu würde ich Ihnen eine Garantie empfehlen." }
+  - { kind: phrase, term: "die Garantie", translation: "a garantia", example: "Es gibt zwei Jahre Garantie." }
+  - { kind: phrase, term: "das Ziel", translation: "a meta", example: "Wir haben unser Monatsziel erreicht." }
+  - { kind: word, term: "bisher", translation: "até agora", example: "Ich habe bisher fünf verkauft." }
+  - { kind: phrase, term: "die Provision", translation: "a comissão", example: "Ich bekomme Provision auf jeden Verkauf." }
+  - { kind: phrase, term: "die Kundenkarte", translation: "o cartão fidelidade", example: "Haben Sie unsere Kundenkarte?" }
+  - { kind: phrase, term: "eine Bestellung aufgeben", translation: "fazer um pedido", example: "Ich möchte eine Bestellung aufgeben." }
+  - { kind: phrase, term: "auf Lager", translation: "em estoque", example: "Ist das Sofa auf Lager?" }
+  - { kind: phrase, term: "wieder da", translation: "de volta (ao estoque)", example: "Es ist nächste Woche wieder da." }
+  - { kind: phrase, term: "die Lieferung", translation: "a entrega", example: "Die Lieferung dauert drei Tage." }
+  - { kind: phrase, term: "bleiben Sie dran", translation: "aguarde na linha", example: "Bleiben Sie bitte kurz dran." }
+story:
+  title: "Montagsbesprechung"
+  lines:
+    - { speaker: "Filialleiterin", text: "Guten Morgen, Team. Gute Nachricht: Wir haben schon 80 Prozent vom Monatsziel erreicht.", translation: "Bom dia, equipe. Boa notícia: já batemos 80 por cento da meta do mês." }
+    - { speaker: "Carla", text: "Ich habe diese Woche bisher fünf Garantien verkauft.", translation: "Vendi cinco garantias até agora nesta semana." }
+    - { speaker: "Filialleiterin", text: "Super. Aber nicht drängen. Sagt einfach, was gut zu dem Produkt passt.", translation: "Ótimo. Mas sem forçar. Digam só o que combina com o produto." }
+    - { speaker: "Carla", text: "Und immer fragen, ob sie unsere Kundenkarte haben.", translation: "E sempre perguntar se têm nosso cartão fidelidade." }
+    - { speaker: "Kunde (Telefon)", text: "Hallo, ich möchte eine Bestellung aufgeben. Ist das blaue Sofa auf Lager?", translation: "Olá, queria fazer um pedido. O sofá azul está em estoque?" }
+    - { speaker: "Carla", text: "Bleiben Sie bitte kurz dran. … Es ist nächste Woche wieder da, und die Lieferung dauert drei Tage.", translation: "Aguarde um instante na linha. … Volta ao estoque semana que vem, e a entrega leva três dias." }
+lessons:
+  - title: "Sugerir sem forçar"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["passt gut zu", "combina com"], ["empfehlen", "recomendar"], ["die Garantie", "a garantia"], ["die Kundenkarte", "o cartão fidelidade"]], items: ["passt gut zu", "empfehlen", "die Garantie", "die Kundenkarte"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual sugestão soa educada?" }, options: ["Dazu würde ich Ihnen eine Garantie empfehlen.", "Sie müssen die Garantie kaufen.", "Garantie ist Pflicht, nehmen Sie."], solution: { index: 0 }, items: ["empfehlen", "die Garantie"], tags: [passt-gut-zu] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Der Gürtel passt gut ___ den Schuhen." }, options: ["zu", "mit", "für"], solution: { accepted: ["zu"] }, items: ["passt gut zu"], tags: [passt-gut-zu] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es gibt zwei Jahre Garantie." }, options: ["Tem dois anos de garantia.", "Chega em dois anos.", "Tem dois anos de desconto."], solution: { index: 0 }, items: ["die Garantie"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O senhor tem nosso cartão fidelidade?" }, solution: { accepted: ["Haben Sie unsere Kundenkarte?"] }, items: ["die Kundenkarte"], tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O cinto combina bem com os sapatos." }, distractors: ["mit", "Schuhe"], solution: { accepted: ["Der Gürtel passt gut zu den Schuhen ."] }, items: ["passt gut zu"], tags: [passt-gut-zu] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "A gerente diz \"nicht drängen\". Ela quer que a equipe…" }, options: ["não pressione o cliente", "não atrase", "não dê desconto"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Gürtel passt gut zu den Schuhen." }, solution: { accepted: ["Der Gürtel passt gut zu den Schuhen."] }, items: ["passt gut zu"], tags: [passt-gut-zu, listening] }
+  - title: "Metas e comissão"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["das Ziel", "a meta"], ["bisher", "até agora"], ["die Provision", "a comissão"], ["die Lieferung", "a entrega"]], items: ["das Ziel", "bisher", "die Provision", "die Lieferung"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Já batemos a meta do mês.\"" }, options: ["Wir haben das Monatsziel schon erreicht.", "Wir sind das Monatsziel schon erreicht.", "Wir erreichen schon gestern das Ziel."], solution: { index: 0 }, tags: [schon-bisher] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich habe bisher fünf ___." }, options: ["verkauft", "verkaufen", "verkaufte"], solution: { accepted: ["verkauft"] }, items: ["bisher"], tags: [schon-bisher] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich bekomme Provision auf jeden Verkauf." }, options: ["Ganho comissão em cada venda.", "Pago taxa em cada venda.", "Tenho uma missão por venda."], solution: { index: 0 }, items: ["die Provision"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Batemos nossa meta mensal." }, solution: { accepted: ["Wir haben unser Monatsziel erreicht."] }, tags: [schon-bisher] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vendi cinco até agora." }, distractors: ["bin", "verkaufe"], solution: { accepted: ["Ich habe bisher fünf verkauft ."] }, items: ["bisher"], tags: [schon-bisher] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Provision\" numa loja alemã significa…" }, options: ["comissão sobre a venda", "provisão de comida", "estoque de reserva"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Wir haben unser Monatsziel erreicht." }, solution: { accepted: ["Wir haben unser Monatsziel erreicht."] }, tags: [schon-bisher, listening] }
+  - title: "Pedido por telefone"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["eine Bestellung aufgeben", "fazer um pedido"], ["auf Lager", "em estoque"], ["wieder da", "de volta"], ["bleiben Sie dran", "aguarde na linha"]], items: ["eine Bestellung aufgeben", "auf Lager", "wieder da", "bleiben Sie dran"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "\"Ich möchte eine Bestellung aufgeben.\" O cliente quer…" }, options: ["fazer um pedido", "desistir de um pedido", "reclamar da entrega"], solution: { index: 0 }, explanation: "*Aufgeben* sozinho é 'desistir', mas *eine Bestellung aufgeben* é 'fazer um pedido'.", tags: [sales] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Ist das Sofa auf ___?" }, options: ["Lager", "Laden", "Vorrat"], solution: { accepted: ["Lager"] }, items: ["auf Lager"], tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es ist nächste Woche wieder da." }, options: ["Volta ao estoque semana que vem.", "Vai ser devolvido semana que vem.", "Fica aqui até semana que vem."], solution: { index: 0 }, items: ["wieder da"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A entrega leva três dias." }, solution: { accepted: ["Die Lieferung dauert drei Tage."] }, items: ["die Lieferung"], tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aguarde um instante na linha, por favor." }, distractors: ["bleibt", "Linie"], solution: { accepted: ["Bleiben Sie bitte kurz dran ."] }, items: ["bleiben Sie dran"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Ausverkauft\" vs \"wieder da\": qual é a boa notícia?" }, options: ["wieder da", "ausverkauft", "nenhuma"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ich möchte eine Bestellung aufgeben." }, solution: { accepted: ["Ich möchte eine Bestellung aufgeben."] }, items: ["eine Bestellung aufgeben"], tags: [sales, listening] }

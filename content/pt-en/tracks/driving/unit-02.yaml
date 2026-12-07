@@ -1,0 +1,67 @@
+course: pt-en
+track: driving
+level: B1
+unit: 2
+status: reviewed
+title: "Delivery driver"
+goal: "Consigo fazer entregas, falar com o cliente pelo interfone ou telefone e resolver problema de endereço"
+grammar:
+  - key: im-outside
+    note: "Avisar o cliente: *I'm outside*, *I'm at the front gate*, *I'll leave it at the door*."
+    contrast: "'Estou aí fora' é *I'm outside*, não *I'm out there*, que soa vago."
+  - key: couldnt-find
+    note: "Explicar o problema no passado: *I couldn't find the apartment number*, *Nobody answered*."
+    contrast: "*Couldn't* = não consegui. 'Não achei' fica *I couldn't find it*, mais natural que *I didn't find it*."
+items:
+  - { kind: word, term: "package", translation: "pacote / encomenda", example: "I have a package for you." }
+  - { kind: phrase, term: "front door", translation: "porta da frente", example: "I'll leave it at the front door." }
+  - { kind: word, term: "buzzer", translation: "interfone / campainha", example: "I pressed the buzzer, but nobody answered." }
+  - { kind: word, term: "signature", translation: "assinatura", example: "I need a signature here." }
+  - { kind: phrase, term: "delivery address", translation: "endereço de entrega", example: "Can you confirm the delivery address?" }
+  - { kind: phrase, term: "apartment number", translation: "número do apartamento", example: "I couldn't find the apartment number." }
+  - { kind: phrase, term: "leave it with", translation: "deixar com", example: "Can I leave it with your neighbor?" }
+  - { kind: word, term: "proof", translation: "comprovante", example: "I'll take a photo as proof." }
+  - { kind: phrase, term: "running late", translation: "atrasado", example: "Sorry, I'm running late." }
+  - { kind: word, term: "route", translation: "rota", example: "I have forty stops on my route today." }
+  - { kind: word, term: "stops", translation: "paradas", example: "Only five stops left." }
+  - { kind: phrase, term: "loading dock", translation: "doca de carga", example: "Go around to the loading dock." }
+story:
+  title: "Stop number thirty-two"
+  lines:
+    - { speaker: "Lucas", text: "Hi, I have a package for apartment 4B. I pressed the buzzer, but nobody answered.", translation: "Oi, tenho uma encomenda para o 4B. Apertei o interfone, mas ninguém atendeu." }
+    - { speaker: "Customer (phone)", text: "Oh, sorry! I'm not home. Can you leave it with my neighbor in 4A?", translation: "Ah, desculpa! Não estou em casa. Pode deixar com minha vizinha do 4A?" }
+    - { speaker: "Lucas", text: "Sure. I'll take a photo as proof.", translation: "Claro. Vou tirar uma foto como comprovante." }
+    - { speaker: "Lucas", text: "Next stop: the office building. It needs a signature.", translation: "Próxima parada: o prédio comercial. Precisa de assinatura." }
+    - { speaker: "Security guard", text: "Deliveries go around to the loading dock.", translation: "Entregas vão pelos fundos, na doca de carga." }
+    - { speaker: "Lucas", text: "Thanks. I'm running late, and I still have eight stops on my route.", translation: "Obrigado. Estou atrasado e ainda tenho oito paradas na rota." }
+lessons:
+  - title: "Na porta"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["package", "encomenda"], ["front door", "porta da frente"], ["buzzer", "interfone"], ["signature", "assinatura"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Você chegou e avisa o cliente pelo telefone:" }, options: ["I'm outside.", "I'm out there somewhere.", "I'm in the outside."], solution: { index: 0 }, tags: [im-outside] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "I'll leave it at the front ___." }, options: ["door", "gate door", "port"], solution: { accepted: ["door"] }, tags: [im-outside] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "I need a signature here." }, options: ["Preciso de uma assinatura aqui.", "Preciso de um sinal aqui.", "Preciso de uma senha aqui."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho uma encomenda para você." }, solution: { accepted: ["I have a package for you.", "I've got a package for you."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estou no portão da frente." }, distractors: ["in", "door"], solution: { accepted: ["I'm at the front gate ."] }, tags: [im-outside] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Buzzer\" num prédio é…" }, options: ["o interfone / campainha", "o alarme de incêndio", "o porteiro"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "I'll leave it at the front door." }, solution: { accepted: ["I'll leave it at the front door.", "I will leave it at the front door."] }, tags: [im-outside, listening] }
+  - title: "Problemas na entrega"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["delivery address", "endereço de entrega"], ["apartment number", "número do apartamento"], ["leave it with", "deixar com"], ["proof", "comprovante"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Não consegui achar o número do apartamento.\"" }, options: ["I couldn't find the apartment number.", "I can't found the apartment number.", "I didn't could find the apartment number."], solution: { index: 0 }, tags: [couldnt-find] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "I pressed the buzzer, but nobody ___." }, options: ["answered", "answer", "didn't answer"], solution: { accepted: ["answered"] }, tags: [couldnt-find] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Can I leave it with your neighbor?" }, options: ["Posso deixar com seu vizinho?", "Posso deixar na sua porta?", "Posso voltar amanhã?"], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode confirmar o endereço de entrega?" }, solution: { accepted: ["Can you confirm the delivery address?", "Could you confirm the delivery address?"] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vou tirar uma foto como comprovante." }, distractors: ["make", "like"], solution: { accepted: ["I'll take a photo as proof ."] }, tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que \"nobody answered\" e não \"nobody didn't answer\"?" }, options: ["Porque \"nobody\" já é negativo.", "Porque é presente.", "Porque \"answer\" é irregular."], solution: { index: 0 }, tags: [couldnt-find] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "I couldn't find the apartment number." }, solution: { accepted: ["I couldn't find the apartment number.", "I could not find the apartment number."] }, tags: [couldnt-find, listening] }
+  - title: "A rota do dia"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["route", "rota"], ["stops", "paradas"], ["running late", "atrasado"], ["loading dock", "doca de carga"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Avisar que está atrasado, de forma natural:" }, options: ["Sorry, I'm running late.", "Sorry, I'm in late.", "Sorry, I'm delaying."], solution: { index: 0 }, tags: [driving] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Only five ___ left." }, options: ["stops", "stays", "points"], solution: { accepted: ["stops"] }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Go around to the loading dock." }, options: ["Dê a volta até a doca de carga.", "Entre pela porta principal.", "Espere na recepção."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho quarenta paradas na minha rota hoje." }, solution: { accepted: ["I have forty stops on my route today.", "I've got forty stops on my route today.", "I have 40 stops on my route today."] }, tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpa, estou atrasado." }, distractors: ["delayed", "am"], solution: { accepted: ["Sorry , I'm running late ."] }, tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Deliveries go around to the loading dock.\" O entregador deve…" }, options: ["ir pelos fundos, na área de carga", "subir pelo elevador social", "deixar na portaria"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Sorry, I'm running late." }, solution: { accepted: ["Sorry, I'm running late.", "Sorry, I am running late."] }, tags: [driving, listening] }

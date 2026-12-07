@@ -10,9 +10,9 @@ export default async function CoursesPage() {
   const v = await getViewer();
   const available = COURSE_IDS.filter((c) => content.courses[c]);
   return (
-    <div className="mx-auto grid max-w-xl gap-6">
+    <div className="mx-auto grid max-w-2xl gap-8 md:gap-10">
       <header>
-        <h1 className="text-3xl font-bold">Idiomas</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Idiomas</h1>
         <p className="text-muted">Troque quando quiser. Cada idioma guarda o seu nível, XP e revisões.</p>
       </header>
       <ul className="grid gap-4">

@@ -1,0 +1,67 @@
+course: pt-de
+track: driving
+level: A2
+unit: 1
+status: reviewed
+title: "Fahrdienst"
+goal: "Consigo confirmar o passageiro, combinar o trajeto e conversar o básico durante a corrida"
+grammar:
+  - key: wohin-soll-es-gehen
+    note: "Confirmar destino: *Wohin soll es gehen?*, *Zum Flughafen? Welches Terminal?*"
+    contrast: "Antes de sair, confirme o nome que *o passageiro diz*: *Auf wen warten Sie?* é mais seguro."
+  - key: imperativ-sie
+    note: "Instruções com *Sie*: *Biegen Sie an der Ampel links ab*, *Lassen Sie mich an der Ecke raus*."
+    contrast: "No imperativo formal o verbo vem primeiro e *Sie* logo depois: *Halten Sie hier*."
+items:
+  - { kind: word, term: "abholen", translation: "buscar / pegar (passageiro)", example: "Ich bin hier, um Sie abzuholen." }
+  - { kind: word, term: "rauslassen", translation: "deixar (passageiro) descer", example: "Können Sie mich an der Ecke rauslassen?" }
+  - { kind: phrase, term: "die Fahrt", translation: "a corrida / viagem", example: "Danke für die Fahrt!" }
+  - { kind: phrase, term: "der Kofferraum", translation: "o porta-malas", example: "Darf ich die Tasche in den Kofferraum legen?" }
+  - { kind: phrase, term: "sich anschnallen", translation: "colocar o cinto", example: "Bitte schnallen Sie sich an." }
+  - { kind: phrase, term: "die Ampel", translation: "o semáforo", example: "Biegen Sie an der Ampel links ab." }
+  - { kind: phrase, term: "das Terminal", translation: "o terminal", example: "Welches Terminal?" }
+  - { kind: word, term: "anhalten", translation: "parar / encostar", example: "Ich halte hier an." }
+  - { kind: phrase, term: "der Stau", translation: "o congestionamento", example: "Auf der Autobahn ist Stau." }
+  - { kind: phrase, term: "die Autobahn", translation: "a rodovia / autoestrada", example: "Nehmen wir die Autobahn." }
+  - { kind: phrase, term: "das Trinkgeld", translation: "a gorjeta", example: "Trinkgeld können Sie in der App geben." }
+  - { kind: phrase, term: "die Bewertung", translation: "a avaliação", example: "Bitte geben Sie eine Bewertung ab." }
+story:
+  title: "Zum Flughafen"
+  lines:
+    - { speaker: "Paulo", text: "Hallo! Auf wen warten Sie?", translation: "Olá! O senhor está esperando quem?" }
+    - { speaker: "Fahrgast", text: "Auf Paulo, weißer Golf. Das sind Sie!", translation: "O Paulo, Golf branco. É o senhor!" }
+    - { speaker: "Paulo", text: "Genau. Darf ich die Tasche in den Kofferraum legen? Bitte schnallen Sie sich an. Welches Terminal?", translation: "Isso. Posso colocar a bolsa no porta-malas? Por favor, coloque o cinto. Qual terminal?" }
+    - { speaker: "Fahrgast", text: "Terminal 2. Ist viel Stau?", translation: "Terminal 2. Tem muito trânsito?" }
+    - { speaker: "Paulo", text: "Ein bisschen auf der Autobahn. Ich fahre durch die Stadt.", translation: "Um pouco na autoestrada. Vou por dentro da cidade." }
+    - { speaker: "Fahrgast", text: "Super. Sie können mich hier rauslassen. Danke für die Fahrt!", translation: "Ótimo. Pode me deixar aqui. Obrigado pela corrida!" }
+lessons:
+  - title: "Pegando o passageiro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["abholen", "pegar"], ["rauslassen", "deixar descer"], ["der Kofferraum", "o porta-malas"], ["sich anschnallen", "colocar o cinto"]], items: ["abholen", "rauslassen", "der Kofferraum", "sich anschnallen"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pergunta mais segura para confirmar o passageiro:" }, options: ["Auf wen warten Sie?", "Sie sind mein Gast, ja?", "Du bist Mike?"], solution: { index: 0 }, tags: [wohin-soll-es-gehen] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Bitte schnallen Sie sich ___." }, options: ["an", "ab", "auf"], solution: { accepted: ["an"] }, items: ["sich anschnallen"], tags: [imperativ-sie] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Darf ich die Tasche in den Kofferraum legen?" }, options: ["Posso colocar a bolsa no porta-malas?", "Posso deixar a bolsa no banco?", "Posso levar a bolsa no colo?"], solution: { index: 0 }, items: ["der Kofferraum"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estou aqui para buscar o senhor." }, solution: { accepted: ["Ich bin hier, um Sie abzuholen.", "Ich hole Sie ab."] }, items: ["abholen"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Para onde vamos?" }, distractors: ["Wo", "geht"], solution: { accepted: ["Wohin soll es gehen ?"] }, tags: [wohin-soll-es-gehen] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Kofferraum\" no carro é…" }, options: ["o porta-malas", "o capô", "o banco de trás"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Bitte schnallen Sie sich an." }, solution: { accepted: ["Bitte schnallen Sie sich an."] }, items: ["sich anschnallen"], tags: [imperativ-sie, listening] }
+  - title: "No caminho"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Ampel", "o semáforo"], ["die Autobahn", "a autoestrada"], ["der Stau", "o congestionamento"], ["anhalten", "encostar"]], items: ["die Ampel", "die Autobahn", "der Stau", "anhalten"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "\"Vire à esquerda no semáforo.\"" }, options: ["Biegen Sie an der Ampel links ab.", "Sie biegen links Ampel.", "Abbiegen links an Ampel Sie."], solution: { index: 0 }, items: ["die Ampel"], tags: [imperativ-sie] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Auf der Autobahn ist ___." }, options: ["Stau", "Stall", "Stadt"], solution: { accepted: ["Stau"] }, items: ["der Stau", "die Autobahn"], tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ich halte hier an." }, options: ["Vou parar aqui.", "Vou acelerar aqui.", "Vou virar aqui."], solution: { index: 0 }, items: ["anhalten"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vamos pela autoestrada." }, solution: { accepted: ["Nehmen wir die Autobahn.", "Wir nehmen die Autobahn.", "Fahren wir über die Autobahn."] }, items: ["die Autobahn"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vire à direita no semáforo." }, distractors: ["bei", "biegt"], solution: { accepted: ["Biegen Sie an der Ampel rechts ab ."] }, items: ["die Ampel"], tags: [imperativ-sie] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Stau\" significa…" }, options: ["congestionamento", "estacionamento", "posto"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Biegen Sie an der Ampel links ab." }, solution: { accepted: ["Biegen Sie an der Ampel links ab."] }, items: ["die Ampel"], tags: [imperativ-sie, listening] }
+  - title: "Fim da corrida"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Fahrt", "a corrida"], ["das Trinkgeld", "a gorjeta"], ["die Bewertung", "a avaliação"], ["das Terminal", "o terminal"]], items: ["die Fahrt", "das Trinkgeld", "die Bewertung", "das Terminal"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O passageiro quer descer na esquina:" }, options: ["Können Sie mich an der Ecke rauslassen?", "Können Sie mich an der Ecke rauswerfen?", "Können Sie mich Ecke lassen raus?"], solution: { index: 0 }, items: ["rauslassen"], tags: [imperativ-sie] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Danke für die ___!" }, options: ["Fahrt", "Fahrer", "Fahrrad"], solution: { accepted: ["Fahrt"] }, items: ["die Fahrt"], tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Trinkgeld können Sie in der App geben." }, options: ["A gorjeta pode ser dada no app.", "A bebida está no app.", "O pagamento é só em dinheiro."], solution: { index: 0 }, items: ["das Trinkgeld"], explanation: "*Trinkgeld* é literalmente 'dinheiro para bebida': gorjeta.", tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode me deixar aqui." }, solution: { accepted: ["Sie können mich hier rauslassen.", "Können Sie mich hier rauslassen?"] }, items: ["rauslassen"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por favor, deixe uma avaliação." }, distractors: ["Note", "gib"], solution: { accepted: ["Bitte geben Sie eine Bewertung ab ."] }, items: ["die Bewertung"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Welches Terminal?\" — o motorista quer saber…" }, options: ["em qual terminal do aeroporto deixar", "qual a máquina de cartão", "qual ônibus pegar"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Danke für die Fahrt!" }, solution: { accepted: ["Danke für die Fahrt!", "Danke für die Fahrt."] }, items: ["die Fahrt"], tags: [driving, listening] }

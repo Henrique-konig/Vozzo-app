@@ -1,0 +1,67 @@
+course: pt-de
+track: driving
+level: B1
+unit: 2
+status: reviewed
+title: "Paketzustellung"
+goal: "Consigo fazer entregas, falar com o cliente pelo interfone ou telefone e resolver problema de endereço"
+grammar:
+  - key: ich-stehe-vor
+    note: "Avisar o cliente: *Ich stehe vor der Tür*, *Ich bin am Tor*, *Ich lege es vor die Tür*."
+    contrast: "*Vor der Tür* (dativo, onde está) × *vor die Tür* (acusativo, para onde vai)."
+  - key: konnte-nicht
+    note: "Explicar o problema: *Ich konnte die Wohnungsnummer nicht finden*, *Niemand hat aufgemacht*."
+    contrast: "*Konnte … nicht* = não consegui. *Niemand* já é negativo, sem *nicht*."
+items:
+  - { kind: phrase, term: "das Paket", translation: "o pacote", example: "Ich habe ein Paket für Sie." }
+  - { kind: phrase, term: "vor der Tür", translation: "na porta (do lado de fora)", example: "Ich stehe vor der Tür." }
+  - { kind: phrase, term: "die Klingel", translation: "a campainha / o interfone", example: "Ich habe geklingelt, aber niemand hat aufgemacht." }
+  - { kind: phrase, term: "die Unterschrift", translation: "a assinatura", example: "Ich brauche hier eine Unterschrift." }
+  - { kind: phrase, term: "die Lieferadresse", translation: "o endereço de entrega", example: "Können Sie die Lieferadresse bestätigen?" }
+  - { kind: phrase, term: "die Wohnungsnummer", translation: "o número do apartamento", example: "Ich konnte die Wohnungsnummer nicht finden." }
+  - { kind: phrase, term: "beim Nachbarn", translation: "com o vizinho", example: "Kann ich es beim Nachbarn abgeben?" }
+  - { kind: phrase, term: "der Nachweis", translation: "o comprovante", example: "Ich mache ein Foto als Nachweis." }
+  - { kind: phrase, term: "spät dran", translation: "atrasado", example: "Tut mir leid, ich bin spät dran." }
+  - { kind: phrase, term: "die Tour", translation: "a rota (do dia)", example: "Ich habe heute vierzig Stopps auf meiner Tour." }
+  - { kind: phrase, term: "die Stopps", translation: "as paradas", example: "Nur noch fünf Stopps." }
+  - { kind: phrase, term: "die Laderampe", translation: "a doca de carga", example: "Fahren Sie hinten zur Laderampe." }
+story:
+  title: "Stopp Nummer 32"
+  lines:
+    - { speaker: "Lucas", text: "Hallo, ich habe ein Paket für Wohnung 4B. Ich habe geklingelt, aber niemand hat aufgemacht.", translation: "Oi, tenho um pacote para o 4B. Toquei a campainha, mas ninguém abriu." }
+    - { speaker: "Kundin (Telefon)", text: "Oh, Entschuldigung! Ich bin nicht zu Hause. Können Sie es beim Nachbarn in 4A abgeben?", translation: "Ah, desculpa! Não estou em casa. Pode deixar com o vizinho do 4A?" }
+    - { speaker: "Lucas", text: "Klar. Ich mache ein Foto als Nachweis.", translation: "Claro. Vou tirar uma foto como comprovante." }
+    - { speaker: "Lucas", text: "Nächster Stopp: das Bürogebäude. Hier brauche ich eine Unterschrift.", translation: "Próxima parada: o prédio comercial. Aqui preciso de assinatura." }
+    - { speaker: "Pförtner", text: "Lieferungen bitte hinten zur Laderampe.", translation: "Entregas, por favor, nos fundos, na doca de carga." }
+    - { speaker: "Lucas", text: "Danke. Ich bin spät dran und habe noch acht Stopps auf meiner Tour.", translation: "Obrigado. Estou atrasado e ainda tenho oito paradas na rota." }
+lessons:
+  - title: "Na porta"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["das Paket", "o pacote"], ["vor der Tür", "na porta"], ["die Klingel", "a campainha"], ["die Unterschrift", "a assinatura"]], items: ["das Paket", "vor der Tür", "die Klingel", "die Unterschrift"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Você chegou e avisa o cliente:" }, options: ["Ich stehe vor der Tür.", "Ich stehe vor die Tür.", "Ich bin Tür draußen."], solution: { index: 0 }, items: ["vor der Tür"], tags: [ich-stehe-vor] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich lege das Paket vor ___ Tür." }, options: ["die", "der", "den"], solution: { accepted: ["die"] }, items: ["das Paket"], tags: [ich-stehe-vor] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ich brauche hier eine Unterschrift." }, options: ["Preciso de uma assinatura aqui.", "Preciso de um carimbo aqui.", "Preciso de uma senha aqui."], solution: { index: 0 }, items: ["die Unterschrift"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho um pacote para a senhora." }, solution: { accepted: ["Ich habe ein Paket für Sie."] }, items: ["das Paket"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estou no portão." }, distractors: ["im", "Tür"], solution: { accepted: ["Ich bin am Tor ."] }, tags: [ich-stehe-vor] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Ich habe geklingelt\" quer dizer…" }, options: ["Toquei a campainha.", "Liguei no celular.", "Bati na janela."], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ich stehe vor der Tür." }, solution: { accepted: ["Ich stehe vor der Tür."] }, items: ["vor der Tür"], tags: [ich-stehe-vor, listening] }
+  - title: "Problemas na entrega"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Lieferadresse", "o endereço de entrega"], ["die Wohnungsnummer", "o número do apartamento"], ["beim Nachbarn", "com o vizinho"], ["der Nachweis", "o comprovante"]], items: ["die Lieferadresse", "die Wohnungsnummer", "beim Nachbarn", "der Nachweis"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"Não consegui achar o número do apartamento.\"" }, options: ["Ich konnte die Wohnungsnummer nicht finden.", "Ich könnte nicht finden die Wohnungsnummer.", "Ich habe nicht gekonnt finden."], solution: { index: 0 }, items: ["die Wohnungsnummer"], tags: [konnte-nicht] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ich habe geklingelt, aber ___ hat aufgemacht." }, options: ["niemand", "nicht", "kein"], solution: { accepted: ["niemand"] }, tags: [konnte-nicht] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Kann ich es beim Nachbarn abgeben?" }, options: ["Posso deixar com o vizinho?", "Posso deixar na porta?", "Posso voltar amanhã?"], solution: { index: 0 }, items: ["beim Nachbarn"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pode confirmar o endereço de entrega?" }, solution: { accepted: ["Können Sie die Lieferadresse bestätigen?", "Könnten Sie die Lieferadresse bestätigen?"] }, items: ["die Lieferadresse"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vou tirar uma foto como comprovante." }, distractors: ["nehme", "wie"], solution: { accepted: ["Ich mache ein Foto als Nachweis ."] }, items: ["der Nachweis"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Por que \"Niemand hat aufgemacht\" não leva \"nicht\"?" }, options: ["Porque \"niemand\" já é negativo.", "Porque é passado.", "Porque \"aufmachen\" é separável."], solution: { index: 0 }, tags: [konnte-nicht] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Ich konnte die Wohnungsnummer nicht finden." }, solution: { accepted: ["Ich konnte die Wohnungsnummer nicht finden."] }, items: ["die Wohnungsnummer"], tags: [konnte-nicht, listening] }
+  - title: "A rota do dia"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Tour", "a rota"], ["die Stopps", "as paradas"], ["spät dran", "atrasado"], ["die Laderampe", "a doca de carga"]], items: ["die Tour", "die Stopps", "spät dran", "die Laderampe"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Avisar que está atrasado, de forma natural:" }, options: ["Tut mir leid, ich bin spät dran.", "Tut mir leid, ich bin Verspätung.", "Tut mir leid, ich spät."], solution: { index: 0 }, items: ["spät dran"], tags: [driving] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Nur noch fünf ___." }, options: ["Stopps", "Halte", "Punkte"], solution: { accepted: ["Stopps"] }, items: ["die Stopps"], tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Fahren Sie hinten zur Laderampe." }, options: ["Vá pelos fundos até a doca de carga.", "Entre pela porta principal.", "Espere na recepção."], solution: { index: 0 }, items: ["die Laderampe"], tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho quarenta paradas na minha rota hoje." }, solution: { accepted: ["Ich habe heute vierzig Stopps auf meiner Tour.", "Ich habe heute 40 Stopps auf meiner Tour."] }, items: ["die Tour"], tags: [driving] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpa, estou atrasado." }, distractors: ["habe", "später"], solution: { accepted: ["Tut mir leid , ich bin spät dran ."] }, items: ["spät dran"], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Lieferungen bitte hinten zur Laderampe.\" O entregador deve…" }, options: ["ir pelos fundos, na área de carga", "subir pelo elevador social", "deixar na portaria"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tut mir leid, ich bin spät dran." }, solution: { accepted: ["Tut mir leid, ich bin spät dran."] }, items: ["spät dran"], tags: [driving, listening] }

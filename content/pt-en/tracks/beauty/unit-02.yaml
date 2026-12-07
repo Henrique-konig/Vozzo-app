@@ -1,0 +1,67 @@
+course: pt-en
+track: beauty
+level: B1
+unit: 2
+status: reviewed
+title: "Color and nails"
+goal: "Consigo explicar uma coloração, avisar sobre teste de alergia e atender na manicure"
+grammar:
+  - key: it-will-look
+    note: "Prever o resultado: *It'll look lighter in the sun*, *It's going to fade a bit after a few washes*."
+    contrast: "Para resultado que já dá para ver vindo (evidência), *going to* é o mais natural: *It's going to be a bit warm*."
+  - key: need-to-avoid
+    note: "Orientar a cliente: *You need to avoid washing it for 48 hours*, *Try not to touch your nails*."
+    contrast: "Depois de *avoid*, verbo com -ing: *avoid washing*, nunca *avoid to wash*."
+items:
+  - { kind: word, term: "highlights", translation: "luzes / mechas", example: "I'd like some highlights." }
+  - { kind: word, term: "roots", translation: "raiz (do cabelo)", example: "Your roots are showing." }
+  - { kind: phrase, term: "touch-up", translation: "retoque", example: "You need a root touch-up." }
+  - { kind: phrase, term: "patch test", translation: "teste de alergia (mecha)", example: "We do a patch test before the color." }
+  - { kind: word, term: "fade", translation: "desbotar", example: "The color will fade a bit." }
+  - { kind: word, term: "bleach", translation: "descolorante (cabelo) / água sanitária", example: "Blonde needs bleach first." }
+  - { kind: word, term: "manicure", translation: "manicure (unhas das mãos)", example: "I booked a manicure." }
+  - { kind: word, term: "pedicure", translation: "pedicure", example: "A pedicure takes about an hour." }
+  - { kind: phrase, term: "nail polish", translation: "esmalte", example: "Pick a nail polish color." }
+  - { kind: word, term: "cuticles", translation: "cutículas", example: "I'll push back your cuticles." }
+  - { kind: word, term: "chipped", translation: "lascado", example: "The polish chipped after two days." }
+  - { kind: phrase, term: "top coat", translation: "extra brilho / camada final", example: "A top coat makes it last longer." }
+story:
+  title: "Going blonde"
+  lines:
+    - { speaker: "Client", text: "I'd like some highlights. My roots are showing too.", translation: "Queria fazer luzes. E minha raiz está aparecendo." }
+    - { speaker: "Bia", text: "OK. To go that blonde, we need bleach first. Have you colored your hair before?", translation: "Ok. Para ficar tão loira, precisamos descolorir antes. Você já pintou o cabelo?" }
+    - { speaker: "Client", text: "Never. Is it safe?", translation: "Nunca. É seguro?" }
+    - { speaker: "Bia", text: "We always do a patch test first. And it's going to fade a bit after a few washes.", translation: "Sempre fazemos o teste de alergia antes. E vai desbotar um pouco depois de algumas lavagens." }
+    - { speaker: "Bia", text: "You need to avoid washing it for 48 hours, and come back in six weeks for a touch-up.", translation: "Você precisa evitar lavar por 48 horas, e voltar em seis semanas para o retoque." }
+    - { speaker: "Client", text: "Perfect. And can I get a manicure after? My polish chipped.", translation: "Perfeito. E posso fazer a mão depois? Meu esmalte lascou." }
+lessons:
+  - title: "Coloração"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["highlights", "luzes"], ["roots", "raiz"], ["bleach", "descolorante"], ["fade", "desbotar"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "A cliente quer \"luzes\" no cabelo. Em inglês:" }, options: ["highlights", "lights", "spotlights"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Your ___ are showing." }, options: ["roots", "roofs", "bases"], solution: { accepted: ["roots"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Blonde needs bleach first." }, options: ["Loiro precisa descolorir antes.", "Loiro precisa de praia antes.", "Loiro precisa lavar antes."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu queria fazer luzes." }, solution: { accepted: ["I'd like some highlights.", "I would like some highlights.", "I'd like highlights."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A cor vai desbotar um pouco." }, distractors: ["fades", "few"], solution: { accepted: ["The color will fade a bit ."] }, tags: [it-will-look] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"Your roots are showing.\" significa que…" }, options: ["a raiz natural está aparecendo", "o couro cabeludo está machucado", "o cabelo está caindo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Your roots are showing." }, solution: { accepted: ["Your roots are showing."] }, tags: [beauty, listening] }
+  - title: "Segurança e cuidados"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["patch test", "teste de alergia"], ["touch-up", "retoque"], ["highlights", "mechas"], ["bleach", "descolorir"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Orientação correta:" }, options: ["You need to avoid washing it for 48 hours.", "You need to avoid to wash it for 48 hours.", "You need avoid wash it for 48 hours."], solution: { index: 0 }, tags: [need-to-avoid] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "It's going to ___ a bit after a few washes." }, options: ["fade", "fading", "faded"], solution: { accepted: ["fade"] }, tags: [it-will-look] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "We do a patch test before the color." }, options: ["Fazemos um teste de alergia antes da cor.", "Fazemos uma mecha de teste depois da cor.", "Pagamos a cor antes."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Sua raiz precisa de retoque." }, solution: { accepted: ["Your roots need a touch-up.", "Your roots need a touch up.", "Your roots need touching up."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Evite lavar por dois dias." }, distractors: ["to", "wash"], solution: { accepted: ["Avoid washing it for two days .", "Avoid washing for two days ."] }, tags: [need-to-avoid] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Para que serve o \"patch test\"?" }, options: ["Ver se a cliente tem alergia ao produto", "Testar a cor numa peruca", "Medir o comprimento do cabelo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "You need to avoid washing it for two days." }, solution: { accepted: ["You need to avoid washing it for two days.", "You need to avoid washing it for 2 days."] }, tags: [need-to-avoid, listening] }
+  - title: "Mãos e pés"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["nail polish", "esmalte"], ["cuticles", "cutículas"], ["chipped", "lascado"], ["top coat", "camada final"]], tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Fazer as unhas dos pés em inglês é…" }, options: ["pedicure", "manicure", "footcure"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pick a nail ___ color." }, options: ["polish", "paint", "enamel"], solution: { accepted: ["polish"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "The polish chipped after two days." }, options: ["O esmalte lascou depois de dois dias.", "O esmalte secou em dois dias.", "A unha quebrou há dois dias."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu marquei uma manicure." }, solution: { accepted: ["I booked a manicure.", "I have booked a manicure.", "I've booked a manicure."] }, tags: [beauty] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Uma camada final faz durar mais." }, distractors: ["more", "lasts"], solution: { accepted: ["A top coat makes it last longer ."] }, tags: [beauty] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "\"I'll push back your cuticles.\" A manicure vai…" }, options: ["empurrar as cutículas", "cortar as unhas curtas", "pintar de novo"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "A pedicure takes about an hour." }, solution: { accepted: ["A pedicure takes about an hour.", "A pedicure takes about one hour."] }, tags: [beauty, listening] }

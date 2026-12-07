@@ -1,0 +1,67 @@
+course: pt-de
+track: sales
+level: B1
+unit: 2
+status: reviewed
+title: "Umtausch und Rückgabe"
+goal: "Consigo atender troca e devolução, explicar a política da loja e acalmar um cliente insatisfeito"
+grammar:
+  - key: leider
+    note: "Dar notícia ruim com educação: *Leider können wir das ohne Kassenbon nicht erstatten*, *Das ist leider schon über 14 Tage*."
+    contrast: "*Leider* amacia a recusa. Sem ele, *Das geht nicht* soa seco."
+  - key: perfekt-reklamation
+    note: "Entender a reclamação no Perfekt: *Ich habe die Jacke letzte Woche gekauft*, *Der Reißverschluss ist kaputtgegangen*."
+    contrast: "Verbos de mudança de estado usam *sein*: *ist kaputtgegangen*, não *hat kaputtgegangen*."
+items:
+  - { kind: word, term: "umtauschen", translation: "trocar (produto)", example: "Möchten Sie die Jacke umtauschen?" }
+  - { kind: word, term: "erstatten", translation: "reembolsar", example: "Wir erstatten Ihnen den Betrag." }
+  - { kind: phrase, term: "der Gutschein", translation: "o vale (crédito na loja)", example: "Wir können Ihnen einen Gutschein geben." }
+  - { kind: phrase, term: "die Rückgabe", translation: "a devolução", example: "Die Rückgabe ist innerhalb von 14 Tagen möglich." }
+  - { kind: word, term: "defekt", translation: "com defeito", example: "Der Reißverschluss ist defekt." }
+  - { kind: phrase, term: "der Reißverschluss", translation: "o zíper", example: "Der Reißverschluss ist kaputtgegangen." }
+  - { kind: phrase, term: "das Etikett", translation: "a etiqueta", example: "Das Etikett ist noch dran." }
+  - { kind: phrase, term: "die Filialleiterin", translation: "a gerente da loja", example: "Ich hole die Filialleiterin." }
+  - { kind: word, term: "kaputtgegangen", translation: "quebrou / estragou", example: "Er ist nach zwei Tagen kaputtgegangen." }
+  - { kind: phrase, term: "die Unannehmlichkeiten", translation: "o transtorno", example: "Entschuldigen Sie die Unannehmlichkeiten." }
+  - { kind: word, term: "ungetragen", translation: "sem uso (roupa)", example: "Die Ware muss ungetragen sein." }
+  - { kind: phrase, term: "eine Lösung", translation: "uma solução", example: "Wir finden eine Lösung." }
+story:
+  title: "Der kaputte Reißverschluss"
+  lines:
+    - { speaker: "Kunde", text: "Guten Tag, ich habe diese Jacke letzte Woche gekauft und der Reißverschluss ist kaputtgegangen.", translation: "Bom dia, comprei esta jaqueta semana passada e o zíper quebrou." }
+    - { speaker: "Carla", text: "Entschuldigen Sie die Unannehmlichkeiten. Haben Sie den Kassenbon?", translation: "Desculpe o transtorno. O senhor tem a nota?" }
+    - { speaker: "Kunde", text: "Leider nicht, aber ich habe mit Karte bezahlt.", translation: "Infelizmente não, mas paguei com cartão." }
+    - { speaker: "Carla", text: "Kein Problem. Da die Jacke defekt ist, können Sie sie umtauschen, oder wir erstatten Ihnen den Betrag.", translation: "Sem problema. Como a jaqueta está com defeito, o senhor pode trocar ou reembolsamos o valor." }
+    - { speaker: "Kunde", text: "Und die Schuhe? Ich habe sie einmal getragen.", translation: "E os sapatos? Usei uma vez." }
+    - { speaker: "Carla", text: "Die Ware muss leider ungetragen sein, aber ich kann Ihnen einen Gutschein geben. Ich hole die Filialleiterin, wir finden eine Lösung.", translation: "Infelizmente o produto não pode ter sido usado, mas posso lhe dar um vale. Vou chamar a gerente, a gente encontra uma solução." }
+lessons:
+  - title: "Troca ou reembolso"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["umtauschen", "trocar"], ["erstatten", "reembolsar"], ["das Etikett", "a etiqueta"], ["die Filialleiterin", "a gerente"]], items: ["umtauschen", "erstatten", "das Etikett", "die Filialleiterin"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O cliente quer trocar por outro tamanho. Ele quer…" }, options: ["umtauschen", "ausziehen", "umziehen"], solution: { index: 0 }, tags: [sales] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Wir können Ihnen einen ___ geben." }, options: ["Gutschein", "Schein", "Kassenbon"], solution: { accepted: ["Gutschein"] }, items: ["der Gutschein"], tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Wir erstatten Ihnen den Betrag." }, options: ["Reembolsamos o valor.", "Cobramos o valor.", "Pagamos a entrega."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor quer trocar a jaqueta?" }, solution: { accepted: ["Möchten Sie die Jacke umtauschen?", "Wollen Sie die Jacke umtauschen?"] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A etiqueta ainda está na peça." }, distractors: ["sind", "ab"], solution: { accepted: ["Das Etikett ist noch dran ."] }, items: ["das Etikett"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "\"Gutschein\" na loja é…" }, options: ["um vale para gastar na loja", "um cupom de estacionamento", "uma nota fiscal"], solution: { index: 0 }, tags: [reading] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Möchten Sie die Jacke umtauschen?" }, solution: { accepted: ["Möchten Sie die Jacke umtauschen?"] }, tags: [sales, listening] }
+  - title: "A política da loja"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["die Rückgabe", "a devolução"], ["ungetragen", "sem uso"], ["der Gutschein", "o vale"], ["eine Lösung", "uma solução"]], items: ["die Rückgabe", "ungetragen", "der Gutschein", "eine Lösung"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Recusar a devolução com educação:" }, options: ["Leider können wir das ohne Kassenbon nicht erstatten.", "Nein. Ohne Bon kein Geld.", "Geht nicht, tschüss."], solution: { index: 0 }, tags: [leider] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Das ist ___ schon über 14 Tage." }, options: ["leider", "gerne", "bitte"], solution: { accepted: ["leider"] }, tags: [leider] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Die Rückgabe ist innerhalb von 14 Tagen möglich." }, options: ["A devolução pode ser feita em até 14 dias.", "A entrega leva 14 dias.", "O desconto vale por 14 dias."], solution: { index: 0 }, items: ["die Rückgabe"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O produto não pode ter sido usado." }, solution: { accepted: ["Die Ware muss ungetragen sein."] }, tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Infelizmente não dá para reembolsar isso." }, distractors: ["kein", "erstattet"], solution: { accepted: ["Das können wir leider nicht erstatten .", "Leider können wir das nicht erstatten ."] }, tags: [leider] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Para que serve o \"leider\" numa recusa?" }, options: ["Amaciar a notícia ruim", "Mudar a resposta para sim", "Pedir desculpa pelo atraso"], solution: { index: 0 }, tags: [leider] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Die Ware muss ungetragen sein." }, solution: { accepted: ["Die Ware muss ungetragen sein."] }, tags: [sales, listening] }
+  - title: "Cliente insatisfeito"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["defekt", "com defeito"], ["der Reißverschluss", "o zíper"], ["die Unannehmlichkeiten", "o transtorno"], ["kaputtgegangen", "quebrou"]], items: ["defekt", "der Reißverschluss", "die Unannehmlichkeiten", "kaputtgegangen"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "\"O zíper quebrou.\"" }, options: ["Der Reißverschluss ist kaputtgegangen.", "Der Reißverschluss hat kaputtgegangen.", "Der Reißverschluss kaputt gegeht."], solution: { index: 0 }, items: ["der Reißverschluss", "kaputtgegangen"], tags: [perfekt-reklamation] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ich ___ die Jacke letzte Woche gekauft." }, options: ["habe", "bin", "war"], solution: { accepted: ["habe"] }, tags: [perfekt-reklamation] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Entschuldigen Sie die Unannehmlichkeiten." }, options: ["Desculpe o transtorno.", "Desculpe a demora.", "Desculpe, estamos fechados."], solution: { index: 0 }, items: ["die Unannehmlichkeiten"], tags: [sales, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou chamar a gerente." }, solution: { accepted: ["Ich hole die Filialleiterin."] }, items: ["die Filialleiterin"], tags: [sales] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A gente encontra uma solução." }, distractors: ["finde", "einen"], solution: { accepted: ["Wir finden eine Lösung ."] }, items: ["eine Lösung"], tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Produto com defeito de fábrica é…" }, options: ["defekt", "perfekt", "gebraucht"], solution: { index: 0 }, tags: [sales] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Der Reißverschluss ist kaputtgegangen." }, solution: { accepted: ["Der Reißverschluss ist kaputtgegangen.", "Der Reißverschluss ist kaputt gegangen."] }, items: ["der Reißverschluss", "kaputtgegangen"], tags: [perfekt-reklamation, listening] }

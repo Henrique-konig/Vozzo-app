@@ -17,8 +17,8 @@ export default async function PeoplePage() {
   const v = await getViewer();
   const [sugg, feed] = await Promise.all([suggestions(v.user.id), friendsFeed(v.user.id)]);
   return (
-    <div className="mx-auto grid max-w-2xl gap-8">
-      <h1 className="text-3xl font-bold">Pessoas</h1>
+    <div className="mx-auto grid max-w-3xl gap-8 md:gap-10">
+      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Pessoas</h1>
       <PeopleSearch />
       <section>
         <h2 className="mb-3 text-lg font-bold">Atividade de quem você segue</h2>

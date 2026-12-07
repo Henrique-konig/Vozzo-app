@@ -42,23 +42,23 @@ export default async function LearnPage() {
   const firstName = v.user.name.split(" ")[0];
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="mx-auto max-w-4xl">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4 md:mb-12">
         <div>
-          <p className="text-sm font-semibold text-muted">Olá, {firstName}</p>
-          <h1 className="text-3xl font-bold">O que vamos aprender hoje?</h1>
+          <p className="font-semibold text-muted">Olá, {firstName}</p>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-5xl">O que vamos aprender hoje?</h1>
         </div>
-        <Link href="/courses" className="inline-flex items-center gap-2 rounded-full border-2 border-border bg-surface px-4 py-1.5 text-sm font-bold hover:bg-surface-2">
+        <Link href="/courses" className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-bold shadow-card hover:bg-surface-2">
           <span aria-hidden className="text-lg">{v.course.flag}</span> {v.course.name} <span className="text-muted">· trocar</span>
         </Link>
       </div>
       {!v.enrollment?.placementDone && done.size === 0 && (
-        <Link href="/placement" className="mb-4 block rounded-2xl border-2 border-dashed border-brand/50 p-4 text-sm font-semibold text-brand hover:bg-brand-soft">
+        <Link href="/placement" className="mb-8 block rounded-3xl border-2 border-dashed border-brand/50 p-5 text-sm md:p-6 md:text-base font-semibold text-brand hover:bg-brand-soft">
           Já sabe um pouco de {v.course.name.toLowerCase()}? Faça o teste de nivelamento e pule o que já domina →
         </Link>
       )}
       <Bento hero={hero} todayXp={v.todayXp} goal={v.user.dailyXpGoal} due={due} />
-      <h2 className="mb-2 mt-10 text-2xl font-bold">Sua jornada</h2>
+      <h2 className="mb-4 mt-16 text-2xl font-bold md:mt-20 md:text-3xl">Sua jornada</h2>
       <Journey levels={levels} />
     </div>
   );

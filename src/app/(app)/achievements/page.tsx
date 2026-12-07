@@ -24,9 +24,9 @@ export default async function AchievementsPage() {
   const unlocked = rows.filter((r) => r.unlockedAt).length;
 
   return (
-    <div className="mx-auto grid max-w-3xl gap-6">
+    <div className="mx-auto grid max-w-4xl gap-8 md:gap-10">
       <div>
-        <h1 className="text-3xl font-bold">Conquistas</h1>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Conquistas</h1>
         <p className="text-muted">{unlocked} de {achievements.length} desbloqueadas</p>
       </div>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
