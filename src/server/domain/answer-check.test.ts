@@ -90,6 +90,17 @@ describe("checkAnswer", () => {
     expect(checkAnswer(typed, { text: "chocolat" }).result).toBe("almost");
   });
 
+  it("fill-blank common errors are detected in the whole sentence, not the chip alone", () => {
+    const cat = [
+      { key: "subject-omitted", patterns: ["^(am|is|are)\\b"] },
+      { key: "if-will", patterns: ["\\bif (i|you|he|she|it|we|they) will\\b"] },
+    ] as CommonError[];
+    const ex = { ...base, type: "FILL_BLANK", prompt: { text: "If she ___ late, we will miss the bus." }, options: ["is", "will be"], solution: { accepted: ["is"] } } as Exercise;
+    expect(checkAnswer(ex, { text: "will be" }, cat).errorKey).toBe("if-will");
+    const shoes = { ...base, type: "FILL_BLANK", prompt: { text: "These shoes ___ made in Italy." }, options: ["are", "is"], solution: { accepted: ["are"] } } as Exercise;
+    expect(checkAnswer(shoes, { text: "is" }, cat).errorKey).toBeUndefined();
+  });
+
   it("empty answer is wrong", () => {
     expect(checkAnswer(translate(["Hi"]), { text: "  " }).result).toBe("wrong");
   });

@@ -92,7 +92,7 @@ errors:
     explanation: "No presente, com *he*, *she* e *it* o verbo leva -s: *she works*, *he likes*, *it costs*."
     wrong: ["She work in a bank"]
     right: ["She works in a bank"]
-    patterns: ["\\b(he|she|it|my \\w+) (work|like|live|speak|want|need|have|go|do|cost|study|drink|eat)\\b"]
+    patterns: ["(?<!\\b(do|does|did|can|will|would|should|could|must|to|let|make|help) )\\b(he|she|it|my \\w*[^s\\W]) (work|like|live|speak|want|need|have|go|do|cost|study|drink|eat)\\b"]
   - key: married-with
     category: preposition
     title: "*Married to*, não *married with*"
@@ -120,7 +120,7 @@ errors:
     explanation: "'Você gosta de café?' vira *Do you like coffee?*. Não dá para só subir a entonação como em português."
     wrong: ["You like coffee?"]
     right: ["Do you like coffee?"]
-    patterns: ["^(you|they|we) (like|want|have|speak|live|work|need)\\b"]
+    patterns: ["^(you|they|we) (like|want|have(?! (\\w+ed|been|known|had|done|seen|never|already|ever|just|got|to)\\b)|speak|live|work|need)\\b"]
   - key: how-much-is-cost
     category: grammar
     title: "*How much is it?* — sem *cost* junto de *is*"
@@ -225,7 +225,7 @@ errors:
     explanation: "Algo que começou no passado e continua agora usa o present perfect: *I have lived here since 2020*, *I've known him for 5 years*. O presente simples (*I live here since*) é tradução literal."
     wrong: ["I live here since 2020", "I know him for five years"]
     right: ["I have lived here since 2020", "I have known him for five years"]
-    patterns: ["\\b(i|you|we|they|he|she) (live|lives|work|works|study|studies|am|is|are|know|knows) (\\w+ ){0,3}(since|for (\\d+|a|one|two|three|five|ten|many) (years?|months?|weeks?|days?))\\b"]
+    patterns: ["\\b(i|you|we|they|he|she) (live|lives|work|works|study|studies|am|is|are|know|knows)(?! (\\w+ed|been|known|had|got)\\b) (\\w+ ){0,3}(since|for (\\d+|a|one|two|three|five|ten|many) (years?|months?|weeks?|days?))\\b"]
   - key: how-long-time
     category: literal-translation
     title: "'Quanto tempo' é *How long*"
@@ -247,3 +247,31 @@ errors:
     wrong: ["If I would have money, I would travel"]
     right: ["If I had money, I would travel"]
     patterns: ["\\bif (i|you|he|she|it|we|they) would\\b"]
+  - key: want-that
+    category: literal-translation
+    title: "'Quero que você venha' é *I want you to come*"
+    explanation: "Em inglês, *want* não aceita *that* + frase. A estrutura é *want* + pessoa + *to* + verbo: *I want you to come*, *She wants me to study*."
+    wrong: ["I want that you come", "I want you come"]
+    right: ["I want you to come"]
+    patterns: ["\\bwant(s|ed)? that (i|you|he|she|it|we|they)\\b", "\\bwant(s|ed)? (you|him|her|them|us|me) (come|go|do|make|be|stay|help|call|know|study|work|buy|bring|wait|leave)\\b"]
+  - key: verb-ing
+    category: grammar
+    title: "*enjoy, avoid, finish, mind, keep* + *-ing*"
+    explanation: "Alguns verbos pedem o próximo verbo com *-ing*, nunca com *to*: *I enjoy dancing*, *She avoids eating meat*, *Would you mind closing the door?*"
+    wrong: ["I enjoy to dance", "Would you mind to close the door?"]
+    right: ["I enjoy dancing", "Would you mind closing the door?"]
+    patterns: ["\\b(enjoy|enjoys|enjoyed|avoid|avoids|avoided|finish|finished|mind|keep|kept) to \\w+\\b"]
+  - key: say-tell
+    category: grammar
+    title: "*tell* + pessoa; *say* sem pessoa"
+    explanation: "*tell* pede a pessoa logo depois: *He told me the truth*. *say* não leva a pessoa direto: *He said that...* ou *He said to me...*. *He said me* e *She told that* estão errados."
+    wrong: ["He said me the truth", "She told that she was tired"]
+    right: ["He told me the truth", "She said that she was tired"]
+    patterns: ["\\b(say|says|said) (me|him|her|us|them)\\b", "\\b(tell|tells|told) that\\b"]
+  - key: passive-participle
+    category: grammar
+    title: "Voz passiva: *be* + particípio"
+    explanation: "Na passiva vem o particípio, não o passado: *was built* (não *builded*), *was written* (não *wrote*), *was stolen* (não *stole*), *was done* (não *did*)."
+    wrong: ["The book was wrote by him", "My phone was stole"]
+    right: ["The book was written by him", "My phone was stolen"]
+    patterns: ["\\b(was|were|is|are|been|be) (did|maked|builded|writed|wrote|stole|took|gave|spoke|chose|drove|ate)\\b"]
