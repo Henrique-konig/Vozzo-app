@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { Progress } from "../ui/progress";
 import { answerExamAction, finishExamAction, placementAction, startExamAction } from "@/server/actions/exam";
 import { ExerciseView } from "./exercises";
-import { TITLES, type Answer, type PublicExercise } from "./types";
+import { titleFor, type Answer, type PublicExercise } from "./types";
 
 const EXAM_MINUTES = 20;
 
@@ -115,7 +115,7 @@ export function ExamPlayer({ accent }: { accent: string }) {
         data-exercise={current.id}
       >
         <h1 className="mb-6 text-lg font-bold text-muted">
-          {TITLES[current.type]} · {answered + 1}/{total}
+          {titleFor(current.type, accent)} · {answered + 1}/{total}
         </h1>
         <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={busy} accent={accent} />
       </motion.section>
@@ -174,7 +174,7 @@ export function PlacementPlayer({ accent }: { accent: string }) {
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
       <p className="py-5 text-sm font-semibold text-muted">Teste de nivelamento · pergunta {index} (até 25)</p>
       <section key={ex.id} className="flex-1" data-state="open" data-exercise={ex.id}>
-        <h1 className="mb-6 text-lg font-bold text-muted">{TITLES[ex.type]}</h1>
+        <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(ex.type, accent)}</h1>
         <ExerciseView exercise={ex} value={answer} onChange={setAnswer} locked={busy} accent={accent} />
       </section>
       <div className="grid gap-2 py-5">

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AudioButton } from "@/components/lesson/audio-button";
 import { Card } from "@/components/ui/card";
 import { Md } from "@/lib/md";
-import { DEFAULT_COURSE, getUnit, hasAudio, content } from "@/server/content";
+import { getUnit, hasAudio, content } from "@/server/content";
 import { audioUrl } from "@/server/content/public";
 import { getViewer } from "@/server/services/user";
 
@@ -17,7 +17,7 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
   const unit = getUnit((await params).id);
   if (!unit) notFound();
   const v = await getViewer();
-  const a = (hash: string) => (hasAudio(DEFAULT_COURSE, v.user.accent, hash) ? audioUrl(DEFAULT_COURSE, v.user.accent, hash) : undefined);
+  const a = (hash: string) => (hasAudio(v.courseId, v.accent, hash) ? audioUrl(v.courseId, v.accent, hash) : undefined);
 
   return (
     <article className="mx-auto grid max-w-2xl gap-6">
@@ -48,9 +48,9 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
             const it = content.items[id];
             return (
               <li key={id} className="flex items-center gap-3 rounded-lg bg-surface-2 p-2">
-                <AudioButton url={a(it.audio)} text={it.term} accent={v.user.accent} />
+                <AudioButton url={a(it.audio)} text={it.term} accent={v.accent} />
                 <span>
-                  <span className="font-semibold" lang="en">{it.term}</span> <span className="text-muted">— {it.translation}</span>
+                  <span className="font-semibold" lang={v.course.lang}>{it.term}</span> <span className="text-muted">— {it.translation}</span>
                 </span>
               </li>
             );
@@ -64,9 +64,9 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
           <ol className="grid gap-3">
             {unit.story.lines.map((l, i) => (
               <li key={i} className="flex items-start gap-3">
-                <AudioButton url={a(l.audio)} text={l.text} accent={v.user.accent} />
+                <AudioButton url={a(l.audio)} text={l.text} accent={v.accent} />
                 <div>
-                  <p lang="en"><span className="font-bold">{l.speaker}:</span> {l.text}</p>
+                  <p lang={v.course.lang}><span className="font-bold">{l.speaker}:</span> {l.text}</p>
                   <p className="text-sm text-muted">{l.translation}</p>
                 </div>
               </li>

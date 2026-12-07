@@ -15,9 +15,9 @@ export default async function ImportPage() {
     <div className="mx-auto grid max-w-2xl gap-6">
       <header>
         <h1 className="text-3xl font-bold">Aprender com o que você lê</h1>
-        <p className="text-muted">Cole uma letra de música, legenda, notícia ou e-mail em inglês. Mostramos quanto você já entende e quais palavras aparecem mais.</p>
+        <p className="text-muted">Cole uma letra de música, legenda, notícia ou e-mail em {v.course.name.toLowerCase()}. Mostramos quanto você já entende e quais palavras aparecem mais.</p>
       </header>
-      <ImportForm />
+      <ImportForm langName={v.course.name.toLowerCase()} lang={v.course.lang} />
       <section aria-labelledby="mine" className="grid gap-3">
         <h2 id="mine" className="text-xl font-bold">
           Seus textos <span className="text-sm font-normal text-muted">({sources.length}/{MAX_IMPORTS})</span>

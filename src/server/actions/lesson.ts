@@ -1,11 +1,10 @@
 "use server";
 import { z } from "zod";
 import { requireUserId } from "../auth";
-import { DEFAULT_COURSE } from "../content";
 import { completeAttempt, LessonError, startAttempt, submitAnswer } from "../services/lesson";
 import { dailyExerciseIds, reviewExerciseIds } from "../services/review";
 import { enforce } from "../services/rate-limit";
-import { ensureEnrollment } from "../services/user";
+import { activeCourse, ensureEnrollment } from "../services/user";
 import { run } from "./result";
 
 const answerSchema = z.object({
@@ -18,26 +17,29 @@ const answerSchema = z.object({
 export async function startLessonAction(lessonId: string) {
   return run(async () => {
     const userId = await requireUserId();
-    await ensureEnrollment(userId);
-    return startAttempt(userId, { kind: "lesson", courseId: DEFAULT_COURSE, lessonId: z.string().max(80).parse(lessonId) });
+    const { courseId } = await activeCourse(userId);
+    await ensureEnrollment(userId, courseId);
+    return startAttempt(userId, { kind: "lesson", courseId, lessonId: z.string().max(80).parse(lessonId) });
   });
 }
 
 export async function startDailyAction(minutes: number) {
   return run(async () => {
     const userId = await requireUserId();
-    await ensureEnrollment(userId);
+    const { courseId } = await activeCourse(userId);
+    await ensureEnrollment(userId, courseId);
     const m = z.union([z.literal(5), z.literal(10), z.literal(15)]).parse(minutes);
-    return startAttempt(userId, { kind: "daily", courseId: DEFAULT_COURSE, exerciseIds: await dailyExerciseIds(userId, DEFAULT_COURSE, m) });
+    return startAttempt(userId, { kind: "daily", courseId, exerciseIds: await dailyExerciseIds(userId, courseId, m) });
   });
 }
 
 export async function startReviewAction() {
   return run(async () => {
     const userId = await requireUserId();
-    const ids = await reviewExerciseIds(userId, DEFAULT_COURSE);
+    const { courseId } = await activeCourse(userId);
+    const ids = await reviewExerciseIds(userId, courseId);
     if (!ids.length) throw new LessonError("Nada para revisar agora — volte mais tarde!");
-    return startAttempt(userId, { kind: "review", courseId: DEFAULT_COURSE, exerciseIds: ids });
+    return startAttempt(userId, { kind: "review", courseId, exerciseIds: ids });
   });
 }
 

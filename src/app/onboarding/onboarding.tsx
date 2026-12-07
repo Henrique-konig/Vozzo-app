@@ -5,25 +5,28 @@ import { motion, AnimatePresence } from "motion/react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ACCENT_LABELS, GOALS, TRACK_LABELS } from "@/lib/tracks";
+import { GOALS, TRACK_LABELS } from "@/lib/tracks";
+import { COURSES, type CourseId } from "@/lib/courses";
 import { completeOnboardingAction } from "@/server/actions/settings";
 
 type Track = keyof typeof TRACK_LABELS;
-type Accent = keyof typeof ACCENT_LABELS;
 
-export function Onboarding({ name }: { name: string }) {
+export function Onboarding({ name, courses }: { name: string; courses: CourseId[] }) {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [courseId, setCourseId] = useState<CourseId>(courses[0]);
+  const course = COURSES[courseId];
+  const accents = Object.entries(course.accents);
   const [goal, setGoal] = useState<Track | null>(null);
   const [xp, setXp] = useState(30);
-  const [accent, setAccent] = useState<Accent>("en-US");
+  const [accent, setAccent] = useState<string>(course.defaultAccent);
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
   const finish = (next: "/placement" | "/learn") =>
     start(async () => {
       const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Sao_Paulo";
-      const r = await completeOnboardingAction({ goal, dailyXpGoal: xp, timezone, accent });
+      const r = await completeOnboardingAction({ courseId, goal, dailyXpGoal: xp, timezone, accent });
       if (!r.ok) return setError(r.error);
       router.push(next);
     });
@@ -38,7 +41,30 @@ export function Onboarding({ name }: { name: string }) {
         <motion.section key={step} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} className="mt-10 flex-1">
           {step === 0 && (
             <>
-              <h1 className="text-3xl font-bold">Oi, {name}! Por que você quer aprender inglês?</h1>
+              <h1 className="text-3xl font-bold">Oi, {name}! Que idioma você quer aprender?</h1>
+              <p className="mt-2 text-muted">Dá para estudar outro depois. O progresso de cada um fica guardado.</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                {courses.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    className={cn(choice(courseId === c), "flex items-center gap-3 text-lg")}
+                    aria-pressed={courseId === c}
+                    onClick={() => {
+                      setCourseId(c);
+                      setAccent(COURSES[c].defaultAccent);
+                    }}
+                  >
+                    <span aria-hidden className="text-3xl">{COURSES[c].flag}</span>
+                    {COURSES[c].name}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          {step === 1 && (
+            <>
+              <h1 className="text-3xl font-bold">Por que você quer aprender {course.name.toLowerCase()}?</h1>
               <p className="mt-2 text-muted">Vamos priorizar vocabulário e situações do seu objetivo.</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {(Object.keys(TRACK_LABELS) as Track[]).map((t) => (
@@ -49,7 +75,7 @@ export function Onboarding({ name }: { name: string }) {
               </div>
             </>
           )}
-          {step === 1 && (
+          {step === 2 && (
             <>
               <h1 className="text-3xl font-bold">Qual a sua meta diária?</h1>
               <p className="mt-2 text-muted">Dá para mudar depois. Constância vale mais que intensidade.</p>
@@ -65,21 +91,21 @@ export function Onboarding({ name }: { name: string }) {
               </div>
             </>
           )}
-          {step === 2 && (
+          {step === 3 && (
             <>
               <h1 className="text-3xl font-bold">Qual sotaque você quer ouvir?</h1>
               <div className="mt-6 grid gap-3">
-                {(Object.keys(ACCENT_LABELS) as Accent[]).map((a) => (
+                {accents.map(([a, label]) => (
                   <button key={a} type="button" className={choice(accent === a)} aria-pressed={accent === a} onClick={() => setAccent(a)}>
-                    {ACCENT_LABELS[a]}
+                    {label}
                   </button>
                 ))}
               </div>
             </>
           )}
-          {step === 3 && (
+          {step === 4 && (
             <>
-              <h1 className="text-3xl font-bold">Você já sabe um pouco de inglês?</h1>
+              <h1 className="text-3xl font-bold">Você já sabe um pouco de {course.name.toLowerCase()}?</h1>
               <p className="mt-2 text-muted">Um teste rápido (até 25 perguntas) acha o seu nível. Ou comece do zero.</p>
               <div className="mt-6 grid gap-3">
                 <Button size="lg" disabled={pending} onClick={() => finish("/placement")}>
@@ -94,15 +120,15 @@ export function Onboarding({ name }: { name: string }) {
         </motion.section>
       </AnimatePresence>
       {error && <p className="mb-3 text-danger">{error}</p>}
-      {step < 3 && (
+      {step < 4 && (
         <div className="flex gap-3">
           {step > 0 && (
             <Button variant="ghost" onClick={() => setStep(step - 1)}>
               Voltar
             </Button>
           )}
-          <Button className="flex-1" size="lg" onClick={() => setStep(step + 1)}>
-            {step === 0 && !goal ? "Pular" : "Continuar"}
+          <Button className="flex-1" size="lg" onClick={() => setStep(step === 2 && accents.length < 2 ? 4 : step + 1)}>
+            {step === 1 && !goal ? "Pular" : "Continuar"}
           </Button>
         </div>
       )}

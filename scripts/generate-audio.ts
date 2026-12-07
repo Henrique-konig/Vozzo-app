@@ -5,7 +5,7 @@
  *   pip install piper-tts            # gives the `piper` command
  *   ffmpeg on PATH                   # wav → mp3 32 kbps mono
  *   Voices (.onnx + .onnx.json) into ./voices/ — from https://huggingface.co/rhasspy/piper-voices
- *   or https://github.com/rhasspy/piper/releases/tag/v0.0.2 (en-us-lessac-medium, en-gb-southern_english_female-low)
+ *   or https://github.com/rhasspy/piper/releases/tag/v0.0.2 (en-us-lessac-medium, en-gb-southern_english_female-low, de-thorsten-low)
  *
  * Usage: npm run content:build && npm run audio:generate
  * Only missing files are generated (file name = hash of the text).
@@ -21,6 +21,9 @@ const VOICES: Record<string, Record<string, string>> = {
   "pt-en": {
     "en-US": "voices/en_US-lessac-medium.onnx",
     "en-GB": "voices/en_GB-southern_english_female-low.onnx",
+  },
+  "pt-de": {
+    "de-DE": "voices/de_DE-thorsten-low.onnx",
   },
 };
 

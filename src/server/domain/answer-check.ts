@@ -33,7 +33,7 @@ export type CheckOutcome = {
   result: AnswerResult;
   correctAnswer: string;
   highlight?: HighlightToken[];
-  note?: "accent" | "typo";
+  note?: "accent" | "typo" | "case";
   errorKey?: string;
 };
 
@@ -51,17 +51,23 @@ const EN_CONTRACTIONS: Record<string, string> = {
 };
 
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+/** "schön" typed as "schoen" (no umlaut key): treated like a missing accent. */
+const deTranslit = (s: string) => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
 
-/** Case, spaces, punctuation, typographic apostrophes, contractions. Keeps accents. */
-export function normalize(input: string, lang = "en"): string {
-  let s = input
-    .normalize("NFC")
-    .toLowerCase()
+/** Case, spaces, punctuation, typographic apostrophes, contractions. Keeps accents. `keepCase` only for German noun checks. */
+export function normalize(input: string, lang = "en", keepCase = false): string {
+  let s = input.normalize("NFC");
+  if (!keepCase) s = s.toLowerCase();
+  s = s
     .replace(/[’‘`´]/g, "'")
-    .replace(/[“”«»"]/g, "")
+    .replace(/[“”«»"„]/g, "")
     .replace(/[.,!?;:¡¿…()]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+  if (lang === "de") {
+    // ß = ss (Swiss spelling, keyboards without ß); "geht's" = "geht es".
+    s = s.replace(/ß/g, "ss").replace(/(\p{L})'s\b/gu, "$1 es");
+  }
   if (lang === "en") {
     s = s
       .split(" ")
@@ -87,13 +93,13 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
-type Match = { result: AnswerResult; highlight?: HighlightToken[]; note?: "accent" | "typo" };
+type Match = { result: AnswerResult; highlight?: HighlightToken[]; note?: "accent" | "typo" | "case" };
 
 /** Compare a typed text with one accepted answer. */
 export function compareText(user: string, accepted: string, lang = "en"): Match {
   const u = normalize(user, lang);
   const a = normalize(accepted, lang);
-  if (u === a) return { result: "correct" };
+  if (u === a) return lang === "de" ? germanCase(user, accepted) : { result: "correct" };
 
   const uw = u.split(" ");
   const aw = a.split(" ");
@@ -104,7 +110,7 @@ export function compareText(user: string, accepted: string, lang = "en"): Match 
   for (let i = 0; i < aw.length; i++) {
     if (uw[i] === aw[i]) {
       highlight.push({ word: aw[i], status: "ok" });
-    } else if (stripAccents(uw[i]) === stripAccents(aw[i])) {
+    } else if (stripAccents(uw[i]) === stripAccents(aw[i]) || (lang === "de" && deTranslit(uw[i]) === deTranslit(aw[i]))) {
       highlight.push({ word: aw[i], status: "accent" });
     } else if (aw[i].length >= 4 && levenshtein(stripAccents(uw[i]), stripAccents(aw[i])) <= 1) {
       typos++;
@@ -116,6 +122,15 @@ export function compareText(user: string, accepted: string, lang = "en"): Match 
   const maxTypos = Math.max(1, Math.floor(aw.length / 4));
   if (typos > maxTypos) return { result: "wrong" };
   return { result: "almost", highlight, note: typos > 0 ? "typo" : "accent" };
+}
+
+/** German capitalizes every noun: right words with wrong capitals are "almost" (sentence start ignored). */
+function germanCase(user: string, accepted: string): Match {
+  const uw = normalize(user, "de", true).split(" ");
+  const aw = normalize(accepted, "de", true).split(" ");
+  const wrong = aw.map((w, i) => i > 0 && w !== uw[i]);
+  if (!wrong.some(Boolean)) return { result: "correct" };
+  return { result: "almost", note: "case", highlight: aw.map((w, i) => ({ word: w, status: wrong[i] ? "typo" : "ok" })) };
 }
 
 const rank: Record<AnswerResult, number> = { correct: 2, almost: 1, wrong: 0 };

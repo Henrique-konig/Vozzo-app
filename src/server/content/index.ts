@@ -4,7 +4,7 @@ import type { CompiledContent, Exercise } from "./types";
 import { cefrOrder } from "./levels";
 
 export const content = raw as unknown as CompiledContent;
-export const DEFAULT_COURSE = "pt-en";
+export { DEFAULT_COURSE } from "@/lib/courses";
 
 export const getCourse = (id: string) => content.courses[id];
 export const getLesson = (id: string) => content.lessons[id];

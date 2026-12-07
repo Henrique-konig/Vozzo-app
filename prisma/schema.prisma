@@ -45,7 +45,8 @@ model User {
   isPublic       Boolean @default(true)
   dailyXpGoal    Int     @default(30)
   goal           String? // D4: travel | job-interview | tech | exchange | ...
-  accent         String  @default("en-US") // D6
+  courseId       String  @default("pt-en") // active course (src/lib/courses.ts)
+  accent         String  @default("en-US") // D6 — preferred accent; courses without it use their default
   soundOn        Boolean @default(true)
   reminderHour   Int? // 0-23 local hour for push reminder
   onboarded      Boolean @default(false)

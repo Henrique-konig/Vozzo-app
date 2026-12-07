@@ -3,13 +3,13 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
-import { ACCENT_LABELS, GOALS, TRACK_LABELS } from "@/lib/tracks";
+import { GOALS, TRACK_LABELS } from "@/lib/tracks";
 import { updateProfileAction, type ProfileInput } from "@/server/actions/settings";
 
 const field = "grid gap-1 text-sm font-semibold";
 const select = "h-11 rounded-xl border-2 border-border bg-surface px-3 text-base";
 
-export function SettingsForm({ initial }: { initial: ProfileInput }) {
+export function SettingsForm({ initial, accents }: { initial: ProfileInput; accents: Record<string, string> }) {
   const [f, setF] = useState(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
@@ -58,8 +58,8 @@ export function SettingsForm({ initial }: { initial: ProfileInput }) {
         </label>
         <label className={field}>
           Sotaque dos áudios
-          <select className={select} value={f.accent} onChange={(e) => set("accent", e.target.value as ProfileInput["accent"])}>
-            {Object.entries(ACCENT_LABELS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          <select className={select} value={f.accent} onChange={(e) => set("accent", e.target.value)}>
+            {Object.entries(accents).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
           </select>
         </label>
         <label className={field}>

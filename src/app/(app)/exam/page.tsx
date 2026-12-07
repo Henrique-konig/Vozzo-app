@@ -4,7 +4,6 @@ import { CalendarCheck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { db } from "@/server/db";
-import { DEFAULT_COURSE } from "@/server/content";
 import { currentWeek, examHistory } from "@/server/services/exam";
 import { getViewer } from "@/server/services/user";
 
@@ -14,8 +13,8 @@ export default async function ExamPage() {
   const v = await getViewer();
   const week = await currentWeek(v.user.id);
   const [thisWeek, history] = await Promise.all([
-    db.examAttempt.findUnique({ where: { userId_courseId_isoWeek: { userId: v.user.id, courseId: DEFAULT_COURSE, isoWeek: week } } }),
-    examHistory(v.user.id, DEFAULT_COURSE),
+    db.examAttempt.findUnique({ where: { userId_courseId_isoWeek: { userId: v.user.id, courseId: v.courseId, isoWeek: week } } }),
+    examHistory(v.user.id, v.courseId),
   ]);
   return (
     <div className="mx-auto grid max-w-2xl gap-6">

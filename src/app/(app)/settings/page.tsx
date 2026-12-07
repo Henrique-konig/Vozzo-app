@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { getViewer } from "@/server/services/user";
 import { SettingsForm } from "./settings-form";
@@ -7,11 +8,19 @@ import { PushToggle } from "./push-toggle";
 export const metadata: Metadata = { title: "Configurações" };
 
 export default async function SettingsPage() {
-  const { user } = await getViewer();
+  const { user, accent, course } = await getViewer();
   return (
     <div className="mx-auto grid max-w-xl gap-8">
       <h1 className="text-3xl font-bold">Configurações</h1>
+      <Link href="/courses" className="flex items-center justify-between rounded-2xl border-2 border-border bg-surface p-4 font-semibold hover:bg-surface-2">
+        <span>
+          <span aria-hidden className="mr-2 text-2xl">{course.flag}</span>
+          Estudando {course.name.toLowerCase()}
+        </span>
+        <span className="text-brand">Trocar idioma →</span>
+      </Link>
       <SettingsForm
+        accents={course.accents}
         initial={{
           name: user.name,
           username: user.username,
@@ -20,7 +29,7 @@ export default async function SettingsPage() {
           isPublic: user.isPublic,
           dailyXpGoal: user.dailyXpGoal,
           goal: (user.goal as never) ?? null,
-          accent: user.accent as "en-US",
+          accent,
           soundOn: user.soundOn,
           reminderHour: user.reminderHour,
         }}

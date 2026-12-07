@@ -4,7 +4,7 @@ import { BookOpen, Check, Lock, Sparkles, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
-import { content, DEFAULT_COURSE } from "@/server/content";
+import { content } from "@/server/content";
 import { lessonPath } from "@/server/services/lesson";
 import { getViewer } from "@/server/services/user";
 
@@ -12,12 +12,20 @@ export const metadata: Metadata = { title: "Aprender" };
 
 export default async function LearnPage() {
   const v = await getViewer();
-  const { done, unlocked, current: currentId } = await lessonPath(v.user.id, DEFAULT_COURSE);
-  const course = content.courses[DEFAULT_COURSE];
+  const { done, unlocked, current: currentId } = await lessonPath(v.user.id, v.courseId);
+  const course = content.courses[v.courseId];
   const goalPct = (v.todayXp / v.user.dailyXpGoal) * 100;
 
   return (
     <div className="mx-auto max-w-xl">
+      <Link href="/courses" className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-border bg-surface px-4 py-1.5 text-sm font-bold hover:bg-surface-2">
+        <span aria-hidden className="text-lg">{v.course.flag}</span> {v.course.name} <span className="text-muted">· trocar</span>
+      </Link>
+      {!v.enrollment?.placementDone && done.size === 0 && (
+        <Link href="/placement" className="mb-4 block rounded-2xl border-2 border-dashed border-brand/50 p-4 text-sm font-semibold text-brand hover:bg-brand-soft">
+          Já sabe um pouco de {v.course.name.toLowerCase()}? Faça o teste de nivelamento e pule o que já domina →
+        </Link>
+      )}
       <section className="mb-8 grid gap-3 rounded-2xl bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-6 text-white shadow-card">
         <div className="flex items-center justify-between">
           <div>

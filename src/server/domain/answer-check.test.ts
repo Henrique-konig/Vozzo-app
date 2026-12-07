@@ -112,3 +112,24 @@ describe("checkAnswer", () => {
     expect(checkAnswer(translate(["Hi"]), { text: "  " }).result).toBe("wrong");
   });
 });
+
+describe("German", () => {
+  it("ß and ss are the same; 's is es", () => {
+    expect(normalize("Die Straße ist lang.", "de")).toBe("die strasse ist lang");
+    expect(normalize("Wie geht's?", "de")).toBe("wie geht es");
+    expect(compareText("Ich wohne in der Strasse", "Ich wohne in der Straße", "de").result).toBe("correct");
+  });
+  it("missing umlaut, or ae/oe/ue, is almost (accent)", () => {
+    expect(compareText("Das ist schoen", "Das ist schön", "de")).toMatchObject({ result: "almost", note: "accent" });
+    expect(compareText("Das ist schon", "Das ist schön", "de")).toMatchObject({ result: "almost", note: "accent" });
+    expect(compareText("Das ist schoen", "Das ist schön", "en").result).not.toBe("correct");
+  });
+  it("nouns need a capital letter (sentence start does not matter)", () => {
+    expect(compareText("ich habe einen hund", "Ich habe einen Hund", "de")).toMatchObject({ result: "almost", note: "case" });
+    expect(compareText("ich habe einen Hund", "Ich habe einen Hund", "de").result).toBe("correct");
+    expect(compareText("ich habe einen hund", "Ich habe einen Hund", "en").result).toBe("correct");
+  });
+  it("English contractions are not expanded in German", () => {
+    expect(normalize("I'm", "de")).toBe("i'm");
+  });
+});

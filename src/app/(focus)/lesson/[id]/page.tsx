@@ -7,5 +7,5 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   const { id } = await params;
   if (!getLesson(id)) notFound();
   const v = await getViewer();
-  return <LessonPlayer start={{ kind: "lesson", lessonId: id }} accent={v.user.accent} soundOn={v.user.soundOn} />;
+  return <LessonPlayer start={{ kind: "lesson", lessonId: id }} accent={v.accent} soundOn={v.user.soundOn} />;
 }

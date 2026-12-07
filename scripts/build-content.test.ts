@@ -34,8 +34,9 @@ describe("build-content", () => {
           right = { text: ex.solution.accepted[0] };
           if (ex.type === "FILL_BLANK") for (const o of ex.options ?? []) if (!ex.solution.accepted.includes(o)) wrong.push({ text: o });
       }
-      if (checkAnswer(ex, right).result !== "correct") bad.push(`${ex.id}: official answer not correct`);
-      for (const w of wrong) if (checkAnswer(ex, w).result !== "wrong") bad.push(`${ex.id}: wrong option ${JSON.stringify(w)} accepted`);
+      const lang = ex.id.split(".")[0].split("-")[1];
+      if (checkAnswer(ex, right, [], lang).result !== "correct") bad.push(`${ex.id}: official answer not correct`);
+      for (const w of wrong) if (checkAnswer(ex, w, [], lang).result !== "wrong") bad.push(`${ex.id}: wrong option ${JSON.stringify(w)} accepted`);
     }
     expect(bad).toEqual([]);
   });

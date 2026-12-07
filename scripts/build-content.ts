@@ -76,13 +76,14 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       continue;
     }
     const [from, to] = u.course.split("-");
+    const lang = to;
     const course = (out.courses[u.course] ??= { id: u.course, from, to, unitIds: [] });
     const unitId = `${u.course}.${u.level}.u${String(u.unit).padStart(2, "0")}`;
     if (out.units[unitId]) fail(file, `unidade duplicada ${unitId}`);
     const known = new Set((out.commonErrors[u.course] ?? []).map((e) => e.key));
 
     const items: LearningItem[] = u.items.map((it) => ({
-      id: `${u.course}.${it.kind}.${slug(it.term)}`,
+      id: `${u.course}.${it.kind}.${slug(it.term, lang)}`,
       ...it,
       level: u.level,
       unitId,
@@ -113,7 +114,7 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
 
         const id = `${lessonId}.e${String(ei + 1).padStart(2, "0")}`;
         const spoken = src.type === "LISTEN_TYPE" || src.type === "LISTEN_SELECT" ? src.prompt.audioText : targetTexts(src)[0];
-        const ex: Exercise = { ...src, id, lessonId, level: u.level, itemIds: detectItems(src, items), audio: audioHash(spoken) };
+        const ex: Exercise = { ...src, id, lessonId, level: u.level, itemIds: detectItems(src, items, lang), audio: audioHash(spoken) };
         out.exercises[id] = ex;
         exerciseIds.push(id);
       });

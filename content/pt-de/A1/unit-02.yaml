@@ -1,0 +1,294 @@
+course: pt-de
+level: A1
+unit: 2
+status: reviewed
+title: "Woher kommst du?"
+goal: "Consigo dizer de onde sou, onde moro e que línguas falo"
+grammar:
+  - key: verb-conjugation
+    note: "Verbos regulares no presente: tira o *-en* e põe a terminação. *wohnen*: ich wohn**e**, du wohn**st**, er/sie wohn**t**, wir wohn**en**, ihr wohn**t**, sie/Sie wohn**en**."
+    contrast: "Como no português, cada pessoa tem sua terminação. A diferença: o sujeito nunca some (*Ich wohne*, não só *Wohne*)."
+  - key: w-questions
+    note: "Perguntas com *W*: *Wer?* (quem), *Was?* (o quê), *Wo?* (onde), *Woher?* (de onde), *Wie?* (como). O verbo vem logo depois: *Wo wohnst du?*"
+    contrast: "*Wo* é 'onde', não 'quem'! 'Quem' é *Wer*. É o falso amigo mais comum do começo."
+  - key: countries
+    note: "Países em geral não levam artigo: *aus Brasilien* (de), *in Deutschland* (em), *nach Portugal* (para). Exceção: *die Schweiz* → *aus der Schweiz*."
+    contrast: "Em português dizemos 'do Brasil', com artigo. Em alemão é só *aus Brasilien*."
+items:
+  - { kind: word, term: "woher", translation: "de onde", example: "Woher kommst du?" }
+  - { kind: word, term: "wo", translation: "onde", example: "Wo wohnst du?" }
+  - { kind: word, term: "wer", translation: "quem", example: "Wer ist das?" }
+  - { kind: word, term: "wohnen", translation: "morar", example: "Wir wohnen in Berlin." }
+  - { kind: word, term: "kommen", translation: "vir", example: "Sie kommen aus Brasilien." }
+  - { kind: word, term: "sprechen", translation: "falar", example: "Wir sprechen Portugiesisch." }
+  - { kind: word, term: "Brasilien", translation: "Brasil", example: "Ich komme aus Brasilien." }
+  - { kind: word, term: "Deutschland", translation: "Alemanha", example: "Ich wohne in Deutschland." }
+  - { kind: word, term: "Deutsch", translation: "alemão (língua)", example: "Ich lerne Deutsch." }
+  - { kind: word, term: "Portugiesisch", translation: "português (língua)", example: "Sprichst du Portugiesisch?" }
+  - { kind: word, term: "Englisch", translation: "inglês (língua)", example: "Er spricht Englisch." }
+  - { kind: phrase, term: "die Stadt", translation: "a cidade", example: "Die Stadt ist schön." }
+  - { kind: phrase, term: "das Land", translation: "o país", example: "Das Land ist groß." }
+  - { kind: word, term: "aus", translation: "de (origem)", example: "Ana kommt aus Recife." }
+  - { kind: word, term: "auch", translation: "também", example: "Ich wohne auch in Köln." }
+  - { kind: phrase, term: "ein bisschen", translation: "um pouco", example: "Ich spreche ein bisschen Deutsch." }
+story:
+  title: "Im Sprachkurs"
+  lines:
+    - { speaker: "Lehrerin", text: "Guten Tag! Wer sind Sie?", translation: "Bom dia! Quem é o senhor?" }
+    - { speaker: "Rafael", text: "Ich heiße Rafael. Ich komme aus Brasilien.", translation: "Eu me chamo Rafael. Sou do Brasil." }
+    - { speaker: "Lehrerin", text: "Und wo wohnen Sie jetzt?", translation: "E onde o senhor mora agora?" }
+    - { speaker: "Rafael", text: "Ich wohne in München.", translation: "Eu moro em Munique." }
+    - { speaker: "Lehrerin", text: "Sprechen Sie Englisch?", translation: "O senhor fala inglês?" }
+    - { speaker: "Rafael", text: "Ja, und ich spreche ein bisschen Deutsch.", translation: "Sim, e falo um pouco de alemão." }
+    - { speaker: "Lehrerin", text: "Sehr gut! Willkommen im Kurs.", translation: "Muito bem! Bem-vindo ao curso." }
+lessons:
+  - title: "De onde você é?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Woher\" significa…" }
+        options: ["de onde", "onde", "quem", "como"]
+        solution: { index: 0 }
+        tags: [w-questions]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["Brasilien", "Brasil"], ["Deutschland", "Alemanha"], ["die Stadt", "a cidade"], ["das Land", "o país"]]
+        tags: [countries]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Ich komme ___ Brasilien." }
+        options: ["aus", "in", "nach"]
+        solution: { accepted: ["aus"] }
+        tags: [countries]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu sou do Brasil.\"" }
+        options: ["Ich komme aus Brasilien.", "Ich komme aus der Brasilien.", "Ich bin von Brasilien."]
+        solution: { index: 0 }
+        commonErrorKeys: [country-article]
+        explanation: "País sem artigo: *aus Brasilien*."
+        tags: [countries]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "De onde você vem?" }
+        distractors: ["wo", "wer", "kommt"]
+        solution: { accepted: ["Woher kommst du ?"] }
+        tags: [w-questions, verb-conjugation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Ich komme aus Brasilien." }
+        options: ["Eu sou do Brasil.", "Eu moro no Brasil.", "Eu vou para o Brasil."]
+        solution: { index: 0 }
+        tags: [countries, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu venho da Alemanha." }
+        solution: { accepted: ["Ich komme aus Deutschland."] }
+        tags: [countries]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Woher ___ du?" }
+        options: ["kommst", "kommt", "komme"]
+        solution: { accepted: ["kommst"] }
+        tags: [verb-conjugation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Woher kommen Sie?" }
+        solution: { accepted: ["Woher kommen Sie?"] }
+        tags: [w-questions, listening]
+  - title: "Onde você mora?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se pergunta \"onde\"?" }
+        options: ["wo", "wer", "was"]
+        solution: { index: 0 }
+        explanation: "Cuidado: *wo* = onde. *wer* = quem."
+        tags: [w-questions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Ich ___ in Berlin." }
+        options: ["wohne", "wohnst", "wohnt"]
+        solution: { accepted: ["wohne"] }
+        tags: [verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ana ___ in Hamburg." }
+        options: ["wohnt", "wohne", "wohnen"]
+        solution: { accepted: ["wohnt"] }
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Onde você mora?" }
+        solution: { accepted: ["Wo wohnst du?", "Wo wohnen Sie?"] }
+        tags: [w-questions, verb-conjugation]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós moramos em São Paulo." }
+        distractors: ["wohnt", "aus"]
+        solution: { accepted: ["Wir wohnen in São Paulo ."] }
+        tags: [verb-conjugation]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["wohnen", "morar"], ["kommen", "vir"], ["wo", "onde"], ["wer", "quem"], ["auch", "também"]]
+        tags: [verb-conjugation, w-questions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Wo wohnst du?" }
+        options: ["Onde você mora?", "Quem é você?", "De onde você é?"]
+        solution: { index: 0 }
+        tags: [w-questions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu também moro em Colônia." }
+        solution: { accepted: ["Ich wohne auch in Köln.", "Ich wohne auch in Koeln."] }
+        tags: [verb-conjugation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Wir wohnen in München." }
+        solution: { accepted: ["Wir wohnen in München."] }
+        tags: [verb-conjugation, listening]
+  - title: "Que línguas você fala?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["Deutsch", "alemão"], ["Portugiesisch", "português"], ["Englisch", "inglês"], ["sprechen", "falar"]]
+        tags: [languages]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Você fala alemão?\" (informal)" }
+        options: ["Sprichst du Deutsch?", "Sprechst du Deutsch?", "Du sprichst Deutsch?"]
+        solution: { index: 0 }
+        explanation: "*sprechen* é irregular: o *e* vira *i* com *du* e *er/sie*: *du sprichst*, *er spricht*."
+        tags: [verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Er ___ Englisch." }
+        options: ["spricht", "sprecht", "spreche"]
+        solution: { accepted: ["spricht"] }
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu falo um pouco de alemão." }
+        solution: { accepted: ["Ich spreche ein bisschen Deutsch.", "Ich spreche ein wenig Deutsch.", "Ich spreche etwas Deutsch."] }
+        tags: [languages]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nós falamos português." }
+        distractors: ["spricht", "sprichst"]
+        solution: { accepted: ["Wir sprechen Portugiesisch ."] }
+        tags: [verb-conjugation]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Ich spreche ein bisschen Deutsch." }
+        options: ["Eu falo um pouco de alemão.", "Eu não falo alemão.", "Eu falo alemão muito bem."]
+        solution: { index: 0 }
+        tags: [languages, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Em alemão, nomes de língua (Deutsch, Englisch) se escrevem…" }
+        options: ["com maiúscula", "com minúscula", "tanto faz"]
+        solution: { index: 0 }
+        explanation: "Todo substantivo em alemão começa com letra maiúscula, inclusive o nome das línguas."
+        tags: [languages, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Sprechen Sie Englisch?" }
+        solution: { accepted: ["Sprechen Sie Englisch?"] }
+        tags: [languages, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela fala português e inglês." }
+        solution: { accepted: ["Sie spricht Portugiesisch und Englisch.", "Sie spricht Englisch und Portugiesisch."] }
+        tags: [verb-conjugation, languages]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Qual pergunta é \"Quem é?\"" }
+        options: ["Wer ist das?", "Wo ist das?", "Was ist das?"]
+        solution: { index: 0 }
+        tags: [w-questions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu sou do Brasil, mas moro na Alemanha." }
+        distractors: ["aus", "der", "wohnt"]
+        solution: { accepted: ["Ich komme aus Brasilien , aber ich wohne in Deutschland ."] }
+        commonErrorKeys: [country-article]
+        tags: [countries, verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ihr ___ aus Portugal, oder?" }
+        options: ["kommt", "kommen", "kommst"]
+        solution: { accepted: ["kommt"] }
+        explanation: "*ihr* (vocês) leva *-t*: *ihr kommt*, *ihr wohnt*."
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Onde fica a cidade?" }
+        solution: { accepted: ["Wo ist die Stadt?", "Wo liegt die Stadt?"] }
+        tags: [w-questions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Das Land ist groß, die Stadt ist klein." }
+        options: ["O país é grande, a cidade é pequena.", "A cidade é grande, o país é pequeno.", "O país e a cidade são grandes."]
+        solution: { index: 0 }
+        tags: [countries, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Rafael: \"Ich komme aus Brasilien. Ich wohne in München.\" — Onde o Rafael mora?" }
+        options: ["Em Munique", "No Brasil", "Em Berlim"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "De onde vocês vêm? (ihr)" }
+        solution: { accepted: ["Woher kommt ihr?"] }
+        tags: [w-questions, verb-conjugation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich wohne auch in Deutschland." }
+        solution: { accepted: ["Ich wohne auch in Deutschland."] }
+        tags: [verb-conjugation, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Você fala alemão? — Sim, um pouco." }
+        distractors: ["sprecht", "nein"]
+        solution: { accepted: ["Sprichst du Deutsch ? — Ja , ein bisschen ."] }
+        tags: [languages]

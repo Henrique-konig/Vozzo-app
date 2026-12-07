@@ -12,7 +12,7 @@ export function reminderFor(u: { reminderHour: number | null; studiedToday: bool
   if (u.studiedToday) return null;
   if (hour === AT_RISK_HOUR && u.streak > 0 && u.status === "at-risk")
     return { title: `🔥 Sua sequência de ${u.streak} dias está em risco`, body: "Uma lição de 5 minutos mantém o fogo aceso.", url: "/daily?min=5" };
-  if (u.reminderHour === hour) return { title: "Hora do inglês!", body: "Sua lição diária está pronta.", url: "/daily" };
+  if (u.reminderHour === hour) return { title: "Hora de estudar!", body: "Sua lição diária está pronta.", url: "/daily" };
   return null;
 }
 

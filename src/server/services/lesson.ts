@@ -1,3 +1,4 @@
+import { accentFor, courseLang } from "@/lib/courses";
 import "server-only";
 import { db } from "../db";
 import { commonErrorsFor, content, courseLessons, getExercise, getLesson } from "../content";
@@ -46,7 +47,7 @@ export async function startAttempt(userId: string, opts: { kind: AttemptKind; co
   const attempt = await db.lessonAttempt.create({
     data: { userId, courseId: opts.courseId, lessonId: opts.lessonId ?? null, kind: opts.kind, exerciseIds },
   });
-  const exercises: PublicExercise[] = exerciseIds.map((id) => toPublic(getExercise(id), opts.courseId, user.accent));
+  const exercises: PublicExercise[] = exerciseIds.map((id) => toPublic(getExercise(id), opts.courseId, accentFor(opts.courseId, user.accent)));
   return { attemptId: attempt.id, exercises };
 }
 
@@ -57,7 +58,7 @@ export async function submitAnswer(userId: string, args: { attemptId: string; ex
   if (!(attempt.exerciseIds as string[]).includes(args.exerciseId)) throw new LessonError("Exercício fora desta lição");
 
   const ex = getExercise(args.exerciseId);
-  const outcome = checkAnswer(ex, args.answer, commonErrorsFor(attempt.courseId));
+  const outcome = checkAnswer(ex, args.answer, commonErrorsFor(attempt.courseId), courseLang(attempt.courseId));
   const firstTry = !(await db.exerciseAnswer.findFirst({ where: { attemptId: attempt.id, exerciseId: ex.id }, select: { id: true } }));
   const suspicious = isSuspicious(ex.type, args.timeMs);
   const now = new Date();

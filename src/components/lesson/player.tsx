@@ -12,13 +12,13 @@ import { sounds } from "@/lib/sound";
 import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction } from "@/server/actions/lesson";
 import { ExerciseView } from "./exercises";
 import { Celebration, type Summary } from "./celebration";
-import { TITLES, type Answer, type PublicExercise } from "./types";
+import { titleFor, type Answer, type PublicExercise } from "./types";
 
 type Start = { kind: "lesson"; lessonId: string } | { kind: "daily"; minutes: 5 | 10 | 15 } | { kind: "review" };
 type Feedback = {
   result: "correct" | "almost" | "wrong";
   correctAnswer: string;
-  note?: "accent" | "typo";
+  note?: "accent" | "typo" | "case";
   highlight?: { word: string; status: string }[];
   explanation?: string;
   commonError?: { title: string; explanation: string };
@@ -144,7 +144,7 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
           data-state={feedback ? "answered" : "open"}
           data-exercise={current.id}
         >
-          <h1 className="mb-6 text-lg font-bold text-muted">{TITLES[current.type]}</h1>
+          <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(current.type, accent)}</h1>
           <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={!!feedback} accent={accent} />
         </motion.section>
       </AnimatePresence>
@@ -159,10 +159,10 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
           <motion.div initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-4 grid gap-1" role="status">
             <p className={cn("flex items-center gap-2 text-xl font-bold", ok ? "text-success" : "text-danger")}>
               {ok ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
-              {feedback.result === "correct" ? pickPraise() : feedback.result === "almost" ? (feedback.note === "accent" ? "Quase! Atenção ao acento." : "Quase! Cuidado com a digitação.") : "Resposta correta:"}
+              {feedback.result === "correct" ? pickPraise() : feedback.result === "almost" ? (feedback.note === "accent" ? "Quase! Atenção ao acento." : feedback.note === "case" ? "Quase! Em alemão, todo substantivo começa com letra maiúscula." : "Quase! Cuidado com a digitação.") : "Resposta correta:"}
             </p>
             {feedback.result !== "correct" && (
-              <p className="text-lg font-semibold" lang="en">
+              <p className="text-lg font-semibold" lang={accent.slice(0, 2)}>
                 {feedback.highlight
                   ? feedback.highlight.map((h, i) => (
                       <span key={i} className={cn(h.status !== "ok" && "rounded bg-warn/40 px-0.5")}>
