@@ -132,3 +132,8 @@ export async function mistakeNotebook(userId: string, courseId: string) {
   }
   return [...groups.values()].sort((a, b) => b.entries.length - a.entries.length);
 }
+
+/** Words waiting for review now (for the home tile). */
+export function dueCount(userId: string, courseId: string, now = new Date()) {
+  return db.reviewCard.count({ where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } } });
+}
