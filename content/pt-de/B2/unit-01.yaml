@@ -1,0 +1,263 @@
+course: pt-de
+level: B2
+unit: 1
+status: reviewed
+title: "Nachrichten und Medien"
+goal: "Consigo entender e comentar notícias usando o genitivo e conectores formais"
+grammar:
+  - key: genitiv
+    note: "Genitivo = posse ('de'): masculino/neutro *des* + *-(e)s* no substantivo (*des Landes, des Präsidenten*), feminino e plural *der* (*der Regierung, der Bürger*)."
+    contrast: "Na fala muita gente usa *von* + dativo (*das Auto von meinem Vater*). Em notícias e textos, o genitivo é o padrão."
+  - key: wegen-trotz
+    note: "*wegen* (por causa de), *trotz* (apesar de), *während* (durante), *innerhalb* (dentro de) pedem genitivo na escrita: *wegen des Streiks*, *trotz des Regens*."
+    contrast: "*wegen* explica a causa; *trotz* mostra o contrário do esperado. *Trotz des Regens fand das Konzert statt.*"
+  - key: media-vocab
+    note: "*die Nachrichten* (o noticiário), *die Schlagzeile* (manchete), *berichten über* (noticiar sobre), *laut* + dativo (segundo), *die Quelle* (a fonte), *die Falschmeldung* (fake news)."
+    contrast: "*laut* também significa 'alto (som)'. Em notícia, *laut der Polizei* = segundo a polícia."
+items:
+  - { kind: phrase, term: "die Nachrichten", translation: "o noticiário / as notícias", example: "Hast du die Nachrichten gesehen?" }
+  - { kind: phrase, term: "die Schlagzeile", translation: "a manchete", example: "Die Schlagzeile ist übertrieben." }
+  - { kind: phrase, term: "die Quelle", translation: "a fonte", example: "Was ist die Quelle?" }
+  - { kind: phrase, term: "die Regierung", translation: "o governo", example: "Die Regierung plant neue Gesetze." }
+  - { kind: phrase, term: "der Streik", translation: "a greve", example: "Wegen des Streiks fahren keine Züge." }
+  - { kind: phrase, term: "die Falschmeldung", translation: "a notícia falsa", example: "Das war eine Falschmeldung." }
+  - { kind: word, term: "berichtet", translation: "noticia / relata", example: "Die Zeitung berichtet über den Streik." }
+  - { kind: word, term: "laut", translation: "segundo (fonte)", example: "Laut der Polizei gab es keine Verletzten." }
+  - { kind: word, term: "wegen", translation: "por causa de", example: "Wegen des Regens bleibe ich zu Hause." }
+  - { kind: word, term: "trotz", translation: "apesar de", example: "Trotz des Regens fand das Konzert statt." }
+  - { kind: word, term: "während", translation: "durante", example: "Während der Pressekonferenz…" }
+  - { kind: word, term: "des", translation: "do / da (genitivo)", example: "Die Rede des Präsidenten." }
+  - { kind: word, term: "Bürger", translation: "cidadãos", example: "Die Meinung der Bürger." }
+  - { kind: word, term: "Gesetz", translation: "lei", example: "Das neue Gesetz gilt ab Januar." }
+  - { kind: word, term: "zuverlässige", translation: "confiável (flexionado)", example: "Das ist eine zuverlässige Quelle." }
+  - { kind: word, term: "übertrieben", translation: "exagerado", example: "Die Schlagzeile ist übertrieben." }
+story:
+  title: "Fake oder Fakt?"
+  lines:
+    - { speaker: "Mila", text: "Hast du die Schlagzeile gesehen? Ab Januar sollen alle Autos verboten werden!", translation: "Viu a manchete? A partir de janeiro todos os carros vão ser proibidos!" }
+    - { speaker: "Ben", text: "Das klingt übertrieben. Was ist die Quelle?", translation: "Isso parece exagerado. Qual é a fonte?" }
+    - { speaker: "Mila", text: "Ein Video, das viele Leute geteilt haben.", translation: "Um vídeo que muita gente compartilhou." }
+    - { speaker: "Ben", text: "Laut der Tagesschau plant die Regierung nur ein Gesetz für weniger Autos in den Innenstädten.", translation: "Segundo o Tagesschau, o governo só planeja uma lei para menos carros nos centros das cidades." }
+    - { speaker: "Mila", text: "Oh. Dann war das eine Falschmeldung.", translation: "Ah. Então era fake news." }
+    - { speaker: "Ben", text: "Genau. Trotz des großen Interesses sollte man immer eine zuverlässige Quelle prüfen.", translation: "Exato. Apesar do grande interesse, a gente sempre deveria checar uma fonte confiável." }
+    - { speaker: "Mila", text: "Stimmt. Wegen solcher Videos glauben viele Bürger alles.", translation: "Verdade. Por causa de vídeos assim, muitos cidadãos acreditam em tudo." }
+lessons:
+  - title: "Notícias"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["die Nachrichten", "as notícias"], ["die Schlagzeile", "a manchete"], ["die Quelle", "a fonte"], ["die Regierung", "o governo"]]
+        tags: [media-vocab]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["der Streik", "a greve"], ["die Falschmeldung", "a notícia falsa"], ["Gesetz", "lei"], ["übertrieben", "exagerado"]]
+        tags: [media-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "*Laut der Polizei gab es keine Verletzten.* — *laut* aqui significa…" }
+        options: ["segundo", "em voz alta", "contra"]
+        solution: { index: 0 }
+        tags: [media-vocab]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Qual é a fonte?" }
+        solution: { accepted: ["Was ist die Quelle?", "Welche Quelle ist das?", "Wer ist die Quelle?"] }
+        tags: [media-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Die Zeitung berichtet über den Streik." }
+        options: ["O jornal noticia a greve.", "O jornal está em greve.", "O jornal não fala da greve."]
+        solution: { index: 0 }
+        tags: [media-vocab, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Die Zeitung berichtet ___ den Streik." }
+        options: ["über", "von", "an"]
+        solution: { accepted: ["über"] }
+        tags: [media-vocab]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A manchete é exagerada." }
+        distractors: ["hat", "übertreiben"]
+        solution: { accepted: ["Die Schlagzeile ist übertrieben ."] }
+        tags: [media-vocab]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das war eine Falschmeldung." }
+        solution: { accepted: ["Das war eine Falschmeldung."] }
+        tags: [media-vocab, listening]
+  - title: "Genitivo"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Die Rede ___ Präsidenten war lang." }
+        options: ["des", "dem", "der"]
+        solution: { accepted: ["des"] }
+        tags: [genitiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Die Meinung ___ Bürger ist wichtig." }
+        options: ["der", "des", "den"]
+        solution: { accepted: ["der"] }
+        explanation: "Plural no genitivo → *der*."
+        tags: [genitiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"A decisão do governo\" (escrito):" }
+        options: ["die Entscheidung der Regierung", "die Entscheidung des Regierung", "die Entscheidung von die Regierung"]
+        solution: { index: 0 }
+        tags: [genitiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Genitivo de *das Land*:" }
+        options: ["des Landes", "des Land", "der Landes"]
+        solution: { index: 0 }
+        tags: [genitiv]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A opinião dos cidadãos é importante." }
+        solution: { accepted: ["Die Meinung der Bürger ist wichtig."] }
+        tags: [genitiv]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "O discurso do presidente." }
+        distractors: ["dem", "von"]
+        solution: { accepted: ["Die Rede des Präsidenten ."] }
+        tags: [genitiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Regierung plant neue Gesetze." }
+        options: ["O governo planeja novas leis.", "O governo cancelou as leis.", "Os cidadãos querem novas leis."]
+        solution: { index: 0 }
+        tags: [genitiv, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das neue Gesetz gilt ab Januar." }
+        solution: { accepted: ["Das neue Gesetz gilt ab Januar."] }
+        tags: [media-vocab, listening]
+  - title: "wegen, trotz, während"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ des Streiks fahren keine Züge." }
+        options: ["Wegen", "Trotz", "Seit"]
+        solution: { accepted: ["Wegen"] }
+        tags: [wegen-trotz]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ des Regens fand das Konzert statt." }
+        options: ["Trotz", "Wegen", "Während"]
+        solution: { accepted: ["Trotz"] }
+        tags: [wegen-trotz]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Durante a entrevista coletiva\":" }
+        options: ["während der Pressekonferenz", "während die Pressekonferenz", "wegen der Pressekonferenz"]
+        solution: { index: 0 }
+        tags: [wegen-trotz]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Por causa da chuva eu fico em casa." }
+        solution: { accepted: ["Wegen des Regens bleibe ich zu Hause.", "Wegen des Regens bleibe ich daheim."] }
+        commonErrorKeys: [verb-second]
+        tags: [wegen-trotz]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Apesar da chuva, o show aconteceu." }
+        distractors: ["dem", "wegen"]
+        solution: { accepted: ["Trotz des Regens fand das Konzert statt ."] }
+        tags: [wegen-trotz]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 3
+        pairs: [["wegen", "por causa de"], ["trotz", "apesar de"], ["während", "durante"], ["laut", "segundo"]]
+        tags: [wegen-trotz]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Wegen des Streiks fahren keine Züge." }
+        options: ["Por causa da greve não há trens.", "Apesar da greve, os trens funcionam.", "Durante a greve os trens atrasam."]
+        solution: { index: 0 }
+        tags: [wegen-trotz, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Trotz des Regens fand das Konzert statt." }
+        solution: { accepted: ["Trotz des Regens fand das Konzert statt."] }
+        tags: [wegen-trotz, listening]
+  - title: "Fake ou fato?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Laut der Tagesschau plant die Regierung nur ein Gesetz für weniger Autos in den Innenstädten.\" — O que é verdade?" }
+        options: ["Há só um plano para menos carros nos centros", "Todos os carros serão proibidos", "O Tagesschau inventou a notícia"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Segundo a polícia, não houve feridos." }
+        solution: { accepted: ["Laut der Polizei gab es keine Verletzten.", "Laut Polizei gab es keine Verletzten."] }
+        tags: [media-vocab]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Das ist eine ___ Quelle." }
+        options: ["zuverlässige", "zuverlässiger", "zuverlässig"]
+        solution: { accepted: ["zuverlässige"] }
+        tags: [media-vocab]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "*Die Tagesschau* é…" }
+        options: ["O telejornal público mais tradicional da Alemanha", "Um jornal sensacionalista", "Uma rede social"]
+        solution: { index: 0 }
+        tags: [culture]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Você viu as notícias?" }
+        distractors: ["sahst", "Nachricht"]
+        solution: { accepted: ["Hast du die Nachrichten gesehen ?"] }
+        tags: [media-vocab]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Laut der Polizei gab es keine Verletzten." }
+        options: ["Segundo a polícia, não houve feridos.", "A polícia está ferida.", "A polícia falou alto."]
+        solution: { index: 0 }
+        tags: [media-vocab, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Por causa de vídeos assim, muitos cidadãos acreditam em tudo." }
+        solution: { accepted: ["Wegen solcher Videos glauben viele Bürger alles."] }
+        tags: [wegen-trotz]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Die Schlagzeile ist übertrieben." }
+        solution: { accepted: ["Die Schlagzeile ist übertrieben."] }
+        tags: [media-vocab, listening]

@@ -90,13 +90,11 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
       audio: audioHash(it.term),
     }));
     for (const it of items) {
-      // The slug drops accents, so "hätte" and "hatte" would share one id (and one progress record).
-      const prev = out.items[it.id];
-      const letters = (t: string) => t.toLowerCase().replace(/[^\p{L}]/gu, "");
-      if (prev && letters(prev.term) !== letters(it.term)) fail(file, `"${it.term}" e "${prev.term}" geram o mesmo id ${it.id}`);
       // A track reuses a word the CEFR path already teaches (same id, same progress); it doesn't redefine it.
       if (out.items[it.id] && u.track) continue;
-      if (out.items[it.id]) warnings.push(`… item ${it.id} redefinido em ${relative(ROOT, file)}`);
+      // Redefining would move an item (and its users' progress) to another unit. The slug drops
+      // accents, so this also catches "hätte" vs "hatte" sharing one id.
+      if (out.items[it.id]) fail(file, `item ${it.id} já existe em ${out.items[it.id].unitId}`);
       out.items[it.id] = it;
     }
 
@@ -110,6 +108,13 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
           fail(file, `${where}: solution.index fora das opções`);
         if (src.type === "FILL_BLANK" && src.options && !src.options.includes(src.solution.accepted[0]))
           fail(file, `${where}: a resposta de FILL_BLANK precisa estar nas opções`);
+        if (src.type === "WORD_BANK") {
+          const tokens = new Set(src.solution.accepted[0].split(" "));
+          for (const d of src.distractors) {
+            if (/\s/.test(d)) fail(file, `${where}: distrator "${d}" tem mais de uma palavra`);
+            if (tokens.has(d)) fail(file, `${where}: distrator "${d}" já faz parte da resposta`);
+          }
+        }
         if (src.type === "TRANSLATE_TYPE" && src.solution.accepted.length < 2 && src.difficulty >= 2)
           warnings.push(`… ${relative(ROOT, file)} ${where}: só 1 resposta aceita — considere variações`);
         for (const k of src.commonErrorKeys) if (!known.has(k)) fail(file, `${where}: commonErrorKey desconhecida "${k}"`);

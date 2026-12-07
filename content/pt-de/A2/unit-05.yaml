@@ -192,7 +192,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 3
         prompt: { text: "Tome os comprimidos três vezes ao dia." }
-        distractors: ["nimmt", "Tag"]
+        distractors: ["nimmt", "Tage"]
         solution: { accepted: ["Nehmen Sie die Tabletten dreimal am Tag ."] }
         tags: [imperativ-sie]
       - type: LISTEN_SELECT

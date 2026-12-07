@@ -243,7 +243,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 4
         prompt: { text: "A escola era longe." }
-        distractors: ["ist", "weit"]
+        distractors: ["ist", "weiter"]
         solution: { accepted: ["Die Schule war weit ."] }
         tags: [praeteritum-sein-haben]
       - type: LISTEN_SELECT

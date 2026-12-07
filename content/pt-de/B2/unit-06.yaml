@@ -1,0 +1,264 @@
+course: pt-de
+level: B2
+unit: 6
+status: reviewed
+title: "Technik im Alltag"
+goal: "Consigo descrever problemas técnicos e o que precisa ser feito (passiva com modais)"
+grammar:
+  - key: passiv-modal
+    note: "Passiva com modal: modal (posição 2) + particípio + *werden* no fim. *Das Handy **muss** repariert **werden**.* (O celular precisa ser consertado.)"
+    contrast: "A ordem do fim é sempre particípio → *werden*: *kann gelöst werden*, *darf nicht geöffnet werden*."
+  - key: zustandspassiv
+    note: "Passiva de estado = *sein* + particípio: resultado, não processo. *Die Tür **ist** geöffnet.* (está aberta) × *Die Tür **wird** geöffnet.* (está sendo aberta)."
+    contrast: "Igual ao português 'está aberta' × 'é aberta'. *sein* = estado; *werden* = ação."
+  - key: passiv-perfekt
+    note: "Passado da passiva: *ist* + particípio + *worden* (não *geworden*): *Das Update **ist** installiert **worden**.*"
+    contrast: "*geworden* = 'ficou/tornou-se' (*Er ist Arzt geworden*). Na passiva, o *ge-* cai: *worden*."
+items:
+  - { kind: phrase, term: "das Update", translation: "a atualização", example: "Das Update ist installiert worden." }
+  - { kind: phrase, term: "der Akku", translation: "a bateria", example: "Der Akku ist leer." }
+  - { kind: phrase, term: "das Passwort", translation: "a senha", example: "Das Passwort muss geändert werden." }
+  - { kind: phrase, term: "der Bildschirm", translation: "a tela", example: "Der Bildschirm ist kaputt." }
+  - { kind: phrase, term: "die Daten", translation: "os dados", example: "Die Daten müssen gesichert werden." }
+  - { kind: word, term: "kaputt", translation: "quebrado", example: "Mein Laptop ist kaputt." }
+  - { kind: word, term: "repariert", translation: "consertado", example: "Das Handy muss repariert werden." }
+  - { kind: word, term: "gesichert", translation: "salvo (backup) / protegido", example: "Die Daten sind gesichert." }
+  - { kind: word, term: "geändert", translation: "alterado", example: "Das Passwort wurde geändert." }
+  - { kind: word, term: "installiert", translation: "instalado", example: "Die App ist installiert." }
+  - { kind: word, term: "worden", translation: "(particípio de werden na passiva)", example: "Der Fehler ist behoben worden." }
+  - { kind: word, term: "geöffnet", translation: "aberto", example: "Das Geschäft ist geöffnet." }
+  - { kind: word, term: "aufgeladen", translation: "carregado", example: "Der Akku muss aufgeladen werden." }
+  - { kind: word, term: "Fehler", translation: "erro / defeito", example: "Es gibt einen Fehler im System." }
+  - { kind: word, term: "behoben", translation: "corrigido (erro)", example: "Der Fehler wurde behoben." }
+  - { kind: word, term: "Kundendienst", translation: "atendimento ao cliente / assistência", example: "Ich rufe den Kundendienst an." }
+story:
+  title: "Hotline-Hölle"
+  lines:
+    - { speaker: "Hotline", text: "Kundendienst, guten Tag. Wie kann ich Ihnen helfen?", translation: "Atendimento, bom dia. Como posso ajudar?" }
+    - { speaker: "Pedro", text: "Mein Laptop ist kaputt. Seit dem letzten Update startet er nicht mehr.", translation: "Meu notebook está quebrado. Desde a última atualização ele não liga mais." }
+    - { speaker: "Hotline", text: "Ist der Akku aufgeladen?", translation: "A bateria está carregada?" }
+    - { speaker: "Pedro", text: "Ja, natürlich. Und der Bildschirm bleibt schwarz.", translation: "Sim, claro. E a tela continua preta." }
+    - { speaker: "Hotline", text: "Dann muss das Gerät leider eingeschickt werden. Sind Ihre Daten gesichert?", translation: "Então infelizmente o aparelho precisa ser enviado. Seus dados estão salvos?" }
+    - { speaker: "Pedro", text: "Ich hoffe es. Wann kann der Fehler behoben werden?", translation: "Espero que sim. Quando o defeito pode ser corrigido?" }
+    - { speaker: "Hotline", text: "In etwa einer Woche. Sie bekommen eine E-Mail, sobald das Gerät repariert worden ist.", translation: "Em cerca de uma semana. Você recebe um e-mail assim que o aparelho tiver sido consertado." }
+lessons:
+  - title: "Problemas técnicos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["der Akku", "a bateria"], ["der Bildschirm", "a tela"], ["das Passwort", "a senha"], ["die Daten", "os dados"]]
+        tags: [passiv-modal]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["kaputt", "quebrado"], ["Fehler", "defeito"], ["Kundendienst", "assistência"], ["das Update", "a atualização"]]
+        tags: [passiv-modal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu notebook está quebrado." }
+        solution: { accepted: ["Mein Laptop ist kaputt."] }
+        tags: [passiv-modal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Der Akku ist leer." }
+        options: ["A bateria está vazia.", "A bateria está cheia.", "A tela está preta."]
+        solution: { index: 0 }
+        tags: [passiv-modal, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tem um erro no sistema." }
+        distractors: ["ist", "Fehlern"]
+        solution: { accepted: ["Es gibt einen Fehler im System ."] }
+        tags: [passiv-modal]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "*Ich rufe den Kundendienst an.* — você vai…" }
+        options: ["Ligar para a assistência", "Ir à loja", "Mandar um e-mail ao chefe"]
+        solution: { index: 0 }
+        tags: [passiv-modal]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Der Bildschirm ist ___." }
+        options: ["kaputt", "behoben", "aufgeladen"]
+        solution: { accepted: ["kaputt"] }
+        tags: [passiv-modal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Ich rufe den Kundendienst an." }
+        solution: { accepted: ["Ich rufe den Kundendienst an."] }
+        tags: [passiv-modal, listening]
+  - title: "Precisa ser feito"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"O celular precisa ser consertado\":" }
+        options: ["Das Handy muss repariert werden.", "Das Handy muss werden repariert.", "Das Handy wird repariert müssen."]
+        solution: { index: 0 }
+        tags: [passiv-modal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Das Passwort muss geändert ___." }
+        options: ["werden", "sein", "worden"]
+        solution: { accepted: ["werden"] }
+        tags: [passiv-modal]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Der Akku muss ___ werden." }
+        options: ["aufgeladen", "aufladen", "aufgeladet"]
+        solution: { accepted: ["aufgeladen"] }
+        tags: [passiv-modal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Os dados precisam ser salvos." }
+        solution: { accepted: ["Die Daten müssen gesichert werden.", "Die Daten müssen gespeichert werden."] }
+        tags: [passiv-modal]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Quando o defeito pode ser corrigido?" }
+        distractors: ["wird", "behebt"]
+        solution: { accepted: ["Wann kann der Fehler behoben werden ?"] }
+        tags: [passiv-modal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Das Gerät muss eingeschickt werden." }
+        options: ["O aparelho precisa ser enviado.", "O aparelho foi consertado.", "O aparelho está ligado."]
+        solution: { index: 0 }
+        tags: [passiv-modal, listening]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Isso não pode ser aberto\":" }
+        options: ["Das darf nicht geöffnet werden.", "Das darf nicht werden geöffnet.", "Das wird nicht geöffnet dürfen."]
+        solution: { index: 0 }
+        tags: [passiv-modal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das Handy muss repariert werden." }
+        solution: { accepted: ["Das Handy muss repariert werden."] }
+        tags: [passiv-modal, listening]
+  - title: "Está feito × foi feito"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Qual descreve um ESTADO?" }
+        options: ["Das Geschäft ist geöffnet.", "Das Geschäft wird geöffnet.", "Das Geschäft muss geöffnet werden."]
+        solution: { index: 0 }
+        tags: [zustandspassiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Die Daten ___ gesichert. (estão salvos)" }
+        options: ["sind", "werden", "haben"]
+        solution: { accepted: ["sind"] }
+        tags: [zustandspassiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Das Update ist installiert ___." }
+        options: ["worden", "geworden", "werden"]
+        solution: { accepted: ["worden"] }
+        explanation: "Passado da passiva: *ist … worden*, sem *ge-*."
+        tags: [passiv-perfekt]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "O erro foi corrigido." }
+        solution: { accepted: ["Der Fehler wurde behoben.", "Der Fehler ist behoben worden."] }
+        tags: [passiv-perfekt]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "A senha foi alterada." }
+        distractors: ["hat", "geworden"]
+        solution: { accepted: ["Das Passwort ist geändert worden ."] }
+        tags: [passiv-perfekt]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["repariert", "consertado"], ["gesichert", "salvo"], ["installiert", "instalado"], ["behoben", "corrigido"]]
+        tags: [zustandspassiv]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Das Update ist installiert worden." }
+        options: ["A atualização foi instalada.", "A atualização precisa ser instalada.", "A atualização falhou."]
+        solution: { index: 0 }
+        tags: [passiv-perfekt, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die App ist installiert." }
+        solution: { accepted: ["Die App ist installiert."] }
+        tags: [zustandspassiv, listening]
+  - title: "Na assistência"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "\"Sie bekommen eine E-Mail, sobald das Gerät repariert worden ist.\" — Quando o Pedro recebe o e-mail?" }
+        options: ["Quando o conserto estiver pronto", "Hoje à noite", "Antes de enviar o aparelho"]
+        solution: { index: 0 }
+        commonErrorKeys: [bekommen-false-friend]
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A bateria está carregada?" }
+        solution: { accepted: ["Ist der Akku aufgeladen?", "Ist der Akku geladen?"] }
+        tags: [zustandspassiv]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "*Er ist Ingenieur geworden.* × *Das ist gemacht worden.* — a diferença:" }
+        options: ["'tornou-se' × passiva no passado", "As duas são passiva", "As duas significam 'tornou-se'"]
+        solution: { index: 0 }
+        tags: [passiv-perfekt]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Os dados estão salvos." }
+        distractors: ["werden", "gesichern"]
+        solution: { accepted: ["Die Daten sind gesichert ."] }
+        tags: [zustandspassiv]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Seit dem letzten Update ___ er nicht mehr." }
+        options: ["startet", "gestartet", "wird starten"]
+        solution: { accepted: ["startet"] }
+        commonErrorKeys: [seit-present]
+        tags: [passiv-modal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Die Daten müssen gesichert werden." }
+        options: ["Os dados precisam ser salvos.", "Os dados foram apagados.", "Os dados estão seguros."]
+        solution: { index: 0 }
+        tags: [passiv-modal, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A senha precisa ser alterada." }
+        solution: { accepted: ["Das Passwort muss geändert werden."] }
+        tags: [passiv-modal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Der Fehler wurde behoben." }
+        solution: { accepted: ["Der Fehler wurde behoben."] }
+        tags: [passiv-perfekt, listening]

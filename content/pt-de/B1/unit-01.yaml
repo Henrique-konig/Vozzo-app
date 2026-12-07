@@ -174,7 +174,7 @@ lessons:
         skill: GRAMMAR
         difficulty: 4
         prompt: { text: "Se o salário for bom, aceito a vaga." }
-        distractors: ["ich", "dass"]
+        distractors: ["wird", "dass"]
         solution: { accepted: ["Wenn das Gehalt gut ist , nehme ich die Stelle ."] }
         tags: [nebensatz-wenn]
       - type: TRANSLATE_TYPE
