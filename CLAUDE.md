@@ -29,5 +29,5 @@ App PWA de idiomas (PT-BR → EN), Next.js 16 + Prisma 7 + Neon Free + Better Au
 - D6 pronúncia: Web Speech (Chrome/Edge/Safari), com a nota calculada no servidor. Sem a API (Firefox): grava e compara de ouvido, e o áudio fica no aparelho.
 - FILL_BLANK com opções e WORD_BANK são exatos (sem "quase"). O teste `scripts/build-content.test.ts` garante que toda resposta oficial é aceita e toda opção errada é recusada.
 - D9 tandem não feito: todo usuário hoje é brasileiro aprendendo inglês, então não existe par do outro lado. Só faz sentido com o curso en-pt.
-- `/admin/usage` só para `ADMIN_EMAILS`. Acompanhar o tamanho do banco (Neon Free = 1 GB por projeto). Banco em São Paulo; funções na Vercel em `gru1` (`vercel.json`) para ficar perto do banco.
+- `/admin/usage` só para `ADMIN_EMAILS`. Acompanhar o tamanho do banco (Neon Free = 1 GB por projeto). Banco Neon em AWS us-east-2 (Ohio); funções na Vercel em `cle1` (Cleveland, `vercel.json`) para ficar perto do banco.
 - Desbloqueio (`domain/unlock.ts`): lição abre se a anterior foi feita OU se o `estimatedLevel` (nivelamento/prova) está acima dela. A primeira lição do seu nível abre na hora. Trilha, lição diária e `startAttempt` usam `lessonPath()`; não duplicar a regra.

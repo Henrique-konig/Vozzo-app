@@ -13,7 +13,7 @@ jobs:
     steps:
       - name: Send push reminders (and daily cleanup at 03:05 UTC)
         run: |
-          curl -fsS -X POST "${{ secrets.APP_URL }}/api/cron/reminders" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+          curl --fail-with-body -sS -X POST "${{ secrets.APP_URL }}/api/cron/reminders" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
           if [ "$(date -u +%H)" = "03" ]; then
-            curl -fsS -X POST "${{ secrets.APP_URL }}/api/cron/prune" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
+            curl --fail-with-body -sS -X POST "${{ secrets.APP_URL }}/api/cron/prune" -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}"
           fi

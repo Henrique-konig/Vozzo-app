@@ -40,6 +40,6 @@ Unidades em `content/<curso>/<nível>/unit-XX.yaml`, erros de brasileiro em `con
 - `docs/` — guias (setup, conteúdo)
 
 ## Deploy (Vercel + Neon)
-- Integração Neon na Vercel, região São Paulo, **sem** "Managed Better Auth" (o app já tem o seu).
-- Funções em `gru1` (`vercel.json`), perto do banco.
+- Integração Neon na Vercel (banco em us-east-2, Ohio), **sem** "Managed Better Auth" (o app já tem o seu).
+- Funções em `cle1` (Cleveland, `vercel.json`), perto do banco. Se mudar a região do banco, mude esta também.
 - Crie `DIRECT_URL` com o valor de `DATABASE_URL_UNPOOLED` (migrations não passam pelo pooler).
