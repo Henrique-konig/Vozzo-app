@@ -84,3 +84,25 @@ test("daily lesson and the mistake notebook", async ({ page }) => {
   await finishLesson(page);
   await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
 });
+
+test("weekly exam → CEFR result → profile report card", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/exam");
+  await page.getByRole("link", { name: "Começar prova" }).click();
+  for (let i = 0; i < 30; i++) {
+    const btn = page.getByRole("button", { name: "Responder" });
+    await expect(btn.or(page.getByRole("heading", { name: /%$/ }))).toBeVisible();
+    if (!(await btn.isVisible())) break;
+    const prev = await page.locator('section[data-state="open"]').getAttribute("data-exercise");
+    await answerCorrectly(page);
+    await page.waitForTimeout(450);
+    await btn.click();
+    await expect(page.locator(`section[data-exercise="${prev}"]`)).toHaveCount(0);
+  }
+  await expect(page.getByRole("heading", { name: "100%" })).toBeVisible();
+  await expect(page.getByText("Nível CEFR estimado")).toBeVisible();
+  const og = await page.request.get(page.url().replace(/\/exam\/(\w+)$/, "/api/og/exam/$1"));
+  expect(og.headers()["content-type"]).toBe("image/png");
+  await page.goto("/achievements");
+  await expect(page.getByText("Nota máxima")).toBeVisible();
+});
