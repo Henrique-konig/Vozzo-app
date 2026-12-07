@@ -106,3 +106,25 @@ test("weekly exam → CEFR result → profile report card", async ({ page }) => 
   await page.goto("/achievements");
   await expect(page.getByText("Nota máxima")).toBeVisible();
 });
+
+test("import a text → known ratio, new words, practice link", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/lesson/pt-en.A1.u01.l01");
+  await finishLesson(page);
+  await page.goto("/import");
+  await page.getByLabel("Título").fill("Meu texto");
+  await page.getByLabel("Texto em inglês").fill("Hello! My name is Ana. The weather is lovely today, and the weather report says it will stay lovely.");
+  await page.getByRole("button", { name: "Analisar" }).click();
+  await expect(page.getByRole("heading", { name: "Meu texto" })).toBeVisible();
+  await expect(page.getByText(/Você já conhece \d+%/)).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "weather ×2" })).toBeVisible();
+  await page.getByRole("link", { name: "Praticar pronúncia desta frase" }).first().click();
+  await expect(page.getByRole("heading", { name: "Pronúncia" })).toBeVisible();
+  await page.goto("/journal");
+  await expect(page.getByRole("heading", { name: "Diário" })).toBeVisible();
+  // LanguageTool is an external free API: either it corrects, or the user gets a friendly retry message.
+  await page.getByLabel("Hoje eu…").fill("Today I has a coffee with my friend.");
+  await page.getByRole("button", { name: "Corrigir" }).click();
+  await expect(page.getByText(/Versão corrigida|Nenhum erro|corretor está indisponível/)).toBeVisible();
+  expect((await page.goto("/admin/usage"))?.status()).toBe(404);
+});
