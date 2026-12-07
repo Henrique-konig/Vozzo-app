@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "npm run content:build && next dev",
-    "build": "prisma generate && npm run content:build && prisma migrate deploy && next build",
+    "build": "prisma generate && npm run content:build && node scripts/migrate-deploy.mjs && next build",
     "build:local": "prisma generate && npm run content:build && next build",
     "start": "next start",
     "lint": "eslint",
