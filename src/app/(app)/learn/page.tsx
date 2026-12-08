@@ -41,6 +41,9 @@ export default async function LearnPage() {
     };
   }
   const firstName = v.user.name.split(" ")[0];
+  const total = levels.reduce((n, l) => n + l.total, 0);
+  const doneAll = levels.reduce((n, l) => n + l.done, 0);
+  const nowLevel = hero?.level ?? levels.find((l) => l.done < l.total)?.level ?? levels.at(-1)?.level;
 
   return (
     <div className="mx-auto max-w-4xl">
@@ -48,6 +51,15 @@ export default async function LearnPage() {
         <div>
           <p className="font-semibold text-muted">Olá, {firstName}</p>
           <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-5xl">O que vamos aprender hoje?</h1>
+          <div className="mt-3 flex items-center gap-3">
+            <div className="h-2 w-40 overflow-hidden rounded-full bg-surface-2 md:w-56" aria-hidden>
+              <div className="h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${total ? (doneAll / total) * 100 : 0}%` }} />
+            </div>
+            <p className="text-sm font-semibold text-muted tabular-nums">
+              {nowLevel && <span className="text-fg">Nível {nowLevel} · </span>}
+              {doneAll} de {total} lições
+            </p>
+          </div>
         </div>
         <Link href="/courses" className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-bold shadow-card hover:bg-surface-2">
           <span aria-hidden className="text-lg">{v.course.flag}</span> {v.course.name} <span className="text-muted">· trocar</span>
