@@ -6,6 +6,7 @@ import { AudioButton } from "@/components/lesson/audio-button";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { pronunciationAction } from "@/server/actions/practice";
+import { SayWord } from "@/components/say-word";
 import type { WordScore } from "@/server/domain/pronunciation";
 
 // Web Speech API is not in TS's DOM lib yet.
@@ -88,31 +89,10 @@ function RecordCompare({ sentence, accent }: { sentence: Sentence; accent: strin
   );
 }
 
-/** Speaks one word (or phrase) with the browser voice. */
 const shownWords = (text: string, n: number) => {
   const w = text.split(/\s+/).filter(Boolean);
   return w.length === n ? w : undefined;
 };
-
-export function SayWord({ word, accent, className, children, label }: { word: string; accent: string; className?: string; children: React.ReactNode; label?: string }) {
-  return (
-    <button
-      type="button"
-      className={cn("transition-transform hover:scale-105 active:scale-95", className)}
-      onClick={() => {
-        if (!("speechSynthesis" in window)) return;
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(word);
-        u.lang = accent;
-        u.rate = 0.8;
-        speechSynthesis.speak(u);
-      }}
-      aria-label={`Ouvir “${label ?? word}”`}
-    >
-      {children}
-    </button>
-  );
-}
 
 const verdict = (s: number) =>
   s >= 0.95 ? { text: "Perfeito!", cls: "text-success", ring: "var(--success)" }
