@@ -28,13 +28,18 @@ export function pickedOption(ex: Exercise, shownIndex: number): string | undefin
   return ex.options[optionOrder(ex.id, ex.options.length)[shownIndex]];
 }
 export type Answer = { text?: string; tokens?: string[]; index?: number; pairs?: [string, string][] };
-export type HighlightToken = { word: string; status: "ok" | "typo" | "accent" };
+export type HighlightToken = { word: string; status: "ok" | "typo" | "accent" | "wrong" };
+/** One word away from an accepted answer: still wrong, but shown as "por pouco". */
+export type NearMiss = "missing" | "extra" | "swapped";
 export type CheckOutcome = {
   result: AnswerResult;
   correctAnswer: string;
   highlight?: HighlightToken[];
   note?: "accent" | "typo" | "case";
   errorKey?: string;
+  near?: NearMiss;
+  /** Right answer, but not the main one: the main one is shown as another way to say it. */
+  alternative?: string;
 };
 
 const EN_CONTRACTIONS: Record<string, string> = {
@@ -49,6 +54,13 @@ const EN_CONTRACTIONS: Record<string, string> = {
   "can't": "cannot", "couldn't": "could not", "won't": "will not", "wouldn't": "would not",
   "shouldn't": "should not", "mustn't": "must not", "let's": "let us",
 };
+// Forgotten apostrophe is punctuation, not a mistake. Only forms that are not real words ("its", "were", "well", "ill", "id", "shed", "lets" stay out).
+for (const k of Object.keys(EN_CONTRACTIONS)) {
+  const bare = k.replace("'", "");
+  if (!["its", "were", "well", "ill", "id", "hed", "shed", "wed", "shell", "hell", "lets", "wont", "cant"].includes(bare)) EN_CONTRACTIONS[bare] = EN_CONTRACTIONS[k];
+}
+EN_CONTRACTIONS.cant = "cannot";
+EN_CONTRACTIONS.wont = "will not";
 
 const stripAccents = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
 /** "schön" typed as "schoen" (no umlaut key): treated like a missing accent. */
@@ -62,6 +74,7 @@ export function normalize(input: string, lang = "en", keepCase = false): string 
     .replace(/[’‘`´]/g, "'")
     .replace(/[“”«»"„]/g, "")
     .replace(/[.,!?;:¡¿…()]/g, " ")
+    .replace(/(\p{L})-(?=\p{L})/gu, "$1 ")
     .replace(/\s+/g, " ")
     .trim();
   if (lang === "de") {
@@ -93,6 +106,38 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
+/** One letter wrong, missing, extra, or two neighbours swapped ("teh" → "the"). */
+function isTypo(typed: string, word: string): boolean {
+  const u = stripAccents(typed);
+  const w = stripAccents(word);
+  if (w.length >= 4 && levenshtein(u, w) <= 1) return true;
+  if (w.length < 3 || u.length !== w.length) return false;
+  const diff = [...w].flatMap((c, i) => (c === u[i] ? [] : [i]));
+  return diff.length === 2 && diff[1] === diff[0] + 1 && u[diff[0]] === w[diff[1]] && u[diff[1]] === w[diff[0]];
+}
+
+const sameWord = (u: string, a: string, lang: string) =>
+  u === a || stripAccents(u) === stripAccents(a) || (lang === "de" && deTranslit(u) === deTranslit(a)) || isTypo(u, a);
+
+/** Exactly one word missing, extra or swapped against `accepted` (3+ words): highlight of the accepted answer. */
+export function nearMiss(user: string, accepted: string, lang = "en"): { kind: NearMiss; highlight: HighlightToken[] } | undefined {
+  const uw = normalize(user, lang).split(" ");
+  const aw = normalize(accepted, lang).split(" ");
+  if (aw.length < 3 || Math.abs(uw.length - aw.length) > 1) return undefined;
+  const skip = (from: string[], at: number) => from.filter((_, i) => i !== at);
+  const eq = (x: string[], y: string[]) => x.length === y.length && x.every((w, i) => sameWord(w, y[i], lang));
+  const mark = (at: number) => aw.map((word, i) => ({ word, status: i === at ? ("wrong" as const) : ("ok" as const) }));
+  if (uw.length === aw.length) {
+    const bad = aw.flatMap((w, i) => (sameWord(uw[i], w, lang) ? [] : [i]));
+    return bad.length === 1 ? { kind: "swapped", highlight: mark(bad[0]) } : undefined;
+  }
+  if (uw.length < aw.length) {
+    const at = aw.findIndex((_, i) => eq(uw, skip(aw, i)));
+    return at >= 0 ? { kind: "missing", highlight: mark(at) } : undefined;
+  }
+  return uw.some((_, i) => eq(skip(uw, i), aw)) ? { kind: "extra", highlight: mark(-1) } : undefined;
+}
+
 type Match = { result: AnswerResult; highlight?: HighlightToken[]; note?: "accent" | "typo" | "case" };
 
 /** Compare a typed text with one accepted answer. */
@@ -112,7 +157,7 @@ export function compareText(user: string, accepted: string, lang = "en"): Match 
       highlight.push({ word: aw[i], status: "ok" });
     } else if (stripAccents(uw[i]) === stripAccents(aw[i]) || (lang === "de" && deTranslit(uw[i]) === deTranslit(aw[i]))) {
       highlight.push({ word: aw[i], status: "accent" });
-    } else if (aw[i].length >= 4 && levenshtein(stripAccents(uw[i]), stripAccents(aw[i])) <= 1) {
+    } else if (isTypo(uw[i], aw[i])) {
       typos++;
       highlight.push({ word: aw[i], status: "typo" });
     } else {
@@ -172,7 +217,11 @@ export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[]
     default: {
       const typed = ex.type === "WORD_BANK" ? (answer.tokens ?? []).join(" ") : (answer.text ?? "");
       if (!typed.trim()) return { result: "wrong", correctAnswer };
+      // Typed without any space ("Iam25yearsold") or "everyday" for "every day": a spacing slip, not a wrong answer.
+      const squash = (t: string) => normalize(t, lang).replace(/ /g, "");
       let best: Match & { accepted: string } = { result: "wrong", accepted: correctAnswer };
+      const glued = ex.solution.accepted.find((acc) => squash(acc) === squash(typed));
+      if (glued) best = { result: "almost", note: "typo", accepted: glued };
       for (const acc of ex.solution.accepted) {
         const m = compareText(typed, acc, lang);
         if (rank[m.result] > rank[best.result]) best = { ...m, accepted: acc };
@@ -184,7 +233,16 @@ export function checkAnswer(ex: Exercise, answer: Answer, catalog: CommonError[]
       // Catalog patterns describe sentences, so a fill-blank answer is checked inside its sentence.
       const sentence = ex.type === "FILL_BLANK" ? ex.prompt.text.replace("___", typed) : typed;
       const errorKey = best.result === "wrong" ? detectCommonError(sentence, catalog, ex.commonErrorKeys, lang) : undefined;
-      return { result: best.result, correctAnswer: best.accepted, highlight: best.highlight, note: best.note, errorKey };
+      if (best.result === "wrong") {
+        for (const acc of ex.solution.accepted) {
+          const near = nearMiss(typed, acc, lang);
+          if (near) return { result: "wrong", correctAnswer: acc, highlight: near.highlight, near: near.kind, errorKey };
+        }
+        return { result: "wrong", correctAnswer, errorKey };
+      }
+      const main = ex.solution.accepted[0];
+      const alternative = ex.type !== "FILL_BLANK" && normalize(best.accepted, lang) !== normalize(main, lang) ? main : undefined;
+      return { result: best.result, correctAnswer: best.accepted, highlight: best.highlight, note: best.note, alternative };
     }
   }
 }

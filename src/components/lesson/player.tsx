@@ -20,6 +20,8 @@ type Feedback = {
   correctAnswer: string;
   note?: "accent" | "typo" | "case";
   highlight?: { word: string; status: string }[];
+  near?: "missing" | "extra" | "swapped";
+  alternative?: string;
   explanation?: string;
   commonError?: { title: string; explanation: string };
 };
@@ -162,17 +164,22 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
                 {ok ? <CheckCircle2 className="size-7" /> : <XCircle className="size-7" />}
                 {ok && <Burst />}
               </motion.span>
-              {feedback.result === "correct" ? pickPraise() : feedback.result === "almost" ? (feedback.note === "accent" ? "Quase! Atenção ao acento." : feedback.note === "case" ? "Quase! Em alemão, todo substantivo começa com letra maiúscula." : "Quase! Cuidado com a digitação.") : "Resposta correta:"}
+              {headline(feedback)}
             </p>
             {feedback.result !== "correct" && (
               <p className="text-lg font-semibold" lang={accent.slice(0, 2)}>
                 {feedback.highlight
                   ? feedback.highlight.map((h, i) => (
-                      <span key={i} className={cn(h.status !== "ok" && "rounded bg-warn/40 px-0.5")}>
+                      <span key={i} className={cn(h.status === "wrong" ? "rounded bg-danger/20 px-0.5 underline decoration-danger decoration-2 underline-offset-4" : h.status !== "ok" && "rounded bg-warn/40 px-0.5")}>
                         {h.word}{" "}
                       </span>
                     ))
                   : feedback.correctAnswer}
+              </p>
+            )}
+            {feedback.alternative && (
+              <p className="text-sm text-muted">
+                Outra forma de dizer: <span className="font-semibold text-fg" lang={accent.slice(0, 2)}>{feedback.alternative}</span>
               </p>
             )}
             {feedback.commonError && (
@@ -190,6 +197,19 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
       </div>
     </div>
   );
+}
+
+function headline(f: Feedback): string {
+  if (f.result === "correct") return f.alternative ? "Correto! Essa também vale." : pickPraise();
+  if (f.result === "almost") {
+    if (f.note === "accent") return "Quase! Atenção ao acento.";
+    if (f.note === "case") return "Quase! Em alemão, todo substantivo começa com letra maiúscula.";
+    return "Quase! Cuidado com a digitação.";
+  }
+  if (f.near === "missing") return "Por pouco! Faltou uma palavra:";
+  if (f.near === "extra") return "Por pouco! Sobrou uma palavra:";
+  if (f.near === "swapped") return "Por pouco! Só uma palavra mudou:";
+  return "Resposta correta:";
 }
 
 /** Eight dots flying out of the check icon; decorative only. */
