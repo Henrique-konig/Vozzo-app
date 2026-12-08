@@ -5,7 +5,8 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { pronunciationStats, speakingSentences } from "@/server/services/practice";
 import { getViewer } from "@/server/services/user";
-import { SayWord, SpeakPractice } from "./speak-practice";
+import { SayWord } from "@/components/say-word";
+import { SpeakPractice } from "./speak-practice";
 
 export const metadata: Metadata = { title: "Pronúncia" };
 
