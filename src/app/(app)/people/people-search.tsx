@@ -46,8 +46,8 @@ export function PeopleSearch() {
     <div className="grid gap-3">
       <label className="relative">
         <span className="sr-only">Buscar pessoas</span>
-        <Search className="absolute top-3 left-3 size-5 text-muted" aria-hidden />
-        <Input className="pl-10" placeholder="Buscar por nome ou @usuário" value={q} onChange={(e) => setQ(e.target.value)} />
+        <Search className="absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" aria-hidden />
+        <Input className="h-14 rounded-2xl pl-12 text-base" placeholder="Buscar por nome ou @usuário" value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
       {error && <p className="text-sm text-danger">{error}</p>}
       {q.trim().length >= 2 && results && (
