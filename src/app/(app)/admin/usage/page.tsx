@@ -1,60 +1,104 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { getSession } from "@/server/auth";
-import { db } from "@/server/db";
 import { adminEmails } from "@/server/env";
-import { addDays, localDate } from "@/server/domain/dates";
+import { DB_LIMIT_MB, usageStats } from "@/server/services/admin";
 
 export const metadata: Metadata = { title: "Uso (admin)", robots: { index: false } };
 
-/** Free-tier watch: Neon Free has 0.5 GB storage and limited compute hours. Keep an eye on growth here. */
+/** Free-tier watch: keep the Neon project under its storage limit. */
 export default async function UsagePage() {
   const s = await getSession();
   if (!s || !adminEmails.includes(s.user.email.toLowerCase())) notFound();
-  const today = localDate(new Date(), "UTC");
-  const weekAgo = addDays(today, -6);
-  const [users, active7, lessonsToday, answers, journal, speak, imports, reports, size] = await Promise.all([
-    db.user.count(),
-    db.dailyActivity.groupBy({ by: ["userId"], where: { localDate: { gte: weekAgo } } }).then((r) => r.length),
-    db.lessonAttempt.count({ where: { completedAt: { gte: new Date(`${today}T00:00:00Z`) } } }),
-    db.exerciseAnswer.count(),
-    db.journalEntry.count({ where: { localDate: { gte: weekAgo } } }),
-    db.pronunciationAttempt.count({ where: { createdAt: { gte: new Date(`${weekAgo}T00:00:00Z`) } } }),
-    db.importedSource.count(),
-    db.report.findMany({ where: { status: "open" }, orderBy: { createdAt: "desc" }, take: 20 }),
-    db.$queryRaw<{ bytes: bigint }[]>`SELECT pg_database_size(current_database()) AS bytes`,
-  ]);
-  const mb = Number(size[0]?.bytes ?? 0) / 1024 / 1024;
-  const stats: [string, string][] = [
-    ["Usuários", String(users)],
-    ["Ativos (7 dias)", String(active7)],
-    ["Lições hoje (UTC)", String(lessonsToday)],
-    ["Respostas guardadas", String(answers)],
-    ["Diários (7 dias)", String(journal)],
-    ["Pronúncias (7 dias)", String(speak)],
-    ["Textos importados", String(imports)],
-    ["Banco (Neon Free: 512 MB)", `${mb.toFixed(1)} MB`],
+  const u = await usageStats();
+  const pct = Math.min(100, (u.dbMb / DB_LIMIT_MB) * 100);
+  const max = Math.max(1, ...u.lessons.map((d) => d.n));
+  const stats: [string, number, string?][] = [
+    ["Usuários", u.users, `+${u.newUsers7} em 7 dias`],
+    ["Ativos (7 dias)", u.active7, `${u.active30} em 30 dias`],
+    ["Lições hoje (UTC)", u.lessons.at(-1)?.n ?? 0],
+    ["Respostas guardadas", u.answers, "apagadas após 30 dias"],
+    ["Diários (7 dias)", u.journal],
+    ["Pronúncias (7 dias)", u.speak],
+    ["Textos importados", u.imports],
+    ["Denúncias abertas", u.reports.length],
   ];
+
   return (
     <div className="mx-auto grid max-w-4xl gap-8 md:gap-10">
-      <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Uso</h1>
-      {mb > 400 && <p role="alert" className="rounded-xl bg-danger/10 p-4 font-semibold text-danger">Banco acima de 400 MB. Rode a limpeza (cron prune) ou reduza a retenção antes de bater o limite grátis.</p>}
+      <header>
+        <p className="text-xs font-bold uppercase tracking-wider text-muted">Admin</p>
+        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Uso</h1>
+      </header>
+
+      <Card className="grid gap-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-bold">Banco (Neon Free)</h2>
+          <p className="font-display text-2xl font-extrabold tabular-nums">
+            {u.dbMb.toFixed(1)} <span className="text-base text-muted">/ {DB_LIMIT_MB} MB</span>
+          </p>
+        </div>
+        <div className="h-3 overflow-hidden rounded-full bg-surface-2" role="meter" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Uso do banco">
+          <div className={cn("h-full rounded-full", pct > 80 ? "bg-danger" : pct > 60 ? "bg-fire" : "bg-success")} style={{ width: `${pct}%` }} />
+        </div>
+        {pct > 80 && (
+          <p role="alert" className="rounded-xl bg-danger/10 p-3 text-sm font-semibold text-danger">
+            Acima de 80% do limite grátis. Reduza a retenção de respostas (hoje 30 dias, em /api/cron/prune) antes de bater o teto.
+          </p>
+        )}
+        <ul className="grid gap-1 text-sm">
+          {u.tables.map((t) => (
+            <li key={t.name} className="flex justify-between gap-3">
+              <code className="truncate">{t.name}</code>
+              <span className="tabular-nums text-muted">{t.mb.toFixed(1)} MB</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {stats.map(([k, val]) => (
-          <Card key={k} className="p-4">
+        {stats.map(([k, val, sub]) => (
+          <Card key={k} className="p-4 md:p-5">
             <p className="font-display text-2xl font-extrabold tabular-nums">{val}</p>
             <p className="text-sm text-muted">{k}</p>
+            {sub && <p className="mt-1 text-xs text-muted">{sub}</p>}
           </Card>
         ))}
       </div>
-      <section aria-labelledby="rep">
-        <h2 id="rep" className="mb-2 text-xl font-bold">Denúncias abertas</h2>
-        {!reports.length && <p className="text-muted">Nenhuma.</p>}
+
+      <Card>
+        <h2 className="mb-4 text-lg font-bold">Lições concluídas · 14 dias (UTC)</h2>
+        <ol className="flex h-32 items-end gap-1.5">
+          {u.lessons.map((d) => (
+            <li key={d.day} className="grid h-full flex-1 items-end" title={`${d.day}: ${d.n}`}>
+              <span className="sr-only">
+                {d.day}: {d.n}
+              </span>
+              <div className="rounded-t-md bg-brand" style={{ height: `${Math.max(2, (d.n / max) * 100)}%`, opacity: d.n ? 1 : 0.25 }} />
+            </li>
+          ))}
+        </ol>
+        <div className="mt-2 flex justify-between text-xs text-muted">
+          <span>{u.lessons[0].day.slice(5)}</span>
+          <span>máx. {max}</span>
+          <span>hoje</span>
+        </div>
+      </Card>
+
+      <section aria-labelledby="rep" className="grid gap-2">
+        <h2 id="rep" className="text-xl font-bold">
+          Denúncias abertas
+        </h2>
+        {!u.reports.length && <p className="text-muted">Nenhuma.</p>}
         <ul className="grid gap-2">
-          {reports.map((r) => (
-            <li key={r.id} className="rounded-xl border border-border p-3 text-sm">
-              <code>{r.targetUserId}</code> — {r.reason} <span className="text-muted">({r.createdAt.toISOString().slice(0, 10)})</span>
+          {u.reports.map((r) => (
+            <li key={r.id} className="grid gap-1 rounded-2xl border border-border bg-surface p-3 text-sm">
+              <p>{r.reason}</p>
+              <p className="text-xs text-muted">
+                alvo <code>{r.targetUserId}</code> · por <code>{r.reporterId}</code> · {r.createdAt.toISOString().slice(0, 10)}
+              </p>
             </li>
           ))}
         </ul>
