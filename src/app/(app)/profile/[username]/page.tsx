@@ -72,8 +72,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
             <>
               {p.bio && <p className="max-w-prose text-lg">{p.bio}</p>}
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-                <span><b className="text-base">{p.followers}</b> <span className="text-muted">seguidores</span></span>
-                <span><b className="text-base">{p.following}</b> <span className="text-muted">seguindo</span></span>
+                <Link href={`/profile/${p.username}/followers`} className="rounded-lg hover:text-brand"><b className="text-base">{p.followers}</b> <span className="text-muted">{p.followers === 1 ? "seguidor" : "seguidores"}</span></Link>
+                <Link href={`/profile/${p.username}/following`} className="rounded-lg hover:text-brand"><b className="text-base">{p.following}</b> <span className="text-muted">seguindo</span></Link>
                 {p.courses.map((c) => {
                   const info = courseInfo(c.courseId);
                   return (

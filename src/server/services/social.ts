@@ -42,6 +42,20 @@ export async function publicProfile(username: string, viewerId: string | null) {
   };
 }
 
+/** Who follows `username`, or who they follow. Same privacy as the profile: private lists only for the owner. */
+export async function connections(username: string, viewerId: string, list: "followers" | "following") {
+  const user = await db.user.findUnique({ where: { username }, select: { id: true, name: true, username: true, isPublic: true, _count: { select: { followers: true, following: true } } } });
+  if (!user) return null;
+  const counts = { followers: user._count.followers, following: user._count.following };
+  if (!user.isPublic && user.id !== viewerId) return { user, counts, hidden: true as const, people: [] };
+  const sel = { select: { id: true, username: true, name: true, image: true, isPublic: true } };
+  const rows =
+    list === "followers"
+      ? (await db.follow.findMany({ where: { followingId: user.id }, orderBy: { createdAt: "desc" }, take: 200, include: { follower: sel } })).map((f) => f.follower)
+      : (await db.follow.findMany({ where: { followerId: user.id }, orderBy: { createdAt: "desc" }, take: 200, include: { following: sel } })).map((f) => f.following);
+  return { user, counts, hidden: false as const, people: await withFollowing(rows, viewerId) };
+}
+
 export async function searchPeople(q: string, viewerId: string) {
   const term = q.trim().slice(0, 40);
   if (term.length < 2) return [];

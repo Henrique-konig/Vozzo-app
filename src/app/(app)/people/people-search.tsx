@@ -10,7 +10,7 @@ import { searchPeopleAction } from "@/server/actions/social";
 
 type Person = { id: string; username: string; name: string; image: string | null; isFollowing: boolean };
 
-export function PersonRow({ user }: { user: Person }) {
+export function PersonRow({ user, isSelf = false }: { user: Person; isSelf?: boolean }) {
   return (
     <li>
       <Card className="flex items-center gap-3 p-3">
@@ -19,7 +19,7 @@ export function PersonRow({ user }: { user: Person }) {
           <p className="truncate font-bold">{user.name}</p>
           <p className="truncate text-sm text-muted">@{user.username}</p>
         </Link>
-        <FollowButton userId={user.id} following={user.isFollowing} />
+        {isSelf ? <span className="px-3 text-sm text-muted">você</span> : <FollowButton userId={user.id} following={user.isFollowing} />}
       </Card>
     </li>
   );

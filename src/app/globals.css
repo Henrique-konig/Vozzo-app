@@ -114,3 +114,10 @@ h1, h2, h3 { font-family: var(--font-display-face), var(--font-body), sans-serif
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Mobile "Mais" bottom sheet */
+.more-sheet[open] { animation: sheet-up 0.22s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.more-sheet[open]::backdrop { animation: fade-in 0.2s ease-out; }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .more-sheet[open], .more-sheet[open]::backdrop { animation: none; } }
