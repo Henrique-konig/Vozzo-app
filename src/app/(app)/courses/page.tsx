@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { Ring } from "@/components/ui/ring";
 import { COURSE_IDS, COURSES } from "@/lib/courses";
-import { content } from "@/server/content";
+import { LEVEL_NAMES } from "@/lib/levels";
+import { cn } from "@/lib/utils";
+import { content, courseLessons } from "@/server/content";
+import { completedLessonIds } from "@/server/services/lesson";
+import { dueCount } from "@/server/services/review";
 import { getViewer } from "@/server/services/user";
 import { CourseButton } from "./course-button";
 
@@ -8,32 +13,67 @@ export const metadata: Metadata = { title: "Idiomas" };
 
 export default async function CoursesPage() {
   const v = await getViewer();
-  const available = COURSE_IDS.filter((c) => content.courses[c]);
+  const available = COURSE_IDS.filter((c) => content.courses[c]).sort((a, b) => Number(b === v.courseId) - Number(a === v.courseId));
+  const stats = await Promise.all(
+    available.map(async (id) => {
+      const e = v.user.enrollments.find((x) => x.courseId === id);
+      const path = courseLessons(id);
+      if (!e) return { id, e, total: path.length, done: 0, due: 0 };
+      const [done, due] = await Promise.all([completedLessonIds(v.user.id, id), dueCount(v.user.id, id)]);
+      return { id, e, total: path.length, done: path.filter((l) => done.has(l.id)).length, due };
+    }),
+  );
+
   return (
     <div className="mx-auto grid max-w-2xl gap-8 md:gap-10">
       <header>
         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Idiomas</h1>
-        <p className="text-muted">Troque quando quiser. Cada idioma guarda o seu nível, XP e revisões.</p>
+        <p className="mt-2 text-muted">Troque quando quiser. Cada idioma guarda o seu nível, XP e revisões.</p>
       </header>
       <ul className="grid gap-4">
-        {available.map((id) => {
+        {stats.map(({ id, e, total, done, due }) => {
           const c = COURSES[id];
-          const e = v.user.enrollments.find((x) => x.courseId === id);
-          const units = content.courses[id].unitIds.length;
+          const active = v.courseId === id;
+          const pct = Math.round((done / total) * 100);
+          const tracks = Object.keys(content.courses[id].tracks).length;
           return (
-            <li key={id} className="flex items-center gap-4 rounded-2xl border-2 border-border bg-surface p-5 shadow-card">
-              <span aria-hidden className="text-5xl">{c.flag}</span>
-              <div className="flex-1">
-                <h2 className="text-xl font-bold">{c.name}</h2>
-                <p className="text-sm text-muted">
-                  {e ? `Nível ${e.estimatedLevel} · ${e.totalXp} XP` : `${units} unidades · ainda não começou`}
-                </p>
+            <li key={id} className={cn("grid gap-4 rounded-3xl border-2 bg-surface p-5 shadow-card md:p-6", active ? "border-brand" : "border-border")}>
+              <div className="flex items-center gap-4">
+                <Ring value={pct} size={64}>
+                  <span aria-hidden className="text-3xl">
+                    {c.flag}
+                  </span>
+                </Ring>
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-xl font-bold">{c.name}</h2>
+                  <p className="text-sm text-muted">
+                    {e ? `Nível ${e.estimatedLevel} · ${LEVEL_NAMES[e.estimatedLevel]}` : `${total} lições · ${tracks} trilhas de profissão`}
+                  </p>
+                </div>
+                <CourseButton courseId={id} name={c.name} active={active} started={!!e} />
               </div>
-              <CourseButton courseId={id} name={c.name} active={v.courseId === id} />
+              {e && (
+                <dl className="grid grid-cols-3 gap-2 text-center">
+                  {[
+                    [`${done}/${total}`, "lições"],
+                    [`${e.totalXp}`, "XP"],
+                    [`${due}`, due === 1 ? "revisão" : "revisões"],
+                  ].map(([n, label]) => (
+                    <div key={label} className="rounded-2xl bg-surface-2 px-2 py-3">
+                      <dt className="sr-only">{label}</dt>
+                      <dd className="font-display text-lg font-extrabold tabular-nums">{n}</dd>
+                      <dd className="text-xs text-muted" aria-hidden>
+                        {label}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </li>
           );
         })}
       </ul>
+      <p className="text-sm text-muted">Ao começar um idioma novo, você pode fazer o teste de nivelamento na trilha para pular o que já sabe.</p>
     </div>
   );
 }

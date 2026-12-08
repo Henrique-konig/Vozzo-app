@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { switchCourseAction } from "@/server/actions/settings";
 
-export function CourseButton({ courseId, name, active }: { courseId: string; name: string; active: boolean }) {
+export function CourseButton({ courseId, name, active, started }: { courseId: string; name: string; active: boolean; started: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -22,7 +22,7 @@ export function CourseButton({ courseId, name, active }: { courseId: string; nam
           })
         }
       >
-        Estudar
+        {pending ? "Abrindo…" : started ? "Continuar" : "Começar"}
       </Button>
       {error && <p className="text-xs text-danger">{error}</p>}
     </div>
