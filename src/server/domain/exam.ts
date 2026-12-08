@@ -5,6 +5,8 @@ import type { AnswerResult } from "./answer-check";
 export type PoolExercise = { id: string; level: CefrLevel; skill: Skill };
 export const EXAM_SIZE = 24;
 export const ABOVE_SHARE = 0.2;
+/** Level-up rule (also shown on /exam): scores at the current level and above it, and the minimum answers above. */
+export const LEVEL_UP = { atLevel: 0.85, above: 0.7, minAbove: 3 } as const;
 
 function shuffle<T>(a: T[], random: () => number): T[] {
   const r = [...a];
@@ -62,7 +64,7 @@ export function gradeExam(answers: ExamAnswer[], levelBefore: CefrLevel): ExamRe
   const atLevel = answers.filter((a) => CEFR.indexOf(a.level) <= idx);
   const above = answers.filter((a) => CEFR.indexOf(a.level) > idx);
   let levelAfter = levelBefore;
-  if (above.length >= 3 && avg(above) >= 0.7 && avg(atLevel) >= 0.85 && idx < CEFR.length - 1) levelAfter = CEFR[idx + 1];
+  if (above.length >= LEVEL_UP.minAbove && avg(above) >= LEVEL_UP.above && avg(atLevel) >= LEVEL_UP.atLevel && idx < CEFR.length - 1) levelAfter = CEFR[idx + 1];
   else if (atLevel.length >= 8 && avg(atLevel) < 0.35 && idx > 0) levelAfter = CEFR[idx - 1];
   return { score: avg(answers), skillScores, levelAfter };
 }
