@@ -8,6 +8,7 @@ import { courseInfo, courseLang } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
 import { scorePronunciation } from "../domain/pronunciation";
 import { applyActivity } from "./progress";
+import { addDays } from "../domain/dates";
 import { LessonError } from "./lesson";
 import { todayFor } from "./user";
 
@@ -55,6 +56,20 @@ export async function writeJournal(userId: string, courseId: string, text: strin
 
 export async function journalEntries(userId: string, courseId: string) {
   return db.journalEntry.findMany({ where: { userId, courseId }, orderBy: { localDate: "desc" }, take: 30 });
+}
+
+/** Journal totals: entries, words written and the run of consecutive days with an entry (ending today or yesterday). */
+export async function journalStats(userId: string, courseId: string, today: string) {
+  const all = await db.journalEntry.findMany({ where: { userId, courseId }, select: { localDate: true, original: true } });
+  const days = new Set(all.map((e) => e.localDate));
+  let day = days.has(today) ? today : addDays(today, -1);
+  let streak = 0;
+  while (days.has(day)) {
+    streak++;
+    day = addDays(day, -1);
+  }
+  const words = all.reduce((n, e) => n + (e.original.match(/\p{L}+/gu)?.length ?? 0), 0);
+  return { entries: all.length, words, streak, writtenToday: days.has(today), days: [...days] };
 }
 
 /** Sentences to practice speaking: examples of words the learner has studied, then the course's first ones. */
