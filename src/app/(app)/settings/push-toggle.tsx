@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import { Bell, BellOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { savePushSubscriptionAction, removePushSubscriptionAction } from "@/server/actions/push";
 
 function urlBase64ToUint8Array(base64: string) {
@@ -26,13 +25,17 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
 
   async function enable() {
     setState("loading");
-    const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/serwist/sw.js", { scope: "/" }));
-    await navigator.serviceWorker.ready;
-    if ((await Notification.requestPermission()) !== "granted") return setState("denied");
-    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey!) });
-    const json = sub.toJSON();
-    await savePushSubscriptionAction({ endpoint: sub.endpoint, p256dh: json.keys!.p256dh, auth: json.keys!.auth });
-    setState("on");
+    try {
+      const reg = (await navigator.serviceWorker.getRegistration()) ?? (await navigator.serviceWorker.register("/serwist/sw.js", { scope: "/" }));
+      await navigator.serviceWorker.ready;
+      if ((await Notification.requestPermission()) !== "granted") return setState("denied");
+      const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(publicKey!) });
+      const json = sub.toJSON();
+      await savePushSubscriptionAction({ endpoint: sub.endpoint, p256dh: json.keys!.p256dh, auth: json.keys!.auth });
+      setState("on");
+    } catch {
+      setState("off");
+    }
   }
 
   async function disable() {
@@ -46,16 +49,21 @@ export function PushToggle({ publicKey }: { publicKey: string | null }) {
   }
 
   return (
-    <Card className="grid gap-3">
-      <h2 className="text-lg font-bold">Lembretes</h2>
+    <div className="grid gap-3 rounded-2xl bg-surface-2 p-4">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm font-semibold">Notificações neste aparelho</span>
+        <span className={state === "on" ? "rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-bold text-success" : "rounded-full bg-surface px-2.5 py-0.5 text-xs font-bold text-muted"}>
+          {state === "on" ? "Ativas" : state === "loading" ? "…" : "Desligadas"}
+        </span>
+      </div>
       {state === "unsupported" && <p className="text-sm text-muted">{isIos ? "No iPhone, lembretes só funcionam com o Vozzo instalado na tela de início (Compartilhar → Adicionar à Tela de Início)." : "Este navegador não suporta notificações push."}</p>}
       {state === "denied" && <p className="text-sm text-muted">Notificações bloqueadas no navegador. Libere nas configurações do site.</p>}
       {(state === "off" || state === "on" || state === "loading") && (
-        <Button variant={state === "on" ? "outline" : "primary"} disabled={state === "loading"} onClick={state === "on" ? disable : enable}>
+        <Button type="button" variant={state === "on" ? "outline" : "primary"} disabled={state === "loading"} onClick={state === "on" ? disable : enable}>
           {state === "on" ? <BellOff className="size-4" /> : <Bell className="size-4" />}
           {state === "on" ? "Desativar lembretes" : "Ativar lembretes de sequência"}
         </Button>
       )}
-    </Card>
+    </div>
   );
 }

@@ -2,7 +2,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Download, LogOut, ShieldCheck, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { authClient } from "@/lib/auth-client";
 import { deleteAccountAction, exportDataAction } from "@/server/actions/settings";
@@ -14,8 +14,16 @@ export function AccountZone({ username }: { username: string }) {
   const [pending, start] = useTransition();
 
   return (
-    <Card className="grid gap-4">
-      <h2 className="text-lg font-bold">Conta e privacidade (LGPD)</h2>
+    <section className="grid gap-5 rounded-3xl border border-border bg-surface p-6 shadow-card md:p-8">
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-content-center rounded-2xl bg-brand-soft text-brand">
+          <ShieldCheck className="size-5" aria-hidden />
+        </span>
+        <div>
+          <h2 className="text-lg font-bold">Conta e privacidade</h2>
+          <p className="text-sm text-muted">Seus dados são seus (LGPD): baixe tudo ou apague a conta quando quiser.</p>
+        </div>
+      </div>
       <div className="flex flex-wrap gap-3">
         <Button
           variant="outline"
@@ -30,14 +38,16 @@ export function AccountZone({ username }: { username: string }) {
             })
           }
         >
-          Exportar meus dados
+          <Download className="size-4" aria-hidden /> Exportar meus dados
         </Button>
         <Button variant="outline" onClick={async () => { await authClient.signOut(); router.push("/"); }}>
-          Sair
+          <LogOut className="size-4" aria-hidden /> Sair
         </Button>
       </div>
-      <details className="rounded-xl border-2 border-danger/40 p-4">
-        <summary className="cursor-pointer font-semibold text-danger">Excluir conta</summary>
+      <details className="rounded-2xl border-2 border-danger/40 p-4">
+        <summary className="flex cursor-pointer items-center gap-2 font-semibold text-danger">
+          <Trash2 className="size-4" aria-hidden /> Excluir conta
+        </summary>
         <p className="mt-2 text-sm text-muted">Apaga permanentemente seu progresso, sequência, cartões de memória e perfil. Não dá para desfazer.</p>
         <label className="mt-3 grid gap-1 text-sm">
           Digite <b>{username}</b> para confirmar
@@ -52,7 +62,7 @@ export function AccountZone({ username }: { username: string }) {
           Excluir permanentemente
         </Button>
       </details>
-      {error && <p className="text-danger">{error}</p>}
-    </Card>
+      {error && <p role="alert" className="text-danger">{error}</p>}
+    </section>
   );
 }
