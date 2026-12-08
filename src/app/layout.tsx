@@ -7,7 +7,7 @@ const display = Bricolage_Grotesque({ variable: "--font-display-face", subsets: 
 const body = Geist({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: "Vozzo — aprenda inglês e alemão do zero ao avançado", template: "%s · Vozzo" },
+  title: { default: "Vozzo — aprenda idiomas do zero ao avançado", template: "%s · Vozzo" },
   description: "Lições diárias curtas, prova semanal com nível CEFR, mapa da sua memória e foco nos erros típicos de brasileiros. Sem vidas, sem bloqueios.",
   applicationName: "Vozzo",
   appleWebApp: { capable: true, title: "Vozzo", statusBarStyle: "default" },
