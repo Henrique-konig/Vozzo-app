@@ -99,6 +99,11 @@
   50% { transform: scale(0.92); opacity: 0.6; }
 }
 
+/* No page scrollbar (the page still scrolls with wheel, touch and keys); inner scroll areas keep a thin one. */
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
 /* A slightly larger base size: every rem-based size (text, spacing, widths) grows with it. */
 html { background: var(--bg); color: var(--fg); font-size: 106.25%; -webkit-font-smoothing: antialiased; }
 body { font-family: var(--font-body), system-ui, sans-serif; line-height: 1.6; }

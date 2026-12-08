@@ -3,6 +3,7 @@ import { Brain, CalendarCheck, Flame, HeartOff, Languages, NotebookPen } from "l
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { COURSES, COURSE_IDS } from "@/lib/courses";
 
 const features = [
   { icon: HeartOff, title: "Errar não bloqueia", text: "Sem vidas, sem energia, sem corações. Errou? Aprende e segue. Nenhuma mecânica pune você para vender assinatura." },
@@ -10,7 +11,7 @@ const features = [
   { icon: Brain, title: "Veja sua memória", text: "Um mapa mostra a força de cada palavra e quais você vai começar a esquecer amanhã. Revisão no momento certo (FSRS)." },
   { icon: CalendarCheck, title: "Prova semanal com nível CEFR", text: "Toda semana uma prova curta mede seu progresso real por habilidade e recalibra seu nível de A1 a C2." },
   { icon: Flame, title: "Hábito de verdade", text: "Lição diária de 5 a 15 minutos montada para você, sequência de dias, metas e lembretes." },
-  { icon: NotebookPen, title: "Do seu jeito", text: "Trilhas por objetivo: viagem, entrevista, trabalho em TI, intercâmbio. O vocabulário certo para a sua vida." },
+  { icon: NotebookPen, title: "Do seu jeito", text: "Trilhas por profissão: elétrica, TI, saúde, beleza, vendas, motorista e mais. O vocabulário certo para o seu trabalho." },
 ];
 
 export default function Landing() {
@@ -32,7 +33,7 @@ export default function Landing() {
             Grátis · sem anúncios · do A1 ao C2
           </p>
           <h1 className="text-5xl font-extrabold leading-[1.05] md:text-6xl">
-            Inglês de verdade,
+            Um novo idioma,
             <br />
             <span className="bg-gradient-to-r from-brand to-fire-2 bg-clip-text text-transparent">um pouco por dia.</span>
           </h1>
@@ -47,6 +48,14 @@ export default function Landing() {
               Como funciona
             </a>
           </div>
+          <ul className="mt-8 flex flex-wrap items-center gap-2 text-sm font-semibold text-muted" aria-label="Idiomas disponíveis">
+            {COURSE_IDS.map((id) => (
+              <li key={id} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1">
+                <span aria-hidden>{COURSES[id].flag}</span> {COURSES[id].name}
+              </li>
+            ))}
+            <li className="px-1">e mais em breve</li>
+          </ul>
         </div>
         <HeroCard />
       </section>
@@ -81,10 +90,22 @@ function HeroCard() {
         </div>
         <p className="text-sm text-muted">Traduza</p>
         <p className="mb-4 text-2xl font-bold">Eu tenho 25 anos.</p>
-        <div className="rounded-xl border-2 border-danger bg-danger-soft p-3 text-sm">
-          <p className="font-semibold text-danger line-through">I have 25 years.</p>
-          <p className="mt-1 font-semibold">I&apos;m 25 years old.</p>
-          <p className="mt-2 text-muted">Idade usa *be*, não *have* — erro clássico de brasileiro.</p>
+        <div className="grid gap-3 rounded-xl border-2 border-danger bg-danger-soft p-3 text-sm">
+          {[
+            { flag: "🇬🇧", wrong: "I have 25 years.", right: "I'm 25 years old." },
+            { flag: "🇩🇪", wrong: "Ich habe 25 Jahre.", right: "Ich bin 25 Jahre alt." },
+          ].map((x) => (
+            <div key={x.flag} className="flex gap-2">
+              <span aria-hidden>{x.flag}</span>
+              <div>
+                <p className="font-semibold text-danger line-through">{x.wrong}</p>
+                <p className="mt-0.5 font-semibold">{x.right}</p>
+              </div>
+            </div>
+          ))}
+          <p className="text-muted">
+            Idade usa <em>ser</em> (<em>be</em>, <em>sein</em>), não <em>ter</em>: erro clássico de brasileiro.
+          </p>
         </div>
       </div>
     </div>
