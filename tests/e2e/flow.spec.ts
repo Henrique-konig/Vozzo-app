@@ -116,7 +116,9 @@ test("weekly exam → CEFR result → profile report card", async ({ page }) => 
   const og = await page.request.get(page.url().replace(/\/exam\/(\w+)$/, "/api/og/exam/$1"));
   expect(og.headers()["content-type"]).toBe("image/png");
   await page.goto("/achievements");
-  await expect(page.getByText("Nota máxima")).toBeVisible();
+  // Shown twice on the first visit: in the "new" banner and in its tile.
+  await expect(page.getByRole("heading", { name: /conquistas? novas?!/i })).toBeVisible();
+  await expect(page.getByText("Nota máxima").first()).toBeVisible();
 });
 
 test("import a text → known ratio, new words, practice link", async ({ page }) => {

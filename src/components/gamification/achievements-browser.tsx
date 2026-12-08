@@ -1,7 +1,9 @@
 "use client";
-import { useState } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Check } from "lucide-react";
+import { ArrowRight, Check, Sparkles } from "lucide-react";
+import { markAchievementsSeenAction } from "@/server/actions/settings";
 import { cn } from "@/lib/utils";
 import { AchievementBadge, TIER_PT, type TierName } from "./achievement-badge";
 
@@ -16,7 +18,14 @@ export type AchievementView = {
   hidden: boolean;
   date?: string;
   progress?: { now: number; target: number; unit: string };
+  /** Unlocked since the last visit to this page. */
+  isNew?: boolean;
+  /** % of learners who have it (only with enough learners). */
+  rarity?: number;
+  where?: { href: string; label: string };
 };
+
+const rarityLabel = (p: number) => (p <= 5 ? "Raríssima" : p <= 20 ? "Rara" : p <= 50 ? "Incomum" : "Comum");
 
 const FILTERS = { all: "Todas", done: "Conquistadas", todo: "Faltando" } as const;
 type Filter = keyof typeof FILTERS;
@@ -43,8 +52,9 @@ function Tile({ a, i }: { a: AchievementView; i: number }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: Math.min(i, 12) * 0.03 }}
       whileHover={{ y: -4 }}
-      className={cn("relative grid content-start justify-items-center gap-2 rounded-3xl border bg-surface p-5 text-center shadow-card", a.done ? "border-border" : "border-dashed border-border/80")}
+      className={cn("relative grid content-start justify-items-center gap-2 rounded-3xl border bg-surface p-5 text-center shadow-card", a.isNew ? "border-brand ring-4 ring-brand-soft" : a.done ? "border-border" : "border-dashed border-border/80")}
     >
+      {a.isNew && <span className="absolute left-3 top-3 rounded-full bg-brand px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-brand-fg">Nova</span>}
       {a.done && (
         <span className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-success text-white" aria-label="conquistada">
           <Check className="size-3.5" strokeWidth={3} />
@@ -56,13 +66,23 @@ function Tile({ a, i }: { a: AchievementView; i: number }) {
       <div className="mt-auto grid w-full justify-items-center gap-2 pt-2">
         {a.progress && <Bar p={a.progress} />}
         <span className="text-[10px] font-bold uppercase tracking-wider text-muted">{TIER_PT[a.tier]}{a.date && ` · ${a.date}`}</span>
+        {a.rarity !== undefined && (
+          <span className="text-[11px] text-muted" title={`${a.rarity}% dos alunos têm esta conquista`}>
+            {rarityLabel(a.rarity)} · {a.rarity}% dos alunos
+          </span>
+        )}
       </div>
     </motion.li>
   );
 }
 
-export function AchievementsBrowser({ items }: { items: AchievementView[] }) {
+export function AchievementsBrowser({ items, header }: { items: AchievementView[]; header: React.ReactNode }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const fresh = items.filter((a) => a.isNew);
+  // Mark as seen once shown; the "Nova" tag stays for this visit only.
+  useEffect(() => {
+    if (fresh.length) void markAchievementsSeenAction();
+  }, [fresh.length]);
   const next = items.filter((a) => !a.done && ratio(a) > 0 && ratio(a) < 1).sort((a, b) => ratio(b) - ratio(a)).slice(0, 3);
   const shown = items.filter((a) => filter === "all" || (filter === "done") === a.done);
   const groups = [...new Set(shown.map((a) => a.group))];
@@ -70,6 +90,25 @@ export function AchievementsBrowser({ items }: { items: AchievementView[] }) {
 
   return (
     <div className="grid gap-10">
+      {fresh.length > 0 && (
+        <section className="grid gap-4 rounded-3xl bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-6 text-white shadow-card md:p-8">
+          <h2 className="flex items-center gap-2 text-xl font-bold">
+            <Sparkles className="size-5" aria-hidden /> {fresh.length === 1 ? "Conquista nova!" : `${fresh.length} conquistas novas!`}
+          </h2>
+          <ul className="flex gap-4 overflow-x-auto pb-1">
+            {fresh.map((a) => (
+              <li key={a.id} className="flex min-w-56 items-center gap-3 rounded-2xl bg-white/15 p-3">
+                <AchievementBadge icon={a.icon} tier={a.tier} className="size-14 shrink-0" />
+                <div className="min-w-0">
+                  <p className="truncate font-bold">{a.title}</p>
+                  <p className="text-sm opacity-85">{a.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {header}
       {next.length > 0 && (
         <section className="grid gap-4">
           <h2 className="text-xl font-bold">Quase lá</h2>
@@ -80,6 +119,11 @@ export function AchievementsBrowser({ items }: { items: AchievementView[] }) {
                 <div className="grid min-w-0 flex-1 gap-1">
                   <p className="truncate font-bold">{a.title}</p>
                   {a.progress && <Bar p={a.progress} />}
+                  {a.where && (
+                    <Link href={a.where.href} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-brand hover:underline">
+                      {a.where.label} <ArrowRight className="size-3.5" aria-hidden />
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}
