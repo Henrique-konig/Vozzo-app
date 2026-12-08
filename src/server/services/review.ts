@@ -147,3 +147,9 @@ export async function mistakeNotebook(userId: string, courseId: string) {
 export function dueCount(userId: string, courseId: string, now = new Date()) {
   return db.reviewCard.count({ where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } } });
 }
+
+/** Which of these items the user is learning or has mastered (absent = not seen yet). */
+export async function wordStates(userId: string, itemIds: string[]) {
+  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { in: itemIds } } });
+  return new Map(cards.map((c) => [c.itemId, isMastered(c) ? ("mastered" as const) : ("learning" as const)]));
+}
