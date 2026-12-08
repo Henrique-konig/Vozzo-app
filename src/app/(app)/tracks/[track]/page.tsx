@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BookOpen, Check, Lock, Play } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Lock, PartyPopper, Play } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { PROFESSIONS, isProfession } from "@/lib/professions";
@@ -21,6 +21,11 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
   if (!isProfession(track) || !unitIds) notFound();
   const p = PROFESSIONS[track];
   const { done, unlocked, current } = await lessonPath(v.user.id, v.courseId, track);
+  const all = unitIds.flatMap((u) => content.units[u].lessonIds);
+  const n = all.filter((l) => done.has(l)).length;
+  const pct = Math.round((n / all.length) * 100);
+  const words = unitIds.reduce((s, u) => s + content.units[u].itemIds.length, 0);
+  const next = current && unitIds.some((u) => content.units[u].lessonIds.includes(current)) ? content.lessons[current] : null;
 
   return (
     <div className="mx-auto grid max-w-3xl gap-12 md:gap-16" style={{ ["--hue" as string]: p.hue }}>
@@ -29,19 +34,52 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
         <Link href="/tracks" className="text-sm font-semibold opacity-80 hover:opacity-100">← Trilhas</Link>
         <h1 className="mt-6 text-4xl font-bold tracking-tight md:text-6xl">{p.name}</h1>
         <p className="mt-3 text-lg opacity-90 md:text-xl">{p.blurb} · em {v.course.name.toLowerCase()}</p>
+        <div className="mt-8 grid gap-2">
+          <div className="flex items-baseline justify-between gap-3 text-sm font-semibold">
+            <span>
+              {n} de {all.length} lições · {words} termos
+            </span>
+            <span className="font-display text-2xl font-extrabold tabular-nums">{pct}%</span>
+          </div>
+          <div className="h-2.5 overflow-hidden rounded-full bg-white/25" aria-hidden>
+            <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+          </div>
+        </div>
+        {next ? (
+          <Link
+            href={`/lesson/${next.id}`}
+            className="mt-6 inline-flex max-w-full items-center gap-2 rounded-full bg-white px-5 py-3 font-display font-extrabold text-[oklch(0.45_0.16_var(--hue))] shadow-[0_4px_0_0_rgb(0_0_0/0.2)] transition-transform hover:translate-x-1"
+            aria-label={`${n ? "Continuar" : "Começar"}: ${next.title}`}
+          >
+            <span className="truncate">
+              {n ? "Continuar" : "Começar"}: {next.title}
+            </span>
+            <ArrowRight className="size-5 shrink-0" aria-hidden />
+          </Link>
+        ) : (
+          n === all.length && (
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 font-semibold">
+              <PartyPopper className="size-5" aria-hidden /> Trilha concluída! Revise o vocabulário quando quiser.
+            </p>
+          )
+        )}
       </header>
       {unitIds.map((unitId) => {
         const unit = content.units[unitId];
+        const unitDone = unit.lessonIds.filter((l) => done.has(l)).length;
         return (
           <section key={unitId} aria-labelledby={`${unitId}-title`} className="grid gap-5">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-muted">Nível sugerido {unit.level}</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Nível sugerido {unit.level} · {unitDone}/{unit.lessonIds.length}
+                  {unitDone === unit.lessonIds.length && <span className="ml-2 text-success">✓ concluída</span>}
+                </p>
                 <h2 id={`${unitId}-title`} className="mt-1 text-2xl font-bold md:text-3xl">{unit.title}</h2>
                 <p className="mt-2 text-muted">{unit.goal}</p>
               </div>
               <Link href={`/unit/${unitId}`} className={cn(buttonVariants({ variant: "outline", size: "sm" }), "self-start rounded-full sm:self-auto")} aria-label={`Guia da unidade ${unit.title}`}>
-                <BookOpen className="size-4" /> Vocabulário
+                <BookOpen className="size-4" /> Vocabulário ({unit.itemIds.length})
               </Link>
             </div>
             <ol className="grid gap-3 md:gap-4">
