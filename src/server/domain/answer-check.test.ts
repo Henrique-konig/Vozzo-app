@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CommonError, Exercise } from "../content/types";
-import { checkAnswer, compareText, levenshtein, normalize, optionOrder, pickedOption } from "./answer-check";
+import { checkAnswer, compareText, levenshtein, nearMiss, normalize, optionOrder, pickedOption } from "./answer-check";
 
 const base = { id: "x", lessonId: "l", level: "A1" as const, itemIds: [] as string[], skill: "WRITING" as const, difficulty: 1, tags: ["t"], commonErrorKeys: [] as string[], tracks: [] };
 const translate = (accepted: string[], extra: Partial<Exercise> = {}) =>
@@ -131,5 +131,41 @@ describe("German", () => {
   });
   it("English contractions are not expanded in German", () => {
     expect(normalize("I'm", "de")).toBe("i'm");
+  });
+});
+
+describe("forgiving slips", () => {
+  it("a forgotten apostrophe is punctuation", () => {
+    expect(compareText("I dont like it", "I don't like it").result).toBe("correct");
+    expect(compareText("Im tired", "I'm tired").result).toBe("correct");
+    expect(compareText("I cant go", "I can't go").result).toBe("correct");
+    expect(compareText("Its cold", "It's cold").result).toBe("wrong"); // "its" is a word
+  });
+  it("swapped neighbour letters in a short word is a typo", () => {
+    expect(compareText("teh book is red", "the book is red")).toMatchObject({ result: "almost", note: "typo" });
+  });
+  it("spaces and hyphens", () => {
+    expect(checkAnswer(translate(["I am twenty-five"]), { text: "I am twenty five" }).result).toBe("correct");
+    expect(checkAnswer(translate(["Good morning"]), { text: "Goodmorning" })).toMatchObject({ result: "almost", note: "typo" });
+  });
+  it("another accepted answer is right and shows the main one", () => {
+    const ex = translate(["I'm 25 years old.", "I am twenty-five."]);
+    expect(checkAnswer(ex, { text: "I am twenty five" })).toMatchObject({ result: "correct", alternative: "I'm 25 years old." });
+    expect(checkAnswer(ex, { text: "i am 25 years old" }).alternative).toBeUndefined();
+  });
+});
+
+describe("near miss", () => {
+  it("one word missing, extra or swapped is still wrong, with the word marked", () => {
+    const ex = translate(["I would like a coffee"]);
+    expect(checkAnswer(ex, { text: "I would like coffee" })).toMatchObject({ result: "wrong", near: "missing" });
+    expect(checkAnswer(ex, { text: "I would like a coffee" }).near).toBeUndefined();
+    expect(checkAnswer(ex, { text: "I would like the coffee" })).toMatchObject({ result: "wrong", near: "swapped" });
+    expect(checkAnswer(ex, { text: "I would really like a coffee" })).toMatchObject({ result: "wrong", near: "extra" });
+    expect(checkAnswer(ex, { text: "She wants some tea" }).near).toBeUndefined();
+    expect(nearMiss("I would like coffee", "I would like a coffee")?.highlight.find((h) => h.status === "wrong")?.word).toBe("a");
+  });
+  it("short answers are never near misses", () => {
+    expect(nearMiss("a cat", "the cat")).toBeUndefined();
   });
 });

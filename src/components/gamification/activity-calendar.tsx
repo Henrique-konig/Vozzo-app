@@ -13,8 +13,9 @@ export function ActivityCalendar({ days, today }: { days: { date: string; xp: nu
   }
   const level = (xp: number) => (xp === 0 ? 0 : xp < 20 ? 1 : xp < 50 ? 2 : 3);
   return (
-    <div className="overflow-x-auto">
-      <ol className="grid w-max grid-flow-col grid-rows-7 gap-1" aria-label="Calendário de atividade">
+    // rtl container: on narrow screens the scroll starts at today, not at four months ago.
+    <div className="overflow-x-auto" dir="rtl">
+      <ol dir="ltr" className="grid w-max grid-flow-col grid-rows-7 gap-1" aria-label="Calendário de atividade">
         {cells.map((c) => (
           <li
             key={c.date}
