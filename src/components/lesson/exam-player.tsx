@@ -11,6 +11,8 @@ import { ExerciseView } from "./exercises";
 import { titleFor, type Answer, type PublicExercise } from "./types";
 
 import { EXAM_MINUTES } from "@/lib/exam";
+import { LEVEL_NAMES } from "@/lib/levels";
+import { cn } from "@/lib/utils";
 
 /** Weekly exam: no hints, no feedback, no retries, visible timer. */
 export function ExamPlayer({ accent }: { accent: string }) {
@@ -129,25 +131,52 @@ export function ExamPlayer({ accent }: { accent: string }) {
   );
 }
 
+const LEVELS = Object.keys(LEVEL_NAMES);
+
+function Ladder({ at, reached }: { at: string; reached?: boolean }) {
+  const idx = LEVELS.indexOf(at);
+  return (
+    <ol className="flex gap-1.5" aria-label="Níveis">
+      {LEVELS.map((l, k) => (
+        <li
+          key={l}
+          aria-current={k === idx ? "step" : undefined}
+          className={cn(
+            "flex-1 rounded-full py-1 text-center font-display text-xs font-extrabold",
+            k === idx ? "bg-brand text-white" : k < idx || (reached && k <= idx) ? "bg-brand/20 text-brand" : "bg-surface-2 text-muted",
+          )}
+        >
+          {l}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+type Step = { level: string; index: number; perLevel: number; pass: number };
+
 /** Adaptive placement test (onboarding). */
 export function PlacementPlayer({ accent }: { accent: string }) {
   const router = useRouter();
   const [ex, setEx] = useState<PublicExercise | null>(null);
-  const [index, setIndex] = useState(1);
+  const [info, setInfo] = useState<Step | null>(null);
   const [answer, setAnswer] = useState<Answer | null>(null);
-  const [level, setLevel] = useState<string | null>(null);
+  const [result, setResult] = useState<{ level: string; answered: number; correct: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const pending = useRef<{ exerciseId: string; answer: Answer } | undefined>(undefined);
   const started = useRef(false);
 
   const step = useCallback(async (last?: { exerciseId: string; answer: Answer }) => {
     setBusy(true);
+    setError(null);
+    pending.current = last;
     const r = await placementAction(last);
     setBusy(false);
     if (!r.ok) return setError(r.error);
-    if (r.data.done) return setLevel(r.data.level);
+    if (r.data.done) return setResult(r.data);
     setEx(r.data.exercise);
-    setIndex(r.data.index);
+    setInfo(r.data);
     setAnswer(null);
   }, []);
 
@@ -157,28 +186,69 @@ export function PlacementPlayer({ accent }: { accent: string }) {
     step();
   }, [step]);
 
-  if (error) return <p className="py-20 text-center text-danger">{error}</p>;
-  if (level)
+  if (result)
     return (
-      <div className="mx-auto grid min-h-dvh max-w-md content-center gap-6 px-5 text-center">
+      <div className="mx-auto grid min-h-dvh max-w-md content-center gap-6 px-5 py-8 text-center">
         <p className="text-muted">Seu nível estimado</p>
-        <p className="font-display text-7xl font-extrabold text-brand">{level}</p>
-        <p>{level === "A1" ? "Vamos construir uma base sólida desde o começo." : "Você vai começar no conteúdo do seu nível."}</p>
+        <motion.p initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="font-display text-8xl font-extrabold text-brand">
+          {result.level}
+        </motion.p>
+        <p className="-mt-4 text-lg font-bold">{LEVEL_NAMES[result.level]}</p>
+        <Ladder at={result.level} reached />
+        <p className="text-sm text-muted">
+          {result.correct} de {result.answered} acertos.{" "}
+          {result.level === "A1"
+            ? "Vamos construir uma base sólida desde o começo."
+            : `As lições até o ${result.level} já estão abertas. Os níveis abaixo continuam livres para revisar.`}
+        </p>
+        <p className="text-sm text-muted">A prova semanal ajusta seu nível conforme você avança.</p>
         <Button size="lg" onClick={() => router.push("/learn")}>
           Ir para a trilha
         </Button>
       </div>
     );
-  if (!ex) return <p className="py-20 text-center text-muted">Preparando…</p>;
+
+  if (error)
+    return (
+      <div className="mx-auto grid min-h-dvh max-w-md content-center gap-4 px-5 text-center">
+        <p className="text-xl font-bold">{error}</p>
+        <Button onClick={() => step(pending.current)}>Tentar de novo</Button>
+        <Button variant="ghost" onClick={() => router.push("/learn")}>
+          Voltar
+        </Button>
+      </div>
+    );
+
+  if (!ex || !info)
+    return (
+      <div className="mx-auto grid max-w-2xl gap-4 px-5 py-20" aria-busy>
+        <p className="text-center text-muted">Preparando o teste…</p>
+        <div className="h-6 w-1/2 animate-pulse rounded-full bg-surface-2" />
+        <div className="h-40 animate-pulse rounded-3xl bg-surface-2" />
+      </div>
+    );
+
+  const k = ((info.index - 1) % info.perLevel) + 1;
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
-      <p className="py-5 text-sm font-semibold text-muted">Teste de nivelamento · pergunta {index} (até 25)</p>
-      <section key={ex.id} className="flex-1" data-state="open" data-exercise={ex.id}>
+      <div className="grid gap-3 py-5">
+        <div className="flex items-center gap-3">
+          <Button variant="ghost" size="icon" aria-label="Sair (dá para continuar depois)" onClick={() => router.push("/learn")}>
+            <X className="size-6" />
+          </Button>
+          <p className="flex-1 text-sm font-semibold text-muted">Teste de nivelamento · pergunta {info.index}</p>
+        </div>
+        <Ladder at={info.level} />
+        <p className="text-xs text-muted">
+          Pergunta {k} de {info.perLevel} do {info.level}. Acerte {info.pass} para subir de nível.
+        </p>
+      </div>
+      <motion.section key={ex.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} className="flex-1 py-4" data-state="open" data-exercise={ex.id}>
         <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(ex.type, accent)}</h1>
         <ExerciseView exercise={ex} value={answer} onChange={setAnswer} locked={busy} accent={accent} />
-      </section>
-      <div className="grid gap-2 py-5">
-        <Button size="lg" disabled={!answer || busy} onClick={() => step({ exerciseId: ex.id, answer: answer! })}>
+      </motion.section>
+      <div className="sticky bottom-0 -mx-5 grid gap-2 border-t-2 border-border bg-bg px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <Button size="lg" disabled={!answer || busy} onClick={() => answer && step({ exerciseId: ex.id, answer })}>
           Responder
         </Button>
         <Button variant="ghost" disabled={busy} onClick={() => step({ exerciseId: ex.id, answer: { text: "" } })}>
