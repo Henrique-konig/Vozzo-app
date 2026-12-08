@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, BookOpen, Brain, Briefcase, Check, ChevronDown, Lock, Mic, Play, Sparkles } from "lucide-react";
+import { LEVEL_NAMES } from "@/lib/levels";
 import { cn } from "@/lib/utils";
 
 export type LessonState = "done" | "current" | "open" | "locked";
@@ -180,8 +181,6 @@ function Stone({ lesson, index }: { lesson: JourneyLevel["units"][number]["lesso
   );
 }
 
-const LEVEL_NAMES: Record<string, string> = { A1: "Iniciante", A2: "Básico", B1: "Intermediário", B2: "Intermediário superior", C1: "Avançado", C2: "Proficiente" };
-
 type Unit = JourneyLevel["units"][number];
 
 function UnitCard({ u }: { u: Unit }) {
@@ -264,8 +263,11 @@ export function Journey({ levels }: { levels: JourneyLevel[] }) {
   return (
     <>
       <LevelRail levels={levels} />
-      {levels.map((l) => {
-        const locked = l.units.every((u) => u.lessons.every((x) => x.state === "locked"));
+      {levels.map((l, li) => {
+        const isLocked = (x: JourneyLevel) => x.units.every((u) => u.lessons.every((y) => y.state === "locked"));
+        const locked = isLocked(l);
+        // The weekly exam moves at most one level, so only the next locked level gets the exam link.
+        const nextUp = locked && li > 0 && !isLocked(levels[li - 1]);
         const pct = l.total ? Math.round((l.done / l.total) * 100) : 0;
         return (
           <section key={l.level} id={`nivel-${l.level}`} data-level={l.level} className="mb-16 scroll-mt-36 md:mb-20" aria-label={`Nível ${l.level}`}>
@@ -283,10 +285,12 @@ export function Journey({ levels }: { levels: JourneyLevel[] }) {
                 <div className="h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
                   <div className="h-full rounded-full bg-gradient-to-r from-fire to-fire-2" style={{ width: `${pct}%` }} />
                 </div>
-                {locked ? (
+                {nextUp ? (
                   <Link href="/exam" className="text-right text-xs font-semibold text-brand hover:underline">
-                    Já sabe? Faça a prova para liberar →
+                    Já sabe? A prova semanal pode liberar →
                   </Link>
+                ) : locked ? (
+                  <p className="text-right text-xs font-semibold text-muted">Bloqueado</p>
                 ) : (
                   <p className="text-right text-xs font-semibold text-muted tabular-nums">{pct}%</p>
                 )}

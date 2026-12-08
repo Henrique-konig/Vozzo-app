@@ -1,4 +1,4 @@
-const SKILL_PT: Record<string, string> = { VOCABULARY: "Vocabulário", GRAMMAR: "Gramática", READING: "Leitura", LISTENING: "Escuta", WRITING: "Escrita", SPEAKING: "Fala" };
+export const SKILL_PT: Record<string, string> = { VOCABULARY: "Vocabulário", GRAMMAR: "Gramática", READING: "Leitura", LISTENING: "Escuta", WRITING: "Escrita", SPEAKING: "Fala" };
 
 /** Skill radar chart (pure SVG). `previous` drawn as a dashed outline for week-over-week comparison. */
 export function SkillRadar({ scores, previous, size = 260 }: { scores: Record<string, number>; previous?: Record<string, number> | null; size?: number }) {

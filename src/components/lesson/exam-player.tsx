@@ -10,7 +10,7 @@ import { answerExamAction, finishExamAction, placementAction, startExamAction } 
 import { ExerciseView } from "./exercises";
 import { titleFor, type Answer, type PublicExercise } from "./types";
 
-const EXAM_MINUTES = 20;
+import { EXAM_MINUTES } from "@/lib/exam";
 
 /** Weekly exam: no hints, no feedback, no retries, visible timer. */
 export function ExamPlayer({ accent }: { accent: string }) {
