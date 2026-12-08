@@ -87,7 +87,7 @@ export function JournalForm({ checkerUrl, language, lang, placeholder, writtenTo
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">
             <span className="font-semibold tabular-nums text-fg">{words}</span> {words === 1 ? "palavra" : "palavras"} · {text.length}/1500
-            {writtenToday ? " · já escreveu hoje: reescrever é prática, sem XP" : " · a primeira do dia vale +10 XP"}
+            {writtenToday || res ? " · já escreveu hoje: reescrever é prática, sem XP" : " · a primeira do dia vale +10 XP"}
           </p>
           <Button type="submit" disabled={pending || text.trim().length < 10}>
             <Sparkles className="size-4" /> {pending ? "Corrigindo…" : "Corrigir"}
