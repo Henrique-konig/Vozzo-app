@@ -7,7 +7,7 @@ import { CEFR, type CefrLevel } from "../content/schema";
 import { nextLevel } from "../content/levels";
 import { checkAnswer, type Answer } from "../domain/answer-check";
 import { isoWeek, localDate } from "../domain/dates";
-import { buildWeeklyExam, gradeExam, placementNext, type ExamAnswer, type PoolExercise } from "../domain/exam";
+import { PLACEMENT_PASS, PLACEMENT_PER_LEVEL, buildWeeklyExam, gradeExam, placementNext, type ExamAnswer, type PoolExercise } from "../domain/exam";
 import { checkAchievements } from "./achievements";
 import { LessonError } from "./lesson";
 
@@ -123,8 +123,8 @@ export async function placementStep(userId: string, courseId: string, last?: { e
   if (!exam) {
     exam = await db.examAttempt.create({ data: { userId, courseId, kind: "placement", isoWeek: "placement", exerciseIds: [], answers: [], levelBefore: "A1" } });
   }
-  if (exam.finishedAt) return { done: true as const, level: exam.levelAfter ?? "A1" };
   const answers = (exam.answers ?? []) as PlacementAnswer[];
+  if (exam.finishedAt) return { done: true as const, level: exam.levelAfter ?? "A1", ...tally(answers) };
   const served = exam.exerciseIds as string[];
   if (last) {
     if (served.at(-1) !== last.exerciseId || answers.some((a) => a.exerciseId === last.exerciseId)) throw new LessonError("Questão inválida");
@@ -138,12 +138,12 @@ export async function placementStep(userId: string, courseId: string, last?: { e
       db.examAttempt.update({ where: { id: exam.id }, data: { answers, finishedAt: new Date(), levelAfter: step.estimated, score: answers.filter((a) => a.correct).length / Math.max(1, answers.length) } }),
       db.enrollment.update({ where: { userId_courseId: { userId, courseId } }, data: { estimatedLevel: step.estimated, placementDone: true } }),
     ]);
-    return { done: true as const, level: step.estimated };
+    return { done: true as const, level: step.estimated, ...tally(answers) };
   }
   const ex = pickPlacementExercise(courseId, step.level, new Set(served));
   if (!ex) return placementFinishEarly(exam.id, userId, courseId, answers, step.level);
   await db.examAttempt.update({ where: { id: exam.id }, data: { answers, exerciseIds: [...served, ex.id] } });
-  return { done: false as const, exercise: toPublic(ex, courseId, accentFor(courseId, user.accent)), index: answers.length + 1 };
+  return { done: false as const, exercise: toPublic(ex, courseId, accentFor(courseId, user.accent)), index: answers.length + 1, level: step.level, perLevel: PLACEMENT_PER_LEVEL, pass: PLACEMENT_PASS };
 }
 
 async function placementFinishEarly(examId: string, userId: string, courseId: string, answers: PlacementAnswer[], level: CefrLevel) {
@@ -151,5 +151,7 @@ async function placementFinishEarly(examId: string, userId: string, courseId: st
     db.examAttempt.update({ where: { id: examId }, data: { answers, finishedAt: new Date(), levelAfter: level } }),
     db.enrollment.update({ where: { userId_courseId: { userId, courseId } }, data: { estimatedLevel: level, placementDone: true } }),
   ]);
-  return { done: true as const, level };
+  return { done: true as const, level, ...tally(answers) };
 }
+
+const tally = (answers: PlacementAnswer[]) => ({ answered: answers.length, correct: answers.filter((a) => a.correct).length });

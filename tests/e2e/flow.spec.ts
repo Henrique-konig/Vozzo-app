@@ -191,7 +191,8 @@ test("perfect placement → C2 path opens right away, lower levels stay free", a
     await btn.click();
     await expect(page.locator(`section[data-exercise="${prev}"]`)).toHaveCount(0);
   }
-  await expect(page.getByText("C2", { exact: true })).toBeVisible();
+  await expect(page.getByText("C2", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Proficiente")).toBeVisible();
   await page.getByRole("button", { name: "Ir para a trilha" }).click();
   await expect(page.getByRole("link", { name: "Caso precise...", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Que ele chegue na hora (bloqueada)" })).toBeVisible();
