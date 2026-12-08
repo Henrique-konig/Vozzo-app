@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useOffline } from "next/offline";
 import { AnimatePresence, motion } from "motion/react";
-import { CheckCircle2, X, XCircle } from "lucide-react";
+import { CheckCircle2, RotateCcw, X, XCircle } from "lucide-react";
 import { Button } from "../ui/button";
 import { Progress } from "../ui/progress";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ type Feedback = {
   commonError?: { title: string; explanation: string };
 };
 
-export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent: string; soundOn: boolean }) {
+export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { start: Start; accent: string; soundOn: boolean; backTo?: string }) {
   const router = useRouter();
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [queue, setQueue] = useState<PublicExercise[]>([]);
@@ -41,6 +41,7 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
   const [summary, setSummary] = useState<Summary | null>(null);
   const [combo, setCombo] = useState(0);
   const shownAt = useRef(0);
+  const exitRef = useRef<HTMLDialogElement>(null);
   const started = useRef(false);
   const play = (s: keyof typeof sounds) => soundOn && sounds[s]();
 
@@ -109,24 +110,45 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
     return () => window.removeEventListener("keydown", onKey);
   }, [feedback, next, check]);
 
-  if (summary) return <Celebration summary={summary} />;
+  if (summary) return <Celebration summary={summary} backTo={backTo} />;
   if (error && !queue.length)
     return (
       <div className="mx-auto grid max-w-md gap-4 py-20 text-center">
         <p className="text-xl font-bold">{error}</p>
-        <Button onClick={() => router.push("/learn")}>Voltar</Button>
+        <Button onClick={() => router.push(backTo)}>Voltar</Button>
       </div>
     );
-  if (!current) return <div className="mx-auto max-w-xl animate-pulse py-20 text-center text-muted">Preparando sua lição…</div>;
+  if (!current)
+    return (
+      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5" aria-busy="true">
+        <div className="flex items-center gap-4 py-5">
+          <span className="size-10 rounded-xl bg-surface-2" />
+          <span className="h-4 flex-1 animate-pulse rounded-full bg-surface-2" />
+        </div>
+        <div className="grid flex-1 content-start gap-4 py-4">
+          <span className="h-5 w-48 animate-pulse rounded-full bg-surface-2" />
+          <span className="h-24 animate-pulse rounded-3xl bg-surface-2" />
+          <span className="h-14 animate-pulse rounded-2xl bg-surface-2" />
+          <span className="h-14 animate-pulse rounded-2xl bg-surface-2" />
+          <p className="text-center text-sm text-muted">Preparando sua lição…</p>
+        </div>
+      </div>
+    );
+  // Wrong answers return at the end of the queue (past the first `total` slots).
+  const isRetry = pos >= total;
+  const leave = () => (solved > 0 || feedback ? exitRef.current?.showModal() : router.push(backTo));
 
   const ok = feedback && feedback.result !== "wrong";
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
       <div className="flex items-center gap-4 py-5">
-        <Button variant="ghost" size="icon" aria-label="Sair da lição" onClick={() => (confirm("Sair da lição? O progresso desta lição será perdido.") ? router.push("/learn") : null)}>
+        <Button variant="ghost" size="icon" aria-label="Sair da lição" onClick={leave}>
           <X className="size-6" />
         </Button>
         <Progress value={(solved / total) * 100} className="h-4" barClassName="bg-success" />
+        <span className="shrink-0 text-sm font-bold text-muted tabular-nums" aria-label={`${solved} de ${total} exercícios`}>
+          {solved}/{total}
+        </span>
         {combo >= 3 && (
           <motion.span key={combo} initial={{ scale: 1.6 }} animate={{ scale: 1 }} className="font-display font-extrabold text-fire" aria-label={`${combo} acertos seguidos`}>
             ×{combo}
@@ -146,6 +168,11 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
           data-state={feedback ? "answered" : "open"}
           data-exercise={current.id}
         >
+          {isRetry && (
+            <p className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-fire/15 px-3 py-1 text-sm font-semibold text-fire">
+              <RotateCcw className="size-4" aria-hidden /> De novo: este você errou antes
+            </p>
+          )}
           <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(current.type, accent)}</h1>
           <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={!!feedback} accent={accent} />
         </motion.section>
@@ -156,7 +183,7 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
         {offline ? "Sem conexão. Sua resposta vai ser enviada assim que a internet voltar." : ""}
       </p>
 
-      <div className={cn("-mx-5 mt-4 border-t-2 px-5 py-5 transition-colors", feedback ? (ok ? "border-success bg-success-soft" : "border-danger bg-danger-soft") : "border-border")}>
+      <div className={cn("sticky bottom-0 z-10 -mx-5 mt-4 border-t-2 px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] transition-colors", feedback ? (ok ? "border-success bg-success-soft" : "border-danger bg-danger-soft") : "border-border bg-bg")}>
         {feedback && (
           <motion.div initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="mb-4 grid gap-1" role="status">
             <p className={cn("flex items-center gap-2 text-xl font-bold", ok ? "text-success" : "text-danger")}>
@@ -195,6 +222,28 @@ export function LessonPlayer({ start, accent, soundOn }: { start: Start; accent:
           {busy ? "…" : feedback ? "Continuar" : "Verificar"}
         </Button>
       </div>
+
+      <dialog
+        ref={exitRef}
+        aria-labelledby="exit-title"
+        onClick={(e) => e.target === exitRef.current && exitRef.current?.close()}
+        className="more-sheet mt-auto mb-0 w-full max-w-none rounded-t-3xl border border-border bg-surface p-0 text-fg backdrop:bg-black/50 md:m-auto md:max-w-md md:rounded-3xl"
+      >
+        <div className="grid gap-4 px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center md:p-8">
+          <h2 id="exit-title" className="text-2xl font-bold">
+            Sair da lição?
+          </h2>
+          <p className="text-muted">
+            Faltam {Math.max(0, total - solved)} de {total}. O XP só conta se você terminar; as palavras que você já respondeu continuam na sua revisão.
+          </p>
+          <Button size="lg" onClick={() => exitRef.current?.close()} autoFocus>
+            Continuar a lição
+          </Button>
+          <Button variant="ghost" className="text-danger" onClick={() => router.push(backTo)}>
+            Sair mesmo assim
+          </Button>
+        </div>
+      </dialog>
     </div>
   );
 }

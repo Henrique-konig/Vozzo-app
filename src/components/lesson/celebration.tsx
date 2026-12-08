@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { animate, motion, useReducedMotion } from "motion/react";
 import confetti from "canvas-confetti";
-import { Snowflake, Target, Trophy, Zap } from "lucide-react";
+import { Snowflake, Target, Zap } from "lucide-react";
+import { AchievementBadge, type TierName } from "../gamification/achievement-badge";
 import { buttonVariants } from "../ui/button";
 import { StreakFlame } from "../gamification/streak-flame";
 
@@ -16,7 +17,7 @@ export type Summary = {
   };
 };
 
-export function Celebration({ summary }: { summary: Summary }) {
+export function Celebration({ summary, backTo = "/learn" }: { summary: Summary; backTo?: string }) {
   const reduce = useReducedMotion();
   const [xp, setXp] = useState(0);
   const { streak } = summary.activity;
@@ -55,11 +56,30 @@ export function Celebration({ summary }: { summary: Summary }) {
         <Stat icon={<Target className="size-5 text-success" />} label="Precisão" value={`${Math.round(summary.xp.accuracy * 100)}%`} />
       </div>
 
+      {(() => {
+        const parts = [
+          { label: "base", v: summary.xp.base },
+          { label: "de primeira", v: summary.xp.firstTry },
+          { label: "combo", v: summary.xp.combo },
+          { label: "perfeita", v: summary.xp.perfect },
+        ].filter((x) => x.v > 0);
+        return parts.length > 1 ? (
+          <ul className="-mt-4 flex flex-wrap justify-center gap-2 text-xs font-semibold text-muted" aria-label="De onde veio o XP">
+            {parts.map((x) => (
+              <li key={x.label} className="rounded-full bg-surface-2 px-2.5 py-1">
+                +{x.v} {x.label}
+              </li>
+            ))}
+            {summary.xp.awarded < summary.xp.total && <li className="rounded-full bg-surface-2 px-2.5 py-1">limite diário de revisão</li>}
+          </ul>
+        ) : null;
+      })()}
+
       {summary.activity.newAchievements.length > 0 && (
         <div className="grid w-full gap-2">
           {summary.activity.newAchievements.map((a, i) => (
             <motion.div key={a.id} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8 + i * 0.25 }} className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 text-left shadow-card">
-              <Trophy className="size-8 shrink-0 text-fire" />
+              <AchievementBadge icon="Trophy" tier={a.tier as TierName} className="size-12 shrink-0" />
               <div>
                 <p className="font-bold">{a.title}</p>
                 <p className="text-sm text-muted">{a.description}</p>
@@ -69,7 +89,7 @@ export function Celebration({ summary }: { summary: Summary }) {
         </div>
       )}
 
-      <Link href="/learn" className={buttonVariants({ size: "lg", className: "w-full" })} autoFocus>
+      <Link href={backTo} className={buttonVariants({ size: "lg", className: "w-full" })} autoFocus>
         Continuar
       </Link>
     </div>
