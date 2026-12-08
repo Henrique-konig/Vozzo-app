@@ -5,6 +5,7 @@ import { expectedAnswer, pickedOption } from "../domain/answer-check";
 import { buildDailyLesson } from "../domain/daily-lesson";
 import { isMastered, retrievability } from "../domain/srs";
 import { completedLessonIds, lessonPath } from "./lesson";
+import { addDays, daysBetween, localDate } from "../domain/dates";
 
 /** itemId → exercise ids from lessons the user has already seen (or unit 1). */
 function exercisesByItem(courseId: string, allowedLessons: Set<string>) {
@@ -68,7 +69,7 @@ export type MemoryItem = {
 };
 
 /** D1 — the user's memory map. */
-export async function memoryMap(userId: string, courseId: string, now = new Date()) {
+export async function memoryMap(userId: string, courseId: string, timeZone = "UTC", now = new Date()) {
   const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } } });
   const items: MemoryItem[] = cards
     .filter((c) => content.items[c.itemId])
@@ -99,8 +100,17 @@ export async function memoryMap(userId: string, courseId: string, now = new Date
     byLevel[i.level].total++;
     if (i.mastered) byLevel[i.level].mastered++;
   }
+  // Reviews due on each of the next 7 local days (today includes what is already late).
+  const today = localDate(now, timeZone);
+  const forecast = Array.from({ length: 7 }, (_, i) => ({ date: addDays(today, i), count: 0 }));
+  for (const c of cards) {
+    if (c.suspended) continue;
+    const day = Math.max(0, daysBetween(today, localDate(c.due, timeZone)));
+    if (day < 7) forecast[day].count++;
+  }
   return {
     items: items.sort((a, b) => a.strength - b.strength),
+    forecast,
     dueNow: cards.filter((c) => !c.suspended && c.due <= now).length,
     forgettingTomorrow,
     byLevel,

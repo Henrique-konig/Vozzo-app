@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Revisão" };
 
 export default async function ReviewPage() {
   const v = await getViewer();
-  const [mem, notebook] = await Promise.all([memoryMap(v.user.id, v.courseId), mistakeNotebook(v.user.id, v.courseId)]);
+  const [mem, notebook] = await Promise.all([memoryMap(v.user.id, v.courseId, v.user.timezone), mistakeNotebook(v.user.id, v.courseId)]);
   const mastered = mem.items.filter((i) => i.mastered).length;
   const weakening = mem.items.filter((i) => !i.suspended && i.strength < 70).length;
   const errors = new Map(commonErrorsFor(v.courseId).map((e) => [e.key, e]));
