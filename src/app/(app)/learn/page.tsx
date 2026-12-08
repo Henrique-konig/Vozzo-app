@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { content } from "@/server/content";
+import { InstallBanner } from "@/components/install-app";
 import { lessonPath } from "@/server/services/lesson";
 import { dueCount } from "@/server/services/review";
 import { getViewer } from "@/server/services/user";
@@ -52,6 +53,7 @@ export default async function LearnPage() {
           <span aria-hidden className="text-lg">{v.course.flag}</span> {v.course.name} <span className="text-muted">· trocar</span>
         </Link>
       </div>
+      <InstallBanner />
       {!v.enrollment?.placementDone && done.size === 0 && (
         <Link href="/placement" className="mb-8 block rounded-3xl border-2 border-dashed border-brand/50 p-5 text-sm md:p-6 md:text-base font-semibold text-brand hover:bg-brand-soft">
           Já sabe um pouco de {v.course.name.toLowerCase()}? Faça o teste de nivelamento e pule o que já domina →

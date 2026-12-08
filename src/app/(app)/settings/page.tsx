@@ -4,6 +4,7 @@ import { getViewer } from "@/server/services/user";
 import { SettingsForm } from "./settings-form";
 import { AccountZone } from "./account-zone";
 import { PushToggle } from "./push-toggle";
+import { InstallCard } from "@/components/install-app";
 
 export const metadata: Metadata = { title: "Configurações" };
 
@@ -34,6 +35,7 @@ export default async function SettingsPage() {
           reminderHour: user.reminderHour,
         }}
       />
+      <InstallCard />
       <PushToggle publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />
       <AccountZone username={user.username} />
     </div>
