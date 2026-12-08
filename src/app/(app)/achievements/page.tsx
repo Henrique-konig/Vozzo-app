@@ -1,43 +1,90 @@
 import type { Metadata } from "next";
-import { AchievementBadge, TIER_PT } from "@/components/gamification/achievement-badge";
-import { Progress } from "@/components/ui/progress";
+import { TIER_GRADIENT, TIER_PT, type TierName } from "@/components/gamification/achievement-badge";
+import { AchievementsBrowser, type AchievementView } from "@/components/gamification/achievements-browser";
 import { cn } from "@/lib/utils";
 import { db } from "@/server/db";
-import { achievements } from "@/server/services/achievements";
+import { achievements, collectStats } from "@/server/services/achievements";
 import { progressOf } from "@/server/domain/achievements/engine";
 import { getViewer } from "@/server/services/user";
 
 export const metadata: Metadata = { title: "Conquistas" };
 
+const GROUP: Record<string, string> = {
+  streak: "Sequência", total_xp: "XP", lessons_completed: "Lições", perfect_lessons: "Lições", level_reached: "Nível",
+  words_mastered: "Memória", reviews_done: "Memória", exams_taken: "Provas", exam_score: "Provas",
+  following: "Pessoas", followers: "Pessoas", courses: "Pessoas", journal_entries: "Diário", time_of_day: "Secretas", comeback: "Secretas",
+};
+const TIERS: TierName[] = ["bronze", "silver", "gold", "legendary"];
+
 export default async function AchievementsPage() {
   const v = await getViewer();
-  const rows = await db.userAchievement.findMany({ where: { userId: v.user.id } });
+  const [rows, stats] = await Promise.all([db.userAchievement.findMany({ where: { userId: v.user.id } }), collectStats(db, v.user.id)]);
   const byId = new Map(rows.map((r) => [r.achievementId, r]));
-  const unlocked = rows.filter((r) => r.unlockedAt).length;
+  const fmt = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", year: "numeric" });
+
+  const items: AchievementView[] = achievements.map((a) => {
+    const unlockedAt = byId.get(a.id)?.unlockedAt;
+    const [now, target] = progressOf(a.rule, stats);
+    const hidden = !!a.secret && !unlockedAt;
+    return {
+      id: a.id,
+      title: hidden ? "Secreta" : a.title,
+      description: hidden ? "Continue estudando para descobrir." : a.description,
+      icon: a.icon,
+      tier: a.tier,
+      group: a.secret ? "Secretas" : (GROUP[a.rule.type] ?? "Outras"),
+      done: !!unlockedAt,
+      hidden,
+      date: unlockedAt ? fmt.format(unlockedAt) : undefined,
+      // Level and one-off rules have no meaningful count: no bar for them.
+      progress: !unlockedAt && !hidden && target > 1 && a.rule.type !== "level_reached" ? { now: Math.min(now, target), target, unit: a.rule.type === "exam_score" ? "%" : "" } : undefined,
+    };
+  });
+  const done = items.filter((i) => i.done).length;
+  const pct = Math.round((done / items.length) * 100);
+  const r = 52;
+  const circ = 2 * Math.PI * r;
 
   return (
-    <div className="mx-auto grid max-w-4xl gap-8 md:gap-10">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Conquistas</h1>
-        <p className="text-muted">{unlocked} de {achievements.length} desbloqueadas</p>
-      </div>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {achievements.map((a) => {
-          const row = byId.get(a.id);
-          const done = !!row?.unlockedAt;
-          const hidden = a.secret && !done;
-          const [, target] = progressOf(a.rule, { streak: 0, totalXp: 0, lessonsCompleted: 0, perfectLessons: 0, highestLevel: "A1", wordsMastered: 0, bestExamScore: 0, examsTaken: 0, localHour: null, followers: 0, following: 0, daysAway: 0, courses: 0, reviewsDone: 0, journalEntries: 0 });
-          return (
-            <li key={a.id} className={cn("grid justify-items-center gap-2 rounded-2xl border border-border bg-surface p-4 text-center shadow-card", !done && "opacity-80")}>
-              <AchievementBadge icon={a.icon} tier={a.tier} done={done} hidden={hidden} />
-              <p className="font-bold">{hidden ? "Secreta" : a.title}</p>
-              <p className="text-xs text-muted">{hidden ? "Continue estudando para descobrir." : a.description}</p>
-              {!done && !hidden && target > 1 && <Progress value={((row?.progress ?? 0) / target) * 100} className="h-2" />}
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted">{TIER_PT[a.tier]}</span>
-            </li>
-          );
-        })}
-      </ul>
+    <div className="mx-auto grid max-w-5xl gap-8 md:gap-10">
+      <header className="grid items-center gap-6 rounded-3xl border border-border bg-surface p-6 shadow-card md:grid-cols-[auto_1fr] md:gap-10 md:p-8">
+        <div className="relative mx-auto size-36 md:size-40">
+          <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden>
+            <defs>
+              <linearGradient id="ach-ring" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stopColor="var(--brand)" />
+                <stop offset="1" stopColor="var(--fire-2)" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r={r} fill="none" stroke="var(--surface-2)" strokeWidth="10" />
+            <circle cx="60" cy="60" r={r} fill="none" stroke="url(#ach-ring)" strokeWidth="10" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - done / items.length)} className="transition-[stroke-dashoffset] duration-1000" />
+          </svg>
+          <div className="absolute inset-0 grid place-content-center text-center">
+            <p className="font-display text-4xl font-extrabold tabular-nums">{done}</p>
+            <p className="text-xs text-muted">de {items.length}</p>
+          </div>
+        </div>
+        <div className="grid gap-4 text-center md:text-left">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Conquistas</h1>
+            <p className="mt-1 text-muted">{pct}% da coleção. Cada selo marca um hábito que você construiu.</p>
+          </div>
+          <ul className="flex flex-wrap justify-center gap-2 md:justify-start">
+            {TIERS.map((t) => {
+              const all = items.filter((i) => i.tier === t);
+              return (
+                <li key={t} className="inline-flex items-center gap-2 rounded-full bg-surface-2 py-1.5 pl-1.5 pr-3 text-sm">
+                  <span className={cn("size-5 rounded-full bg-gradient-to-br", TIER_GRADIENT[t])} />
+                  <span className="font-semibold">{TIER_PT[t]}</span>
+                  <span className="tabular-nums text-muted">{all.filter((i) => i.done).length}/{all.length}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </header>
+
+      <AchievementsBrowser items={items} />
     </div>
   );
 }
