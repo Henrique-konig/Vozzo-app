@@ -6,7 +6,7 @@ import { normalize } from "../domain/answer-check";
 import { applyCorrections, type LtMatch } from "../domain/journal";
 import { courseInfo, courseLang } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
-import { scorePronunciation } from "../domain/pronunciation";
+import { scorePronunciation, type WordScore } from "../domain/pronunciation";
 import { applyActivity } from "./progress";
 import { addDays } from "../domain/dates";
 import { LessonError } from "./lesson";
@@ -86,6 +86,27 @@ export async function speakingSentences(userId: string, courseId: string, limit 
     if (out.length >= limit) break;
   }
   return out;
+}
+
+/** Recent pronunciation results in one language: averages, best score and the words most often not recognized. */
+export async function pronunciationStats(userId: string, lang: string) {
+  const where = { userId, accent: { startsWith: `${lang}-` } };
+  const [total, recent] = await Promise.all([
+    db.pronunciationAttempt.count({ where }),
+    db.pronunciationAttempt.findMany({ where, orderBy: { createdAt: "desc" }, take: 100, select: { id: true, text: true, overall: true, wordScores: true, createdAt: true } }),
+  ]);
+  const misses = new Map<string, number>();
+  for (const a of recent) {
+    for (const w of a.wordScores as WordScore[]) if (w.status === "miss" && w.word.length > 2) misses.set(w.word, (misses.get(w.word) ?? 0) + 1);
+  }
+  const last20 = recent.slice(0, 20);
+  return {
+    total,
+    average: last20.length ? last20.reduce((n, a) => n + a.overall, 0) / last20.length : null,
+    best: recent.length ? Math.max(...recent.map((a) => a.overall)) : null,
+    hardWords: [...misses].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([word, n]) => ({ word, n })),
+    recent: recent.slice(0, 6).map((a) => ({ id: a.id, text: a.text, overall: a.overall, at: a.createdAt })),
+  };
 }
 
 export async function savePronunciation(userId: string, input: { text: string; heard: string; accent: string; itemId?: string }) {
