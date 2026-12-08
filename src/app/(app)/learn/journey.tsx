@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowRight, BookOpen, Brain, Briefcase, Check, Lock, Mic, Play, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Briefcase, Check, ChevronDown, Lock, Mic, Play, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type LessonState = "done" | "current" | "open" | "locked";
@@ -180,73 +180,126 @@ function Stone({ lesson, index }: { lesson: JourneyLevel["units"][number]["lesso
   );
 }
 
-export function Journey({ levels }: { levels: JourneyLevel[] }) {
+const LEVEL_NAMES: Record<string, string> = { A1: "Iniciante", A2: "Básico", B1: "Intermediário", B2: "Intermediário superior", C1: "Avançado", C2: "Proficiente" };
+
+type Unit = JourneyLevel["units"][number];
+
+function UnitCard({ u }: { u: Unit }) {
   const reduce = useReducedMotion();
+  const done = u.lessons.filter((x) => x.state === "done").length;
+  const complete = done === u.lessons.length;
+  const locked = u.lessons.every((x) => x.state === "locked");
+  const [open, setOpen] = useState(!complete && !locked);
+  const fill = u.lessons.length > 1 ? Math.max(0, done - 0.5) / (u.lessons.length - 1) : 0;
+  return (
+    <motion.article
+      aria-labelledby={`${u.id}-title`}
+      className={cn("min-w-0 rounded-[2rem] border border-border bg-surface shadow-card", open ? "p-6 md:p-8" : "px-5 py-4 md:px-6", locked && !open && "bg-surface/60")}
+      initial={reduce ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.5, ease }}
+    >
+      <header className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
+          {!open && (
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", complete ? "bg-fire text-white" : "bg-surface-2 text-muted")} aria-hidden>
+              {complete ? <Check className="size-5" strokeWidth={3} /> : <Lock className="size-4" />}
+            </span>
+          )}
+          <div className="min-w-0">
+            <p className="text-xs font-bold uppercase tracking-wider text-lang-en">
+              Unidade {u.number} · {done}/{u.lessons.length}
+            </p>
+            <h3 id={`${u.id}-title`} className={cn("font-bold", open ? "mt-1 text-2xl" : "truncate text-lg", locked && !open && "text-muted")}>
+              {u.title}
+            </h3>
+            {open && <p className="mt-1 text-muted">{u.goal}</p>}
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          {open && (
+            <Link href={`/unit/${u.id}`} aria-label={`Guia da unidade ${u.title}`} className="inline-flex items-center gap-1 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-surface-2">
+              <BookOpen className="size-4" /> Guia
+            </Link>
+          )}
+          {(complete || locked) && (
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-label={`${open ? "Recolher" : "Ver"} lições de ${u.title}`}
+              className="grid size-9 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg"
+            >
+              <ChevronDown className={cn("size-5 transition-transform", open && "rotate-180")} />
+            </button>
+          )}
+        </div>
+      </header>
+      {open && (
+        <div className="relative mt-6 -mx-2 overflow-x-auto">
+          <div className="relative mx-auto w-max px-2 py-3">
+            <span aria-hidden className="absolute left-14 right-14 top-11 h-1.5 rounded-full bg-surface-2" />
+            <motion.span
+              aria-hidden
+              className="absolute left-14 right-14 top-11 h-1.5 origin-left rounded-full bg-gradient-to-r from-fire to-fire-2"
+              initial={{ scaleX: reduce ? fill : 0 }}
+              whileInView={{ scaleX: fill }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, ease, delay: 0.2 }}
+            />
+            <ol className="relative flex gap-4">
+              {u.lessons.map((lesson, i) => (
+                <Stone key={lesson.id} lesson={lesson} index={i} />
+              ))}
+            </ol>
+          </div>
+        </div>
+      )}
+    </motion.article>
+  );
+}
+
+export function Journey({ levels }: { levels: JourneyLevel[] }) {
   return (
     <>
       <LevelRail levels={levels} />
-      {levels.map((l) => (
-        <section key={l.level} id={`nivel-${l.level}`} data-level={l.level} className="mb-16 scroll-mt-36 md:mb-20" aria-label={`Nível ${l.level}`}>
-          <div className="mb-6 flex items-baseline gap-4">
-            <h2 className="font-display text-6xl font-extrabold text-brand/25 md:text-7xl">{l.level}</h2>
-            <p className="text-sm font-semibold text-muted">
-              {l.done}/{l.total} lições
-            </p>
-          </div>
-          <div className="grid gap-6">
-            {l.units.map((u) => {
-              const done = u.lessons.filter((x) => x.state === "done").length;
-              const fill = u.lessons.length > 1 ? Math.max(0, done - 0.5) / (u.lessons.length - 1) : 0;
-              return (
-                <motion.article
-                  key={u.id}
-                  aria-labelledby={`${u.id}-title`}
-                  className="min-w-0 rounded-[2rem] border border-border bg-surface p-6 shadow-card md:p-8"
-                  initial={reduce ? false : { opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.5, ease }}
-                >
-                  <header className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-wider text-lang-en">Unidade {u.number}</p>
-                      <h3 id={`${u.id}-title`} className="mt-1 text-2xl font-bold">
-                        {u.title}
-                      </h3>
-                      <p className="mt-1 text-muted">{u.goal}</p>
-                    </div>
-                    <Link
-                      href={`/unit/${u.id}`}
-                      aria-label={`Guia da unidade ${u.title}`}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-border px-4 py-2 text-sm font-semibold hover:bg-surface-2"
-                    >
-                      <BookOpen className="size-4" /> Guia
-                    </Link>
-                  </header>
-                  <div className="relative mt-6 -mx-2 overflow-x-auto">
-                    <div className="relative mx-auto w-max px-2 py-3">
-                      <span aria-hidden className="absolute left-14 right-14 top-11 h-1.5 rounded-full bg-surface-2" />
-                      <motion.span
-                        aria-hidden
-                        className="absolute left-14 right-14 top-11 h-1.5 origin-left rounded-full bg-gradient-to-r from-fire to-fire-2"
-                        initial={{ scaleX: reduce ? fill : 0 }}
-                        whileInView={{ scaleX: fill }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.9, ease, delay: 0.2 }}
-                      />
-                      <ol className="relative flex gap-4">
-                        {u.lessons.map((lesson, i) => (
-                          <Stone key={lesson.id} lesson={lesson} index={i} />
-                        ))}
-                      </ol>
-                    </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      {levels.map((l) => {
+        const locked = l.units.every((u) => u.lessons.every((x) => x.state === "locked"));
+        const pct = l.total ? Math.round((l.done / l.total) * 100) : 0;
+        return (
+          <section key={l.level} id={`nivel-${l.level}`} data-level={l.level} className="mb-16 scroll-mt-36 md:mb-20" aria-label={`Nível ${l.level}`}>
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+              <div className="flex items-baseline gap-4">
+                <h2 className="font-display text-6xl font-extrabold text-brand/25 md:text-7xl">{l.level}</h2>
+                <div>
+                  <p className="font-display text-lg font-extrabold">{LEVEL_NAMES[l.level] ?? l.level}</p>
+                  <p className="text-sm font-semibold text-muted">
+                    {l.done}/{l.total} lições
+                  </p>
+                </div>
+              </div>
+              <div className="grid w-full gap-1 sm:w-48">
+                <div className="h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
+                  <div className="h-full rounded-full bg-gradient-to-r from-fire to-fire-2" style={{ width: `${pct}%` }} />
+                </div>
+                {locked ? (
+                  <Link href="/exam" className="text-right text-xs font-semibold text-brand hover:underline">
+                    Já sabe? Faça a prova para liberar →
+                  </Link>
+                ) : (
+                  <p className="text-right text-xs font-semibold text-muted tabular-nums">{pct}%</p>
+                )}
+              </div>
+            </div>
+            <div className="grid gap-4">
+              {l.units.map((u) => (
+                <UnitCard key={u.id} u={u} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 }
