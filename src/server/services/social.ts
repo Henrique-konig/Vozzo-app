@@ -1,6 +1,6 @@
 import "server-only";
 import { db } from "../db";
-import { localDate } from "../domain/dates";
+import { addDays, localDate } from "../domain/dates";
 import { streakStatus } from "../domain/streak";
 import { achievementById } from "./achievements";
 import { content } from "../content";
@@ -70,24 +70,52 @@ export async function searchPeople(q: string, viewerId: string) {
   return withFollowing(users, viewerId);
 }
 
-/** Same course first, then friends of friends. */
+const personSelect = { id: true, username: true, name: true, image: true, isPublic: true, enrollments: { select: { courseId: true, estimatedLevel: true } } } as const;
+
+/** Friends of friends first, then recent learners; flags whether they already follow the viewer. */
 export async function suggestions(viewerId: string) {
   const mine = await db.follow.findMany({ where: { followerId: viewerId }, select: { followingId: true } });
   const followed = new Set(mine.map((f) => f.followingId));
   const fof = await db.follow.findMany({
     where: { followerId: { in: [...followed] }, followingId: { notIn: [...followed, viewerId] } },
-    select: { following: { select: { id: true, username: true, name: true, image: true, isPublic: true } } },
+    select: { following: { select: personSelect } },
     take: 20,
   });
   const recent = await db.user.findMany({
     where: { id: { notIn: [...followed, viewerId] }, isPublic: true, enrollments: { some: {} } },
     orderBy: { createdAt: "desc" },
-    select: { id: true, username: true, name: true, image: true, isPublic: true },
+    select: personSelect,
     take: 12,
   });
   const seen = new Set<string>();
   const list = [...fof.map((f) => f.following), ...recent].filter((u) => !seen.has(u.id) && seen.add(u.id)).slice(0, 12);
-  return withFollowing(list, viewerId);
+  const back = new Set((await db.follow.findMany({ where: { followingId: viewerId, followerId: { in: list.map((u) => u.id) } }, select: { followerId: true } })).map((f) => f.followerId));
+  return (await withFollowing(list, viewerId)).map(({ enrollments, ...u }) => ({
+    ...u,
+    followsYou: back.has(u.id),
+    courses: enrollments.map((e) => ({ courseId: e.courseId, level: e.estimatedLevel })),
+  }));
+}
+
+/** XP of the last 7 days for the viewer and the public people they follow, highest first. */
+export async function weeklyRanking(viewerId: string, timeZone: string) {
+  const following = (await db.follow.findMany({ where: { followerId: viewerId, following: { isPublic: true } }, select: { followingId: true } })).map((f) => f.followingId);
+  const ids = [viewerId, ...following];
+  const since = addDays(localDate(new Date(), timeZone), -6);
+  const [sums, users] = await Promise.all([
+    db.dailyActivity.groupBy({ by: ["userId"], where: { userId: { in: ids }, localDate: { gte: since } }, _sum: { xp: true } }),
+    db.user.findMany({ where: { id: { in: ids } }, select: { id: true, username: true, name: true, image: true } }),
+  ]);
+  const xp = new Map(sums.map((s) => [s.userId, s._sum.xp ?? 0]));
+  return users
+    .map((u) => ({ ...u, xp: xp.get(u.id) ?? 0, isSelf: u.id === viewerId }))
+    .sort((a, b) => b.xp - a.xp || Number(b.isSelf) - Number(a.isSelf))
+    .slice(0, 10);
+}
+
+export async function followCounts(userId: string) {
+  const [followers, following] = await Promise.all([db.follow.count({ where: { followingId: userId } }), db.follow.count({ where: { followerId: userId } })]);
+  return { followers, following };
 }
 
 async function withFollowing<T extends { id: string }>(users: T[], viewerId: string) {
@@ -96,7 +124,7 @@ async function withFollowing<T extends { id: string }>(users: T[], viewerId: str
   return users.map((u) => ({ ...u, isFollowing: set.has(u.id) }));
 }
 
-export type FeedItem = { id: string; user: { username: string; name: string; image: string | null }; text: string; at: Date };
+export type FeedItem = { id: string; kind: "lesson" | "unit" | "achievement" | "exam"; user: { username: string; name: string; image: string | null }; text: string; at: Date };
 
 /** Simple friends feed built from completed lessons, exams and achievements. */
 export async function friendsFeed(viewerId: string): Promise<FeedItem[]> {
@@ -115,10 +143,10 @@ export async function friendsFeed(viewerId: string): Promise<FeedItem[]> {
       if (!lesson) return [];
       const unit = content.units[lesson.unitId];
       const last = unit.lessonIds.at(-1) === lesson.id;
-      return [{ id: `l${l.id}`, user: l.user, text: last ? `completou a unidade ${unit.number}: ${unit.title}` : `completou "${lesson.title}"`, at: l.completedAt! }];
+      return [{ id: `l${l.id}`, kind: last ? ("unit" as const) : ("lesson" as const), user: l.user, text: last ? `completou a unidade ${unit.number}: ${unit.title}` : `completou "${lesson.title}"`, at: l.completedAt! }];
     }),
-    ...achievements.map((a) => ({ id: `a${a.userId}${a.achievementId}`, user: a.user, text: `desbloqueou "${achievementById.get(a.achievementId)?.title ?? a.achievementId}"`, at: a.unlockedAt! })),
-    ...exams.map((e) => ({ id: `e${e.id}`, user: e.user, text: `fez a prova semanal: ${Math.round((e.score ?? 0) * 100)}% (${e.levelAfter})`, at: e.finishedAt! })),
+    ...achievements.map((a) => ({ id: `a${a.userId}${a.achievementId}`, kind: "achievement" as const, user: a.user, text: `desbloqueou "${achievementById.get(a.achievementId)?.title ?? a.achievementId}"`, at: a.unlockedAt! })),
+    ...exams.map((e) => ({ id: `e${e.id}`, kind: "exam" as const, user: e.user, text: `fez a prova semanal: ${Math.round((e.score ?? 0) * 100)}% (${e.levelAfter})`, at: e.finishedAt! })),
   ];
   return items.sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, 40);
 }
