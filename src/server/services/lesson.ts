@@ -7,6 +7,7 @@ import { checkAnswer, type Answer } from "../domain/answer-check";
 import { localDate } from "../domain/dates";
 import { gradeFor, newCard, review } from "../domain/srs";
 import { unlockState } from "../domain/unlock";
+import { easierExercise } from "../domain/swap";
 import { cappedReviewXp, isSuspicious, lessonXp, type ScoredAnswer } from "../domain/xp";
 import { applyActivity, type ActivityResult } from "./progress";
 
@@ -47,7 +48,11 @@ export async function startAttempt(userId: string, opts: { kind: AttemptKind; co
   const attempt = await db.lessonAttempt.create({
     data: { userId, courseId: opts.courseId, lessonId: opts.lessonId ?? null, kind: opts.kind, exerciseIds },
   });
-  const exercises: PublicExercise[] = exerciseIds.map((id) => toPublic(getExercise(id), opts.courseId, accentFor(opts.courseId, user.accent)));
+  const inSession = new Set(exerciseIds);
+  const exercises: PublicExercise[] = exerciseIds.map((id) => ({
+    ...toPublic(getExercise(id), opts.courseId, accentFor(opts.courseId, user.accent)),
+    canSwap: !!findEasier(getExercise(id), inSession),
+  }));
   return { attemptId: attempt.id, exercises };
 }
 
@@ -97,6 +102,48 @@ export async function submitAnswer(userId: string, args: { attemptId: string; ex
     explanation: ex.explanation,
     commonError: err && { title: err.title, explanation: err.explanation },
   };
+}
+
+/**
+ * "Não sei": swaps an unanswered exercise for an easier one from the same unit (same words when possible).
+ * No XP penalty, but its words come back sooner in review: not knowing them is real information.
+ */
+export async function swapExercise(userId: string, args: { attemptId: string; exerciseId: string }) {
+  const attempt = await db.lessonAttempt.findUnique({ where: { id: args.attemptId }, include: { user: { select: { accent: true } } } });
+  if (!attempt || attempt.userId !== userId) throw new LessonError("Tentativa não encontrada");
+  if (attempt.completedAt) throw new LessonError("Lição já concluída");
+  const ids = attempt.exerciseIds as string[];
+  const at = ids.indexOf(args.exerciseId);
+  if (at < 0) throw new LessonError("Exercício fora desta lição");
+  if (await db.exerciseAnswer.findFirst({ where: { attemptId: attempt.id, exerciseId: args.exerciseId }, select: { id: true } }))
+    throw new LessonError("Esse você já respondeu");
+
+  const ex = getExercise(args.exerciseId);
+  const easier = findEasier(ex, new Set(ids));
+  if (!easier) throw new LessonError("Essa já é das mais fáceis. Tente, errar não tira nada.");
+
+  const now = new Date();
+  await db.$transaction(async (tx) => {
+    const { count } = await tx.lessonAttempt.updateMany({
+      where: { id: attempt.id, completedAt: null },
+      data: { exerciseIds: ids.map((id, i) => (i === at ? easier.id : id)) },
+    });
+    if (count === 0) throw new LessonError("Lição já concluída");
+    for (const itemId of ex.itemIds) {
+      const existing = await tx.reviewCard.findUnique({ where: { userId_itemId: { userId, itemId } } });
+      if (existing?.suspended) continue;
+      const next = review(existing ?? newCard(now), gradeFor("wrong", true), now);
+      await tx.reviewCard.upsert({ where: { userId_itemId: { userId, itemId } }, create: { userId, itemId, ...next }, update: next });
+    }
+  });
+  const after = new Set(ids.map((id, i) => (i === at ? easier.id : id)));
+  return { ...toPublic(easier, attempt.courseId, accentFor(attempt.courseId, attempt.user.accent)), canSwap: !!findEasier(easier, after) };
+}
+
+/** Candidates come from the exercise's own unit, so the swap stays on topic. */
+function findEasier(ex: ReturnType<typeof getExercise>, inSession: Set<string>) {
+  const unit = content.units[getLesson(ex.lessonId)!.unitId];
+  return easierExercise(ex, unit.lessonIds.flatMap((l) => getLesson(l)!.exerciseIds.map(getExercise)), inSession);
 }
 
 export type LessonSummary = {
