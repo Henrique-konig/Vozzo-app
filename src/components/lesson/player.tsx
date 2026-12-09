@@ -28,6 +28,7 @@ type Feedback = {
 
 export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { start: Start; accent: string; soundOn: boolean; backTo?: string }) {
   const router = useRouter();
+  const noun = start.kind === "review" ? "Revisão" : "Lição";
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [queue, setQueue] = useState<PublicExercise[]>([]);
   const [total, setTotal] = useState(0);
@@ -110,7 +111,7 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
     return () => window.removeEventListener("keydown", onKey);
   }, [feedback, next, check]);
 
-  if (summary) return <Celebration summary={summary} backTo={backTo} />;
+  if (summary) return <Celebration summary={summary} backTo={backTo} noun={noun} />;
   if (error && !queue.length)
     return (
       <div className="mx-auto grid max-w-md gap-4 py-20 text-center">
@@ -130,7 +131,7 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
           <span className="h-24 animate-pulse rounded-3xl bg-surface-2" />
           <span className="h-14 animate-pulse rounded-2xl bg-surface-2" />
           <span className="h-14 animate-pulse rounded-2xl bg-surface-2" />
-          <p className="text-center text-sm text-muted">Preparando sua lição…</p>
+          <p className="text-center text-sm text-muted">Preparando sua {noun.toLowerCase()}…</p>
         </div>
       </div>
     );
@@ -142,7 +143,7 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
       <div className="flex items-center gap-4 py-5">
-        <Button variant="ghost" size="icon" aria-label="Sair da lição" onClick={leave}>
+        <Button variant="ghost" size="icon" aria-label={`Sair da ${noun.toLowerCase()}`} onClick={leave}>
           <X className="size-6" />
         </Button>
         <Progress value={(solved / total) * 100} className="h-4" barClassName="bg-success" />
@@ -231,13 +232,13 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
       >
         <div className="grid gap-4 px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center md:p-8">
           <h2 id="exit-title" className="text-2xl font-bold">
-            Sair da lição?
+            Sair da {noun.toLowerCase()}?
           </h2>
           <p className="text-muted">
             Faltam {Math.max(0, total - solved)} de {total}. O XP só conta se você terminar; as palavras que você já respondeu continuam na sua revisão.
           </p>
           <Button size="lg" onClick={() => exitRef.current?.close()} autoFocus>
-            Continuar a lição
+            Continuar a {noun.toLowerCase()}
           </Button>
           <Button variant="ghost" className="text-danger" onClick={() => router.push(backTo)}>
             Sair mesmo assim

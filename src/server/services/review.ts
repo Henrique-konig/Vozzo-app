@@ -153,3 +153,13 @@ export async function wordStates(userId: string, itemIds: string[]) {
   const cards = await db.reviewCard.findMany({ where: { userId, itemId: { in: itemIds } } });
   return new Map(cards.map((c) => [c.itemId, isMastered(c) ? ("mastered" as const) : ("learning" as const)]));
 }
+
+/** When the next card comes due (null: nothing scheduled). */
+export async function nextReviewAt(userId: string, courseId: string) {
+  const c = await db.reviewCard.findFirst({
+    where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` } },
+    orderBy: { due: "asc" },
+    select: { due: true },
+  });
+  return c?.due ?? null;
+}

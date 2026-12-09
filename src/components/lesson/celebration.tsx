@@ -17,7 +17,8 @@ export type Summary = {
   };
 };
 
-export function Celebration({ summary, backTo = "/learn" }: { summary: Summary; backTo?: string }) {
+/** `noun` names the session in the title: "Lição" or "Revisão". */
+export function Celebration({ summary, backTo = "/learn", noun = "Lição" }: { summary: Summary; backTo?: string; noun?: "Lição" | "Revisão" }) {
   const reduce = useReducedMotion();
   const [xp, setXp] = useState(0);
   const { streak } = summary.activity;
@@ -34,7 +35,7 @@ export function Celebration({ summary, backTo = "/learn" }: { summary: Summary; 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-8 px-5 py-10 text-center">
       <motion.h1 initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-4xl font-extrabold">
-        {summary.xp.isPerfect ? "Lição perfeita!" : "Lição concluída!"}
+        {summary.xp.isPerfect ? `${noun} perfeita!` : `${noun} concluída!`}
       </motion.h1>
 
       {streak.firstToday && (
