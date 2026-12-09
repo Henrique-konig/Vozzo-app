@@ -73,7 +73,10 @@
   --animate-flicker: flicker 1.6s ease-in-out infinite;
   --animate-shine: shine 2.4s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1.4);
 }
+
+@keyframes pop { 50% { transform: scale(1.04); } }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(16px) scale(0.98); }
@@ -157,3 +160,11 @@ h1, h2, h3 { font-family: var(--font-display-face), var(--font-body), sans-serif
   .reveal { animation: none; }
   .lift:hover { transform: none; }
 }
+
+/* Landing: soft glow that follows the pointer (Spotlight sets --mx/--my). */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before {
+  content: ""; position: absolute; inset: -4rem; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(28rem circle at calc(var(--mx, 50%) + 4rem) calc(var(--my, 50%) + 4rem), color-mix(in oklch, var(--brand), transparent 82%), transparent 70%);
+}
+@media (hover: hover) { .spotlight:hover::before { opacity: 1; } }
