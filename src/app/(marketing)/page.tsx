@@ -1,11 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Brain, Briefcase, CalendarCheck, FileText, Flame, HeartOff, Languages, Mic, NotebookPen } from "lucide-react";
+import { ArrowRight, Brain, Briefcase, CalendarCheck, FileText, HeartOff, Languages, Mic, NotebookPen } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { buttonVariants } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { COURSES, COURSE_IDS } from "@/lib/courses";
 import { PROFESSIONS } from "@/lib/professions";
 import { content } from "@/server/content";
+import { Spotlight } from "@/components/landing/spotlight";
+import { TryIt } from "@/components/landing/try-it";
+import { CountUp } from "@/components/ui/count-up";
 
 const features = [
   { icon: HeartOff, title: "Errar não bloqueia", text: "Sem vidas, sem energia, sem corações. Errou? Aprende e segue. Nenhuma mecânica pune você para vender assinatura." },
@@ -28,8 +31,8 @@ export default function Landing() {
   const first = content.courses[COURSE_IDS[0]];
   const lessons = first ? first.unitIds.reduce((n, u) => n + content.units[u].lessonIds.length, 0) : 0;
   const stats = [
-    { value: `${lessons}`, label: "lições por idioma" },
-    { value: `${Object.keys(PROFESSIONS).length}`, label: "trilhas de profissão" },
+    { value: lessons, label: "lições por idioma" },
+    { value: Object.keys(PROFESSIONS).length, label: "trilhas de profissão" },
     { value: "A1–C2", label: "do básico ao fluente" },
     { value: "R$ 0", label: "sem plano pago" },
   ];
@@ -45,7 +48,7 @@ export default function Landing() {
         </div>
       </header>
 
-      <section className="grid items-center gap-10 py-14 md:grid-cols-2 md:py-24">
+      <Spotlight className="grid items-center gap-10 py-14 md:grid-cols-2 md:py-24">
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
             Grátis · sem anúncios · do A1 ao C2
@@ -75,13 +78,13 @@ export default function Landing() {
             <li className="px-1">e mais em breve</li>
           </ul>
         </div>
-        <HeroCard />
-      </section>
+        <TryIt />
+      </Spotlight>
 
       <dl className="grid grid-cols-2 gap-3 pb-16 md:grid-cols-4 md:pb-24">
         {stats.map((x) => (
-          <div key={x.label} className="rounded-2xl border border-border bg-surface px-5 py-4 text-center shadow-card">
-            <dd className="font-display text-3xl font-extrabold tabular-nums md:text-4xl">{x.value}</dd>
+          <div key={x.label} className="reveal lift rounded-2xl border border-border bg-surface px-5 py-4 text-center shadow-card">
+            <dd className="font-display text-3xl font-extrabold tabular-nums md:text-4xl">{typeof x.value === "number" ? <CountUp value={x.value} /> : x.value}</dd>
             <dt className="text-sm text-muted">{x.label}</dt>
           </div>
         ))}
@@ -91,7 +94,7 @@ export default function Landing() {
         <h2 id="how" className="text-3xl font-bold tracking-tight md:text-4xl">Como funciona</h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-3">
           {steps.map((x, i) => (
-            <li key={x.title} className="relative rounded-3xl border border-border bg-surface p-6 shadow-card">
+            <li key={x.title} className="reveal lift relative rounded-3xl border border-border bg-surface p-6 shadow-card">
               <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-brand to-fire-2 font-display font-extrabold text-white">{i + 1}</span>
               <h3 className="mt-4 text-xl font-bold">{x.title}</h3>
               <p className="mt-2 text-muted">{x.text}</p>
@@ -104,8 +107,8 @@ export default function Landing() {
         <h2 id="feat" className="text-3xl font-bold tracking-tight md:text-4xl">Por que o Vozzo</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f) => (
-            <div key={f.title} className="rounded-3xl border border-border bg-surface p-6 shadow-card">
-              <span className="mb-4 grid size-11 place-items-center rounded-2xl bg-brand-soft text-brand">
+            <div key={f.title} className="reveal lift group rounded-3xl border border-border bg-surface p-6 shadow-card">
+              <span className="mb-4 grid size-11 place-items-center rounded-2xl bg-brand-soft text-brand transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                 <f.icon className="size-6" aria-hidden />
               </span>
               <h3 className="text-lg font-bold">{f.title}</h3>
@@ -128,41 +131,6 @@ export default function Landing() {
       <footer className="border-t border-border py-8 text-sm text-muted">
         Vozzo é um projeto pessoal, gratuito e não comercial. Dicionário com dados do Wiktionary (CC BY-SA).
       </footer>
-    </div>
-  );
-}
-
-function HeroCard() {
-  return (
-    <div className="relative mx-auto w-full max-w-sm">
-      <div className="absolute -inset-6 -z-10 rounded-[2rem] bg-gradient-to-br from-brand/30 to-fire/30 blur-2xl" />
-      <div className="rounded-2xl border border-border bg-surface p-6 shadow-card">
-        <div className="mb-5 flex items-center justify-between">
-          <span className="text-sm font-semibold text-muted">Lição diária · 10 min</span>
-          <span className="inline-flex items-center gap-1 font-bold text-fire">
-            <Flame className="size-5 fill-fire" /> 12
-          </span>
-        </div>
-        <p className="text-sm text-muted">Traduza</p>
-        <p className="mb-4 text-2xl font-bold">Eu tenho 25 anos.</p>
-        <div className="grid gap-3 rounded-xl border-2 border-danger bg-danger-soft p-3 text-sm">
-          {[
-            { flag: "🇬🇧", wrong: "I have 25 years.", right: "I'm 25 years old." },
-            { flag: "🇩🇪", wrong: "Ich habe 25 Jahre.", right: "Ich bin 25 Jahre alt." },
-          ].map((x) => (
-            <div key={x.flag} className="flex gap-2">
-              <span aria-hidden>{x.flag}</span>
-              <div>
-                <p className="font-semibold text-danger line-through">{x.wrong}</p>
-                <p className="mt-0.5 font-semibold">{x.right}</p>
-              </div>
-            </div>
-          ))}
-          <p className="text-muted">
-            Idade usa <em>ser</em> (<em>be</em>, <em>sein</em>), não <em>ter</em>: erro clássico de brasileiro.
-          </p>
-        </div>
-      </div>
     </div>
   );
 }
