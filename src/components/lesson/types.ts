@@ -11,6 +11,8 @@ export type PublicExercise = {
   right?: string[];
   audioUrl?: string;
   ttsText?: string;
+  /** An easier exercise can take this one's place ("Não sei"). */
+  canSwap?: boolean;
 };
 
 export type Answer = { text?: string; tokens?: string[]; index?: number; pairs?: [string, string][] };

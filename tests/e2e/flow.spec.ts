@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { CompiledContent, Exercise } from "../../src/server/content/types";
+import { easierExercise } from "../../src/server/domain/swap";
 
 const content = JSON.parse(readFileSync("src/generated/content.json", "utf8")) as CompiledContent;
 
@@ -145,6 +146,39 @@ test("import a text → known ratio, new words, practice link", async ({ page })
   await expect(page.getByText("Today I have a coffee with my friend.").first()).toBeVisible();
   await expect(page.getByText("+10 XP")).toBeVisible();
   expect((await page.goto("/admin/usage"))?.status()).toBe(404);
+});
+
+test("não sei: pulling the handle swaps for an easier question and the lesson still finishes", async ({ page }) => {
+  await signUp(page);
+  const lessonId = "pt-en.A1.u01.l01";
+  await page.goto(`/lesson/${lessonId}`);
+  const unit = content.units[content.lessons[lessonId].unitId];
+  const pool = unit.lessonIds.flatMap((l) => content.lessons[l].exerciseIds.map((id) => content.exercises[id]));
+  const session = new Set(content.lessons[lessonId].exerciseIds);
+  for (let i = 0; i < 20; i++) {
+    const section = page.locator('section[data-state="open"]');
+    await expect(section).toHaveCount(1);
+    const id = (await section.getAttribute("data-exercise"))!;
+    const easier = easierExercise(content.exercises[id], pool, session);
+    if (easier) {
+      const handle = page.getByRole("button", { name: "Não sei: trocar por uma pergunta mais fácil" });
+      const box = (await handle.boundingBox())!;
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 + 120, { steps: 8 });
+      await page.mouse.up();
+      await expect(page.locator(`section[data-exercise="${easier.id}"]`)).toBeVisible();
+      await expect(page.getByText("Trocamos por uma mais fácil")).toBeVisible();
+      break;
+    }
+    await answerCorrectly(page);
+    await page.waitForTimeout(450);
+    await page.getByRole("button", { name: "Verificar" }).click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+  }
+  await expect(page.getByText("Trocamos por uma mais fácil")).toBeVisible();
+  await finishLesson(page);
+  await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
 });
 
 test("network drop mid-lesson: answer is sent when the connection returns", async ({ page, context }) => {

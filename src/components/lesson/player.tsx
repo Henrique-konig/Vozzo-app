@@ -9,7 +9,8 @@ import { Progress } from "../ui/progress";
 import { cn } from "@/lib/utils";
 import { Md } from "@/lib/md";
 import { fx } from "@/lib/sound";
-import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction } from "@/server/actions/lesson";
+import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction, swapExerciseAction } from "@/server/actions/lesson";
+import { PullEasier } from "./pull-easier";
 import { ExerciseView } from "./exercises";
 import { Celebration, type Summary } from "./celebration";
 import { titleFor, type Answer, type PublicExercise } from "./types";
@@ -41,6 +42,7 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
   const offline = useOffline();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [combo, setCombo] = useState(0);
+  const [swapNote, setSwapNote] = useState<string | null>(null);
   const shownAt = useRef(0);
   const exitRef = useRef<HTMLDialogElement>(null);
   const started = useRef(false);
@@ -80,10 +82,28 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [attemptId, current, answer, busy, feedback, combo]);
 
+  const swapping = useRef(false);
+  const swap = useCallback(async () => {
+    if (!attemptId || !current || busy || feedback || swapping.current) return;
+    swapping.current = true;
+    setBusy(true);
+    setSwapNote(null);
+    const r = await swapExerciseAction({ attemptId, exerciseId: current.id });
+    swapping.current = false;
+    setBusy(false);
+    if (!r.ok) return setSwapNote(r.error);
+    fx("tap");
+    setAnswer(null);
+    setQueue((q) => q.map((e, i) => (i === pos ? r.data : e)));
+    setSwapNote("Trocamos por uma mais fácil. A outra volta na sua revisão.");
+    shownAt.current = performance.now();
+  }, [attemptId, current, busy, feedback, pos]);
+
   const next = useCallback(async () => {
     if (!feedback) return;
     setFeedback(null);
     setAnswer(null);
+    setSwapNote(null);
     if (pos + 1 < queue.length) {
       setPos(pos + 1);
       shownAt.current = performance.now();
@@ -196,7 +216,17 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
               <RotateCcw className="size-4" aria-hidden /> De novo: este você errou antes
             </p>
           )}
-          <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(current.type, accent)}</h1>
+          <h1 className={cn("text-lg font-bold text-muted", !isRetry && current.canSwap ? "mb-3" : "mb-6")}>{titleFor(current.type, accent)}</h1>
+          {!isRetry && current.canSwap && (
+            <div className={cn("relative z-10", feedback && "invisible")} aria-hidden={!!feedback}>
+              <PullEasier onPull={swap} busy={busy || !!feedback} />
+            </div>
+          )}
+          {swapNote && (
+            <p role="status" className="mb-4 animate-rise text-sm font-semibold text-muted">
+              {swapNote}
+            </p>
+          )}
           <ExerciseView exercise={current} value={answer} onChange={pick} locked={!!feedback} accent={accent} />
         </motion.section>
       </AnimatePresence>

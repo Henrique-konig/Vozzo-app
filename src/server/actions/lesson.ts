@@ -1,7 +1,7 @@
 "use server";
 import { z } from "zod";
 import { requireUserId } from "../auth";
-import { completeAttempt, LessonError, startAttempt, submitAnswer } from "../services/lesson";
+import { completeAttempt, LessonError, startAttempt, submitAnswer, swapExercise } from "../services/lesson";
 import { dailyExerciseIds, reviewExerciseIds } from "../services/review";
 import { enforce } from "../services/rate-limit";
 import { activeCourse, ensureEnrollment } from "../services/user";
@@ -51,6 +51,14 @@ export async function submitAnswerAction(input: { attemptId: string; exerciseId:
       .object({ attemptId: z.string().max(40), exerciseId: z.string().max(80), answer: answerSchema, timeMs: z.number().min(0).max(3_600_000) })
       .parse(input);
     return submitAnswer(userId, args);
+  });
+}
+
+export async function swapExerciseAction(input: { attemptId: string; exerciseId: string }) {
+  return run(async () => {
+    const userId = await requireUserId();
+    await enforce(`swap:${userId}`, 60, 3600);
+    return swapExercise(userId, z.object({ attemptId: z.string().max(40), exerciseId: z.string().max(80) }).parse(input));
   });
 }
 

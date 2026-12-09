@@ -2,6 +2,7 @@ import "server-only";
 import type { Exercise } from "./types";
 import { optionOrder } from "../domain/answer-check";
 import { hasAudio } from "./index";
+import { audioHash } from "./audio-hash";
 
 /** What the client may see BEFORE answering. Never includes the solution. */
 export type PublicExercise = {
@@ -17,6 +18,8 @@ export type PublicExercise = {
   audioUrl?: string;
   /** Only when no generated audio exists: text for the browser's speechSynthesis fallback. */
   ttsText?: string;
+  /** An easier exercise can take this one's place ("Não sei"). Set by the lesson service. */
+  canSwap?: boolean;
 };
 
 function shuffle<T>(a: T[]): T[] {
@@ -30,6 +33,12 @@ function shuffle<T>(a: T[]): T[] {
 
 export function audioUrl(courseId: string, accent: string, hash: string) {
   return `/audio/${courseId}/${accent}/${hash}.mp3`;
+}
+
+/** URL of the generated audio for a text, when it exists. */
+export function audioFor(courseId: string, accent: string, text: string): string | undefined {
+  const h = audioHash(text);
+  return hasAudio(courseId, accent, h) ? audioUrl(courseId, accent, h) : undefined;
 }
 
 const shown = (ex: Exercise & { options: string[] }) => optionOrder(ex.id, ex.options.length).map((i) => ex.options[i]);
