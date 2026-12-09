@@ -8,11 +8,10 @@ import { SayWord } from "@/components/say-word";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { GOALS, TRACK_LABELS } from "@/lib/tracks";
-import { COURSES, type CourseId } from "@/lib/courses";
+import { COURSES, sampleAudio, type CourseId } from "@/lib/courses";
 import { completeOnboardingAction } from "@/server/actions/settings";
 
 type Track = keyof typeof TRACK_LABELS;
-const SAMPLE: Record<string, string> = { en: "Hello! Nice to meet you.", de: "Hallo! Schön, dich kennenzulernen." };
 
 export function Onboarding({ name, courses }: { name: string; courses: CourseId[] }) {
   const router = useRouter();
@@ -110,14 +109,14 @@ export function Onboarding({ name, courses }: { name: string; courses: CourseId[
           {step === 3 && (
             <>
               <h1 className="text-3xl font-bold">Qual sotaque você quer ouvir?</h1>
-              <p className="mt-2 text-muted">Toque no alto-falante para ouvir um exemplo com a voz do seu aparelho.</p>
+              <p className="mt-2 text-muted">Toque no alto-falante para ouvir a voz das lições.</p>
               <div className="mt-6 grid gap-3">
                 {accents.map(([a, label]) => (
                   <div key={a} className="flex items-stretch gap-2">
                     <button type="button" className={cn(choice(accent === a), "flex-1")} aria-pressed={accent === a} onClick={() => setAccent(a)}>
                       {label}
                     </button>
-                    <SayWord word={SAMPLE[course.lang] ?? SAMPLE.en} accent={a} label={`exemplo ${label}`} className="grid w-14 place-items-center rounded-xl border-2 border-border bg-surface text-muted hover:text-brand">
+                    <SayWord word={course.sample.text} url={sampleAudio(course.id, a)} accent={a} label={`exemplo ${label}`} className="grid w-14 place-items-center rounded-xl border-2 border-border bg-surface text-muted hover:text-brand">
                       <Volume2 className="size-5" aria-hidden />
                     </SayWord>
                   </div>

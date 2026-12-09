@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { pronunciationStats, speakingSentences } from "@/server/services/practice";
 import { getViewer } from "@/server/services/user";
+import { wordAudio } from "@/server/content/public";
 import { SayWord } from "@/components/say-word";
 import { SpeakPractice } from "./speak-practice";
 
@@ -68,7 +69,7 @@ export default async function SpeakPage({ searchParams }: { searchParams: Promis
               <ul className="flex flex-wrap gap-2">
                 {stats.hardWords.map((w) => (
                   <li key={w.word}>
-                    <SayWord word={w.word} accent={v.accent} className="rounded-full bg-danger-soft px-3 py-1.5 text-sm font-semibold text-danger">
+                    <SayWord word={w.word} url={wordAudio(v.courseId, v.accent, w.word)} accent={v.accent} className="rounded-full bg-danger-soft px-3 py-1.5 text-sm font-semibold text-danger">
                       {w.word} <span className="text-xs opacity-70">×{w.n}</span>
                     </SayWord>
                   </li>

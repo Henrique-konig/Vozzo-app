@@ -37,7 +37,6 @@ export default async function SettingsPage() {
       </header>
       <SettingsForm
         accents={course.accents}
-        lang={course.lang}
         reminders={<PushToggle publicKey={process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? null} />}
         initial={{
           name: user.name,

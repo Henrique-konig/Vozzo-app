@@ -127,7 +127,7 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
   const [i, setI] = useState(0);
   const [listening, setListening] = useState(false);
   const [checking, setChecking] = useState(false);
-  const [result, setResult] = useState<{ heard: string; overall: number; words: WordScore[] } | null>(null);
+  const [result, setResult] = useState<{ heard: string; overall: number; words: (WordScore & { url?: string })[] } | null>(null);
   const [scores, setScores] = useState<Record<number, number>>({});
   const [error, setError] = useState<string | null>(null);
   const rec = useRef<Recognition | null>(null);
@@ -224,6 +224,7 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
                   <SayWord
                     key={k}
                     word={w.word}
+                    url={w.url}
                     // The scorer works on normalized words; show the sentence as written when the words line up one to one.
                     label={shownWords(s.text, all.length)?.[k]}
                     accent={accent}

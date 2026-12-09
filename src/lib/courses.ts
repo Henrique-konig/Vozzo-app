@@ -5,7 +5,9 @@ export const COURSES = {
     lang: "en",
     name: "Inglês",
     flag: "🇬🇧",
-    accents: { "en-US": "Americano", "en-GB": "Britânico", "en-AU": "Australiano" },
+    accents: { "en-US": "Americano", "en-GB": "Britânico" },
+    /** A line with generated audio in every accent, to compare them. */
+    sample: { text: "Hi! How are you?", audio: "05cc82f014f4" },
     defaultAccent: "en-US",
     languageTool: "en-US",
     journalPlaceholder: "Today I woke up early and drank a coffee…",
@@ -16,6 +18,7 @@ export const COURSES = {
     name: "Alemão",
     flag: "🇩🇪",
     accents: { "de-DE": "Alemanha" },
+    sample: { text: "Hallo Ana! Wie geht's?", audio: "89ac3aca7478" },
     defaultAccent: "de-DE",
     languageTool: "de-DE",
     journalPlaceholder: "Heute bin ich früh aufgestanden und habe einen Kaffee getrunken…",
@@ -31,6 +34,12 @@ export const isCourseId = (id: string): id is CourseId => id in COURSES;
 export const courseInfo = (id: string) => COURSES[isCourseId(id) ? id : DEFAULT_COURSE];
 /** Target language code ("en", "de") of a course. */
 export const courseLang = (id: string) => courseInfo(id).lang;
+
+/** Generated audio of the course's sample line in one accent. */
+export const sampleAudio = (courseId: string, accent: string) => `/audio/${courseInfo(courseId).id}/${accent}/${courseInfo(courseId).sample.audio}.mp3`;
+
+/** Course that teaches an accent ("en-GB" → pt-en). */
+export const courseOfAccent = (accent: string) => COURSE_IDS.find((c) => accent in COURSES[c].accents) ?? DEFAULT_COURSE;
 
 /** The user's accent if the course has it, else the course default. */
 export function accentFor(courseId: string, accent: string): string {
