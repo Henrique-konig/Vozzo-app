@@ -138,13 +138,22 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
   const leave = () => (solved > 0 || feedback ? exitRef.current?.showModal() : router.push(backTo));
 
   const ok = feedback && feedback.result !== "wrong";
+  // A soft tick when tapping an option or a word; typed answers stay silent.
+  const pick = (a: Answer | null) => {
+    if (!TYPED.has(current.type)) fx("tap");
+    setAnswer(a);
+  };
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
       <div className="flex items-center gap-4 py-5">
         <Button variant="ghost" size="icon" aria-label={`Sair da ${noun.toLowerCase()}`} onClick={leave}>
           <X className="size-6" />
         </Button>
-        <Progress value={(solved / total) * 100} className="h-4" barClassName="bg-success" />
+        <Progress
+          value={(solved / total) * 100}
+          className="h-4"
+          barClassName={cn("transition-[width,background-color,box-shadow] duration-500", combo >= 3 ? "bg-gradient-to-r from-fire to-fire-2 shadow-[0_0_14px_var(--fire)]" : "bg-success")}
+        />
         <span className="shrink-0 text-sm font-bold text-muted tabular-nums" aria-label={`${solved} de ${total} exercícios`}>
           {solved}/{total}
         </span>
@@ -154,6 +163,21 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
           </motion.span>
         )}
       </div>
+      <AnimatePresence>
+        {feedback && ok && MILESTONES[combo] && (
+          <motion.p
+            key={`m-${combo}`}
+            role="status"
+            initial={{ opacity: 0, y: 12, scale: 0.8 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ type: "spring", stiffness: 420, damping: 22 }}
+            className="pointer-events-none fixed inset-x-0 top-20 z-20 mx-auto w-fit rounded-full bg-gradient-to-r from-fire to-fire-2 px-5 py-2 font-display text-lg font-extrabold text-white shadow-[0_10px_30px_-8px_var(--fire)]"
+          >
+            🔥 {MILESTONES[combo]}
+          </motion.p>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence mode="wait">
         <motion.section
@@ -173,7 +197,7 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
             </p>
           )}
           <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(current.type, accent)}</h1>
-          <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={!!feedback} accent={accent} />
+          <ExerciseView exercise={current} value={answer} onChange={pick} locked={!!feedback} accent={accent} />
         </motion.section>
       </AnimatePresence>
 
@@ -264,21 +288,25 @@ function headline(f: Feedback): string {
 function Burst() {
   return (
     <span aria-hidden className="pointer-events-none absolute inset-0">
-      {Array.from({ length: 8 }, (_, i) => {
-        const a = (i / 8) * Math.PI * 2;
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i / 12) * Math.PI * 2;
+        const far = i % 2 ? 22 : 34;
         return (
           <motion.span
             key={i}
-            className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-success"
+            className={cn("absolute left-1/2 top-1/2 size-1.5 rounded-full", ["bg-success", "bg-brand", "bg-fire"][i % 3])}
             initial={{ x: "-50%", y: "-50%", opacity: 1, scale: 1 }}
-            animate={{ x: Math.cos(a) * 26, y: Math.sin(a) * 26, opacity: 0, scale: 0.4 }}
-            transition={{ duration: 0.55, ease: "easeOut" }}
+            animate={{ x: Math.cos(a) * far, y: Math.sin(a) * far, opacity: 0, scale: 0.4 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           />
         );
       })}
     </span>
   );
 }
+
+const TYPED = new Set(["TRANSLATE_TYPE", "LISTEN_TYPE"]);
+const MILESTONES: Record<number, string> = { 3: "3 seguidas!", 5: "5 seguidas! Em chamas", 10: "10 seguidas! Imparável", 15: "15 seguidas! Lendário" };
 
 const PRAISES = ["Mandou bem!", "Isso aí!", "Perfeito!", "Boa!", "Excelente!"];
 const pickPraise = () => PRAISES[Math.floor(Math.random() * PRAISES.length)];
