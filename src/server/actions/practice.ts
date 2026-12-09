@@ -33,11 +33,11 @@ export async function writeJournalAction(text: string, matches: unknown = null) 
   });
 }
 
-export async function pronunciationAction(input: { text: string; heard: string; accent: string; itemId?: string }) {
+export async function pronunciationAction(input: { text: string; heard: string[]; accent: string; itemId?: string }) {
   return run(async () => {
     const userId = await requireUserId();
     const i = z
-      .object({ text: z.string().trim().min(1).max(300), heard: z.string().max(600), accent: z.string().refine((a) => ALL_ACCENTS.includes(a)), itemId: z.string().max(80).optional() })
+      .object({ text: z.string().trim().min(1).max(300), heard: z.array(z.string().max(600)).max(5), accent: z.string().refine((a) => ALL_ACCENTS.includes(a)), itemId: z.string().max(80).optional() })
       .parse(input);
     await enforce(`speak:${userId}`, 120, 3600);
     return savePronunciation(userId, i);

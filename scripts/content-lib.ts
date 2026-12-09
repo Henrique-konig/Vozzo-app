@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
 import { normalize } from "../src/server/domain/answer-check";
 import type { ExerciseSource } from "../src/server/content/schema";
 
-/** Stable audio file name for a spoken text (public/audio/<course>/<accent>/<hash>.mp3). */
-export const audioHash = (text: string) => createHash("sha1").update(text.trim()).digest("hex").slice(0, 12);
+export { audioHash } from "../src/server/content/audio-hash";
 
 export const slug = (s: string, lang = "en") =>
   normalize(s, lang)

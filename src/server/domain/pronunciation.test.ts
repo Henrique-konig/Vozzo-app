@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scorePronunciation } from "./pronunciation";
+import { scoreBest, scorePronunciation } from "./pronunciation";
 
 describe("scorePronunciation", () => {
   it("perfect match", () => {
@@ -12,5 +12,15 @@ describe("scorePronunciation", () => {
   });
   it("empty transcript scores zero", () => {
     expect(scorePronunciation("Hello", "").overall).toBe(0);
+  });
+});
+
+describe("scoreBest", () => {
+  it("keeps the recognizer guess closest to the target", () => {
+    const r = scoreBest("I'm thirty years old", ["I'm dirty years old", "I'm thirty years old"]);
+    expect(r).toMatchObject({ heard: "I'm thirty years old", overall: 1 });
+  });
+  it("no guesses scores zero", () => {
+    expect(scoreBest("Hello", []).overall).toBe(0);
   });
 });

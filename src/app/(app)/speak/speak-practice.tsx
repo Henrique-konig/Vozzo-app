@@ -27,7 +27,7 @@ const getCtor = (): RecognitionCtor | undefined => {
 };
 const noop = () => () => {};
 
-type Sentence = { itemId?: string; text: string; translation: string };
+type Sentence = { itemId?: string; text: string; translation: string; audioUrl?: string };
 
 /** Fallback without speech recognition (Firefox): record yourself and compare by ear. Audio never leaves the device. */
 function RecordCompare({ sentence, accent }: { sentence: Sentence; accent: string }) {
@@ -68,7 +68,7 @@ function RecordCompare({ sentence, accent }: { sentence: Sentence; accent: strin
           {sentence.text}
         </p>
         {sentence.translation && <p className="text-muted">{sentence.translation}</p>}
-        <AudioButton text={sentence.text} accent={accent} />
+        <AudioButton url={sentence.audioUrl} text={sentence.text} accent={accent} />
       </div>
       <Button size="lg" variant={rec ? "danger" : "primary"} onClick={rec ? () => rec.stop() : start}>
         {rec ? <Square className="size-5" /> : <Mic className="size-5" />}
@@ -142,14 +142,15 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
     const r = new Ctor();
     r.lang = accent;
     r.interimResults = false;
-    r.maxAlternatives = 1;
+    r.maxAlternatives = 5;
     r.onresult = async (e) => {
-      const heard = e.results[0]?.[0]?.transcript ?? "";
+      const first = e.results[0];
+      const heard = first ? Array.from({ length: first.length }, (_, k) => first[k].transcript) : [];
       setChecking(true);
       const res = await pronunciationAction({ text: s.text, heard, accent, itemId: s.itemId });
       setChecking(false);
       if (res.ok) {
-        setResult({ heard, ...res.data });
+        setResult(res.data);
         setScores((all) => ({ ...all, [i]: Math.max(all[i] ?? 0, res.data.overall) }));
       } else setError(res.error);
     };
@@ -234,7 +235,7 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
               : s.text}
           </p>
           {s.translation && <p className="text-lg text-muted">{s.translation}</p>}
-          <AudioButton text={s.text} accent={accent} />
+          <AudioButton key={i} url={s.audioUrl} text={s.text} accent={accent} />
         </motion.div>
       </AnimatePresence>
 
