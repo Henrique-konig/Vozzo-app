@@ -6,10 +6,11 @@ import { normalize } from "../domain/answer-check";
 import { applyCorrections, type LtMatch } from "../domain/journal";
 import { courseInfo, courseLang } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
-import { scorePronunciation, type WordScore } from "../domain/pronunciation";
+import { scoreBest, type WordScore } from "../domain/pronunciation";
 import { applyActivity } from "./progress";
 import { addDays } from "../domain/dates";
 import { LessonError } from "./lesson";
+import { audioFor } from "../content/public";
 import { todayFor } from "./user";
 
 export const JOURNAL_XP = 10;
@@ -73,16 +74,16 @@ export async function journalStats(userId: string, courseId: string, today: stri
 }
 
 /** Sentences to practice speaking: examples of words the learner has studied, then the course's first ones. */
-export async function speakingSentences(userId: string, courseId: string, limit = 12) {
+export async function speakingSentences(userId: string, courseId: string, accent: string, limit = 12) {
   const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true }, orderBy: { due: "asc" }, take: 60 });
   const studied = cards.map((c) => content.items[c.itemId]).filter(Boolean);
   const all = Object.values(content.items).filter((i) => i.id.startsWith(`${courseId}.`));
   const seen = new Set<string>();
-  const out: { itemId: string; text: string; translation: string }[] = [];
+  const out: { itemId: string; text: string; translation: string; audioUrl?: string }[] = [];
   for (const i of [...studied, ...all]) {
     if (!i.example || seen.has(i.example)) continue;
     seen.add(i.example);
-    out.push({ itemId: i.id, text: i.example, translation: i.translation });
+    out.push({ itemId: i.id, text: i.example, translation: i.translation, audioUrl: audioFor(courseId, accent, i.example) });
     if (out.length >= limit) break;
   }
   return out;
@@ -109,8 +110,8 @@ export async function pronunciationStats(userId: string, lang: string) {
   };
 }
 
-export async function savePronunciation(userId: string, input: { text: string; heard: string; accent: string; itemId?: string }) {
-  const r = scorePronunciation(input.text, input.heard, input.accent.slice(0, 2));
+export async function savePronunciation(userId: string, input: { text: string; heard: string[]; accent: string; itemId?: string }) {
+  const r = scoreBest(input.text, input.heard, input.accent.slice(0, 2));
   await db.pronunciationAttempt.create({ data: { userId, itemId: input.itemId ?? null, text: input.text, accent: input.accent, overall: r.overall, wordScores: r.words } });
   return r;
 }

@@ -33,7 +33,7 @@ const tone = (s: number) => (s >= 0.85 ? "text-success" : s >= 0.6 ? "text-fire"
 export default async function SpeakPage({ searchParams }: { searchParams: Promise<{ text?: string }> }) {
   const v = await getViewer();
   const custom = z.string().trim().min(1).max(300).safeParse((await searchParams).text);
-  const [sentences, stats] = await Promise.all([speakingSentences(v.user.id, v.courseId), pronunciationStats(v.user.id, v.course.lang)]);
+  const [sentences, stats] = await Promise.all([speakingSentences(v.user.id, v.courseId, v.accent), pronunciationStats(v.user.id, v.course.lang)]);
   const list = custom.success ? [{ itemId: undefined, text: custom.data, translation: "" }, ...sentences] : sentences;
   const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%`);
 

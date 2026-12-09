@@ -1,0 +1,1 @@
+voices/en_US-lessac-high.onnx v2

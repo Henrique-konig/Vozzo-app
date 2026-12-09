@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Snail, Volume2 } from "lucide-react";
 import { Button } from "../ui/button";
+import { speak as tts } from "@/lib/speak";
 
 /** Plays generated audio (Piper) or falls back to the browser's speechSynthesis. */
 export function AudioButton({ url, text, accent, autoPlay = false, big = false }: { url?: string; text?: string; accent: string; autoPlay?: boolean; big?: boolean }) {
@@ -17,12 +18,7 @@ export function AudioButton({ url, text, accent, autoPlay = false, big = false }
         audio.current.play().catch(() => speak(r));
       } else speak(r);
       function speak(sr: number) {
-        if (!text || !("speechSynthesis" in window)) return;
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = accent;
-        u.rate = sr;
-        speechSynthesis.speak(u);
+        if (text) tts(text, accent, sr * 0.9);
       }
     },
     [url, text, accent, rate],

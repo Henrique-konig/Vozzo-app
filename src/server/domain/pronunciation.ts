@@ -21,3 +21,9 @@ export function scorePronunciation(target: string, heard: string, lang = "en"): 
   const pts = words.reduce((s, w) => s + (w.status === "ok" ? 1 : w.status === "close" ? 0.5 : 0), 0);
   return { overall: words.length ? pts / words.length : 0, words };
 }
+
+/** The recognizer returns several guesses; score each and keep the one closest to the target. */
+export function scoreBest(target: string, heard: string[], lang = "en") {
+  const tries = (heard.length ? heard : [""]).map((h) => ({ heard: h, ...scorePronunciation(target, h, lang) }));
+  return tries.reduce((best, t) => (t.overall > best.overall ? t : best));
+}
