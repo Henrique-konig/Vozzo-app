@@ -8,5 +8,5 @@ export default async function LessonPage({ params }: { params: Promise<{ id: str
   if (!getLesson(id)) notFound();
   const v = await getViewer();
   const track = trackOf(id);
-  return <LessonPlayer start={{ kind: "lesson", lessonId: id }} accent={v.accent} soundOn={v.user.soundOn} backTo={track ? `/tracks/${track}` : "/learn"} />;
+  return <LessonPlayer start={{ kind: "lesson", lessonId: id }} accent={v.accent} backTo={track ? `/tracks/${track}` : "/learn"} />;
 }

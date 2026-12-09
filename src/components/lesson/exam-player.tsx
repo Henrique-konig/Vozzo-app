@@ -12,6 +12,7 @@ import { titleFor, type Answer, type PublicExercise } from "./types";
 
 import { EXAM_MINUTES } from "@/lib/exam";
 import { LEVEL_NAMES } from "@/lib/levels";
+import { fx } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 /** Weekly exam: no hints, no feedback, no retries, visible timer. */
@@ -34,7 +35,7 @@ export function ExamPlayer({ accent }: { accent: string }) {
       setBusy(true);
       const r = await finishExamAction(id);
       if (!r.ok) return setError(r.error);
-      router.push(`/exam/${r.data.id}`);
+      router.push(`/exam/${r.data.id}?fim=1`);
     },
     [router],
   );
@@ -235,7 +236,10 @@ export function PlacementPlayer({ accent }: { accent: string }) {
     const r = await placementAction(last);
     setBusy(false);
     if (!r.ok) return setError(r.error);
-    if (r.data.done) return setResult(r.data);
+    if (r.data.done) {
+      fx(r.data.level === "A1" ? "finish" : "levelUp");
+      return setResult(r.data);
+    }
     setEx(r.data.exercise);
     setInfo(r.data);
     setAnswer(null);

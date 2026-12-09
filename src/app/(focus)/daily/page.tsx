@@ -18,7 +18,7 @@ export default async function DailyPage({ searchParams }: { searchParams: Promis
   const { min } = await searchParams;
   const v = await getViewer();
   const minutes = SIZES.find((s) => String(s) === min);
-  if (minutes) return <LessonPlayer start={{ kind: "daily", minutes }} accent={v.accent} soundOn={v.user.soundOn} />;
+  if (minutes) return <LessonPlayer start={{ kind: "daily", minutes }} accent={v.accent} />;
 
   const [due, { current }] = await Promise.all([dueCount(v.user.id, v.courseId), lessonPath(v.user.id, v.courseId)]);
   const next = current ? content.lessons[current] : undefined;

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { animate, motion, useReducedMotion } from "motion/react";
 import confetti from "canvas-confetti";
+import { fx } from "@/lib/sound";
 import { Snowflake, Target, Zap } from "lucide-react";
 import { AchievementBadge, type TierName } from "../gamification/achievement-badge";
 import { buttonVariants } from "../ui/button";
@@ -22,6 +23,14 @@ export function Celebration({ summary, backTo = "/learn", noun = "Lição" }: { 
   const reduce = useReducedMotion();
   const [xp, setXp] = useState(0);
   const { streak } = summary.activity;
+
+  useEffect(() => {
+    // Sound sequence: result, then streak, then the first new achievement — spaced so they never overlap.
+    const timers = [setTimeout(() => fx(summary.xp.isPerfect ? "perfect" : "finish"), 50)];
+    if (streak.firstToday) timers.push(setTimeout(() => fx("streak"), 950));
+    if (summary.activity.newAchievements.length) timers.push(setTimeout(() => fx("achievement"), streak.firstToday ? 1900 : 1100));
+    return () => timers.forEach(clearTimeout);
+  }, [summary, streak.firstToday]);
 
   useEffect(() => {
     const c = animate(0, summary.xp.awarded, { duration: reduce ? 0 : 1.2, ease: "easeOut", onUpdate: (v) => setXp(Math.round(v)) });

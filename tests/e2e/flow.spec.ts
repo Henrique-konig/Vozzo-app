@@ -113,7 +113,7 @@ test("weekly exam → CEFR result → profile report card", async ({ page }) => 
   }
   await expect(page.getByRole("heading", { name: "100%" })).toBeVisible();
   await expect(page.getByText("Nível CEFR estimado")).toBeVisible();
-  const og = await page.request.get(page.url().replace(/\/exam\/(\w+)$/, "/api/og/exam/$1"));
+  const og = await page.request.get(page.url().split("?")[0].replace(/\/exam\/(\w+)$/, "/api/og/exam/$1"));
   expect(og.headers()["content-type"]).toBe("image/png");
   await page.goto("/achievements");
   // Shown twice on the first visit: in the "new" banner and in its tile.

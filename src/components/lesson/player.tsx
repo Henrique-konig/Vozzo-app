@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { Progress } from "../ui/progress";
 import { cn } from "@/lib/utils";
 import { Md } from "@/lib/md";
-import { sounds } from "@/lib/sound";
+import { fx } from "@/lib/sound";
 import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction } from "@/server/actions/lesson";
 import { ExerciseView } from "./exercises";
 import { Celebration, type Summary } from "./celebration";
@@ -26,7 +26,7 @@ type Feedback = {
   commonError?: { title: string; explanation: string };
 };
 
-export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { start: Start; accent: string; soundOn: boolean; backTo?: string }) {
+export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Start; accent: string; backTo?: string }) {
   const router = useRouter();
   const noun = start.kind === "review" ? "Revisão" : "Lição";
   const [attemptId, setAttemptId] = useState<string | null>(null);
@@ -44,7 +44,6 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
   const shownAt = useRef(0);
   const exitRef = useRef<HTMLDialogElement>(null);
   const started = useRef(false);
-  const play = (s: keyof typeof sounds) => soundOn && sounds[s]();
 
   useEffect(() => {
     if (started.current) return;
@@ -70,16 +69,16 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
     if (!r.ok) return setError(r.error);
     setFeedback(r.data);
     if (r.data.result === "wrong") {
-      play("wrong");
+      fx("wrong");
       setCombo(0);
       setQueue((q) => [...q, current]); // D8: wrong ones come back at the end, never block
     } else {
-      play("correct");
+      fx("correct", { combo: combo + 1 });
       setSolved((s) => s + 1);
       setCombo((c) => c + 1);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [attemptId, current, answer, busy, feedback]);
+  }, [attemptId, current, answer, busy, feedback, combo]);
 
   const next = useCallback(async () => {
     if (!feedback) return;
@@ -94,7 +93,6 @@ export function LessonPlayer({ start, accent, soundOn, backTo = "/learn" }: { st
     const r = await completeLessonAction(attemptId!);
     setBusy(false);
     if (!r.ok) return setError(r.error);
-    play("finish");
     setSummary(r.data);
     router.refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps

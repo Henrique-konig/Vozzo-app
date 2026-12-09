@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { markAchievementsSeenAction } from "@/server/actions/settings";
+import { fx } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { AchievementBadge, TIER_PT, type TierName } from "./achievement-badge";
 
@@ -81,7 +82,9 @@ export function AchievementsBrowser({ items, header }: { items: AchievementView[
   const fresh = items.filter((a) => a.isNew);
   // Mark as seen once shown; the "Nova" tag stays for this visit only.
   useEffect(() => {
-    if (fresh.length) void markAchievementsSeenAction();
+    if (!fresh.length) return;
+    void markAchievementsSeenAction();
+    fx("achievement");
   }, [fresh.length]);
   const next = items.filter((a) => !a.done && ratio(a) > 0 && ratio(a) < 1).sort((a, b) => ratio(b) - ratio(a)).slice(0, 3);
   const shown = items.filter((a) => filter === "all" || (filter === "done") === a.done);

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowUp, Minus } from "lucide-react";
+import { PlayFx } from "@/components/feedback-prefs";
 import { SKILL_PT, SkillRadar } from "@/components/gamification/radar";
 import { LEVEL_NAMES } from "@/lib/levels";
 import { buttonVariants } from "@/components/ui/button";
@@ -12,8 +13,8 @@ import { ShareButton } from "./share-button";
 
 export const metadata: Metadata = { title: "Resultado da prova" };
 
-export default async function ExamResult({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+export default async function ExamResult({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ fim?: string }> }) {
+  const [{ id }, { fim }] = await Promise.all([params, searchParams]);
   const v = await getViewer();
   const exam = await db.examAttempt.findUnique({ where: { id } });
   if (!exam || exam.userId !== v.user.id || !exam.finishedAt) notFound();
@@ -24,11 +25,14 @@ export default async function ExamResult({ params }: { params: Promise<{ id: str
   const score = Math.round((exam.score ?? 0) * 100);
   const delta = prev ? score - Math.round((prev.score ?? 0) * 100) : null;
   const up = exam.levelAfter !== exam.levelBefore;
+  const levels = Object.keys(LEVEL_NAMES);
+  const rose = levels.indexOf(exam.levelAfter ?? "A1") > levels.indexOf(exam.levelBefore);
   const skills = Object.entries((exam.skillScores ?? {}) as Record<string, number>).sort((a, b) => a[1] - b[1]);
   const weakest = skills.length > 1 && skills[0][1] < 0.8 ? skills[0] : null;
 
   return (
     <div className="mx-auto grid max-w-2xl gap-8 md:gap-10 text-center">
+      {fim && <PlayFx name={rose ? "levelUp" : "finish"} />}
       <p className="text-sm font-semibold text-muted">Semana {exam.isoWeek}</p>
       <h1 className="font-display text-7xl font-extrabold">{score}%</h1>
       {delta !== null && (
