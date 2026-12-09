@@ -6,6 +6,7 @@ import { SayWord } from "@/components/say-word";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { GOALS, TRACK_LABELS } from "@/lib/tracks";
+import { fx, setFxEnabled } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { updateProfileAction, type ProfileInput } from "@/server/actions/settings";
 
@@ -39,7 +40,16 @@ function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange
         <span className="block text-sm font-semibold">{label}</span>
         {hint && <span className="block text-sm text-muted">{hint}</span>}
       </span>
-      <input type="checkbox" role="switch" className="peer sr-only" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+      <input
+        type="checkbox"
+        role="switch"
+        className="peer sr-only"
+        checked={checked}
+        onChange={(e) => {
+          onChange(e.target.checked);
+          fx(e.target.checked ? "toggleOn" : "toggleOff");
+        }}
+      />
       <span aria-hidden className="relative h-7 w-12 shrink-0 rounded-full bg-surface-2 transition-colors peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 after:absolute after:left-1 after:top-1 after:size-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-5" />
     </label>
   );
@@ -55,6 +65,8 @@ export function SettingsForm({ initial, accents, lang, reminders }: { initial: P
     setF((cur) => ({ ...cur, [k]: v }));
   };
   const dirty = JSON.stringify(f) !== JSON.stringify(saved);
+  // The sound switch previews at once; leaving without saving restores the saved choice.
+  useEffect(() => () => setFxEnabled(saved.soundOn), [saved.soundOn]);
   const zones = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [f.timezone];
   const deviceZone = useSyncExternalStore(noop, () => Intl.DateTimeFormat().resolvedOptions().timeZone, () => null);
 
@@ -153,7 +165,15 @@ export function SettingsForm({ initial, accents, lang, reminders }: { initial: P
             ))}
           </div>
         </fieldset>
-        <Switch checked={f.soundOn} onChange={(v) => set("soundOn", v)} label="Sons de acerto e erro" />
+        <Switch
+          checked={f.soundOn}
+          onChange={(v) => {
+            setFxEnabled(v); // preview right away; the saved value comes back when leaving the page
+            set("soundOn", v);
+          }}
+          label="Sons e vibração"
+          hint="Acertos, erros, conquistas e níveis. A vibração só funciona em celulares Android."
+        />
       </Section>
 
       <Section icon={Bell} title="Lembretes" hint="Um empurrãozinho para não perder a sequência.">

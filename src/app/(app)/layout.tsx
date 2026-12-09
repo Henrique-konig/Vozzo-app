@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Zap } from "lucide-react";
+import { FeedbackPrefs } from "@/components/feedback-prefs";
 import { Logo } from "@/components/logo";
 import { StreakFlame } from "@/components/gamification/streak-flame";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -12,6 +13,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   if (!v.user.onboarded) redirect("/onboarding");
   return (
     <div className="mx-auto flex min-h-dvh max-w-7xl">
+      <FeedbackPrefs on={v.user.soundOn} />
       <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-8 border-r border-border px-6 py-8 md:flex">
         <Link href="/learn" aria-label="Vozzo — início">
           <Logo />

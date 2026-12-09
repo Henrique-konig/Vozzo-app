@@ -11,7 +11,7 @@ import { getViewer } from "@/server/services/user";
 export default async function PracticePage() {
   const v = await getViewer();
   if ((await dueCount(v.user.id, v.courseId)) > 0)
-    return <LessonPlayer start={{ kind: "review" }} accent={v.accent} soundOn={v.user.soundOn} backTo="/review" />;
+    return <LessonPlayer start={{ kind: "review" }} accent={v.accent} backTo="/review" />;
 
   const next = await nextReviewAt(v.user.id, v.courseId);
   const tz = v.user.timezone;
