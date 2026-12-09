@@ -67,20 +67,12 @@ export function ExamPlayer({ accent }: { accent: string }) {
   }, [deadline, examId, finish]);
 
   const left = Math.max(0, deadline - now);
-
-  if (error)
-    return (
-      <div className="mx-auto grid max-w-md gap-4 py-20 text-center">
-        <p className="text-xl font-bold">{error}</p>
-        <Button onClick={() => router.push("/exam")}>Voltar</Button>
-      </div>
-    );
+  const exitRef = useRef<HTMLDialogElement>(null);
+  const [confirmHand, setConfirmHand] = useState(false);
   const current = list[i];
-  const offlineNote = offline && <p role="status" className="rounded-xl bg-fire/10 p-3 text-center font-semibold">Sem conexão. Sua resposta vai ser enviada assim que a internet voltar.</p>;
-  if (!current) return <div className="grid gap-4 py-20 text-center text-muted">{busy ? "Calculando seu resultado…" : "Preparando a prova…"}{offlineNote}</div>;
 
-  const submit = async () => {
-    if (!answer || !examId) return;
+  const submit = useCallback(async () => {
+    if (!answer || !examId || !current || busy) return;
     setBusy(true);
     const r = await answerExamAction({ examId, exerciseId: current.id, answer });
     setBusy(false);
@@ -88,45 +80,114 @@ export function ExamPlayer({ accent }: { accent: string }) {
     setAnswer(null);
     if (i + 1 < list.length) setI(i + 1);
     else finish(examId);
-  };
+  }, [answer, examId, current, busy, i, list.length, finish]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Enter" || e.shiftKey || exitRef.current?.open) return;
+      e.preventDefault();
+      submit();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [submit]);
+
+  if (error)
+    return (
+      <div className="mx-auto grid min-h-dvh max-w-md content-center gap-4 px-5 text-center">
+        <p className="text-xl font-bold">{error}</p>
+        <Button onClick={() => router.push("/exam")}>Voltar</Button>
+      </div>
+    );
+  const offlineNote = offline && <p role="status" className="rounded-xl bg-fire/10 p-3 text-center font-semibold">Sem conexão. Sua resposta vai ser enviada assim que a internet voltar.</p>;
+  if (!current)
+    return (
+      <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5" aria-busy="true">
+        <div className="flex items-center gap-4 py-5">
+          <span className="size-10 rounded-xl bg-surface-2" />
+          <span className="h-4 flex-1 animate-pulse rounded-full bg-surface-2" />
+          <span className="h-6 w-16 animate-pulse rounded-full bg-surface-2" />
+        </div>
+        <div className="grid flex-1 content-start gap-4 py-4">
+          <span className="h-5 w-48 animate-pulse rounded-full bg-surface-2" />
+          <span className="h-24 animate-pulse rounded-3xl bg-surface-2" />
+          <span className="h-14 animate-pulse rounded-2xl bg-surface-2" />
+          <p className="text-center text-sm text-muted">{busy ? "Calculando seu resultado…" : "Preparando a prova…"}</p>
+          {offlineNote}
+        </div>
+      </div>
+    );
+
   const answered = total - list.length + i;
   const mm = String(Math.floor(left / 60000)).padStart(2, "0");
   const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
+  const low = left < 120_000;
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-5">
       <div className="flex items-center gap-4 py-5">
-        <Button variant="ghost" size="icon" aria-label="Sair (a prova continua contando)" onClick={() => router.push("/exam")}>
+        <Button variant="ghost" size="icon" aria-label="Sair da prova" onClick={() => exitRef.current?.showModal()}>
           <X className="size-6" />
         </Button>
         <Progress value={(answered / total) * 100} className="h-4" />
         <span
-          className={`inline-flex items-center gap-1 font-mono font-bold tabular-nums ${left < 120_000 ? "text-danger" : ""}`}
+          className={cn("inline-flex items-center gap-1 rounded-full px-2 py-1 font-mono font-bold tabular-nums", low && "animate-pulse bg-danger/10 text-danger")}
           role="timer"
-          aria-label="Tempo restante"
+          aria-label={`Tempo restante: ${mm} minutos e ${ss} segundos`}
         >
-          <Timer className="size-5" /> {mm}:{ss}
+          <Timer className="size-5" aria-hidden /> {mm}:{ss}
         </span>
       </div>
-      <motion.section
-        key={current.id}
-        initial={{ opacity: 0, x: 40 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="flex-1 py-4"
-        data-state="open"
-        data-exercise={current.id}
-      >
-        <h1 className="mb-6 text-lg font-bold text-muted">
-          {titleFor(current.type, accent)} · {answered + 1}/{total}
-        </h1>
+      <motion.section key={current.id} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} className="flex-1 py-4" data-state="open" data-exercise={current.id}>
+        <p className="mb-1 text-xs font-bold uppercase tracking-wider text-muted">
+          Questão {answered + 1} de {total}
+        </p>
+        <h1 className="mb-6 text-lg font-bold text-muted">{titleFor(current.type, accent)}</h1>
         <ExerciseView exercise={current} value={answer} onChange={setAnswer} locked={busy} accent={accent} />
       </motion.section>
-      <div className="-mx-5 grid gap-3 border-t-2 border-border px-5 py-5">
+      <div className="sticky bottom-0 -mx-5 grid gap-3 border-t-2 border-border bg-bg px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         {offlineNote}
+        <p className="text-center text-xs text-muted">Sem dicas nem correção agora. Você vê tudo no resultado.</p>
         <Button className="w-full" size="lg" disabled={!answer || busy} onClick={submit}>
           Responder
         </Button>
       </div>
+
+      <dialog
+        ref={exitRef}
+        aria-labelledby="exam-exit-title"
+        onClick={(e) => e.target === exitRef.current && exitRef.current?.close()}
+        onClose={() => setConfirmHand(false)}
+        className="more-sheet mt-auto mb-0 w-full max-w-none rounded-t-3xl border border-border bg-surface p-0 text-fg backdrop:bg-black/50 md:m-auto md:max-w-md md:rounded-3xl"
+      >
+        <div className="grid gap-4 px-5 pt-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center md:p-8">
+          <h2 id="exam-exit-title" className="text-2xl font-bold">
+            Sair da prova?
+          </h2>
+          <p className="text-muted">
+            O relógio não para: restam {mm}:{ss}. Você pode voltar e continuar de onde parou. Se o tempo acabar, as {total - answered} questões sem resposta contam como erradas.
+          </p>
+          <Button size="lg" onClick={() => exitRef.current?.close()} autoFocus>
+            Continuar a prova
+          </Button>
+          {/* One exam per week: handing in takes a second tap. */}
+          <Button
+            variant="outline"
+            className={cn(confirmHand && "border-danger text-danger")}
+            disabled={busy}
+            onClick={() => {
+              if (!confirmHand) return setConfirmHand(true);
+              exitRef.current?.close();
+              if (examId) finish(examId);
+            }}
+          >
+            {confirmHand ? "Toque de novo para entregar" : "Entregar agora"}
+          </Button>
+          <Button variant="ghost" className="text-danger" onClick={() => router.push("/exam")}>
+            Sair e voltar depois
+          </Button>
+        </div>
+      </dialog>
     </div>
   );
 }
