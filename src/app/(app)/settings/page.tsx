@@ -17,7 +17,7 @@ export default async function SettingsPage() {
       <header className="grid gap-5">
         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Configurações</h1>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Link href={`/profile/${user.username}`} className="group flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card hover:bg-surface-2">
+          <Link href={`/profile/${user.username}`} className="lift group flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card hover:bg-surface-2">
             <Avatar name={user.name} src={user.image} size={44} />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-semibold">{user.name}</span>
@@ -25,7 +25,7 @@ export default async function SettingsPage() {
             </span>
             <ChevronRight className="size-5 text-muted transition-transform group-hover:translate-x-0.5" aria-hidden />
           </Link>
-          <Link href="/courses" className="group flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card hover:bg-surface-2">
+          <Link href="/courses" className="lift group flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 shadow-card hover:bg-surface-2">
             <span aria-hidden className="text-3xl">{course.flag}</span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">Estudando {course.name.toLowerCase()}</span>

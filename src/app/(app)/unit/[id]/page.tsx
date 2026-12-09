@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CountUp } from "@/components/ui/count-up";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Check, Lock, MessagesSquare, Play, Sparkles } from "lucide-react";
@@ -48,10 +49,10 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
             <span>
               {n} de {lessons.length} lições · {seen} de {unit.itemIds.length} palavras vistas
             </span>
-            <span className="font-display text-2xl font-extrabold tabular-nums">{pct}%</span>
+            <span className="font-display text-2xl font-extrabold tabular-nums"><CountUp value={pct} suffix="%" /></span>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-white/25" aria-hidden>
-            <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+            <div className="fill-in h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
           </div>
         </div>
         {next ? (
@@ -101,7 +102,7 @@ export default async function UnitGuide({ params }: { params: Promise<{ id: stri
             return (
               <li key={l.id}>
                 {open ? (
-                  <Link href={`/lesson/${l.id}`} className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 hover:bg-surface-2">
+                  <Link href={`/lesson/${l.id}`} className="lift flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 hover:bg-surface-2">
                     {body}
                   </Link>
                 ) : (

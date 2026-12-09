@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CountUp } from "@/components/ui/count-up";
 import Link from "next/link";
 import { ArrowRight, Brain, CheckCircle2, ChevronDown, FileText, Flame, Map as MapIcon, Mic, NotebookPen, Sparkles } from "lucide-react";
 import { Md } from "@/lib/md";
@@ -48,12 +49,12 @@ export default async function ReviewPage() {
       {mem.dueNow > 0 ? (
         <Link
           href="/practice"
-          className="group relative grid gap-5 overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-7 text-white shadow-card md:p-9"
+          className="lift group relative grid gap-5 overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-7 text-white shadow-card md:p-9"
         >
           <span aria-hidden className="absolute -right-10 -top-10 size-44 rounded-full bg-white/15" />
           <div className="relative">
             <p className="text-xs font-bold uppercase tracking-widest opacity-80">Para revisar agora</p>
-            <p className="mt-1 font-display text-5xl font-extrabold tabular-nums md:text-6xl">{mem.dueNow}</p>
+            <p className="mt-1 font-display text-5xl font-extrabold tabular-nums md:text-6xl"><CountUp value={mem.dueNow} /></p>
             <p className="font-semibold opacity-90">{mem.dueNow === 1 ? "palavra esperando por você" : "palavras esperando por você"}</p>
             {mem.forgettingTomorrow > 0 && (
               <p className="mt-3 text-sm opacity-90">Se esperar até amanhã, você começa a esquecer {plural(mem.forgettingTomorrow, "palavra", "palavras")}.</p>
@@ -84,14 +85,14 @@ export default async function ReviewPage() {
         </section>
       )}
 
-      <section aria-label="Sua memória" className="grid gap-3">
+      <section aria-label="Sua memória" className="reveal grid gap-3">
         <div className="grid grid-cols-3 gap-3">
           {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-border bg-surface px-4 py-3 shadow-card">
               <span className={`grid size-8 place-items-center rounded-xl ${s.tone}`}>
                 <s.icon className="size-4" aria-hidden />
               </span>
-              <p className="mt-2 font-display text-2xl font-extrabold tabular-nums md:text-3xl">{s.value}</p>
+              <p className="mt-2 font-display text-2xl font-extrabold tabular-nums md:text-3xl"><CountUp value={s.value} /></p>
               <p className="text-xs text-muted md:text-sm">{s.label}</p>
             </div>
           ))}
@@ -105,7 +106,7 @@ export default async function ReviewPage() {
         <h2 className="text-xl font-bold">Prática livre</h2>
         <div className="grid grid-cols-3 gap-3">
           {FREE.map((l) => (
-            <Link key={l.href} href={l.href} className="group grid gap-2 rounded-2xl border border-border bg-surface p-4 shadow-card transition-transform hover:-translate-y-0.5">
+            <Link key={l.href} href={l.href} className="group grid gap-2 rounded-2xl border border-border bg-surface p-4 shadow-card lift">
               <span className="grid size-10 place-items-center rounded-xl bg-brand-soft text-brand">
                 <l.icon className="size-5" aria-hidden />
               </span>
@@ -116,7 +117,7 @@ export default async function ReviewPage() {
         </div>
       </nav>
 
-      <section aria-labelledby="nb" className="grid gap-4">
+      <section aria-labelledby="nb" className="reveal grid gap-4">
         <div>
           <h2 id="nb" className="flex items-center gap-2 text-xl font-bold">
             <NotebookPen className="size-5" aria-hidden /> Caderno de erros

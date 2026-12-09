@@ -147,7 +147,7 @@ export default async function ExamPage() {
               const wentUp = moved && CEFR.indexOf(e.levelAfter ?? e.levelBefore) > CEFR.indexOf(e.levelBefore);
               return (
                 <li key={e.id}>
-                  <Link href={`/exam/${e.id}`} className="flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-card hover:bg-surface-2">
+                  <Link href={`/exam/${e.id}`} className="lift flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-card hover:bg-surface-2">
                     <Ring value={pct(e.score)} size={44} stroke={5}>
                       <span className="text-[11px] font-bold tabular-nums">{pct(e.score)}</span>
                     </Ring>

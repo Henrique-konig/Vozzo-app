@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CountUp } from "@/components/ui/count-up";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Check, Lock, PartyPopper, Play } from "lucide-react";
@@ -39,10 +40,10 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
             <span>
               {n} de {all.length} lições · {words} termos
             </span>
-            <span className="font-display text-2xl font-extrabold tabular-nums">{pct}%</span>
+            <span className="font-display text-2xl font-extrabold tabular-nums"><CountUp value={pct} suffix="%" /></span>
           </div>
           <div className="h-2.5 overflow-hidden rounded-full bg-white/25" aria-hidden>
-            <div className="h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
+            <div className="fill-in h-full rounded-full bg-white" style={{ width: `${pct}%` }} />
           </div>
         </div>
         {next ? (

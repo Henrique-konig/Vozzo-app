@@ -41,7 +41,7 @@ export default async function UsagePage() {
           </p>
         </div>
         <div className="h-3 overflow-hidden rounded-full bg-surface-2" role="meter" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Uso do banco">
-          <div className={cn("h-full rounded-full", pct > 80 ? "bg-danger" : pct > 60 ? "bg-fire" : "bg-success")} style={{ width: `${pct}%` }} />
+          <div className={cn("fill-in h-full rounded-full", pct > 80 ? "bg-danger" : pct > 60 ? "bg-fire" : "bg-success")} style={{ width: `${pct}%` }} />
         </div>
         {pct > 80 && (
           <p role="alert" className="rounded-xl bg-danger/10 p-3 text-sm font-semibold text-danger">

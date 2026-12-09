@@ -98,7 +98,7 @@ export default async function MemoryPage() {
                 <li key={level} className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 text-sm">
                   <span className="rounded-full bg-brand px-2 py-0.5 text-center text-xs font-bold text-brand-fg">{level}</span>
                   <span className="h-2.5 overflow-hidden rounded-full bg-surface-2">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-brand to-success" style={{ width: `${(s.mastered / s.total) * 100}%` }} />
+                    <span className="fill-in block h-full rounded-full bg-gradient-to-r from-brand to-success" style={{ width: `${(s.mastered / s.total) * 100}%` }} />
                   </span>
                   <span className="tabular-nums text-muted"><b className="text-fg">{s.mastered}</b>/{s.total} dominadas</span>
                 </li>

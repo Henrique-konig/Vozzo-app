@@ -38,11 +38,11 @@ export default async function PeoplePage() {
           <p className="text-muted">Estudar junto rende mais. Siga quem aprende com você e acompanhe o ritmo.</p>
         </div>
         <div className="flex gap-3">
-          <Link href={`/profile/${v.user.username}/following`} className="rounded-2xl border border-border bg-surface px-5 py-3 shadow-card transition-colors hover:border-brand">
+          <Link href={`/profile/${v.user.username}/following`} className="lift rounded-2xl border border-border bg-surface px-5 py-3 shadow-card hover:border-brand">
             <p className="font-display text-2xl font-extrabold tabular-nums">{counts.following}</p>
             <p className="text-xs text-muted">seguindo</p>
           </Link>
-          <Link href={`/profile/${v.user.username}/followers`} className="rounded-2xl border border-border bg-surface px-5 py-3 shadow-card transition-colors hover:border-brand">
+          <Link href={`/profile/${v.user.username}/followers`} className="lift rounded-2xl border border-border bg-surface px-5 py-3 shadow-card hover:border-brand">
             <p className="font-display text-2xl font-extrabold tabular-nums">{counts.followers}</p>
             <p className="text-xs text-muted">{counts.followers === 1 ? "seguidor" : "seguidores"}</p>
           </Link>
@@ -131,7 +131,7 @@ export default async function PeoplePage() {
                     <span className="inline-flex shrink-0 items-center gap-0.5 text-sm font-bold tabular-nums text-brand"><Zap className="size-3.5 fill-brand" />{r.xp}</span>
                   </span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-surface-2">
-                    <span className="block h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${(r.xp / top) * 100}%` }} />
+                    <span className="fill-in block h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${(r.xp / top) * 100}%` }} />
                   </span>
                 </span>
               </Link>

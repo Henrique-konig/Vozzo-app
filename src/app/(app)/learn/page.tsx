@@ -53,7 +53,7 @@ export default async function LearnPage() {
           <h1 className="mt-1 text-3xl font-bold tracking-tight md:text-5xl">O que vamos aprender hoje?</h1>
           <div className="mt-3 flex items-center gap-3">
             <div className="h-2 w-40 overflow-hidden rounded-full bg-surface-2 md:w-56" aria-hidden>
-              <div className="h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${total ? (doneAll / total) * 100 : 0}%` }} />
+              <div className="fill-in h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${total ? (doneAll / total) * 100 : 0}%` }} />
             </div>
             <p className="text-sm font-semibold text-muted tabular-nums">
               {nowLevel && <span className="text-fg">Nível {nowLevel} · </span>}

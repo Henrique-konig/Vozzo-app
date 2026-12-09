@@ -49,7 +49,7 @@ const tile = "group relative overflow-hidden rounded-3xl border border-border bg
 
 export function Bento({ hero, todayXp, goal, due }: { hero: Hero; todayXp: number; goal: number; due: number }) {
   const items = [
-    <Link key="hero" href={hero ? `/lesson/${hero.lessonId}` : "/daily"} aria-label={hero ? "Continuar a lição atual" : "Começar lição diária"} className="group relative col-span-2 row-span-2 flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-7 text-white md:p-9 shadow-card">
+    <Link key="hero" href={hero ? `/lesson/${hero.lessonId}` : "/daily"} aria-label={hero ? "Continuar a lição atual" : "Começar lição diária"} className="lift group relative col-span-2 row-span-2 flex min-h-64 flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-[color-mix(in_oklch,var(--brand),var(--fire-2)_45%)] p-7 text-white md:p-9 shadow-card">
       <motion.span aria-hidden className="absolute -right-10 -top-10 size-48 rounded-full bg-white/15" animate={{ scale: [1, 1.12, 1] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} />
       <motion.span aria-hidden className="absolute -bottom-16 left-10 size-40 rounded-full bg-white/10" animate={{ y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} />
       <div className="relative">
@@ -142,7 +142,7 @@ function LevelRail({ levels }: { levels: JourneyLevel[] }) {
               >
                 {l.level}
                 <span className="h-1.5 w-8 overflow-hidden rounded-full bg-current/20" aria-hidden>
-                  <span className="block h-full rounded-full bg-current" style={{ width: `${pct * 100}%` }} />
+                  <span className="fill-in block h-full rounded-full bg-current" style={{ width: `${pct * 100}%` }} />
                 </span>
                 <span className="sr-only">
                   {l.done} de {l.total} lições
@@ -283,7 +283,7 @@ export function Journey({ levels }: { levels: JourneyLevel[] }) {
               </div>
               <div className="grid w-full gap-1 sm:w-48">
                 <div className="h-2 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-                  <div className="h-full rounded-full bg-gradient-to-r from-fire to-fire-2" style={{ width: `${pct}%` }} />
+                  <div className="fill-in h-full rounded-full bg-gradient-to-r from-fire to-fire-2" style={{ width: `${pct}%` }} />
                 </div>
                 {nextUp ? (
                   <Link href="/exam" className="text-right text-xs font-semibold text-brand hover:underline">
