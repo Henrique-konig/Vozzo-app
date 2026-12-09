@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { CalendarDays, Crown, Flame, Lock, Settings, Sparkles, Trophy, Zap } from "lucide-react";
 import { ActivityCalendar } from "@/components/gamification/activity-calendar";
 import { BadgeShelf } from "@/components/gamification/badge-shelf";
-import { CountUp } from "@/components/gamification/count-up";
+import { CountUp } from "@/components/ui/count-up";
 import { SkillRadar } from "@/components/gamification/radar";
 import { FollowButton } from "@/components/social/follow-button";
 import { Avatar } from "@/components/ui/avatar";
@@ -144,7 +144,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ userna
                     <li key={e.week} className="grid grid-cols-[5.5rem_1fr_auto] items-center gap-3 text-sm">
                       <span className="text-muted">{e.week}</span>
                       <span className="h-2.5 overflow-hidden rounded-full bg-surface-2">
-                        <span className="block h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${pct}%` }} />
+                        <span className="fill-in block h-full rounded-full bg-gradient-to-r from-brand to-fire-2" style={{ width: `${pct}%` }} />
                       </span>
                       <span className="w-28 text-right"><b>{pct}%</b> <span className="text-muted">· {e.level}{best ? ` · ${SKILL_PT[best[0]]}` : ""}</span></span>
                     </li>

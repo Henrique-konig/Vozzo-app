@@ -48,7 +48,7 @@ export default async function ImportPage() {
               {sources.length} de {MAX_IMPORTS}
             </span>
             <div className="h-1.5 overflow-hidden rounded-full bg-surface-2" aria-hidden>
-              <div className={cn("h-full rounded-full", full ? "bg-danger" : "bg-brand")} style={{ width: `${(sources.length / MAX_IMPORTS) * 100}%` }} />
+              <div className={cn("fill-in h-full rounded-full", full ? "bg-danger" : "bg-brand")} style={{ width: `${(sources.length / MAX_IMPORTS) * 100}%` }} />
             </div>
           </div>
         </div>
@@ -65,7 +65,7 @@ export default async function ImportPage() {
               const r = readability(pct);
               return (
                 <li key={s.id}>
-                  <Link href={`/import/${s.id}`} className="group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-card transition-colors hover:bg-surface-2">
+                  <Link href={`/import/${s.id}`} className="lift group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 shadow-card hover:bg-surface-2">
                     <Ring value={pct}>
                       <span className="text-xs font-bold tabular-nums">{pct}%</span>
                     </Ring>

@@ -45,7 +45,7 @@ export default async function TracksPage() {
               <li key={t}>
                 <Link
                   href={`/lesson/${next!.id}`}
-                  className="group flex items-center gap-4 rounded-3xl border border-[oklch(0.65_0.16_var(--hue)/0.5)] bg-surface p-4 shadow-card transition-transform hover:-translate-y-0.5 md:p-5"
+                  className="group flex items-center gap-4 rounded-3xl border border-[oklch(0.65_0.16_var(--hue)/0.5)] bg-surface p-4 shadow-card lift md:p-5"
                   style={{ ["--hue" as string]: p.hue }}
                   aria-label={`Continuar ${p.name}: ${next!.title}`}
                 >
@@ -58,7 +58,7 @@ export default async function TracksPage() {
                     </span>
                     <span className="block truncate font-bold">{next!.title}</span>
                     <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-2">
-                      <span className="block h-full rounded-full bg-[oklch(0.65_0.17_var(--hue))]" style={{ width: `${pct}%` }} />
+                      <span className="fill-in block h-full rounded-full bg-[oklch(0.65_0.17_var(--hue))]" style={{ width: `${pct}%` }} />
                     </span>
                   </span>
                   <ArrowRight className="size-5 shrink-0 text-muted transition-transform group-hover:translate-x-1" aria-hidden />
@@ -81,7 +81,7 @@ export default async function TracksPage() {
             <li key={t} className="animate-rise" style={{ animationDelay: `${i * 50}ms` }}>
               <Link
                 href={`/tracks/${t}`}
-                className="group relative grid h-full grid-cols-[auto_1fr] content-start gap-x-4 overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[oklch(0.65_0.16_var(--hue)/0.5)] sm:grid-cols-1 sm:rounded-[2rem] sm:p-7 md:p-8"
+                className="group relative grid h-full grid-cols-[auto_1fr] content-start gap-x-4 overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-card lift hover:border-[oklch(0.65_0.16_var(--hue)/0.5)] sm:grid-cols-1 sm:rounded-[2rem] sm:p-7 md:p-8"
                 style={{ ["--hue" as string]: p.hue }}
               >
                 <span aria-hidden className="absolute -right-12 -top-12 hidden size-44 rounded-full bg-[oklch(0.75_0.15_var(--hue)/0.16)] blur-2xl transition-transform duration-700 group-hover:scale-150 sm:block" />
@@ -107,7 +107,7 @@ export default async function TracksPage() {
                     <span className="tabular-nums">{pct}%</span>
                   </div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-2 sm:mt-3">
-                    <div className="h-full rounded-full bg-[oklch(0.65_0.17_var(--hue))]" style={{ width: `${pct}%` }} />
+                    <div className="fill-in h-full rounded-full bg-[oklch(0.65_0.17_var(--hue))]" style={{ width: `${pct}%` }} />
                   </div>
                 </div>
                 <span className="sr-only">
