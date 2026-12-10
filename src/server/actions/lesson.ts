@@ -33,11 +33,11 @@ export async function startDailyAction(minutes: number) {
   });
 }
 
-export async function startReviewAction() {
+export async function startReviewAction(mode?: "mistakes") {
   return run(async () => {
     const userId = await requireUserId();
     const { courseId } = await activeCourse(userId);
-    const ids = await reviewExerciseIds(userId, courseId);
+    const ids = await reviewExerciseIds(userId, courseId, new Date(), z.literal("mistakes").optional().parse(mode) === "mistakes");
     if (!ids.length) throw new LessonError("Nada para revisar agora — volte mais tarde!");
     return startAttempt(userId, { kind: "review", courseId, exerciseIds: ids });
   });

@@ -133,7 +133,7 @@ export async function swapExercise(userId: string, args: { attemptId: string; ex
       const existing = await tx.reviewCard.findUnique({ where: { userId_itemId: { userId, itemId } } });
       if (existing?.suspended) continue;
       const next = review(existing ?? newCard(now), gradeFor("wrong", true), now);
-      await tx.reviewCard.upsert({ where: { userId_itemId: { userId, itemId } }, create: { userId, itemId, ...next }, update: next });
+      await tx.reviewCard.upsert({ where: { userId_itemId: { userId, itemId } }, create: { userId, itemId, ...next, wrongCount: 1 }, update: { ...next, wrongCount: { increment: 1 } } });
     }
   });
   const after = new Set(ids.map((id, i) => (i === at ? easier.id : id)));

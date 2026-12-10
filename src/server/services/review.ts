@@ -35,12 +35,23 @@ export async function dailyExerciseIds(userId: string, courseId: string, minutes
   });
 }
 
-/** Review-only session: due cards only (no new content). */
-export async function reviewExerciseIds(userId: string, courseId: string, now = new Date()) {
+/** Words missed or swapped ("Não sei") and seen in the last 7 days. */
+const mistakesWhere = (userId: string, courseId: string, now: Date) => ({
+  userId,
+  suspended: false,
+  itemId: { startsWith: `${courseId}.` },
+  wrongCount: { gt: 0 },
+  lastReview: { gte: new Date(now.getTime() - 7 * 86_400_000) },
+});
+
+export const weekMistakesCount = (userId: string, courseId: string, now = new Date()) => db.reviewCard.count({ where: mistakesWhere(userId, courseId, now) });
+
+/** Review-only session: due cards (no new content), or this week's mistakes even if not due yet. */
+export async function reviewExerciseIds(userId: string, courseId: string, now = new Date(), mistakes = false) {
   const done = await completedLessonIds(userId, courseId);
   const cards = await db.reviewCard.findMany({
-    where: { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } },
-    orderBy: { due: "asc" },
+    where: mistakes ? mistakesWhere(userId, courseId, now) : { userId, suspended: false, itemId: { startsWith: `${courseId}.` }, due: { lte: now } },
+    orderBy: mistakes ? { lastReview: "desc" } : { due: "asc" },
     take: 100,
   });
   return buildDailyLesson({
