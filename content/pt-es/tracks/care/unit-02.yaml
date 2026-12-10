@@ -25,6 +25,10 @@ items:
   - { kind: word, term: "rabieta", translation: "birra", example: "Tuvo una rabieta en el parque." }
   - { kind: word, term: "chupete", translation: "chupeta", example: "¿Dónde está el chupete?" }
   - { kind: phrase, term: "un ratito", translation: "um pouquinho (de tempo)", example: "Puedes jugar un ratito más." }
+  - { kind: word, term: "biberón", translation: "mamadeira", example: "Le doy el biberón a las cinco." }
+  - { kind: word, term: "cuna", translation: "berço", example: "El bebé duerme en la cuna." }
+  - { kind: word, term: "columpio", translation: "balanço (de parquinho)", example: "Vamos al parque a los columpios." }
+  - { kind: word, term: "cuento", translation: "historinha / conto", example: "Le leo un cuento antes de dormir." }
 story:
   title: "Un día con Pablo"
   lines:
@@ -60,6 +64,9 @@ lessons:
         prompt: { audioText: "Hay que cambiarle el pañal." }
         solution: { accepted: ["Hay que cambiarle el pañal."] }
         tags: [childcare, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["biberón", "mamadeira"], ["cuna", "berço"], ["columpio", "balanço"], ["cuento", "historinha"]], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Le doy el biberón a las cinco." }, options: ["Le doy el biberón a las cinco.", "Le doy la merienda a las cinco.", "Le doy el biberón a las seis."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Leio uma historinha para ele antes de dormir." }, solution: { accepted: ["Le leo un cuento antes de dormir."] }, tags: [care] }
   - title: "Limites com carinho"
     exercises:
       - type: FILL_BLANK
@@ -89,6 +96,9 @@ lessons:
         options: ["¡No toques el horno!", "¡No toques el perro!", "¡Toca el horno!"]
         solution: { index: 0 }
         tags: [imperative-negative, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No ___ el enchufe, que es peligroso. (tocar, tú)" }, options: ["toques", "tocas", "toca"], solution: { accepted: ["toques"] }, tags: [care, imperative] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Se você se comportar bem, vamos aos balanços." }, solution: { accepted: ["Si te portas bien, vamos a los columpios.", "Si te portas bien, vamos al parque a los columpios."] }, tags: [care] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Primero los deberes y luego jugamos." }, solution: { accepted: ["Primero los deberes y luego jugamos."] }, tags: [care, listening] }
   - title: "Contar aos pais"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -113,6 +123,9 @@ lessons:
         prompt: { text: "Ele tira a soneca às três." }
         solution: { accepted: ["Duerme la siesta a las tres."] }
         tags: [childcare]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hoy Leo ___ muy bien. (portarse, pretérito perfecto)" }, options: ["se ha portado", "ha portado", "se portaba"], solution: { accepted: ["se ha portado"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ha dormido una siesta de dos horas." }, options: ["Ha dormido una siesta de dos horas.", "Ha dormido una siesta de doce minutos.", "No ha dormido la siesta."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele teve uma birra, mas depois se acalmou." }, solution: { accepted: ["Tuvo una rabieta, pero luego se calmó.", "Ha tenido una rabieta, pero luego se ha calmado.", "Tuvo una rabieta, pero después se calmó."] }, tags: [care] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -135,3 +148,4 @@ lessons:
         prompt: { audioText: "La merienda es fruta y yogur." }
         solution: { accepted: ["La merienda es fruta y yogur."] }
         tags: [childcare, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O bebê dorme no berço." }, distractors: ["cama", "está"], solution: { accepted: ["El bebé duerme en la cuna."] }, tags: [care] }

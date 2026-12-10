@@ -25,6 +25,10 @@ items:
   - { kind: phrase, term: "sin coste", translation: "sem custo", example: "Le arreglamos el color sin coste." }
   - { kind: word, term: "lamento", translation: "lamento", example: "Lamento que haya tenido que esperar." }
   - { kind: word, term: "hidratar", translation: "hidratar", example: "Hay que hidratar el pelo." }
+  - { kind: word, term: "queja", translation: "reclamação", example: "Entiendo su queja." }
+  - { kind: word, term: "agenda", translation: "agenda", example: "Miro la agenda y le digo." }
+  - { kind: word, term: "laca", translation: "laquê / spray fixador", example: "¿Le pongo un poco de laca?" }
+  - { kind: phrase, term: "con antelación", translation: "com antecedência", example: "Avise con antelación si no puede venir." }
 story:
   title: "Una clienta descontenta"
   lines:
@@ -59,6 +63,9 @@ lessons:
         prompt: { audioText: "Quiero anular mi cita." }
         solution: { accepted: ["Quiero anular mi cita."] }
         tags: [appointments, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["adelantar", "antecipar"], ["anular", "cancelar"], ["agenda", "agenda do salão"], ["con antelación", "com antecedência"]], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Miro la agenda y le digo." }, options: ["Miro la agenda y le digo.", "Miro la agenda y le llamo.", "Mira la agenda y me dice."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Avise com antecedência se não puder vir." }, solution: { accepted: ["Avise con antelación si no puede venir.", "Avisa con antelación si no puedes venir."] }, tags: [beauty] }
   - title: "Produtos"
     exercises:
       - type: MATCH_PAIRS
@@ -86,6 +93,9 @@ lessons:
         options: ["El acondicionador, solo en las puntas.", "El champú, solo en las raíces.", "La mascarilla, en todo el pelo."]
         solution: { index: 0 }
         tags: [products, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Oferecer laquê no final:" }, options: ["¿Le pongo un poco de laca?", "¿Le pongo un poco de lata?", "¿Le pinto con laca?"], solution: { index: 0 }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Le recomiendo que ___ esta mascarilla una vez por semana. (usar)" }, options: ["use", "usa", "usará"], solution: { accepted: ["use"] }, tags: [beauty] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este champú es sin sulfatos." }, solution: { accepted: ["Este champú es sin sulfatos."] }, tags: [beauty, listening] }
   - title: "Cliente insatisfeita"
     exercises:
       - type: FILL_BLANK
@@ -110,6 +120,9 @@ lessons:
         items: ["no me gusta cómo ha quedado", "retocar"]
         solution: { index: 0 }
         tags: [siento-que]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Entendo a sua reclamação." }, solution: { accepted: ["Entiendo su queja.", "Entiendo tu queja."] }, tags: [beauty] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Lamento que no ___ contenta. (estar, você/usted)" }, options: ["esté", "está", "estará"], solution: { accepted: ["esté"] }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Se lo retoco sin coste." }, options: ["Se lo retoco sin coste.", "Se lo retoco con coste.", "Se lo corto sin coste."], solution: { index: 0 }, tags: [beauty, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -131,3 +144,4 @@ lessons:
         prompt: { audioText: "Le arreglamos el color sin coste." }
         solution: { accepted: ["Le arreglamos el color sin coste."] }
         tags: [siento-que, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Podemos antecipar o seu horário para as dez." }, distractors: ["anular", "once"], solution: { accepted: ["Podemos adelantar su cita a las diez."] }, tags: [beauty] }

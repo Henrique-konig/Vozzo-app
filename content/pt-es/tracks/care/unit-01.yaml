@@ -25,6 +25,10 @@ items:
   - { kind: phrase, term: "todavía no", translation: "ainda não", example: "Todavía no he limpiado el baño." }
   - { kind: word, term: "suelo", translation: "chão", example: "El suelo está mojado." }
   - { kind: word, term: "cubo", translation: "balde", example: "Lleno el cubo de agua." }
+  - { kind: word, term: "lavadora", translation: "máquina de lavar", example: "Pongo la lavadora con agua fría." }
+  - { kind: word, term: "cristales", translation: "vidros (das janelas)", example: "Limpio los cristales los viernes." }
+  - { kind: word, term: "lavavajillas", translation: "lava-louças", example: "¿Pongo el lavavajillas?" }
+  - { kind: word, term: "tender", translation: "estender (roupa)", example: "Tiendo la ropa en el balcón." }
 story:
   title: "El primer día de limpieza"
   lines:
@@ -60,6 +64,9 @@ lessons:
         prompt: { audioText: "Quito el polvo de los muebles." }
         solution: { accepted: ["Quito el polvo de los muebles."] }
         tags: [cleaning, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["lavadora", "máquina de lavar"], ["lavavajillas", "lava-louças"], ["cristales", "vidros"], ["tender", "estender roupa"]], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Pongo la lavadora con agua fría." }, options: ["Pongo la lavadora con agua fría.", "Pongo la lavadora con agua caliente.", "Pongo el lavavajillas con agua fría."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Estendo a roupa na varanda." }, solution: { accepted: ["Tiendo la ropa en el balcón."] }, tags: [care] }
   - title: "Produtos"
     exercises:
       - type: MATCH_PAIRS
@@ -81,6 +88,9 @@ lessons:
         options: ["El suelo está mojado.", "El suelo está limpio.", "El cielo está nublado."]
         solution: { index: 0 }
         tags: [cleaning, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Fregona' é…" }, options: ["esfregão / rodo com pano", "esponja", "lixeira"], solution: { index: 0 }, tags: [care] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "No mezcle la ___ con otros productos." }, options: ["lejía", "lija", "leche"], solution: { accepted: ["lejía"] }, explanation: "Água sanitária misturada com outros produtos solta gás tóxico.", tags: [care, safety] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Limpio los cristales los viernes." }, solution: { accepted: ["Limpio los cristales los viernes."] }, tags: [care, listening] }
   - title: "O que o cliente quer"
     exercises:
       - type: FILL_BLANK
@@ -109,6 +119,9 @@ lessons:
         prompt: { text: "Já terminei a cozinha." }
         solution: { accepted: ["Ya he terminado la cocina.", "Ya terminé la cocina."] }
         tags: [ya-todavia]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ligo a lava-louças?" }, solution: { accepted: ["¿Pongo el lavavajillas?"] }, tags: [care] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "—¿Has planchado las camisas? —Sí, ya las ___ planchado." }, options: ["he", "ha", "has"], solution: { accepted: ["he"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Todavía no he barrido la cocina." }, options: ["Todavía no he barrido la cocina.", "Ya he barrido la cocina.", "Todavía no he fregado la cocina."], solution: { index: 0 }, tags: [care, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -130,3 +143,4 @@ lessons:
         prompt: { audioText: "La aspiradora no funciona." }
         solution: { accepted: ["La aspiradora no funciona."] }
         tags: [cleaning, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Já terminei; amanhã limpo os vidros." }, distractors: ["todavía", "suelo"], solution: { accepted: ["Ya he terminado; mañana limpio los cristales."] }, tags: [care] }
