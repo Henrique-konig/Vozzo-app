@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "dar en el clavo", translation: "acertar em cheio", example: "Has dado en el clavo." }
   - { kind: phrase, term: "estar hasta las narices", translation: "estar de saco cheio", example: "Estoy hasta las narices del ruido." }
   - { kind: phrase, term: "no pegar ojo", translation: "não pregar o olho", example: "Anoche no pegué ojo." }
+  - { kind: phrase, term: "hacer la vista gorda", translation: "fazer vista grossa", example: "El jefe hizo la vista gorda." }
+  - { kind: phrase, term: "estar hecho polvo", translation: "estar acabado / exausto", example: "Después del viaje estoy hecho polvo." }
+  - { kind: phrase, term: "irse por las ramas", translation: "fugir do assunto / enrolar", example: "No te vayas por las ramas y contesta." }
+  - { kind: phrase, term: "ser uña y carne", translation: "ser unha e carne", example: "Ana y Lucía son uña y carne." }
 story:
   title: "Un mal día"
   lines:
@@ -62,6 +66,10 @@ lessons:
         prompt: { audioText: "Anoche no pegué ojo." }
         solution: { accepted: ["Anoche no pegué ojo."] }
         tags: [idioms, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["echar una mano", "dar uma mão"], ["no pegar ojo", "não pregar o olho"], ["tomar el pelo", "tirar sarro"], ["ser uña y carne", "unha e carne"]], tags: [idioms-body] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El jefe hizo la vista gorda' significa…" }, options: ["O chefe fez vista grossa.", "O chefe ficou com a vista cansada.", "O chefe engordou."], solution: { index: 0 }, items: ["hacer la vista gorda"], tags: [idioms-body] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "No te vayas por las ramas y contesta." }, options: ["No te vayas por las ramas y contesta.", "No te vayas por la rama y contesta.", "No te vayas a las ramas y contesta."], solution: { index: 0 }, items: ["irse por las ramas"], tags: [idioms, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A Ana e a Lúcia são unha e carne." }, solution: { accepted: ["Ana y Lucía son uña y carne."] }, tags: [idioms-body] }
   - title: "Pisar na bola"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -94,6 +102,10 @@ lessons:
         options: ["Metí la pata con mi jefe.", "Metí la mano con mi jefe.", "Me tomó el pelo mi jefe."]
         solution: { index: 0 }
         tags: [idioms, listening]
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Dije una tontería delante del jefe. ¡Metí la ___!" }, options: ["pata", "pierna", "mano"], solution: { accepted: ["pata"] }, tags: [idioms] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Ese abogado no tiene pelos en la ___." }, options: ["lengua", "boca", "cara"], solution: { accepted: ["lengua"] }, tags: [idioms-body] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Depois da viagem estou acabado." }, solution: { accepted: ["Después del viaje estoy hecho polvo.", "Después del viaje estoy hecha polvo."] }, items: ["estar hecho polvo"], tags: [idioms] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ponte las pilas, que el examen es mañana." }, solution: { accepted: ["Ponte las pilas, que el examen es mañana."] }, tags: [idioms, listening] }
   - title: "Comida e cores"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -118,6 +130,10 @@ lessons:
         prompt: { text: "Você acertou em cheio." }
         solution: { accepted: ["Has dado en el clavo.", "Diste en el clavo."] }
         tags: [idioms]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Es pan comido' equivale a…" }, options: ["É moleza.", "Já comeram tudo.", "É pão velho."], solution: { index: 0 }, tags: [idioms-food] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Cuando me miró, me puse como un ___." }, options: ["tomate", "pimiento", "limón"], solution: { accepted: ["tomate"] }, tags: [idioms-food] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Esse carro custou os olhos da cara." }, solution: { accepted: ["Ese coche costó un ojo de la cara.", "Ese coche me costó un ojo de la cara.", "Ese carro costó un ojo de la cara."] }, tags: [idioms-body] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Estoy hasta las narices de este ruido." }, options: ["Estoy hasta las narices de este ruido.", "Estoy hasta la nariz de este ruido.", "Estoy en las nubes con este ruido."], solution: { index: 0 }, tags: [idioms-body, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MATCH_PAIRS
@@ -150,3 +166,7 @@ lessons:
         prompt: { audioText: "Tienes que ponerte las pilas." }
         solution: { accepted: ["Tienes que ponerte las pilas."] }
         tags: [idioms, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Num e-mail formal, em vez de 'estoy hasta las narices', diga…" }, options: ["Esta situación resulta inaceptable.", "Estoy hecho polvo.", "Me han tomado el pelo."], solution: { index: 0 }, tags: [register] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você acertou em cheio." }, distractors: ["pata", "diste"], solution: { accepted: ["Has dado en el clavo."] }, tags: [idioms] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não preguei o olho a noite toda." }, solution: { accepted: ["No pegué ojo en toda la noche.", "No he pegado ojo en toda la noche."] }, tags: [idioms-body] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Me echas una mano con la mudanza?" }, options: ["¿Me echas una mano con la mudanza?", "¿Me das la mano con la mudanza?", "¿Me echas de la mudanza?"], solution: { index: 0 }, tags: [idioms-body, listening] }

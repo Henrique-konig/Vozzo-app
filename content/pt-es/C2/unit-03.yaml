@@ -25,6 +25,12 @@ items:
   - { kind: word, term: "insistir", translation: "insistir", example: "No insistas más." }
   - { kind: word, term: "fingir", translation: "fingir", example: "Fingió que no me conocía." }
   - { kind: word, term: "apoyar", translation: "apoiar", example: "Siempre te voy a apoyar." }
+  - { kind: phrase, term: "quieras o no", translation: "queira ou não", example: "Quieras o no, mañana hay que madrugar." }
+  - { kind: word, term: "disimular", translation: "disfarçar", example: "Intentó disimular, pero se notaba." }
+  - { kind: phrase, term: "hacerse el tonto", translation: "se fazer de bobo", example: "No te hagas el tonto." }
+  - { kind: phrase, term: "como quien no quiere la cosa", translation: "como quem não quer nada", example: "Lo dijo como quien no quiere la cosa." }
+  - { kind: phrase, term: "fuera lo que fuera", translation: "fosse o que fosse", example: "Fuera lo que fuera, ya pasó." }
+  - { kind: phrase, term: "aunque me lo jures", translation: "mesmo que você me jure", example: "Aunque me lo jures, no te creo." }
 story:
   title: "El reencuentro"
   lines:
@@ -61,6 +67,10 @@ lessons:
         prompt: { audioText: "Entró como si nada." }
         solution: { accepted: ["Entró como si nada."] }
         tags: [como-si, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Habla como si lo ___ todo. (saber)" }, options: ["supiera", "sabe", "sepa"], solution: { accepted: ["supiera"] }, tags: [como-si] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me miró como si nunca me ___ visto." }, options: ["hubiera", "haya", "había"], solution: { accepted: ["hubiera"] }, tags: [como-si] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele fala como se fosse o chefe." }, solution: { accepted: ["Habla como si fuera el jefe.", "Habla como si fuese el jefe."] }, tags: [como-si] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo dijo como quien no quiere la cosa." }, options: ["Lo dijo como quien no quiere la cosa.", "Lo dijo como si no quisiera nada.", "Lo hizo como quien no quiere la cosa."], solution: { index: 0 }, tags: [como-si, listening] }
   - title: "Por mais que"
     exercises:
       - type: FILL_BLANK
@@ -86,6 +96,10 @@ lessons:
         distractors: ["intento", "de"]
         solution: { accepted: ["Por mucho que lo intente, no puedo olvidarlo."] }
         tags: [por-mucho-que]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por mucho que ___, no lo vas a convencer. (insistir, tú)" }, options: ["insistas", "insistes", "insistirás"], solution: { accepted: ["insistas"] }, tags: [por-mucho-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Por mais que eu tente, não consigo." }, solution: { accepted: ["Por más que lo intento, no puedo.", "Por más que lo intente, no puedo.", "Por mucho que lo intento, no puedo.", "Por mucho que lo intente, no puedo."] }, explanation: "Fato real: indicativo é possível (*por más que lo intento*).", tags: [por-mucho-que] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Intentó disimular, pero se notaba." }, solution: { accepted: ["Intentó disimular, pero se notaba."] }, tags: [como-si, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mesmo que você me jure, não acredito." }, distractors: ["juras", "digas"], solution: { accepted: ["Aunque me lo jures, no te creo."] }, tags: [por-mucho-que] }
   - title: "Aconteça o que acontecer"
     exercises:
       - type: MATCH_PAIRS
@@ -107,6 +121,10 @@ lessons:
         options: ["Digan lo que digan, lo haré.", "Digan lo que quieran, lo haré.", "Diga lo que diga, no lo haré."]
         solution: { index: 0 }
         tags: [reduplicated-subjunctive, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pase lo que ___, te apoyaré." }, options: ["pase", "pasa", "pasará"], solution: { accepted: ["pase"] }, tags: [reduplicated-subjunctive] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fuera lo que ___, ya pasó." }, options: ["fuera", "sea", "era"], solution: { accepted: ["fuera"] }, tags: [reduplicated-subjunctive] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Queira ou não, amanhã temos que madrugar." }, solution: { accepted: ["Quieras o no, mañana hay que madrugar.", "Quieras o no, mañana tenemos que madrugar."] }, tags: [reduplicated-subjunctive] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Digan lo que digan, yo voy." }, options: ["Digan lo que digan, yo voy.", "Dicen lo que dicen, yo voy.", "Digan lo que digan, yo no voy."], solution: { index: 0 }, tags: [reduplicated-subjunctive, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -135,3 +153,7 @@ lessons:
         solution: { accepted: ["Fingió que no me conocía."] }
         items: ["fingir"]
         tags: [como-si, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'No te hagas el tonto' quer dizer…" }, options: ["Não se faça de bobo.", "Não seja bobo.", "Não fique bobo."], solution: { index: 0 }, items: ["hacerse el tonto"], tags: [como-si] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele saiu como se nada tivesse acontecido." }, solution: { accepted: ["Se fue como si nada hubiera pasado.", "Salió como si nada hubiera pasado.", "Se fue como si no hubiera pasado nada.", "Se fue como si nada hubiese pasado."] }, tags: [como-si] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sea como ___, hay que decidir hoy." }, options: ["sea", "es", "fue"], solution: { accepted: ["sea"] }, tags: [reduplicated-subjunctive] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Por más que finja, se le nota." }, options: ["Por más que finja, se le nota.", "Por más que finge, no se le nota.", "Aunque finja, no se le nota."], solution: { index: 0 }, tags: [por-mucho-que, listening] }

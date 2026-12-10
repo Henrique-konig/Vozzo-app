@@ -26,6 +26,11 @@ items:
   - { kind: word, term: "cláusula", translation: "cláusula", example: "Lea la cláusula tercera." }
   - { kind: word, term: "rescindir", translation: "rescindir", example: "Puede rescindir el contrato con un mes de aviso." }
   - { kind: word, term: "reclamación", translation: "reclamação formal", example: "Presenté una reclamación." }
+  - { kind: word, term: "expediente", translation: "processo (administrativo)", example: "Su expediente está en trámite." }
+  - { kind: word, term: "adjuntar", translation: "anexar", example: "Adjunto el documento solicitado." }
+  - { kind: word, term: "interesado", translation: "interessado / requerente", example: "El interesado deberá presentar el DNI." }
+  - { kind: word, term: "notificación", translation: "notificação", example: "Recibirá una notificación por correo." }
+  - { kind: word, term: "recurrir", translation: "recorrer (de decisão)", example: "Puede recurrir la multa en un plazo de veinte días." }
 story:
   title: "Carta del ayuntamiento"
   lines:
@@ -60,6 +65,10 @@ lessons:
         prompt: { audioText: "Sin otro particular, le saluda atentamente." }
         solution: { accepted: ["Sin otro particular, le saluda atentamente."] }
         tags: [formal, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["adjuntar", "anexar"], ["expediente", "processo"], ["solicitud", "requerimento"], ["recurrir", "recorrer"]], tags: [formal-formulas] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "___ el documento solicitado." }, options: ["Adjunto", "Anexo a", "Junto a"], solution: { accepted: ["Adjunto"] }, tags: [formal-formulas] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sem mais para o momento, atenciosamente." }, solution: { accepted: ["Sin otro particular, le saluda atentamente.", "Sin otro particular, atentamente."] }, tags: [formal-formulas] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Su expediente está en trámite." }, options: ["Su expediente está en trámite.", "Su expediente está cerrado.", "Su expediente está en el trastero."], solution: { index: 0 }, tags: [formal-formulas, listening] }
   - title: "Contratos"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -88,6 +97,10 @@ lessons:
         options: ["El contrato tiene una duración de un año.", "El contrato tiene una duración de un mes.", "El contrato no tiene duración."]
         solution: { index: 0 }
         tags: [legal, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El contrato sigue vigente' quer dizer…" }, options: ["O contrato continua válido.", "O contrato foi cancelado.", "O contrato está em revisão."], solution: { index: 0 }, tags: [contracts] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Cualquiera de las partes podrá ___ el contrato." }, options: ["rescindir", "rescatar", "rehusar"], solution: { accepted: ["rescindir"] }, tags: [contracts] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você pode recorrer da multa em vinte dias." }, solution: { accepted: ["Puede recurrir la multa en un plazo de veinte días.", "Puede recurrir la multa en veinte días.", "Puedes recurrir la multa en veinte días."] }, tags: [contracts] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Recibirá una notificación por correo." }, solution: { accepted: ["Recibirá una notificación por correo."] }, tags: [contracts, listening] }
   - title: "Juridiquês"
     exercises:
       - type: FILL_BLANK
@@ -111,6 +124,10 @@ lessons:
         options: ["si hay problemas", "si hubiere problemas", "si habrá problemas"]
         solution: { index: 0 }
         tags: [future-subjunctive]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El que ___ la norma será sancionado. (incumplir — futuro do subjuntivo)" }, options: ["incumpliere", "incumpla ya", "incumplió"], solution: { accepted: ["incumpliere"] }, explanation: "Futuro do subjuntivo: só em textos jurídicos. Na fala: *incumpla*.", tags: [future-subjunctive] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Adonde fueres, haz lo que vieres' usa…" }, options: ["futuro do subjuntivo (arcaico)", "pretérito imperfeito", "erro de digitação"], solution: { index: 0 }, tags: [future-subjunctive] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O interessado deverá apresentar o documento de identidade." }, solution: { accepted: ["El interesado deberá presentar el DNI.", "El interesado deberá presentar el documento de identidad."] }, tags: [gerund-legal] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "En virtud de lo expuesto, solicito la devolución." }, options: ["En virtud de lo expuesto, solicito la devolución.", "En virtud de lo expuesto, rechazo la devolución.", "Por lo expuesto, pido perdón."], solution: { index: 0 }, tags: [gerund-legal, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -138,3 +155,7 @@ lessons:
         prompt: { audioText: "El plazo de entrega vence el día 15." }
         solution: { accepted: ["El plazo de entrega vence el día 15.", "El plazo de entrega vence el día quince."] }
         tags: [formal, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pela presente, solicito o reembolso." }, distractors: ["presento", "por"], solution: { accepted: ["Mediante la presente, solicito el reembolso."] }, tags: [formal-formulas] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Num e-mail formal, 'te mando el papel' vira…" }, options: ["Le adjunto el documento.", "Te paso el papelito.", "Ahí va el papel."], solution: { index: 0 }, tags: [register] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Apresento uma reclamação formal." }, solution: { accepted: ["Presento una reclamación formal.", "Presento una queja formal."] }, tags: [formal-formulas] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La cláusula tercera no es válida." }, options: ["La cláusula tercera no es válida.", "La cláusula tercera es válida.", "La cláusula cuarta no es válida."], solution: { index: 0 }, tags: [contracts, listening] }

@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "quizás", translation: "talvez", example: "Quizás tenga razón." }
   - { kind: phrase, term: "estoy convencido", translation: "estou convencido", example: "Estoy convencido de que vendrá." }
   - { kind: phrase, term: "ni idea", translation: "não faço ideia", example: "—¿Dónde está? —Ni idea." }
+  - { kind: word, term: "supongo", translation: "suponho", example: "Supongo que llegará tarde." }
+  - { kind: word, term: "igual", translation: "talvez (coloquial)", example: "Igual viene mañana, no sé." }
+  - { kind: phrase, term: "fuentes cercanas", translation: "fontes próximas", example: "Según fuentes cercanas, dimitirá." }
+  - { kind: phrase, term: "no me extrañaría", translation: "não me surpreenderia", example: "No me extrañaría que lo despidieran." }
 story:
   title: "El vecino misterioso"
   lines:
@@ -66,6 +70,10 @@ lessons:
         prompt: { audioText: "¿Dónde estará Leo?" }
         solution: { accepted: ["¿Dónde estará Leo?"] }
         tags: [future-conjecture, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "—¿Qué hora es? —No sé, ___ las tres. (deve ser)" }, options: ["serán", "son", "fueron"], solution: { accepted: ["serán"] }, tags: [future-conjecture] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ayer no vino. ___ enfermo. (devia estar)" }, options: ["Estaría", "Estará", "Estuvo"], solution: { accepted: ["Estaría"] }, explanation: "Suposição sobre o passado: condicional.", tags: [future-conjecture] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele deve estar em casa (suponho)." }, solution: { accepted: ["Estará en casa.", "Debe de estar en casa."] }, tags: [future-conjecture] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tendría unos treinta años." }, options: ["Tendría unos treinta años.", "Tendrá unos treinta años.", "Tenía treinta años."], solution: { index: 0 }, tags: [future-conjecture, listening] }
   - title: "Deber de"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -88,6 +96,10 @@ lessons:
         prompt: { text: "Deve ser informático." }
         solution: { accepted: ["Debe de ser informático.", "Será informático."] }
         tags: [deber-de]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "La luz está encendida; debe ___ haber alguien." }, options: ["de", "que", "a"], solution: { accepted: ["de"] }, explanation: "*Deber de* = probabilidade. *Deber* = obrigação.", tags: [deber-de] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Debes estudiar' expressa…" }, options: ["obrigação", "probabilidade", "passado"], solution: { index: 0 }, tags: [deber-de] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Suponho que ele vai chegar tarde." }, solution: { accepted: ["Supongo que llegará tarde.", "Supongo que va a llegar tarde."] }, tags: [future-conjecture] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Debe de ser muy caro." }, solution: { accepted: ["Debe de ser muy caro."] }, tags: [deber-de, listening] }
   - title: "Boatos"
     exercises:
       - type: MATCH_PAIRS
@@ -109,6 +121,10 @@ lessons:
         options: ["Al parecer, se han separado.", "Al parecer, se han casado.", "Está claro que se han separado."]
         solution: { index: 0 }
         tags: [hearsay, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["al parecer", "pelo visto"], ["se rumorea que", "dizem por aí que"], ["fuentes cercanas", "fontes próximas"], ["rumor", "boato"]], tags: [hearsay] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Segundo fontes próximas, ele vai renunciar." }, solution: { accepted: ["Según fuentes cercanas, dimitirá.", "Según fuentes cercanas, va a dimitir."] }, tags: [hearsay] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Por lo visto, se casan en junio." }, options: ["Por lo visto, se casan en junio.", "Por lo visto, se separan en junio.", "Por lo visto, se casaron en junio."], solution: { index: 0 }, tags: [hearsay, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No me extrañaría que lo ___. (despedir, eles)" }, options: ["despidieran", "despiden", "despedirán"], solution: { accepted: ["despidieran"] }, tags: [hearsay] }
   - title: "Graus de certeza"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -145,3 +161,7 @@ lessons:
         prompt: { audioText: "Por lo visto, no viene." }
         solution: { accepted: ["Por lo visto, no viene."] }
         tags: [hearsay, listening]
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ordene da MAIS certa para a MENOS: 'Estoy convencido / Igual / Seguramente'" }, options: ["Estoy convencido > Seguramente > Igual", "Igual > Seguramente > Estoy convencido", "Seguramente > Igual > Estoy convencido"], solution: { index: 0 }, tags: [certainty] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quizás ___ mañana. (venir, ele)" }, options: ["venga", "vendría", "vino ya"], solution: { accepted: ["venga"] }, tags: [certainty] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Talvez ele venha amanhã, não sei. (coloquial, com 'igual')" }, solution: { accepted: ["Igual viene mañana, no sé.", "Igual viene mañana, no lo sé."] }, explanation: "Com *igual* e *a lo mejor* usa-se indicativo.", tags: [certainty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ni idea, a lo mejor está de vacaciones." }, options: ["Ni idea, a lo mejor está de vacaciones.", "Ni idea, a lo mejor esté de vacaciones.", "Seguro que está de vacaciones."], solution: { index: 0 }, tags: [certainty, listening] }
