@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "mudarse", translation: "mudar-se", example: "Nos mudamos al campo." }
   - { kind: phrase, term: "calidad de vida", translation: "qualidade de vida", example: "Allí tengo más calidad de vida." }
   - { kind: word, term: "aislado", translation: "isolado", example: "A veces me siento aislado." }
+  - { kind: phrase, term: "transporte público", translation: "transporte público", example: "En el pueblo apenas hay transporte público." }
+  - { kind: word, term: "naturaleza", translation: "natureza", example: "Vivo rodeada de naturaleza." }
+  - { kind: word, term: "despoblación", translation: "despovoamento", example: "La despoblación es un problema grave." }
+  - { kind: word, term: "servicios", translation: "serviços", example: "Faltan servicios básicos." }
 story:
   title: "Volver al pueblo"
   lines:
@@ -64,6 +68,10 @@ lessons:
         prompt: { audioText: "Pasé una hora en un atasco." }
         solution: { accepted: ["Pasé una hora en un atasco."] }
         tags: [lifestyle, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["atasco", "engarrafamento"], ["ruido", "barulho"], ["despoblación", "despovoamento"], ["mudarse", "mudar de casa"]], tags: [city-country] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'La España vaciada' se refere…" }, options: ["às regiões rurais que perderam população", "às praias vazias no inverno", "às cidades depois da crise"], solution: { index: 0 }, tags: [city-country] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "En el pueblo apenas hay transporte público." }, options: ["En el pueblo apenas hay transporte público.", "En el pueblo hay mucho transporte público.", "En la ciudad apenas hay transporte público."], solution: { index: 0 }, tags: [city-country, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Faltam serviços básicos." }, solution: { accepted: ["Faltan servicios básicos."] }, tags: [city-country] }
   - title: "Quanto mais"
     exercises:
       - type: FILL_BLANK
@@ -86,6 +94,11 @@ lessons:
         options: ["Cuanto más trabajo, menos duermo.", "Cuanto menos trabajo, más duermo.", "Cuando trabajo, no duermo."]
         solution: { index: 0 }
         tags: [cuanto-mas, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuanto más grande es la ciudad, ___ ruido hay." }, options: ["más", "mucho más", "lo más"], solution: { accepted: ["más"] }, tags: [cuanto-mas] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuantos más coches ___, más atascos habrá. (haber)" }, options: ["haya", "hay", "habrá"], solution: { accepted: ["haya"] }, tags: [cuanto-mas] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quanto mais eu trabalho, menos eu durmo." }, solution: { accepted: ["Cuanto más trabajo, menos duermo."] }, tags: [cuanto-mas] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vivo rodeada de naturaleza." }, solution: { accepted: ["Vivo rodeada de naturaleza.", "Vivo rodeado de naturaleza."] }, tags: [city-country, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Quanto menos, melhor' em espanhol:" }, options: ["Cuanto menos, mejor.", "Cuanto menos, más mejor.", "Mientras menos, mejor que."], solution: { index: 0 }, tags: [cuanto-mas] }
   - title: "O bom e o ruim"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -108,6 +121,11 @@ lessons:
         prompt: { text: "Lá eu tenho mais qualidade de vida." }
         solution: { accepted: ["Allí tengo más calidad de vida.", "Allá tengo más calidad de vida."] }
         tags: [lifestyle]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ peor del pueblo es el invierno." }, options: ["Lo", "El", "La"], solution: { accepted: ["Lo"] }, tags: [lo-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O que eu mais sinto falta é do silêncio." }, solution: { accepted: ["Lo que más echo de menos es el silencio.", "Lo que más extraño es el silencio."] }, tags: [lo-que] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo bueno de la ciudad es que hay de todo." }, options: ["Lo bueno de la ciudad es que hay de todo.", "Lo malo de la ciudad es que hay de todo.", "Lo bueno del pueblo es que hay de todo."], solution: { index: 0 }, tags: [lo-que, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O ruim é que fico isolado." }, distractors: ["el", "aislada"], solution: { accepted: ["Lo malo es que me quedo aislado."] }, tags: [lo-que] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No entiendo ___ dices." }, options: ["lo que", "el que", "que lo"], solution: { accepted: ["lo que"] }, tags: [lo-que] }
   - title: "Daí que"
     exercises:
       - type: FILL_BLANK
@@ -137,3 +155,7 @@ lessons:
         prompt: { audioText: "A veces me siento aislado." }
         solution: { accepted: ["A veces me siento aislado."] }
         tags: [lifestyle, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No hay trabajo; de ahí que los jóvenes se ___. (ir)" }, options: ["vayan", "van", "irán"], solution: { accepted: ["vayan"] }, tags: [de-ahi-que] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'De ahí que' equivale a…" }, options: ["por isso / daí que", "a partir dali", "apesar disso"], solution: { index: 0 }, tags: [de-ahi-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O despovoamento é um problema grave." }, solution: { accepted: ["La despoblación es un problema grave."] }, tags: [city-country] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Los alquileres son carísimos; de ahí que muchos se muden." }, options: ["Los alquileres son carísimos; de ahí que muchos se muden.", "Los alquileres son baratísimos; de ahí que muchos se muden.", "Los alquileres son carísimos; por eso nadie se muda."], solution: { index: 0 }, tags: [de-ahi-que, listening] }

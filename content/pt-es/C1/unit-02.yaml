@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "conciliar", translation: "conciliar (vida e trabalho)", example: "Es difícil conciliar trabajo y familia." }
   - { kind: word, term: "jornada", translation: "jornada de trabalho", example: "La jornada es de ocho horas." }
   - { kind: word, term: "sepa", translation: "saiba", example: "Buscamos a alguien que sepa inglés." }
+  - { kind: word, term: "teletrabajo", translation: "trabalho remoto", example: "Hago teletrabajo tres días a la semana." }
+  - { kind: word, term: "desempleo", translation: "desemprego", example: "El desempleo juvenil sigue alto." }
+  - { kind: word, term: "becario", translation: "estagiário", example: "Empecé como becario hace cinco años." }
+  - { kind: word, term: "competencia", translation: "concorrência / competência", example: "Hay mucha competencia en el sector." }
 story:
   title: "Reunión de recursos humanos"
   lines:
@@ -63,6 +67,10 @@ lessons:
         prompt: { audioText: "Las habilidades blandas son clave." }
         solution: { accepted: ["Las habilidades blandas son clave."] }
         tags: [work-future, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["teletrabajo", "trabalho remoto"], ["becario", "estagiário"], ["autónomo", "autônomo"], ["plantilla", "quadro de funcionários"]], tags: [work] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Conciliar la vida laboral y familiar' é…" }, options: ["equilibrar trabalho e família", "reconciliar-se com a família", "trabalhar com a família"], solution: { index: 0 }, tags: [work] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El desempleo juvenil sigue alto." }, options: ["El desempleo juvenil sigue alto.", "El desempleo juvenil ha bajado.", "El empleo juvenil sigue alto."], solution: { index: 0 }, tags: [work, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Faço trabalho remoto três dias por semana." }, solution: { accepted: ["Hago teletrabajo tres días a la semana.", "Teletrabajo tres días a la semana.", "Trabajo en remoto tres días a la semana."] }, tags: [work] }
   - title: "Terão mudado"
     exercises:
       - type: FILL_BLANK
@@ -92,6 +100,10 @@ lessons:
         options: ["Muchos empleos habrán desaparecido.", "Muchos empleos han desaparecido.", "Muchos empleos habían desaparecido."]
         solution: { index: 0 }
         tags: [futuro-perfecto, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Para 2040 muchos empleos ___. (desaparecer)" }, options: ["habrán desaparecido", "desaparecerían", "han desaparecido"], solution: { accepted: ["habrán desaparecido"] }, tags: [futuro-perfecto] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No contesta. ___ ya. (irse, ele)" }, options: ["Se habrá ido", "Se irá", "Se iría"], solution: { accepted: ["Se habrá ido"] }, explanation: "Futuro perfecto também serve para supor sobre o passado.", tags: [futuro-perfecto] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Até o fim do ano terei terminado o projeto." }, solution: { accepted: ["Para finales de año habré terminado el proyecto.", "Para fin de año habré terminado el proyecto.", "A finales de año habré terminado el proyecto."] }, tags: [futuro-perfecto] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Empecé como becario hace cinco años." }, solution: { accepted: ["Empecé como becario hace cinco años.", "Empecé como becario hace 5 años."] }, tags: [work, listening] }
   - title: "Procuramos alguém que…"
     exercises:
       - type: FILL_BLANK
@@ -116,6 +128,10 @@ lessons:
         distractors: ["sabe", "de"]
         solution: { accepted: ["Buscamos gente que sepa analizar datos."] }
         tags: [subjuntivo-relative]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Buscamos a alguien que ___ inglés. (hablar)" }, options: ["hable", "habla", "hablará"], solution: { accepted: ["hable"] }, tags: [subjuntivo-relative] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tengo una compañera que ___ tres idiomas. (hablar)" }, options: ["habla", "hable", "hablara"], solution: { accepted: ["habla"] }, explanation: "A colega existe: indicativo.", tags: [subjuntivo-relative] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não há ninguém que saiba fazer isso." }, solution: { accepted: ["No hay nadie que sepa hacer eso.", "No hay nadie que sepa hacerlo."] }, tags: [subjuntivo-relative] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Necesitamos un perfil que tenga experiencia." }, options: ["Necesitamos un perfil que tenga experiencia.", "Necesitamos un perfil que tiene experiencia.", "Tenemos un perfil que tiene experiencia."], solution: { index: 0 }, tags: [subjuntivo-relative, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: FILL_BLANK
@@ -144,3 +160,7 @@ lessons:
         prompt: { audioText: "La automatización cambiará muchos empleos." }
         solution: { accepted: ["La automatización cambiará muchos empleos."] }
         tags: [work-future, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A medida que ___ la tecnología, cambian los empleos. (avanzar)" }, options: ["avanza", "avance", "avanzará"], solution: { accepted: ["avanza"] }, explanation: "Fato geral: indicativo. Futuro (*a medida que avance*): subjuntivo.", tags: [a-medida-que] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Há muita concorrência no setor." }, distractors: ["mucho", "competición"], solution: { accepted: ["Hay mucha competencia en el sector."] }, commonErrorKeys: [muy-mucho], tags: [work] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quem não se reciclar vai ficar para trás." }, solution: { accepted: ["Quien no se recicle se quedará atrás.", "El que no se recicle se quedará atrás.", "Quien no se recicle va a quedarse atrás."] }, tags: [subjuntivo-relative] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mi jornada es de ocho horas." }, options: ["Mi jornada es de ocho horas.", "Mi jornada es de cuatro horas.", "Mi jornada empieza a las ocho."], solution: { index: 0 }, tags: [work, listening] }
