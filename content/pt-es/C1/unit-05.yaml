@@ -1,0 +1,151 @@
+course: pt-es
+level: C1
+unit: 5
+status: reviewed
+title: "Ojalá hubiera…"
+goal: "Consigo falar de arrependimentos e hipóteses sobre o passado"
+grammar:
+  - key: pluscuamperfecto-subjuntivo
+    note: "Mais-que-perfeito do subjuntivo: *hubiera* + particípio: *Si hubiera estudiado, habría aprobado*."
+    contrast: "Português: 'se eu tivesse estudado, teria passado'. Espanhol: *si hubiera estudiado, habría aprobado*."
+  - key: ojala
+    note: "*Ojalá* + presente (desejo possível: *ojalá llueva*), + imperfeito (improvável: *ojalá fuera rico*), + mais-que-perfeito (passado: *ojalá hubiera ido*)."
+    contrast: "Não existe palavra única em português: 'tomara', 'quem dera'. *Ojalá hubiera ido* = quem me dera ter ido."
+  - key: de-haber-sabido
+    note: "*De haberlo sabido, habría venido* = se eu soubesse, teria vindo."
+    contrast: "Forma compacta e muito usada, sem equivalente direto em português."
+items:
+  - { kind: word, term: "ojalá", translation: "tomara / quem dera", example: "¡Ojalá llueva mañana!" }
+  - { kind: word, term: "hubiera", translation: "tivesse", example: "Si hubiera estudiado, habría aprobado." }
+  - { kind: phrase, term: "habría aprobado", translation: "teria passado", example: "Con más tiempo, habría aprobado." }
+  - { kind: phrase, term: "de haberlo sabido", translation: "se eu soubesse", example: "De haberlo sabido, habría venido." }
+  - { kind: word, term: "arrepentirse", translation: "arrepender-se", example: "Me arrepiento de no haber ido." }
+  - { kind: word, term: "oportunidad", translation: "oportunidade", example: "Perdí una gran oportunidad." }
+  - { kind: phrase, term: "a estas alturas", translation: "a esta altura", example: "A estas alturas ya da igual." }
+  - { kind: phrase, term: "da igual", translation: "tanto faz", example: "Da igual, no pasa nada." }
+  - { kind: word, term: "lamentar", translation: "lamentar", example: "Lamento no haberte llamado." }
+  - { kind: phrase, term: "si hubiera sabido", translation: "se eu tivesse sabido", example: "Si hubiera sabido, te habría avisado." }
+  - { kind: word, term: "avisar", translation: "avisar", example: "¿Por qué no me avisaste?" }
+  - { kind: word, term: "culpa", translation: "culpa", example: "No fue culpa tuya." }
+story:
+  title: "La oferta perdida"
+  lines:
+    - { speaker: "Ana", text: "Me ofrecieron un trabajo en Chile y dije que no.", translation: "Me ofereceram um emprego no Chile e eu disse não." }
+    - { speaker: "Leo", text: "¿Te arrepientes?", translation: "Você se arrepende?" }
+    - { speaker: "Ana", text: "Un poco. Ojalá hubiera aceptado. Perdí una gran oportunidad.", translation: "Um pouco. Quem dera eu tivesse aceitado. Perdi uma grande oportunidade." }
+    - { speaker: "Leo", text: "De haberlo sabido, te habría animado a ir.", translation: "Se eu soubesse, teria te incentivado a ir." }
+    - { speaker: "Ana", text: "Bueno, a estas alturas da igual. No fue culpa de nadie.", translation: "Bom, a esta altura tanto faz. Não foi culpa de ninguém." }
+lessons:
+  - title: "Tomara"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Tomara que chova amanhã!\":" }
+        options: ["¡Ojalá llueva mañana!", "¡Ojalá llueve mañana!", "¡Tomara que llueva mañana!"]
+        solution: { index: 0 }
+        tags: [ojala]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ojalá ___ rico. (ser, yo; improvável)" }
+        options: ["fuera", "sea", "soy"]
+        solution: { accepted: ["fuera"] }
+        tags: [ojala]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ojalá ___ aceptado. (yo; passado)" }
+        options: ["hubiera", "haya", "habría"]
+        solution: { accepted: ["hubiera"] }
+        tags: [ojala]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Perdí una gran oportunidad." }
+        solution: { accepted: ["Perdí una gran oportunidad."] }
+        tags: [regret, listening]
+  - title: "Se eu tivesse…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Se eu tivesse estudado, teria passado\":" }
+        options: ["Si hubiera estudiado, habría aprobado.", "Si habría estudiado, hubiera aprobado de.", "Si estudiaba, aprobaba."]
+        solution: { index: 0 }
+        tags: [pluscuamperfecto-subjuntivo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Si hubiera sabido, te ___ avisado." }
+        options: ["habría", "hubiera de", "había"]
+        solution: { accepted: ["habría"] }
+        tags: [pluscuamperfecto-subjuntivo]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Se eu soubesse, teria vindo." }
+        distractors: ["sabía", "si"]
+        solution: { accepted: ["De haberlo sabido, habría venido."] }
+        tags: [de-haber-sabido]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Si hubiera sabido, te habría avisado." }
+        options: ["Si hubiera sabido, te habría avisado.", "Si sé, te aviso.", "Si supiera, te avisaría."]
+        solution: { index: 0 }
+        tags: [pluscuamperfecto-subjuntivo, listening]
+  - title: "Arrependimento"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["arrepentirse", "arrepender-se"], ["lamentar", "sentir muito"], ["culpa", "culpa de alguém"], ["da igual", "tanto faz"]]
+        tags: [regret]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Me arrepiento ___ no haber ido." }
+        options: ["de", "por", "a"]
+        solution: { accepted: ["de"] }
+        tags: [regret]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Não foi culpa sua." }
+        solution: { accepted: ["No fue culpa tuya.", "No fue tu culpa.", "No fue culpa suya."] }
+        tags: [regret]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Por que você não me avisou?" }
+        solution: { accepted: ["¿Por qué no me avisaste?", "¿Por qué no me avisó?"] }
+        items: ["avisar"]
+        tags: [regret]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, do que a Ana se arrepende?" }
+        options: ["De não ter aceitado o emprego no Chile", "De ter ido ao Chile", "De ter brigado com o Leo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "A esta altura, tanto faz." }
+        solution: { accepted: ["A estas alturas, da igual.", "A estas alturas ya da igual."] }
+        tags: [regret]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Lamento não ter te ligado." }
+        solution: { accepted: ["Lamento no haberte llamado."] }
+        tags: [regret]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Si hubiera estudiado, habría aprobado." }
+        solution: { accepted: ["Si hubiera estudiado, habría aprobado."] }
+        tags: [pluscuamperfecto-subjuntivo, listening]

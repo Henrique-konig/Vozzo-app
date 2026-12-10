@@ -1,0 +1,146 @@
+course: pt-es
+level: C1
+unit: 2
+status: reviewed
+title: "El trabajo que viene"
+goal: "Consigo discutir o futuro do trabalho, automação e carreira"
+grammar:
+  - key: futuro-perfecto
+    note: "Futuro composto: *Para 2030 habrán desaparecido muchos empleos*. Também expressa suposição sobre o passado: *Habrá salido ya*."
+    contrast: "Português: 'terão desaparecido'. A suposição ('deve ter saído') é *habrá salido*."
+  - key: a-medida-que
+    note: "*a medida que* (à medida que), *conforme*: *A medida que avanza la tecnología, cambian los perfiles*."
+    contrast: "Igual ao português, sem crase: *a medida que*."
+  - key: subjuntivo-relative
+    note: "Relativo com antecedente desconhecido pede subjuntivo: *Buscamos a alguien que sepa programar*."
+    contrast: "Português: 'alguém que saiba'. Espanhol: *alguien que sepa*."
+items:
+  - { kind: word, term: "automatización", translation: "automação", example: "La automatización cambiará muchos empleos." }
+  - { kind: word, term: "empleo", translation: "emprego", example: "Hay menos empleo en la industria." }
+  - { kind: word, term: "perfil", translation: "perfil", example: "Buscan un perfil técnico." }
+  - { kind: word, term: "habilidades", translation: "habilidades", example: "Las habilidades blandas son clave." }
+  - { kind: phrase, term: "a medida que", translation: "à medida que", example: "A medida que avanza la tecnología, todo cambia." }
+  - { kind: phrase, term: "habrán desaparecido", translation: "terão desaparecido", example: "Muchos empleos habrán desaparecido." }
+  - { kind: word, term: "reciclarse", translation: "se requalificar", example: "Hay que reciclarse constantemente." }
+  - { kind: word, term: "autónomo", translation: "autônomo / freelancer", example: "Trabajo como autónomo." }
+  - { kind: word, term: "plantilla", translation: "quadro de funcionários", example: "La empresa redujo la plantilla." }
+  - { kind: phrase, term: "conciliar", translation: "conciliar (vida e trabalho)", example: "Es difícil conciliar trabajo y familia." }
+  - { kind: word, term: "jornada", translation: "jornada de trabalho", example: "La jornada es de ocho horas." }
+  - { kind: word, term: "sepa", translation: "saiba", example: "Buscamos a alguien que sepa inglés." }
+story:
+  title: "Reunión de recursos humanos"
+  lines:
+    - { speaker: "Directora", text: "A medida que avanza la automatización, necesitamos otros perfiles.", translation: "À medida que a automação avança, precisamos de outros perfis." }
+    - { speaker: "Leo", text: "¿Vamos a reducir la plantilla?", translation: "Vamos reduzir o quadro de funcionários?" }
+    - { speaker: "Directora", text: "No. Queremos que todos se reciclen. Buscamos gente que sepa analizar datos.", translation: "Não. Queremos que todos se requalifiquem. Procuramos gente que saiba analisar dados." }
+    - { speaker: "Leo", text: "¿Y la jornada flexible? Muchos quieren conciliar mejor.", translation: "E a jornada flexível? Muitos querem conciliar melhor." }
+    - { speaker: "Directora", text: "Para finales de año habremos aprobado el nuevo plan.", translation: "Até o fim do ano teremos aprovado o novo plano." }
+lessons:
+  - title: "Mercado de trabalho"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["plantilla", "quadro de funcionários"], ["autónomo", "freelancer"], ["jornada", "jornada de trabalho"], ["reciclarse", "se requalificar"]]
+        tags: [work-future]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"La empresa redujo la plantilla\" significa:" }
+        options: ["A empresa demitiu funcionários.", "A empresa reduziu os modelos.", "A empresa diminuiu as plantas."]
+        items: ["empleo", "perfil"]
+        solution: { index: 0 }
+        tags: [work-future, false-friends]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "É difícil conciliar trabalho e família." }
+        solution: { accepted: ["Es difícil conciliar trabajo y familia.", "Es difícil conciliar el trabajo y la familia."] }
+        tags: [work-future]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Las habilidades blandas son clave." }
+        solution: { accepted: ["Las habilidades blandas son clave."] }
+        tags: [work-future, listening]
+  - title: "Terão mudado"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Para 2030 muchos empleos ___ desaparecido." }
+        options: ["habrán", "habían", "han"]
+        solution: { accepted: ["habrán"] }
+        tags: [futuro-perfecto]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ninguém atende. \"Habrá salido ya\" significa:" }
+        options: ["Ele deve ter saído já.", "Ele vai sair já.", "Ele saiu, com certeza."]
+        solution: { index: 0 }
+        tags: [futuro-perfecto]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Até o fim do ano teremos aprovado o plano." }
+        solution: { accepted: ["Para finales de año habremos aprobado el plan.", "Para fin de año habremos aprobado el plan."] }
+        tags: [futuro-perfecto]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Muchos empleos habrán desaparecido." }
+        options: ["Muchos empleos habrán desaparecido.", "Muchos empleos han desaparecido.", "Muchos empleos habían desaparecido."]
+        solution: { index: 0 }
+        tags: [futuro-perfecto, listening]
+  - title: "Procuramos alguém que…"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Buscamos a alguien que ___ inglés. (saber)" }
+        options: ["sepa", "sabe", "sabía"]
+        solution: { accepted: ["sepa"] }
+        tags: [subjuntivo-relative]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Tengo un compañero que ___ alemán. (hablar; ele existe)" }
+        options: ["habla", "hable"]
+        solution: { accepted: ["habla"] }
+        explanation: "Antecedente conhecido = indicativo: *que habla*."
+        tags: [subjuntivo-relative]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Procuramos gente que saiba analisar dados." }
+        distractors: ["sabe", "de"]
+        solution: { accepted: ["Buscamos gente que sepa analizar datos."] }
+        tags: [subjuntivo-relative]
+  - title: "Juntando tudo"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "A ___ que avanza la tecnología, todo cambia." }
+        options: ["medida", "manera", "mitad"]
+        solution: { accepted: ["medida"] }
+        tags: [a-medida-que]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, a empresa vai demitir?" }
+        options: ["Não, quer requalificar todos", "Sim, metade da equipe", "Sim, quem não sabe inglês"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu trabalho como freelancer." }
+        solution: { accepted: ["Trabajo como autónomo.", "Trabajo como autónoma.", "Trabajo como freelance."] }
+        tags: [work-future]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "La automatización cambiará muchos empleos." }
+        solution: { accepted: ["La automatización cambiará muchos empleos."] }
+        tags: [work-future, listening]

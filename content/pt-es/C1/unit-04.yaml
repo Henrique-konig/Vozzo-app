@@ -1,0 +1,145 @@
+course: pt-es
+level: C1
+unit: 4
+status: reviewed
+title: "Pues, o sea, vale"
+goal: "Consigo entender e usar marcadores da fala do dia a dia"
+grammar:
+  - key: discourse-markers
+    note: "*pues* (então/bom), *o sea* (ou seja/quer dizer), *vale* (ok, Espanha), *bueno* (bom), *es que* (é que, para justificar)."
+    contrast: "*pues* abre resposta como o 'então/ué' brasileiro: *—¿Vienes? —Pues no sé*."
+  - key: es-que
+    note: "*Es que…* justifica ou desculpa: *Es que no tengo tiempo*."
+    contrast: "Igual ao 'é que…' do português."
+  - key: tags
+    note: "Perguntas de confirmação: *¿no?*, *¿verdad?*, *¿vale?*, *¿eh?*"
+    contrast: "Funcionam como o 'né?' brasileiro."
+items:
+  - { kind: word, term: "pues", translation: "então / bom", example: "Pues no sé, ya veremos." }
+  - { kind: phrase, term: "o sea", translation: "ou seja / quer dizer", example: "O sea, que no vienes." }
+  - { kind: word, term: "vale", translation: "ok / combinado", example: "Vale, nos vemos a las ocho." }
+  - { kind: phrase, term: "es que", translation: "é que", example: "Es que no tengo tiempo." }
+  - { kind: word, term: "bueno", translation: "bom / enfim", example: "Bueno, me voy." }
+  - { kind: phrase, term: "¿verdad?", translation: "né? / não é?", example: "Es tarde, ¿verdad?" }
+  - { kind: phrase, term: "a ver", translation: "vamos ver / deixa eu ver", example: "A ver, ¿qué pasó?" }
+  - { kind: word, term: "venga", translation: "vamos / anda", example: "¡Venga, que llegamos tarde!" }
+  - { kind: phrase, term: "¿sabes?", translation: "sabe?", example: "Estoy cansado, ¿sabes?" }
+  - { kind: word, term: "vamos", translation: "quer dizer / enfim", example: "Es caro, vamos, carísimo." }
+  - { kind: phrase, term: "en plan", translation: "tipo (gíria)", example: "Estaba en plan muy raro." }
+  - { kind: word, term: "oye", translation: "ei / escuta", example: "Oye, ¿tienes un minuto?" }
+story:
+  title: "Planes de viernes"
+  lines:
+    - { speaker: "Lucía", text: "Oye, ¿vienes esta noche a la fiesta?", translation: "Ei, você vem à festa hoje à noite?" }
+    - { speaker: "Leo", text: "Pues… es que estoy muy cansado, ¿sabes?", translation: "Então… é que estou muito cansado, sabe?" }
+    - { speaker: "Lucía", text: "O sea, que no vienes.", translation: "Ou seja, você não vem." }
+    - { speaker: "Leo", text: "A ver, no he dicho eso. Bueno, vale, voy un rato.", translation: "Peraí, eu não disse isso. Bom, tá, vou um pouco." }
+    - { speaker: "Lucía", text: "¡Venga! Te espero a las diez, ¿vale?", translation: "Isso aí! Te espero às dez, combinado?" }
+lessons:
+  - title: "Marcadores"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["o sea", "ou seja"], ["vale", "combinado"], ["oye", "ei, escuta"], ["a ver", "deixa eu ver"], ["venga", "anda, vamos"]]
+        tags: [colloquial]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Espanha, \"¿Vale?\" no fim de uma frase significa…" }
+        options: ["combinado? / ok?", "vale a pena?", "quanto vale?"]
+        solution: { index: 0 }
+        tags: [colloquial, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Vale, nos vemos a las ocho." }
+        solution: { accepted: ["Vale, nos vemos a las ocho.", "Vale, nos vemos a las 8."] }
+        tags: [colloquial, listening]
+  - title: "Pues e es que"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Alguém pergunta se você vem. Você não tem certeza:" }
+        options: ["Pues no sé, ya veremos.", "Pues sí que no.", "Es pues no."]
+        solution: { index: 0 }
+        tags: [discourse-markers]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "No puedo ir. ___ que no tengo tiempo." }
+        options: ["Es", "Pues", "Vale"]
+        solution: { accepted: ["Es"] }
+        tags: [es-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "É que estou muito cansado, sabe?" }
+        solution: { accepted: ["Es que estoy muy cansado, ¿sabes?", "Es que estoy muy cansada, ¿sabes?"] }
+        tags: [es-que]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "O sea, que no vienes." }
+        options: ["O sea, que no vienes.", "O sea, que vienes.", "Oye, ¿no vienes?"]
+        solution: { index: 0 }
+        tags: [discourse-markers, listening]
+  - title: "Né?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Está tarde, né?\":" }
+        options: ["Es tarde, ¿verdad?", "Es tarde, ¿né?", "Es tarde, ¿no es?"]
+        solution: { index: 0 }
+        tags: [tags]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ei, você tem um minuto?" }
+        distractors: ["oí", "tiene"]
+        solution: { accepted: ["Oye, ¿tienes un minuto?"] }
+        tags: [colloquial]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Es caro, vamos, carísimo\". Aqui *vamos* significa…" }
+        options: ["quer dizer / na verdade", "vamos embora", "vamos comprar"]
+        solution: { index: 0 }
+        tags: [discourse-markers]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Gíria jovem: \"Estaba en plan muy raro\"" }
+        options: ["Estava tipo muito estranho", "Estava num plano estranho", "Estava planejando algo raro"]
+        items: ["en plan"]
+        solution: { index: 0 }
+        tags: [colloquial]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, o Leo vai à festa?" }
+        options: ["Sim, um pouco", "Não", "Ainda não decidiu"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Bom, já vou." }
+        solution: { accepted: ["Bueno, me voy.", "Bueno, ya me voy."] }
+        tags: [discourse-markers]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Deixa eu ver, o que aconteceu?" }
+        solution: { accepted: ["A ver, ¿qué pasó?", "A ver, ¿qué ha pasado?"] }
+        tags: [discourse-markers]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "¡Venga, que llegamos tarde!" }
+        solution: { accepted: ["¡Venga, que llegamos tarde!"] }
+        tags: [colloquial, listening]

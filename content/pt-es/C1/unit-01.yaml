@@ -1,0 +1,156 @@
+course: pt-es
+level: C1
+unit: 1
+status: reviewed
+title: "La ciencia al alcance de todos"
+goal: "Consigo entender e explicar um texto de divulgação científica"
+grammar:
+  - key: nominalization
+    note: "Texto formal transforma verbos em substantivos: *investigar* → *la investigación*, *aumentar* → *el aumento*."
+    contrast: "Mesmo recurso do português acadêmico. Atenção ao gênero: *el análisis*, *la hipótesis*."
+  - key: se-pasiva-refleja
+    note: "*Se ha demostrado que…*, *Se observó un aumento…*: passiva com *se*, típica de ciência."
+    contrast: "Igual ao português 'demonstrou-se que', mas em espanhol é bem mais frequente que a passiva com *ser*."
+  - key: hedging
+    note: "Cautela: *parece que*, *todo indica que*, *podría deberse a*, *es probable que* + subjuntivo."
+    contrast: "'Pode ser devido a' = *podría deberse a*."
+items:
+  - { kind: word, term: "investigación", translation: "pesquisa", example: "La investigación duró cinco años." }
+  - { kind: word, term: "hallazgo", translation: "descoberta", example: "Es un hallazgo importante." }
+  - { kind: word, term: "muestra", translation: "amostra", example: "La muestra incluía mil personas." }
+  - { kind: word, term: "aumento", translation: "aumento", example: "Se observó un aumento de la temperatura." }
+  - { kind: word, term: "hipótesis", translation: "hipótese", example: "La hipótesis no se confirmó." }
+  - { kind: phrase, term: "se ha demostrado", translation: "foi demonstrado", example: "Se ha demostrado que dormir mejora la memoria." }
+  - { kind: phrase, term: "todo indica que", translation: "tudo indica que", example: "Todo indica que el virus muta." }
+  - { kind: phrase, term: "podría deberse a", translation: "pode ser devido a", example: "El cambio podría deberse al calor." }
+  - { kind: word, term: "científico", translation: "cientista / científico", example: "Los científicos están de acuerdo." }
+  - { kind: word, term: "estudio", translation: "estudo", example: "Según un estudio reciente…" }
+  - { kind: word, term: "resultado", translation: "resultado", example: "Los resultados son prometedores." }
+  - { kind: word, term: "prometedor", translation: "promissor", example: "Es un tratamiento prometedor." }
+story:
+  title: "Dormir para recordar"
+  lines:
+    - { speaker: "Locutora", text: "Según un estudio reciente, dormir bien mejora la memoria.", translation: "Segundo um estudo recente, dormir bem melhora a memória." }
+    - { speaker: "Locutora", text: "La muestra incluía mil personas de distintas edades.", translation: "A amostra incluía mil pessoas de várias idades." }
+    - { speaker: "Científico", text: "Se ha demostrado que el cerebro organiza los recuerdos durante el sueño.", translation: "Foi demonstrado que o cérebro organiza as lembranças durante o sono." }
+    - { speaker: "Locutora", text: "¿Y por qué algunas personas recuerdan menos?", translation: "E por que algumas pessoas lembram menos?" }
+    - { speaker: "Científico", text: "Podría deberse al estrés, pero es probable que haya otros factores.", translation: "Pode ser devido ao estresse, mas é provável que haja outros fatores." }
+lessons:
+  - title: "Vocabulário científico"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["investigación", "pesquisa"], ["hallazgo", "descoberta"], ["muestra", "amostra"], ["prometedor", "promissor"]]
+        tags: [science]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Em espanhol, \"investigación\" num laboratório é…" }
+        options: ["pesquisa", "investigação policial apenas", "inventário"]
+        solution: { index: 0 }
+        tags: [science]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ hipótesis no se confirmó." }
+        options: ["La", "El"]
+        solution: { accepted: ["La"] }
+        tags: [nominalization]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Los resultados son prometedores." }
+        solution: { accepted: ["Los resultados son prometedores."] }
+        items: ["resultado"]
+        tags: [science, listening]
+  - title: "Nominalizar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Substantivo de *aumentar*:" }
+        options: ["el aumento", "la aumentación", "el aumentaje"]
+        solution: { index: 0 }
+        tags: [nominalization]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Versão formal de \"Los científicos investigaron durante cinco años\":" }
+        options: ["La investigación duró cinco años.", "Los científicos investigando cinco años.", "Fue investigado cinco años los científicos."]
+        items: ["estudio"]
+        solution: { index: 0 }
+        tags: [nominalization]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "É uma descoberta importante." }
+        solution: { accepted: ["Es un hallazgo importante.", "Es un descubrimiento importante."] }
+        tags: [science]
+  - title: "Passiva com se"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ ha demostrado que dormir mejora la memoria." }
+        options: ["Se", "Es", "Le"]
+        solution: { accepted: ["Se"] }
+        tags: [se-pasiva]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Se ___ varios cambios en la muestra. (observar, pret.)" }
+        options: ["observaron", "observó", "observaba"]
+        solution: { accepted: ["observaron"] }
+        explanation: "Concorda com *varios cambios*: *se observaron*."
+        tags: [se-pasiva]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Observou-se um aumento da temperatura." }
+        distractors: ["fue", "aumentó"]
+        solution: { accepted: ["Se observó un aumento de la temperatura."] }
+        tags: [se-pasiva]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Se ha demostrado que dormir mejora la memoria." }
+        options: ["Se ha demostrado que dormir mejora la memoria.", "Se ha demostrado que dormir empeora la memoria.", "No se ha demostrado que dormir mejore la memoria."]
+        solution: { index: 0 }
+        tags: [se-pasiva, listening]
+  - title: "Cautela"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Es probable que ___ otros factores. (haber)" }
+        options: ["haya", "hay", "habrá"]
+        solution: { accepted: ["haya"] }
+        tags: [hedging, subjuntivo]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A mudança pode ser devido ao calor." }
+        solution: { accepted: ["El cambio podría deberse al calor.", "El cambio puede deberse al calor."] }
+        items: ["podría deberse a"]
+        tags: [hedging]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, o que o cientista diz sobre o estresse?" }
+        options: ["Pode ser uma causa, mas há outros fatores", "É a única causa", "Não tem relação"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Tudo indica que os cientistas estão certos." }
+        solution: { accepted: ["Todo indica que los científicos tienen razón.", "Todo indica que los científicos están en lo cierto."] }
+        items: ["científico"]
+        tags: [hedging]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "La muestra incluía mil personas de distintas edades." }
+        solution: { accepted: ["La muestra incluía mil personas de distintas edades.", "La muestra incluía 1000 personas de distintas edades."] }
+        tags: [science, listening]
