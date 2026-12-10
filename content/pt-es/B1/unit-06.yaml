@@ -26,6 +26,11 @@ items:
   - { kind: word, term: "bosque", translation: "floresta / bosque", example: "Los bosques están en peligro." }
   - { kind: word, term: "coche", translation: "carro", example: "Voy en bici, no en coche." }
   - { kind: word, term: "grave", translation: "grave / sério", example: "Es un problema grave." }
+  - { kind: word, term: "energía", translation: "energia", example: "Hay que ahorrar energía." }
+  - { kind: word, term: "plástico", translation: "plástico", example: "Uso menos plástico." }
+  - { kind: word, term: "reducir", translation: "reduzir", example: "Tenemos que reducir la basura." }
+  - { kind: word, term: "temperatura", translation: "temperatura", example: "La temperatura sube cada año." }
+  - { kind: word, term: "sequía", translation: "seca", example: "La sequía afecta al campo." }
 story:
   title: "Debate en clase"
   lines:
@@ -60,6 +65,10 @@ lessons:
         prompt: { audioText: "La contaminación es un problema grave." }
         solution: { accepted: ["La contaminación es un problema grave."] }
         tags: [environment, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["sequía", "seca"], ["basura", "lixo"], ["bosque", "floresta"], ["contaminación", "poluição"]], tags: [environment] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Basura' quer dizer…" }, options: ["lixo", "vassoura", "besteira"], solution: { index: 0 }, tags: [environment, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La temperatura sube cada año." }, options: ["La temperatura sube cada año.", "La temperatura baja cada año.", "La temperatura sube cada día."], solution: { index: 0 }, tags: [environment, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A seca afeta o campo." }, solution: { accepted: ["La sequía afecta al campo.", "La sequía afecta el campo."] }, tags: [environment] }
   - title: "É preciso"
     exercises:
       - type: FILL_BLANK
@@ -90,6 +99,10 @@ lessons:
         options: ["Hay que usar menos el coche.", "Hay que usar más el coche.", "Hay que comprar menos coches."]
         solution: { index: 0 }
         tags: [hay-que, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ que ahorrar energía." }, options: ["Hay", "Tiene", "Es"], solution: { accepted: ["Hay"] }, tags: [hay-que] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Nosotros ___ que reducir la basura." }, options: ["tenemos", "hay", "debemos de"], solution: { accepted: ["tenemos"] }, explanation: "*Hay que* é impessoal. Com sujeito: *tenemos que*.", tags: [hay-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "É preciso usar menos plástico." }, solution: { accepted: ["Hay que usar menos plástico."] }, tags: [hay-que] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay que reciclar la basura." }, solution: { accepted: ["Hay que reciclar la basura."] }, tags: [hay-que, listening] }
   - title: "Opinião"
     exercises:
       - type: FILL_BLANK
@@ -113,6 +126,9 @@ lessons:
         prompt: { text: "Não acho que seja fácil." }
         solution: { accepted: ["No creo que sea fácil.", "No pienso que sea fácil."] }
         tags: [opinion, subjuntivo]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No creo que ___ fácil. (ser)" }, options: ["sea", "es", "será"], solution: { accepted: ["sea"] }, explanation: "*Creo que* + indicativo; *no creo que* + subjuntivo.", tags: [opinion] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Na minha opinião, o problema é grave." }, solution: { accepted: ["En mi opinión, el problema es grave.", "Para mí, el problema es grave."] }, tags: [opinion] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Creo que tienes razón." }, options: ["Creo que tienes razón.", "No creo que tengas razón.", "Creo que tengo razón."], solution: { index: 0 }, tags: [opinion, listening] }
   - title: "O futuro"
     exercises:
       - type: FILL_BLANK
@@ -148,3 +164,8 @@ lessons:
         prompt: { audioText: "El cambio climático nos afecta a todos." }
         solution: { accepted: ["El cambio climático nos afecta a todos."] }
         tags: [environment, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "En 2050 ___ menos agua. (haber)" }, options: ["habrá", "haberá", "hay"], solution: { accepted: ["habrá"] }, tags: [future] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Los coches ___ eléctricos. (ser)" }, options: ["serán", "serían", "seran"], solution: { accepted: ["serán"] }, tags: [future] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Teremos que reduzir a poluição." }, solution: { accepted: ["Tendremos que reducir la contaminación."] }, tags: [future] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No futuro haverá mais florestas." }, distractors: ["hay", "habría"], solution: { accepted: ["En el futuro habrá más bosques."] }, tags: [future] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mañana hará mucho calor." }, options: ["Mañana hará mucho calor.", "Mañana hace mucho calor.", "Mañana hará mucho frío."], solution: { index: 0 }, tags: [future, listening] }

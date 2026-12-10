@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "todos los días", translation: "todos os dias", example: "Jugaba todos los días." }
   - { kind: word, term: "tímido", translation: "tímido", example: "Era muy tímido." }
   - { kind: word, term: "juguete", translation: "brinquedo", example: "Mi juguete favorito era una pelota." }
+  - { kind: word, term: "travieso", translation: "levado / arteiro", example: "De pequeño era muy travieso." }
+  - { kind: word, term: "recreo", translation: "recreio", example: "En el recreo jugábamos al fútbol." }
+  - { kind: word, term: "bicicleta", translation: "bicicleta", example: "Iba al colegio en bicicleta." }
+  - { kind: word, term: "vacas", translation: "vacas", example: "En el campo había muchas vacas." }
 story:
   title: "Recuerdos"
   lines:
@@ -63,6 +67,10 @@ lessons:
         prompt: { audioText: "De niño era muy tímido." }
         solution: { accepted: ["De niño era muy tímido."] }
         tags: [imperfecto, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["travieso", "arteiro"], ["recreo", "recreio"], ["colegio", "escola"], ["juguete", "brinquedo"]], tags: [childhood] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Colegio' em espanhol é…" }, options: ["escola", "colega", "faculdade"], solution: { index: 0 }, tags: [childhood, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Iba al colegio en bicicleta." }, options: ["Iba al colegio en bicicleta.", "Voy al colegio en bicicleta.", "Iba al colegio en autobús."], solution: { index: 0 }, tags: [imperfecto, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quando eu era pequeno, era muito levado." }, solution: { accepted: ["Cuando era pequeño, era muy travieso.", "De pequeño era muy travieso.", "Cuando era niño, era muy travieso."] }, tags: [imperfecto] }
   - title: "O imperfeito"
     exercises:
       - type: FILL_BLANK
@@ -99,6 +107,10 @@ lessons:
         prompt: { text: "Antes não havia internet." }
         solution: { accepted: ["Antes no había internet."] }
         tags: [imperfecto]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "En el recreo ___ al fútbol. (jugar, nosotros)" }, options: ["jugábamos", "jugamos ayer", "jugábais"], solution: { accepted: ["jugábamos"] }, tags: [imperfecto] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mis abuelos ___ en el campo. (vivir)" }, options: ["vivían", "vivíamos", "vivió"], solution: { accepted: ["vivían"] }, tags: [imperfecto] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "En el campo había muchas vacas." }, solution: { accepted: ["En el campo había muchas vacas."] }, tags: [imperfecto, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Imperfeito de 'ver' (yo):" }, options: ["veía", "vía", "vei"], solution: { index: 0 }, explanation: "Só três verbos são irregulares no imperfeito: *ser* (era), *ir* (iba), *ver* (veía).", tags: [imperfecto] }
   - title: "Costumava"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -128,6 +140,9 @@ lessons:
         options: ["Solía leer antes de dormir.", "Suelo leer antes de dormir.", "Solía comer antes de dormir."]
         solution: { index: 0 }
         tags: [soler, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Los domingos ___ comer en casa de mi abuela. (soler)" }, options: ["solíamos", "solemos ayer", "sueles"], solution: { accepted: ["solíamos"] }, tags: [soler] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Antes eu costumava ler muito." }, solution: { accepted: ["Antes solía leer mucho.", "Antes leía mucho."] }, tags: [soler] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Solía ir a la playa en verano." }, options: ["Solía ir a la playa en verano.", "Suelo ir a la playa en verano.", "Solía ir al campo en verano."], solution: { index: 0 }, tags: [soler, listening] }
   - title: "Cenário e fato"
     exercises:
       - type: FILL_BLANK
@@ -163,3 +178,7 @@ lessons:
         prompt: { audioText: "Vivíamos en el campo." }
         solution: { accepted: ["Vivíamos en el campo."] }
         tags: [imperfecto, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Yo ___ en el recreo cuando sonó el timbre." }, options: ["estaba", "estuve", "estoy"], solution: { accepted: ["estaba"] }, explanation: "Cenário (*estaba*) + fato que interrompe (*sonó*).", tags: [imperfecto-indefinido] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Llovía mucho cuando ___ a casa. (llegar, yo)" }, options: ["llegué", "llegaba", "llego"], solution: { accepted: ["llegué"] }, tags: [imperfecto-indefinido] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu dormia quando o telefone tocou." }, solution: { accepted: ["Dormía cuando sonó el teléfono.", "Estaba durmiendo cuando sonó el teléfono.", "Yo dormía cuando sonó el teléfono."] }, tags: [imperfecto-indefinido] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Era uma tarde fria e de repente começou a nevar." }, distractors: ["empezaba", "fue"], solution: { accepted: ["Era una tarde fría y de repente empezó a nevar."] }, tags: [imperfecto-indefinido] }

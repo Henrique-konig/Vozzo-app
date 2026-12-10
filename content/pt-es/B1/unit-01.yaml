@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "experiencia", translation: "experiência", example: "Tengo experiencia en atención al cliente." }
   - { kind: word, term: "despedir", translation: "demitir", example: "La empresa despidió a diez personas." }
   - { kind: word, term: "contratar", translation: "contratar", example: "Van a contratar a dos personas." }
+  - { kind: word, term: "horario", translation: "horário", example: "Tengo un horario flexible." }
+  - { kind: word, term: "vacaciones", translation: "férias", example: "Tengo veintidós días de vacaciones." }
+  - { kind: word, term: "ascenso", translation: "promoção (no trabalho)", example: "Me han dado un ascenso." }
+  - { kind: word, term: "reunión", translation: "reunião", example: "La reunión empieza a las diez." }
 story:
   title: "La entrevista"
   lines:
@@ -64,6 +68,10 @@ lessons:
         prompt: { audioText: "Mi jefe es muy exigente." }
         solution: { accepted: ["Mi jefe es muy exigente."] }
         tags: [work, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["horario", "horário"], ["vacaciones", "férias"], ["ascenso", "promoção"], ["reunión", "reunião"]], tags: [work] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Sueldo' é…" }, options: ["salário", "solda", "saldo"], solution: { index: 0 }, tags: [work, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La reunión empieza a las diez." }, options: ["La reunión empieza a las diez.", "La reunión termina a las diez.", "La reunión empieza a las doce."], solution: { index: 0 }, tags: [work, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu tenho um horário flexível." }, solution: { accepted: ["Tengo un horario flexible."] }, tags: [work] }
   - title: "Já trabalhei"
     exercises:
       - type: FILL_BLANK
@@ -100,6 +108,10 @@ lessons:
         prompt: { audioText: "He trabajado en ventas." }
         solution: { accepted: ["He trabajado en ventas."] }
         tags: [preterito-perfecto, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Este año ___ un ascenso. (me dar)" }, options: ["me han dado", "me dieron ayer", "me dan"], solution: { accepted: ["me han dado"] }, explanation: "*Este año* ainda não acabou: na Espanha, pretérito perfecto.", tags: [preterito-perfecto] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Alguna vez ___ en el extranjero? (trabajar, tú)" }, options: ["has trabajado", "ha trabajado", "trabajaste ayer"], solution: { accepted: ["has trabajado"] }, tags: [preterito-perfecto] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu nunca trabalhei numa empresa grande." }, solution: { accepted: ["Nunca he trabajado en una empresa grande.", "No he trabajado nunca en una empresa grande.", "Nunca trabajé en una empresa grande."] }, tags: [preterito-perfecto] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me han dado un ascenso." }, solution: { accepted: ["Me han dado un ascenso."] }, tags: [preterito-perfecto, listening] }
   - title: "Há quanto tempo?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -129,6 +141,10 @@ lessons:
         options: ["Garçom com experiência", "Camareira de hotel", "Cozinheiro sem experiência"]
         solution: { index: 0 }
         tags: [se-impersonal]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ tres años en esta empresa." }, options: ["Llevo", "Hago", "Estoy"], solution: { accepted: ["Llevo"] }, tags: [llevar-tiempo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Há quanto tempo você trabalha aqui?" }, solution: { accepted: ["¿Cuánto tiempo llevas trabajando aquí?", "¿Cuánto tiempo hace que trabajas aquí?", "¿Desde cuándo trabajas aquí?"] }, tags: [llevar-tiempo] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Llevo dos años buscando trabajo." }, options: ["Llevo dos años buscando trabajo.", "Llevo doce años buscando trabajo.", "Llevo dos meses buscando trabajo."], solution: { index: 0 }, tags: [llevar-tiempo, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Faz cinco anos que moro em Madri." }, distractors: ["hago", "desde"], solution: { accepted: ["Hace cinco años que vivo en Madrid."] }, tags: [llevar-tiempo] }
   - title: "A entrevista"
     exercises:
       - type: MATCH_PAIRS
@@ -161,3 +177,7 @@ lessons:
         prompt: { audioText: "Llevo tres años en esta empresa." }
         solution: { accepted: ["Llevo tres años en esta empresa.", "Llevo 3 años en esta empresa."] }
         tags: [llevar-tiempo, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Se ___ camareros con experiencia." }, options: ["buscan", "busca", "buscamos"], solution: { accepted: ["buscan"] }, explanation: "Com plural (*camareros*), o verbo vai ao plural: *se buscan*.", tags: [se-impersonal] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tenho vinte e dois dias de férias." }, solution: { accepted: ["Tengo veintidós días de vacaciones."] }, tags: [work] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Na entrevista perguntam: '¿Cuáles son sus puntos fuertes?'. Querem saber…" }, options: ["suas qualidades", "seu salário", "seu horário"], solution: { index: 0 }, tags: [interview] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mañana tengo una entrevista de trabajo." }, options: ["Mañana tengo una entrevista de trabajo.", "Mañana tengo una reunión de trabajo.", "Ayer tuve una entrevista de trabajo."], solution: { index: 0 }, tags: [interview, listening] }

@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "rizado", translation: "cacheado", example: "Tiene el pelo rizado." }
   - { kind: word, term: "terco", translation: "teimoso", example: "Mi abuelo es muy terco." }
   - { kind: word, term: "amable", translation: "gentil", example: "La profesora es muy amable." }
+  - { kind: word, term: "moreno", translation: "moreno / de cabelo escuro", example: "Mi hermano es moreno." }
+  - { kind: word, term: "calvo", translation: "careca", example: "Mi padre es calvo." }
+  - { kind: word, term: "alegre", translation: "alegre", example: "Es una persona muy alegre." }
+  - { kind: word, term: "vago", translation: "preguiçoso", example: "No seas vago y ayúdame." }
 story:
   title: "¿Quién es?"
   lines:
@@ -69,6 +73,10 @@ lessons:
         prompt: { audioText: "Es alta y delgada." }
         solution: { accepted: ["Es alta y delgada."] }
         tags: [appearance, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["calvo", "careca"], ["gafas", "óculos"], ["pelo rizado", "cabelo cacheado"], ["barba", "barba cheia"]], tags: [appearance] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tiene los ojos verdes y el pelo largo." }, options: ["Tiene los ojos verdes y el pelo largo.", "Tiene los ojos azules y el pelo largo.", "Tiene los ojos verdes y el pelo corto."], solution: { index: 0 }, tags: [appearance, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu pai é careca e usa óculos." }, solution: { accepted: ["Mi padre es calvo y lleva gafas.", "Mi padre es calvo y usa gafas."] }, tags: [appearance, tener-llevar] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mi hermano ___ barba." }, options: ["tiene", "es", "está"], solution: { accepted: ["tiene"] }, tags: [tener-llevar] }
   - title: "Personalidade"
     exercises:
       - type: MATCH_PAIRS
@@ -98,6 +106,10 @@ lessons:
         solution: { accepted: ["Mi abuelo es muy terco."] }
         commonErrorKeys: [muy-mucho]
         tags: [personality]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Vago' em espanhol é…" }, options: ["preguiçoso", "impreciso", "vazio"], solution: { index: 0 }, tags: [personality, false-friends] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["alegre", "feliz por natureza"], ["vago", "preguiçoso"], ["terco", "teimoso"], ["amable", "gentil"]], tags: [personality] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es una persona muy alegre." }, solution: { accepted: ["Es una persona muy alegre."] }, tags: [personality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ela é simpática, mas um pouco teimosa." }, solution: { accepted: ["Es simpática, pero un poco terca.", "Ella es simpática, pero un poco terca."] }, tags: [personality] }
   - title: "Ser ou estar"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -129,6 +141,10 @@ lessons:
         options: ["é chato", "está entediado", "está bravo"]
         solution: { index: 0 }
         tags: [ser-estar]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hoy Ana ___ muy guapa con ese vestido." }, options: ["está", "es", "tiene"], solution: { accepted: ["está"] }, explanation: "*Está guapa* = está bonita hoje. *Es guapa* = é bonita.", tags: [ser-estar-adjectives] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Este niño ___ muy listo: aprende todo rápido." }, options: ["es", "está", "tiene"], solution: { accepted: ["es"] }, tags: [ser-estar-adjectives] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estoy aburrido' significa…" }, options: ["Estou entediado.", "Sou chato.", "Estou bravo."], solution: { index: 0 }, tags: [ser-estar-adjectives] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La sopa está rica." }, options: ["La sopa está rica.", "La sopa es rica.", "La sopa está fría."], solution: { index: 0 }, tags: [ser-estar-adjectives, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: WORD_BANK
@@ -157,3 +173,7 @@ lessons:
         prompt: { audioText: "Tu vecino es muy simpático." }
         solution: { accepted: ["Tu vecino es muy simpático."] }
         tags: [personality, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es el chico ___ lleva gafas." }, options: ["que", "quien", "cual"], solution: { accepted: ["que"] }, tags: [relative-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mulher que tem o cabelo cacheado é a minha chefe." }, solution: { accepted: ["La mujer que tiene el pelo rizado es mi jefa."] }, tags: [relative-que] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Meu irmão é moreno e alto." }, distractors: ["está", "lleva"], solution: { accepted: ["Mi hermano es moreno y alto."] }, tags: [appearance] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es la chica que lleva una camisa roja." }, options: ["Es la chica que lleva una camisa roja.", "Es la chica que lleva una falda roja.", "Es el chico que lleva una camisa roja."], solution: { index: 0 }, tags: [relative-que, listening] }

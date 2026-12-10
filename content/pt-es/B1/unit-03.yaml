@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "espero que", translation: "espero que", example: "Espero que estés bien." }
   - { kind: word, term: "ganas", translation: "vontade", example: "Tengo ganas de ir al concierto." }
   - { kind: word, term: "estupendo", translation: "ótimo", example: "¡Estupendo! Nos vemos allí." }
+  - { kind: word, term: "orgulloso", translation: "orgulhoso", example: "Estoy muy orgulloso de ti." }
+  - { kind: word, term: "preocupado", translation: "preocupado", example: "Estoy preocupado por el examen." }
+  - { kind: word, term: "celoso", translation: "ciumento", example: "Mi perro se pone celoso." }
+  - { kind: word, term: "afición", translation: "hobby / paixão", example: "Mi afición es la fotografía." }
 story:
   title: "¿Quedamos?"
   lines:
@@ -70,6 +74,11 @@ lessons:
         prompt: { audioText: "Estoy contento con el resultado." }
         solution: { accepted: ["Estoy contento con el resultado."] }
         tags: [emotions, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["orgulloso", "orgulhoso"], ["preocupado", "preocupada"], ["celoso", "ciumento"], ["enfadado", "bravo"]], tags: [emotions] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Estoy enfadado' quer dizer…" }, options: ["Estou bravo.", "Estou enfadonho.", "Estou cansado."], solution: { index: 0 }, tags: [emotions, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Estoy muy orgulloso de ti." }, options: ["Estoy muy orgulloso de ti.", "Estoy muy preocupado por ti.", "Estoy muy contento contigo."], solution: { index: 0 }, tags: [emotions, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Cuando hablo en público me ___ nervioso." }, options: ["pongo", "quedo", "hago"], solution: { accepted: ["pongo"] }, tags: [ponerse] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estou preocupado com a prova." }, solution: { accepted: ["Estoy preocupado por el examen.", "Estoy preocupada por el examen."] }, tags: [emotions] }
   - title: "Tempo livre"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -99,6 +108,9 @@ lessons:
         options: ["Los domingos hago senderismo.", "Los domingos voy al cine.", "Los sábados hago senderismo."]
         solution: { index: 0 }
         tags: [free-time, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu hobby é a fotografia." }, solution: { accepted: ["Mi afición es la fotografía.", "Mi hobby es la fotografía."] }, tags: [free-time] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "En mi tiempo libre hago senderismo." }, solution: { accepted: ["En mi tiempo libre hago senderismo."] }, tags: [free-time, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Tengo ganas de ir al cine' quer dizer…" }, options: ["Estou com vontade de ir ao cinema.", "Ganhei ingressos para o cinema.", "Tenho que ir ao cinema."], solution: { index: 0 }, tags: [free-time] }
   - title: "Marcar"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -122,6 +134,9 @@ lessons:
         prompt: { text: "Ótimo! Nos vemos lá." }
         solution: { accepted: ["¡Estupendo! Nos vemos allí.", "¡Estupendo! Nos vemos allá."] }
         tags: [quedar]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿___ el sábado para cenar?" }, options: ["Quedamos", "Quedamos en", "Marcamos de"], solution: { accepted: ["Quedamos"] }, tags: [quedar] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A gente se encontra às oito na praça?" }, solution: { accepted: ["¿Quedamos a las ocho en la plaza?"] }, tags: [quedar] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo siento, no puedo quedar hoy." }, options: ["Lo siento, no puedo quedar hoy.", "Lo siento, no puedo quedarme hoy.", "Lo siento, hoy puedo quedar."], solution: { index: 0 }, tags: [quedar, listening] }
   - title: "Espero que…"
     exercises:
       - type: FILL_BLANK
@@ -157,3 +172,8 @@ lessons:
         prompt: { audioText: "Me alegra que vengas." }
         solution: { accepted: ["Me alegra que vengas."] }
         tags: [subjuntivo, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Espero que ___ bien el examen. (salir, tú)" }, options: ["te salga", "te sale", "te salió"], solution: { accepted: ["te salga"] }, explanation: "*Espero que* pede subjuntivo.", tags: [subjuntivo-emocion] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me alegra que ___ aquí. (estar, tú)" }, options: ["estés", "estás", "estar"], solution: { accepted: ["estés"] }, tags: [subjuntivo-emocion] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Espero que você goste." }, solution: { accepted: ["Espero que te guste.", "Espero que le guste."] }, tags: [subjuntivo-emocion] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fico triste que você não venha." }, distractors: ["vienes", "pongo"], solution: { accepted: ["Me pone triste que no vengas."] }, tags: [subjuntivo-emocion] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ojalá haga buen tiempo." }, options: ["Ojalá haga buen tiempo.", "Ojalá hace buen tiempo.", "Ojalá haga mal tiempo."], solution: { index: 0 }, tags: [subjuntivo-emocion, listening] }
