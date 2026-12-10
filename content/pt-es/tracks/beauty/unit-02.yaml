@@ -25,6 +25,10 @@ items:
   - { kind: word, term: "lima", translation: "lixa de unha", example: "Uso una lima suave." }
   - { kind: word, term: "picor", translation: "coceira", example: "Si siente picor, avíseme." }
   - { kind: word, term: "rubio", translation: "loiro", example: "Un rubio ceniza le quedaría bien." }
+  - { kind: word, term: "pedicura", translation: "pedicure", example: "¿Quiere también pedicura?" }
+  - { kind: word, term: "tono", translation: "tom", example: "Un tono más claro, por favor." }
+  - { kind: word, term: "canas", translation: "cabelos brancos", example: "Quiero cubrir las canas." }
+  - { kind: word, term: "guantes", translation: "luvas", example: "Me pongo los guantes para el tinte." }
 story:
   title: "Mechas y manicura"
   lines:
@@ -60,6 +64,9 @@ lessons:
         prompt: { audioText: "¿Qué tinte usa normalmente?" }
         solution: { accepted: ["¿Qué tinte usa normalmente?"] }
         tags: [beauty, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["canas", "cabelos brancos"], ["tono", "tom"], ["mechas", "luzes"], ["raíz", "raiz"]], tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quiero cubrir las canas." }, options: ["Quiero cubrir las canas.", "Quiero cortar las canas.", "Quiero cubrir las raíces."], solution: { index: 0 }, tags: [beauty, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Um tom mais claro, por favor." }, solution: { accepted: ["Un tono más claro, por favor."] }, tags: [beauty] }
   - title: "Segurança"
     exercises:
       - type: FILL_BLANK
@@ -90,6 +97,9 @@ lessons:
         prompt: { text: "Primeiro fazemos um teste de alergia." }
         solution: { accepted: ["Primero hacemos una prueba de alergia."] }
         tags: [beauty]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Antes del tinte, es necesario que ___ una prueba de alergia. (hacer, nós)" }, options: ["hagamos", "hacemos", "haremos"], solution: { accepted: ["hagamos"] }, tags: [beauty] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloco as luvas para a tintura." }, solution: { accepted: ["Me pongo los guantes para el tinte."] }, tags: [beauty] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Si nota picor, avíseme." }, solution: { accepted: ["Si nota picor, avíseme."] }, tags: [beauty, listening] }
   - title: "Manicure"
     exercises:
       - type: MATCH_PAIRS
@@ -117,6 +127,8 @@ lessons:
         prompt: { text: "A senhora quer manicure também?" }
         solution: { accepted: ["¿Quiere manicura también?", "¿Quiere también manicura?"] }
         tags: [nails]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Oferecer pedicure à cliente:" }, options: ["¿Quiere también pedicura?", "¿Quiere también los pies?", "¿Quiere pedir cura?"], solution: { index: 0 }, tags: [beauty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Primero limo y luego pongo el esmalte." }, options: ["Primero limo y luego pongo el esmalte.", "Primero pongo el esmalte y luego limo.", "Primero corto y luego pongo el esmalte."], solution: { index: 0 }, tags: [beauty, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -138,3 +150,4 @@ lessons:
         prompt: { audioText: "Para ese rubio hay que decolorar." }
         solution: { accepted: ["Para ese rubio hay que decolorar."] }
         tags: [beauty, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "As unhas de gel duram três semanas." }, distractors: ["esmalte", "días"], solution: { accepted: ["Las uñas de gel duran tres semanas."] }, tags: [beauty] }

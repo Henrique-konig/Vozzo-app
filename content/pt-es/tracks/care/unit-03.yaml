@@ -25,6 +25,10 @@ items:
   - { kind: word, term: "desorientado", translation: "desorientado", example: "Hoy estaba un poco desorientado." }
   - { kind: phrase, term: "lo noto", translation: "acho ele / percebo ele", example: "Lo noto más cansado." }
   - { kind: word, term: "apetito", translation: "apetite", example: "Ha perdido el apetito." }
+  - { kind: word, term: "ducha", translation: "chuveiro / banho", example: "Le ayudo con la ducha por la mañana." }
+  - { kind: word, term: "mareo", translation: "tontura", example: "Hoy ha tenido un mareo." }
+  - { kind: word, term: "fisioterapia", translation: "fisioterapia", example: "Los martes tiene fisioterapia." }
+  - { kind: word, term: "acompañar", translation: "acompanhar", example: "La acompaño al médico." }
 story:
   title: "Informe para la familia"
   lines:
@@ -60,6 +64,9 @@ lessons:
         prompt: { audioText: "Hay que evitar las caídas." }
         solution: { accepted: ["Hay que evitar las caídas."] }
         tags: [elderly-care, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["andador", "andador (apoio para andar)"], ["silla de ruedas", "cadeira de rodas"], ["ducha", "chuveiro"], ["acompañar", "acompanhar"]], tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le ayudo con la ducha por la mañana." }, options: ["Le ayudo con la ducha por la mañana.", "Le ayudo con la ducha por la noche.", "Le ayudo con la comida por la mañana."], solution: { index: 0 }, tags: [care, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu a acompanho ao médico." }, solution: { accepted: ["La acompaño al médico.", "Le acompaño al médico."] }, tags: [care] }
   - title: "Remédios"
     exercises:
       - type: MATCH_PAIRS
@@ -87,6 +94,9 @@ lessons:
         options: ["No se salte ninguna dosis.", "No tome ninguna dosis.", "Tome dos dosis."]
         solution: { index: 0 }
         tags: [medication, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es importante que ___ la pastilla con comida. (tomar, ela)" }, options: ["tome", "toma", "tomará"], solution: { accepted: ["tome"] }, tags: [care] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Los martes tiene fisioterapia." }, solution: { accepted: ["Los martes tiene fisioterapia."] }, tags: [care, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Le he tomado la tensión' quer dizer…" }, options: ["Medi a pressão dela.", "Deixei ela tensa.", "Ela tomou o remédio."], solution: { index: 0 }, tags: [care] }
   - title: "Relatar à família"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -109,6 +119,9 @@ lessons:
         prompt: { text: "Hoje ele estava um pouco desorientado." }
         solution: { accepted: ["Hoy estaba un poco desorientado."] }
         tags: [notar]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Hoje ela teve uma tontura." }, solution: { accepted: ["Hoy ha tenido un mareo.", "Hoy tuvo un mareo."] }, tags: [care] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Lo noto más ___ que ayer. (desorientado)" }, options: ["desorientado", "desorientada", "desorientar"], solution: { accepted: ["desorientado"] }, tags: [care] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ha comido poco; no tiene apetito." }, options: ["Ha comido poco; no tiene apetito.", "Ha comido mucho; tiene apetito.", "No ha comido; tiene sueño."], solution: { index: 0 }, tags: [care, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -130,3 +143,4 @@ lessons:
         prompt: { audioText: "Lo llevo en silla de ruedas al parque." }
         solution: { accepted: ["Lo llevo en silla de ruedas al parque."] }
         tags: [elderly-care, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ela não caiu, mas teve uma tontura." }, distractors: ["caída", "tiene"], solution: { accepted: ["No se ha caído, pero ha tenido un mareo."] }, tags: [care] }
