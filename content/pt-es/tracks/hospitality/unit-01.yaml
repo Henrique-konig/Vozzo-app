@@ -1,0 +1,71 @@
+course: pt-es
+track: hospitality
+level: A2
+unit: 1
+status: reviewed
+title: "Cocina y recepción"
+goal: "Consigo trabalhar na cozinha e na recepção de hotel em espanhol"
+grammar:
+  - key: condicional-cortes
+    note: "Atendimento educado usa o condicional: *¿Querría…?*, *¿Podría firmar aquí?*, *¿Le gustaría…?*"
+    contrast: "*¿Quiere?* é correto, mas *¿Querría?* ou *¿Le gustaría?* soa mais cortês no balcão."
+  - key: gritos-cocina
+    note: "Na cozinha: *¡Sí, chef!*, *¡Cuidado, que quema!* (cuidado, quente), *¡Detrás!* (atrás de você), *¡Servicio!* (prato pronto para servir)."
+    contrast: "*¡Detrás!* é aviso de segurança, não pedido de licença. Responda parando, não virando."
+items:
+  - { kind: word, term: "recepción", translation: "recepção", example: "La recepción está abierta las veinticuatro horas." }
+  - { kind: word, term: "huésped", translation: "hóspede", example: "El huésped de la 204 quiere toallas." }
+  - { kind: phrase, term: "desayuno incluido", translation: "café da manhã incluso", example: "La habitación tiene desayuno incluido." }
+  - { kind: word, term: "ascensor", translation: "elevador", example: "El ascensor está a la derecha." }
+  - { kind: word, term: "toalla", translation: "toalha", example: "¿Me trae otra toalla?" }
+  - { kind: word, term: "camarero", translation: "garçom", example: "El camarero toma nota." }
+  - { kind: word, term: "cocinero", translation: "cozinheiro", example: "Soy cocinero en un hotel." }
+  - { kind: word, term: "carta", translation: "cardápio", example: "Aquí tiene la carta." }
+  - { kind: phrase, term: "plato del día", translation: "prato do dia", example: "El plato del día es paella." }
+  - { kind: phrase, term: "¿qué le pongo?", translation: "o que vai querer?", example: "Buenas, ¿qué le pongo?" }
+  - { kind: phrase, term: "¡sí, chef!", translation: "sim, chef!", example: "—¡Dos ensaladas! —¡Sí, chef!" }
+  - { kind: phrase, term: "¡que quema!", translation: "cuidado, está quente!", example: "¡Cuidado, que quema!" }
+  - { kind: word, term: "¡detrás!", translation: "atrás de você!", example: "¡Detrás! Paso con la olla." }
+  - { kind: word, term: "sartén", translation: "frigideira", example: "Pon la sartén al fuego." }
+  - { kind: word, term: "cuchillo", translation: "faca", example: "Este cuchillo corta muy bien." }
+  - { kind: word, term: "firmar aquí", translation: "assinar aqui", example: "¿Podría firmar aquí, por favor?" }
+story:
+  title: "Un día en el hotel"
+  lines:
+    - { speaker: "Recepcionista", text: "Buenas tardes. ¿Tiene reserva?", translation: "Boa tarde. Tem reserva?" }
+    - { speaker: "Huésped", text: "Sí, a nombre de Paula Ortiz.", translation: "Sim, em nome de Paula Ortiz." }
+    - { speaker: "Recepcionista", text: "Perfecto. Habitación 204, con desayuno incluido. ¿Podría firmar aquí?", translation: "Perfeito. Quarto 204, com café incluso. Poderia assinar aqui?" }
+    - { speaker: "Chef", text: "¡Dos platos del día para la mesa seis!", translation: "Dois pratos do dia para a mesa seis!" }
+    - { speaker: "Diego", text: "¡Sí, chef! ¡Detrás, que quema!", translation: "Sim, chef! Atrás, está quente!" }
+    - { speaker: "Chef", text: "¡Servicio!", translation: "Pode servir!" }
+lessons:
+  - title: "Recepção"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["huésped", "hóspede"], ["ascensor", "elevador"], ["toalla", "toalha"], ["recepción", "recepção"]], tags: [hospitality] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿___ firmar aquí, por favor? (poderia)" }, options: ["Podría", "Puedo", "Pudo"], solution: { accepted: ["Podría"] }, tags: [condicional-cortes] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El ascensor está a la derecha." }, options: ["El ascensor está a la derecha.", "El ascensor está a la izquierda.", "La escalera está a la derecha."], solution: { index: 0 }, tags: [hospitality, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "O quarto tem café da manhã incluso." }, solution: { accepted: ["La habitación tiene desayuno incluido.", "La habitación tiene el desayuno incluido."] }, tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mais cortês no balcão:" }, options: ["¿Le gustaría un taxi?", "¿Quieres taxi?", "¿Taxi o qué?"], solution: { index: 0 }, tags: [condicional-cortes] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Me trae otra toalla?" }, solution: { accepted: ["¿Me trae otra toalla?"] }, tags: [hospitality, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "O hóspede do 204 quer toalhas." }, distractors: ["quieren", "toalla"], solution: { accepted: ["El huésped de la 204 quiere toallas."] }, tags: [hospitality] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, qual é o quarto da Paula?" }, options: ["204", "206", "402"], solution: { index: 0 }, tags: [reading] }
+  - title: "Cozinha"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["sartén", "frigideira"], ["cuchillo", "faca"], ["cocinero", "cozinheiro"], ["olla", "panela"]], tags: [kitchen] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Na cozinha alguém grita '¡Detrás!'. Você…" }, options: ["para e não vira de repente", "vira para trás rápido", "vai para trás do balcão"], solution: { index: 0 }, tags: [gritos-cocina] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¡Cuidado, que quema!" }, options: ["¡Cuidado, que quema!", "¡Cuidado, que cae!", "¡Cuidado, que corta!"], solution: { index: 0 }, tags: [gritos-cocina, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pon la ___ al fuego." }, options: ["sartén", "carta", "toalla"], solution: { accepted: ["sartén"] }, tags: [kitchen] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Sim, chef!" }, solution: { accepted: ["¡Sí, chef!", "Sí, chef."] }, tags: [gritos-cocina] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este cuchillo corta muy bien." }, solution: { accepted: ["Este cuchillo corta muy bien."] }, tags: [kitchen, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Atrás! Estou passando com a panela." }, distractors: ["sartén", "pasa"], solution: { accepted: ["¡Detrás! Paso con la olla."] }, tags: [gritos-cocina] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O chef grita '¡Servicio!'. Quer dizer…" }, options: ["O prato está pronto para servir.", "Alguém tem que limpar.", "O turno acabou."], solution: { index: 0 }, tags: [gritos-cocina] }
+  - title: "No salão"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["carta", "cardápio"], ["camarero", "garçom"], ["plato del día", "prato do dia"], ["¿qué le pongo?", "o que vai querer?"]], tags: [dining] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'La carta' no restaurante é…" }, options: ["o cardápio", "a conta", "a carta de vinhos só"], solution: { index: 0 }, tags: [dining, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El plato del día es paella." }, options: ["El plato del día es paella.", "El plato del día es pescado.", "El plato de hoy es pasta."], solution: { index: 0 }, tags: [dining, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Aqui está o cardápio." }, solution: { accepted: ["Aquí tiene la carta."] }, tags: [dining] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Buenas, ¿qué le ___?" }, options: ["pongo", "pone", "pones"], solution: { accepted: ["pongo"] }, tags: [dining] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El camarero toma nota." }, solution: { accepted: ["El camarero toma nota."] }, tags: [dining, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Gostaria de ver o cardápio?" }, distractors: ["quiere", "cuenta"], solution: { accepted: ["¿Le gustaría ver la carta?"] }, tags: [condicional-cortes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sou cozinheiro num hotel." }, solution: { accepted: ["Soy cocinero en un hotel.", "Trabajo de cocinero en un hotel."] }, tags: [dining] }
