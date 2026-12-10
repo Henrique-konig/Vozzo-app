@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "chiste", translation: "piada", example: "Cuéntame un chiste." }
   - { kind: word, term: "juego de palabras", translation: "trocadilho", example: "Es un juego de palabras muy bueno." }
   - { kind: word, term: "madrugar", translation: "acordar cedo", example: "No me gusta madrugar." }
+  - { kind: phrase, term: "perro ladrador, poco mordedor", translation: "cão que ladra não morde", example: "Tranquilo, perro ladrador, poco mordedor." }
+  - { kind: phrase, term: "ojos que no ven, corazón que no siente", translation: "o que os olhos não veem, o coração não sente", example: "No se lo digas: ojos que no ven, corazón que no siente." }
+  - { kind: word, term: "abuelita", translation: "vovozinha", example: "Mi abuelita hace las mejores tortillas." }
+  - { kind: phrase, term: "doble sentido", translation: "duplo sentido", example: "Esa frase tiene doble sentido." }
 story:
   title: "La abuela y sus refranes"
   lines:
@@ -64,6 +68,10 @@ lessons:
         prompt: { audioText: "Mi abuela tiene un refrán para todo." }
         solution: { accepted: ["Mi abuela tiene un refrán para todo."] }
         tags: [refranes, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["más vale tarde que nunca", "antes tarde do que nunca"], ["perro ladrador, poco mordedor", "cão que ladra não morde"], ["dime con quién andas", "diga-me com quem andas"], ["a quien madruga, Dios le ayuda", "Deus ajuda quem cedo madruga"]], tags: [refranes] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Ojos que no ven, corazón que no siente' equivale a…" }, options: ["O que os olhos não veem, o coração não sente.", "Quem vê cara não vê coração.", "Longe dos olhos, perto do coração."], solution: { index: 0 }, tags: [refranes] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tranquilo, perro ladrador, poco mordedor." }, options: ["Tranquilo, perro ladrador, poco mordedor.", "Tranquilo, perro que ladra no muerde.", "Cuidado, perro ladrador, mucho mordedor."], solution: { index: 0 }, tags: [refranes, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Antes tarde do que nunca." }, solution: { accepted: ["Más vale tarde que nunca."] }, tags: [refranes] }
   - title: "Completar o ditado"
     exercises:
       - type: FILL_BLANK
@@ -87,6 +95,10 @@ lessons:
         options: ["En casa de herrero, cuchillo de palo.", "Más vale tarde que nunca.", "A quien madruga, Dios le ayuda."]
         solution: { index: 0 }
         tags: [refranes]
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Camarón que se duerme, se lo lleva la ___." }, options: ["corriente", "marea", "ola"], solution: { accepted: ["corriente"] }, tags: [refranes] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "No hay mal que por bien no ___." }, options: ["venga", "viene", "vaya"], solution: { accepted: ["venga"] }, tags: [refranes] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "En casa de herrero, cuchillo de ___." }, options: ["palo", "plata", "hierro"], solution: { accepted: ["palo"] }, tags: [refranes] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Dime con quién andas y te diré quién eres." }, solution: { accepted: ["Dime con quién andas y te diré quién eres."] }, tags: [refranes, listening] }
   - title: "Duplo sentido e diminutivos"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -115,6 +127,10 @@ lessons:
         prompt: { text: "Me conta uma piada." }
         solution: { accepted: ["Cuéntame un chiste."] }
         tags: [humor]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "No México, 'ahorita' pode significar…" }, options: ["agora mesmo… ou daqui a pouco, ou nunca", "só 'agora mesmo'", "só 'ontem'"], solution: { index: 0 }, tags: [diminutives] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Essa frase tem duplo sentido." }, solution: { accepted: ["Esa frase tiene doble sentido.", "Esa frase tiene un doble sentido."] }, tags: [double-meaning] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mi abuelita hace las mejores tortillas." }, options: ["Mi abuelita hace las mejores tortillas.", "Mi abuela hace las peores tortillas.", "Mi abuelita hacía las mejores tortillas."], solution: { index: 0 }, tags: [diminutives, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Te tomas un ___? (diminutivo carinhoso de café)" }, options: ["cafecito", "cafeíto", "cafezito"], solution: { accepted: ["cafecito"] }, tags: [diminutives] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -137,3 +153,7 @@ lessons:
         prompt: { audioText: "Más vale tarde que nunca." }
         solution: { accepted: ["Más vale tarde que nunca."] }
         tags: [refranes, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não conte para ela: o que os olhos não veem, o coração não sente." }, distractors: ["dices", "ve"], solution: { accepted: ["No se lo digas: ojos que no ven, corazón que no siente."] }, tags: [refranes] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Alguém perde o emprego e depois acha um melhor. Qual ditado combina?" }, options: ["No hay mal que por bien no venga.", "En casa de herrero, cuchillo de palo.", "Camarón que se duerme, se lo lleva la corriente."], solution: { index: 0 }, tags: [refranes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele conta piadas muito boas." }, solution: { accepted: ["Cuenta chistes muy buenos.", "Él cuenta chistes muy buenos."] }, tags: [double-meaning] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "A quien madruga, Dios le ayuda." }, options: ["A quien madruga, Dios le ayuda.", "Al que madruga, Dios lo ayuda.", "A quien trabaja, Dios le ayuda."], solution: { index: 0 }, tags: [refranes, listening] }

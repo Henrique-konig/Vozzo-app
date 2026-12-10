@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "auto", translation: "carro (Argentina, Chile)", example: "Dejé el auto en casa." }
   - { kind: word, term: "chévere", translation: "legal (Caribe, Venezuela)", example: "¡Qué chévere tu casa!" }
   - { kind: word, term: "guay", translation: "legal (Espanha)", example: "¡Qué guay!" }
+  - { kind: word, term: "pibe", translation: "garoto (Argentina)", example: "Ese pibe juega muy bien al fútbol." }
+  - { kind: word, term: "chamba", translation: "trampo / trabalho (México)", example: "Tengo mucha chamba esta semana." }
+  - { kind: word, term: "platicar", translation: "conversar (México)", example: "¿Platicamos mañana?" }
+  - { kind: word, term: "guagua", translation: "ônibus (Caribe, Canárias)", example: "Cojo la guagua a las siete." }
 story:
   title: "Tres acentos en un piso"
   lines:
@@ -65,6 +69,10 @@ lessons:
         prompt: { audioText: "¿Vosotros venís a la cena?" }
         solution: { accepted: ["¿Vosotros venís a la cena?"] }
         tags: [vosotros, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Vosotros ___ a la fiesta? (venir)" }, options: ["venís", "vienen", "vinís"], solution: { accepted: ["venís"] }, tags: [vosotros] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "En México: ¿Ustedes ___ hambre? (tener)" }, options: ["tienen", "tenéis", "tenés"], solution: { accepted: ["tienen"] }, tags: [vosotros] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vocês querem café? (Espanha, informal)" }, solution: { accepted: ["¿Queréis café?", "¿Queréis un café?"] }, tags: [vosotros] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Habéis visto la película?" }, options: ["¿Habéis visto la película?", "¿Han visto la película?", "¿Has visto la película?"], solution: { index: 0 }, tags: [vosotros, listening] }
   - title: "Voseo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -93,6 +101,10 @@ lessons:
         options: ["Vos sos muy simpático.", "Tú eres muy simpático.", "Vosotros sois muy simpáticos."]
         solution: { index: 0 }
         tags: [voseo, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vos ___ muy simpático. (ser)" }, options: ["sos", "eres", "sois"], solution: { accepted: ["sos"] }, tags: [voseo] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Vos ___ tiempo mañana? (tener)" }, options: ["tenés", "tienes", "tenéis"], solution: { accepted: ["tenés"] }, tags: [voseo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "De onde você é? (Argentina, com vos)" }, solution: { accepted: ["¿De dónde sos?", "¿Vos de dónde sos?"] }, tags: [voseo] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Che, ¿querés un mate?" }, solution: { accepted: ["Che, ¿querés un mate?", "Che, querés un mate?"] }, tags: [voseo, listening] }
   - title: "Palavras de cada país"
     exercises:
       - type: MATCH_PAIRS
@@ -115,6 +127,10 @@ lessons:
         options: ["Argentina e Uruguai", "México", "Espanha"]
         solution: { index: 0 }
         tags: [lexical-variation]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["pibe", "garoto (AR)"], ["chamba", "trampo (MX)"], ["guagua", "ônibus (Caribe)"], ["colectivo", "ônibus (AR)"]], tags: [lexical-variation] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "No México, '¿Platicamos mañana?' quer dizer…" }, options: ["Conversamos amanhã?", "Brincamos amanhã?", "Praticamos amanhã?"], solution: { index: 0 }, items: ["platicar"], tags: [lexical-variation] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Você quer dizer 'legal!' para um colombiano. Melhor usar…" }, options: ["¡Qué chévere!", "¡Qué guay!", "¡Qué güey!"], solution: { index: 0 }, tags: [lexical-variation] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tengo mucha chamba esta semana." }, options: ["Tengo mucha chamba esta semana.", "Tengo mucha chamba este mes.", "Tengo poca chamba esta semana."], solution: { index: 0 }, tags: [lexical-variation, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -142,3 +158,7 @@ lessons:
         prompt: { audioText: "El camión pasa cada diez minutos." }
         solution: { accepted: ["El camión pasa cada diez minutos.", "El camión pasa cada 10 minutos."] }
         tags: [lexical-variation, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Pego o ônibus às sete. (Canárias)" }, solution: { accepted: ["Cojo la guagua a las siete.", "Tomo la guagua a las siete."] }, tags: [lexical-variation] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Vocês sabem onde fica o museu? (Espanha)" }, distractors: ["saben", "es"], solution: { accepted: ["¿Sabéis dónde está el museo?"] }, tags: [vosotros] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Imperativo de 'venir' com vos:" }, options: ["¡Vení!", "¡Ven!", "¡Venid!"], solution: { index: 0 }, tags: [voseo] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ese pibe juega muy bien al fútbol." }, options: ["Ese pibe juega muy bien al fútbol.", "Ese pibe juega muy mal al fútbol.", "Ese chico juega muy bien al tenis."], solution: { index: 0 }, tags: [lexical-variation, listening] }
