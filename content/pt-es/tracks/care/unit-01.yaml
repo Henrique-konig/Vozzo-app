@@ -1,0 +1,132 @@
+course: pt-es
+track: care
+level: A2
+unit: 1
+status: reviewed
+title: "Limpieza de casas"
+goal: "Consigo combinar com o cliente o que limpar, pedir produtos e avisar o que terminei"
+grammar:
+  - key: quiere-que
+    note: "Entender o pedido: *Quiero que limpie la cocina* (quero que limpe). Perguntar: *¿Quiere que planche?*"
+    contrast: "*querer que* + subjuntivo: *que limpie*, como 'que limpe'."
+  - key: ya-todavia
+    note: "*Ya he terminado* (já terminei), *Todavía no he limpiado el baño* (ainda não limpei)."
+    contrast: "'Ainda não' = *todavía no*."
+items:
+  - { kind: word, term: "fregar", translation: "lavar (louça / chão)", example: "Friego los platos y luego el suelo." }
+  - { kind: word, term: "barrer", translation: "varrer", example: "Primero barro la terraza." }
+  - { kind: word, term: "planchar", translation: "passar roupa", example: "¿Quiere que planche las camisas?" }
+  - { kind: word, term: "aspiradora", translation: "aspirador", example: "La aspiradora no funciona." }
+  - { kind: word, term: "fregona", translation: "esfregão / rodo com pano", example: "¿Dónde está la fregona?" }
+  - { kind: word, term: "lejía", translation: "água sanitária", example: "Se ha terminado la lejía." }
+  - { kind: word, term: "trapo", translation: "pano", example: "Necesito un trapo limpio." }
+  - { kind: phrase, term: "quitar el polvo", translation: "tirar o pó", example: "Quito el polvo de los muebles." }
+  - { kind: phrase, term: "ya he terminado", translation: "já terminei", example: "Ya he terminado la cocina." }
+  - { kind: phrase, term: "todavía no", translation: "ainda não", example: "Todavía no he limpiado el baño." }
+  - { kind: word, term: "suelo", translation: "chão", example: "El suelo está mojado." }
+  - { kind: word, term: "cubo", translation: "balde", example: "Lleno el cubo de agua." }
+story:
+  title: "El primer día de limpieza"
+  lines:
+    - { speaker: "Señora", text: "Quiero que limpie la cocina y el baño. Y si puede, planche las camisas.", translation: "Quero que limpe a cozinha e o banheiro. E, se puder, passe as camisas." }
+    - { speaker: "Ana", text: "De acuerdo. ¿Dónde están la fregona y la aspiradora?", translation: "Combinado. Onde estão o esfregão e o aspirador?" }
+    - { speaker: "Señora", text: "En el armario del pasillo.", translation: "No armário do corredor." }
+    - { speaker: "Ana", text: "Ya he terminado la cocina. Se ha terminado la lejía.", translation: "Já terminei a cozinha. Acabou a água sanitária." }
+    - { speaker: "Señora", text: "Mañana compro más. ¡Gracias!", translation: "Amanhã compro mais. Obrigada!" }
+lessons:
+  - title: "Tarefas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["barrer", "varrer"], ["planchar", "passar roupa"], ["fregar", "lavar"], ["quitar el polvo", "tirar o pó"]]
+        tags: [cleaning]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Fregar el suelo\" é…" }
+        options: ["passar pano no chão", "esfregar o rosto", "regar o jardim"]
+        solution: { index: 0 }
+        tags: [cleaning]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Primeiro eu varro o terraço." }
+        solution: { accepted: ["Primero barro la terraza."] }
+        tags: [cleaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Quito el polvo de los muebles." }
+        solution: { accepted: ["Quito el polvo de los muebles."] }
+        tags: [cleaning, listening]
+  - title: "Produtos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["lejía", "água sanitária"], ["trapo", "pano"], ["cubo", "balde"], ["aspiradora", "aspirador"], ["fregona", "esfregão"]]
+        tags: [cleaning]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Acabou a água sanitária." }
+        distractors: ["terminó", "el"]
+        solution: { accepted: ["Se ha terminado la lejía."] }
+        tags: [cleaning]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "El suelo está mojado." }
+        options: ["El suelo está mojado.", "El suelo está limpio.", "El cielo está nublado."]
+        solution: { index: 0 }
+        tags: [cleaning, listening]
+  - title: "O que o cliente quer"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Quiero que ___ la cocina. (limpiar, usted)" }
+        options: ["limpie", "limpia", "limpiar"]
+        solution: { accepted: ["limpie"] }
+        tags: [quiere-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Quer que eu passe as camisas?" }
+        solution: { accepted: ["¿Quiere que planche las camisas?"] }
+        tags: [quiere-que]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ no he limpiado el baño." }
+        options: ["Todavía", "Ya", "Nunca"]
+        solution: { accepted: ["Todavía"] }
+        tags: [ya-todavia]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Já terminei a cozinha." }
+        solution: { accepted: ["Ya he terminado la cocina.", "Ya terminé la cocina."] }
+        tags: [ya-todavia]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, onde estão o esfregão e o aspirador?" }
+        options: ["No armário do corredor", "Na cozinha", "No banheiro"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Preciso de um pano limpo." }
+        solution: { accepted: ["Necesito un trapo limpio."] }
+        tags: [cleaning]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "La aspiradora no funciona." }
+        solution: { accepted: ["La aspiradora no funciona."] }
+        tags: [cleaning, listening]
