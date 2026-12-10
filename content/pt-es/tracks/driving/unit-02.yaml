@@ -1,0 +1,71 @@
+course: pt-es
+track: driving
+level: B1
+unit: 2
+status: reviewed
+title: "Reparto de paquetes"
+goal: "Consigo fazer entregas, falar com o cliente pelo interfone ou telefone e resolver problema de endereço"
+grammar:
+  - key: estoy-en-la-puerta
+    note: "Avisar onde está: *Estoy en la puerta*, *Estoy abajo, en el portal*, *Estoy delante del número 12*."
+    contrast: "'Estou na frente' = *estoy delante* ou *estoy enfrente*. *En frente* separado também se vê, mas *enfrente* é o padrão."
+  - key: no-pude
+    note: "Explicar o que não deu: *No pude entregarlo porque no había nadie*. *Pude/pudo* é passado de *poder*."
+    contrast: "*No podía* descreve a situação (não conseguia); *no pude* conta um fato pontual (não consegui)."
+items:
+  - { kind: word, term: "paquete", translation: "pacote", example: "Tengo un paquete para usted." }
+  - { kind: word, term: "firmar", translation: "assinar", example: "Firme aquí, por favor." }
+  - { kind: word, term: "portal", translation: "portaria / entrada do prédio", example: "Estoy abajo, en el portal." }
+  - { kind: word, term: "buzón", translation: "caixa de correio", example: "Le dejo el aviso en el buzón." }
+  - { kind: phrase, term: "aviso de entrega", translation: "aviso de entrega", example: "Le he dejado un aviso de entrega." }
+  - { kind: word, term: "dirección", translation: "endereço", example: "La dirección no está completa." }
+  - { kind: word, term: "ruta", translation: "rota", example: "Hoy tengo ochenta paradas en la ruta." }
+  - { kind: word, term: "escáner", translation: "leitor / scanner", example: "Escaneo el paquete con el escáner." }
+  - { kind: word, term: "furgoneta", translation: "van", example: "La furgoneta está aparcada en doble fila." }
+  - { kind: word, term: "reparto", translation: "entrega / distribuição", example: "El reparto empieza a las ocho." }
+  - { kind: word, term: "telefonillo", translation: "interfone", example: "Nadie contesta al telefonillo." }
+  - { kind: word, term: "piso", translation: "andar / apartamento", example: "¿En qué piso vive?" }
+  - { kind: phrase, term: "no había nadie", translation: "não tinha ninguém", example: "No pude entregarlo: no había nadie." }
+  - { kind: word, term: "pude", translation: "consegui / pude", example: "No pude encontrar la calle." }
+  - { kind: word, term: "destinatario", translation: "destinatário", example: "El destinatario no está." }
+  - { kind: phrase, term: "en doble fila", translation: "em fila dupla", example: "No puedo aparcar en doble fila mucho tiempo." }
+story:
+  title: "Nadie contesta"
+  lines:
+    - { speaker: "Diego", text: "Hola, buenos días. Tengo un paquete para Lucía Gómez.", translation: "Olá, bom dia. Tenho um pacote para Lucía Gómez." }
+    - { speaker: "Vecino", text: "Lucía vive en el tercero, pero creo que no está.", translation: "A Lucía mora no terceiro, mas acho que não está." }
+    - { speaker: "Diego", text: "Nadie contesta al telefonillo. ¿Puede firmar usted?", translation: "Ninguém atende o interfone. O senhor pode assinar?" }
+    - { speaker: "Vecino", text: "Sí, claro. ¿Dónde firmo?", translation: "Sim, claro. Onde assino?" }
+    - { speaker: "Diego", text: "Aquí, en la pantalla. Muchas gracias.", translation: "Aqui, na tela. Muito obrigado." }
+    - { speaker: "Diego", text: "Tengo la furgoneta en doble fila, ¡me voy corriendo!", translation: "Estou com a van em fila dupla, vou correndo!" }
+lessons:
+  - title: "Na porta"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["paquete", "pacote"], ["firmar", "assinar"], ["portal", "entrada do prédio"], ["telefonillo", "interfone"]], tags: [delivery] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tengo un paquete para usted." }, options: ["Tengo un paquete para usted.", "Tengo un paquete para ustedes.", "Tiene un paquete para usted."], solution: { index: 0 }, tags: [delivery, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Estoy abajo, ___ el portal." }, options: ["en", "a", "por"], solution: { accepted: ["en"] }, tags: [delivery] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Assine aqui, por favor." }, solution: { accepted: ["Firme aquí, por favor."] }, tags: [delivery] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Na Espanha, '¿En qué piso vive?' pergunta…" }, options: ["em que andar a pessoa mora", "que tipo de piso tem a casa", "onde fica o chão"], solution: { index: 0 }, tags: [delivery] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Nadie contesta al telefonillo." }, solution: { accepted: ["Nadie contesta al telefonillo."] }, tags: [delivery, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estou em frente ao número doze." }, distractors: ["en", "detrás"], solution: { accepted: ["Estoy delante del número doce."] }, tags: [delivery] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, quem assina o pacote?" }, options: ["O vizinho", "A Lucía", "Ninguém"], solution: { index: 0 }, tags: [reading] }
+  - title: "Problemas na entrega"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No ___ entregarlo porque no había nadie." }, options: ["pude", "podía", "puedo"], solution: { accepted: ["pude"] }, tags: [no-pude] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["buzón", "caixa de correio"], ["aviso de entrega", "aviso de tentativa"], ["destinatario", "destinatário"], ["dirección", "endereço"]], tags: [delivery] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La dirección no está completa." }, options: ["La dirección no está completa.", "La dirección está completa.", "La dirección no es correcta."], solution: { index: 0 }, tags: [delivery, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Deixei um aviso de entrega na caixa de correio." }, solution: { accepted: ["He dejado un aviso de entrega en el buzón.", "Le he dejado un aviso de entrega en el buzón.", "Dejé un aviso de entrega en el buzón."] }, tags: [delivery] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Não consegui achar a rua' (fato pontual):" }, options: ["No pude encontrar la calle.", "No podía encontrar la calle ayer a las tres.", "No puedo encontré la calle."], solution: { index: 0 }, tags: [no-pude] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El destinatario no está." }, solution: { accepted: ["El destinatario no está."] }, tags: [delivery, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não consegui entregar: não tinha ninguém." }, distractors: ["podía", "nada"], solution: { accepted: ["No pude entregarlo: no había nadie."] }, tags: [no-pude] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor pode me dar o número do apartamento?" }, solution: { accepted: ["¿Me puede dar el número del piso?", "¿Puede darme el número del piso?"] }, tags: [delivery] }
+  - title: "A rota do dia"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["ruta", "rota"], ["furgoneta", "van"], ["reparto", "entrega"], ["escáner", "leitor"]], tags: [delivery] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hoy tengo ochenta paradas en la ruta." }, options: ["Hoy tengo ochenta paradas en la ruta.", "Hoy tengo dieciocho paradas en la ruta.", "Hoy tengo ochenta paquetes en la ruta."], solution: { index: 0 }, tags: [delivery, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "El ___ empieza a las ocho." }, options: ["reparto", "repartidor", "paquete"], solution: { accepted: ["reparto"] }, tags: [delivery] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A van está estacionada em fila dupla." }, solution: { accepted: ["La furgoneta está aparcada en doble fila.", "La furgoneta está estacionada en doble fila."] }, tags: [delivery] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Aparcar' (Espanha) é…" }, options: ["estacionar", "parar de vez", "apagar o farol"], solution: { index: 0 }, tags: [delivery, variants] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Escaneo el paquete con el escáner." }, solution: { accepted: ["Escaneo el paquete con el escáner."] }, tags: [delivery, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hoje terminei a rota mais cedo." }, distractors: ["termino", "tarde"], solution: { accepted: ["Hoy he terminado la ruta antes."] }, tags: [delivery] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ligo para o cliente quando estou perto." }, solution: { accepted: ["Llamo al cliente cuando estoy cerca.", "Llamo al cliente cuando estoy cerca de su casa."] }, tags: [delivery] }

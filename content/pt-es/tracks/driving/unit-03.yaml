@@ -1,0 +1,71 @@
+course: pt-es
+track: driving
+level: B1
+unit: 3
+status: reviewed
+title: "En carretera: policía, accidente y avería"
+goal: "Consigo falar com a polícia numa abordagem, relatar um acidente e explicar um problema no carro"
+grammar:
+  - key: cuando-iba
+    note: "Contar o acidente: cenário no imperfeito + fato no indefinido: *Cuando iba por la rotonda, un coche me dio por detrás*."
+    contrast: "*Iba* (estava indo) descreve; *me dio* (bateu) é o fato. Trocar os dois deixa o relato confuso."
+  - key: aqui-tiene
+    note: "Entregar documento: *Aquí tiene mi carné*, *Aquí tiene la documentación del coche*."
+    contrast: "*Aquí tiene* (usted) com o policial. *Aquí tienes* (tú) só com conhecidos."
+items:
+  - { kind: phrase, term: "carné de conducir", translation: "carteira de motorista", example: "Aquí tiene mi carné de conducir." }
+  - { kind: phrase, term: "permiso de circulación", translation: "documento do veículo", example: "¿Tiene el permiso de circulación?" }
+  - { kind: word, term: "seguro", translation: "seguro", example: "El seguro está al día." }
+  - { kind: word, term: "multa", translation: "multa", example: "Le pongo una multa por exceso de velocidad." }
+  - { kind: phrase, term: "control de alcoholemia", translation: "blitz do bafômetro", example: "Es un control de alcoholemia." }
+  - { kind: word, term: "documentación", translation: "documentos", example: "La documentación, por favor." }
+  - { kind: word, term: "accidente", translation: "acidente", example: "He tenido un accidente." }
+  - { kind: phrase, term: "parte amistoso", translation: "declaração amigável de acidente", example: "Vamos a rellenar el parte amistoso." }
+  - { kind: word, term: "grúa", translation: "guincho", example: "He llamado a la grúa." }
+  - { kind: word, term: "avería", translation: "pane / defeito", example: "El coche tiene una avería." }
+  - { kind: word, term: "pinchazo", translation: "pneu furado", example: "He tenido un pinchazo." }
+  - { kind: phrase, term: "rueda de repuesto", translation: "estepe", example: "La rueda de repuesto está en el maletero." }
+  - { kind: word, term: "triángulo", translation: "triângulo", example: "Pon los triángulos detrás del coche." }
+  - { kind: word, term: "arcén", translation: "acostamento", example: "Paré en el arcén." }
+  - { kind: word, term: "testigo", translation: "testemunha", example: "Hay un testigo que lo vio todo." }
+  - { kind: word, term: "rotonda", translation: "rotatória", example: "En la rotonda, tome la segunda salida." }
+story:
+  title: "Un golpe en la rotonda"
+  lines:
+    - { speaker: "Policía", text: "Buenas tardes. ¿Qué ha pasado?", translation: "Boa tarde. O que aconteceu?" }
+    - { speaker: "Diego", text: "Cuando iba por la rotonda, un coche me dio por detrás.", translation: "Quando eu estava passando pela rotatória, um carro bateu atrás de mim." }
+    - { speaker: "Policía", text: "¿Hay heridos?", translation: "Tem feridos?" }
+    - { speaker: "Diego", text: "No, solo daños en el coche. Aquí tiene mi carné y el seguro.", translation: "Não, só danos no carro. Aqui está minha carteira e o seguro." }
+    - { speaker: "Policía", text: "Bien. Rellenen el parte amistoso. ¿Hay algún testigo?", translation: "Bem. Preencham a declaração amigável. Tem alguma testemunha?" }
+    - { speaker: "Diego", text: "Sí, aquella señora lo vio todo.", translation: "Sim, aquela senhora viu tudo." }
+lessons:
+  - title: "Abordagem policial"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["carné de conducir", "carteira de motorista"], ["permiso de circulación", "documento do carro"], ["seguro", "seguro do carro"], ["multa", "multa de trânsito"]], tags: [police] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Aquí ___ mi carné, agente." }, options: ["tiene", "tienes", "está"], solution: { accepted: ["tiene"] }, tags: [police] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La documentación, por favor." }, options: ["La documentación, por favor.", "La dirección, por favor.", "La declaración, por favor."], solution: { index: 0 }, tags: [police, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Es un control de alcoholemia' é…" }, options: ["uma blitz com bafômetro", "uma vistoria do carro", "um pedágio"], solution: { index: 0 }, items: ["control de alcoholemia"], tags: [police] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O seguro está em dia." }, solution: { accepted: ["El seguro está al día."] }, tags: [police] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le pongo una multa por exceso de velocidad." }, solution: { accepted: ["Le pongo una multa por exceso de velocidad."] }, tags: [police, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aqui está a documentação do carro." }, distractors: ["tienes", "es"], solution: { accepted: ["Aquí tiene la documentación del coche."] }, tags: [police] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Com o policial, use…" }, options: ["usted", "tú", "vos"], solution: { index: 0 }, tags: [police] }
+  - title: "Acidente"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuando ___ por la rotonda, un coche me dio. (ir, yo)" }, options: ["iba", "fui", "voy"], solution: { accepted: ["iba"] }, tags: [cuando-iba] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Esperaba en el semáforo cuando un camión me ___. (dar)" }, options: ["dio", "daba", "da"], solution: { accepted: ["dio"] }, tags: [cuando-iba] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay un testigo que lo vio todo." }, options: ["Hay un testigo que lo vio todo.", "No hay ningún testigo.", "Hay un testigo que no vio nada."], solution: { index: 0 }, tags: [accident, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu tive um acidente." }, solution: { accepted: ["He tenido un accidente.", "Tuve un accidente."] }, tags: [accident] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["testigo", "testemunha"], ["rotonda", "rotatória"], ["parte amistoso", "declaração amigável"], ["accidente", "acidente"]], tags: [accident] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vamos a rellenar el parte amistoso." }, solution: { accepted: ["Vamos a rellenar el parte amistoso."] }, tags: [accident, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quando eu estava passando pela rotatória, um carro bateu em mim." }, distractors: ["fui", "daba"], solution: { accepted: ["Cuando iba por la rotonda, un coche me dio."] }, tags: [cuando-iba] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na história, alguém se feriu?" }, options: ["Não, só o carro foi danificado.", "Sim, o Diego.", "Sim, a senhora."], solution: { index: 0 }, tags: [reading] }
+  - title: "Problema no carro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["avería", "pane"], ["pinchazo", "pneu furado"], ["grúa", "guincho"], ["arcén", "acostamento"]], tags: [breakdown] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Rueda de repuesto' é…" }, options: ["estepe", "roda dianteira", "calota"], solution: { index: 0 }, tags: [breakdown] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "He tenido un pinchazo." }, options: ["He tenido un pinchazo.", "He tenido un accidente.", "He tenido una avería."], solution: { index: 0 }, tags: [breakdown, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ los triángulos detrás del coche. (poner, tú)" }, options: ["Pon", "Pone", "Pones"], solution: { accepted: ["Pon"] }, items: ["triángulo"], tags: [breakdown] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Parei no acostamento e liguei para o guincho." }, solution: { accepted: ["Paré en el arcén y llamé a la grúa.", "He parado en el arcén y he llamado a la grúa."] }, tags: [breakdown] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El coche tiene una avería." }, solution: { accepted: ["El coche tiene una avería."] }, tags: [breakdown, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O estepe está no porta-malas." }, distractors: ["es", "neumático"], solution: { accepted: ["La rueda de repuesto está en el maletero."] }, tags: [breakdown] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Na rotatória, pegue a segunda saída." }, solution: { accepted: ["En la rotonda, tome la segunda salida.", "En la rotonda, coja la segunda salida."] }, tags: [breakdown] }
