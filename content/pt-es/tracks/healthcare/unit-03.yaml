@@ -1,0 +1,71 @@
+course: pt-es
+track: healthcare
+level: B2
+unit: 3
+status: reviewed
+title: "Urgencias y alta"
+goal: "Consigo agir numa emergência, reportar ao médico e orientar a alta do paciente"
+grammar:
+  - key: sbar
+    note: "Passagem ao médico (SBAR): comece pela situação. *Le llamo por el señor Ruiz: la saturación está bajando*. Recomendação: *Creo que debería verlo ya*."
+    contrast: "Vá direto ao problema. *Perdone que le moleste, es que…* antes de tudo atrasa a informação crítica."
+  - key: deberia-consejo
+    note: "Orientação de alta: *Debería hacer reposo*, *No puede coger peso*, *Tome la pastilla después de comer*."
+    contrast: "*Debe* = obrigação clara. *Debería* = recomendação. Para proibir: *no puede*, *no debe*."
+items:
+  - { kind: word, term: "urgencias", translation: "pronto-socorro", example: "Lo traen a urgencias." }
+  - { kind: phrase, term: "parada cardiaca", translation: "parada cardíaca", example: "¡Parada cardiaca en la cama dos!" }
+  - { kind: word, term: "reanimación", translation: "reanimação", example: "Empiezan la reanimación." }
+  - { kind: word, term: "inconsciente", translation: "inconsciente", example: "El paciente está inconsciente." }
+  - { kind: word, term: "respira", translation: "respira", example: "¿Respira? Sí, pero con dificultad." }
+  - { kind: word, term: "sangra", translation: "sangra", example: "La herida sangra mucho." }
+  - { kind: word, term: "camilla", translation: "maca", example: "Pásenlo a la camilla." }
+  - { kind: word, term: "empeorar", translation: "piorar", example: "Si empeora, llámeme." }
+  - { kind: word, term: "alta", translation: "alta (hospitalar)", example: "Mañana le dan el alta." }
+  - { kind: word, term: "reposo", translation: "repouso", example: "Debería hacer reposo una semana." }
+  - { kind: word, term: "herida", translation: "ferida", example: "Mantenga la herida seca." }
+  - { kind: word, term: "vendaje", translation: "curativo / bandagem", example: "Cambie el vendaje cada dos días." }
+  - { kind: word, term: "puntos", translation: "pontos (sutura)", example: "Le quitan los puntos en diez días." }
+  - { kind: phrase, term: "cita de control", translation: "consulta de retorno", example: "Tiene cita de control el día veinte." }
+  - { kind: word, term: "debería", translation: "deveria", example: "Creo que debería verlo ya." }
+  - { kind: phrase, term: "coger peso", translation: "carregar peso", example: "No puede coger peso durante un mes." }
+story:
+  title: "La saturación baja"
+  lines:
+    - { speaker: "Ana", text: "Doctor, le llamo por el señor Ruiz, cama ocho: la saturación está bajando.", translation: "Doutor, estou ligando pelo senhor Ruiz, leito oito: a saturação está caindo." }
+    - { speaker: "Médico", text: "¿Cuánto tiene ahora?", translation: "Quanto está agora?" }
+    - { speaker: "Ana", text: "Ochenta y nueve, con oxígeno. Respira con dificultad.", translation: "Oitenta e nove, com oxigênio. Respira com dificuldade." }
+    - { speaker: "Ana", text: "Creo que debería verlo ya.", translation: "Acho que o senhor deveria vê-lo agora." }
+    - { speaker: "Médico", text: "Voy enseguida. Si empeora, llama al equipo de urgencias.", translation: "Vou já. Se piorar, chama a equipe de emergência." }
+    - { speaker: "Ana", text: "Entendido.", translation: "Entendido." }
+lessons:
+  - title: "Emergência"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["urgencias", "pronto-socorro"], ["camilla", "maca"], ["reanimación", "reanimação"], ["inconsciente", "desacordado"]], tags: [emergency] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "¡Parada cardiaca en la cama dos!" }, options: ["¡Parada cardiaca en la cama dos!", "¡Parada cardiaca en la cama doce!", "¡Parada respiratoria en la cama dos!"], solution: { index: 0 }, tags: [emergency, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "La herida ___ mucho." }, options: ["sangra", "sangre", "respira"], solution: { accepted: ["sangra"] }, tags: [emergency] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O paciente está inconsciente, mas respira." }, solution: { accepted: ["El paciente está inconsciente, pero respira."] }, tags: [emergency] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Pásenlo a la camilla' quer dizer…" }, options: ["Passem ele para a maca.", "Passem pela cama.", "Levem ele para casa."], solution: { index: 0 }, tags: [emergency] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo traen a urgencias." }, solution: { accepted: ["Lo traen a urgencias."] }, tags: [emergency, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Respira, mas com dificuldade." }, distractors: ["respiro", "difícil"], solution: { accepted: ["Respira, pero con dificultad."] }, tags: [emergency] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na história, qual é a saturação do senhor Ruiz?" }, options: ["89, com oxigênio", "95, sem oxigênio", "98"], solution: { index: 0 }, tags: [reading] }
+  - title: "Reportando ao médico"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual é o melhor começo ao ligar para o médico?" }, options: ["Le llamo por el señor Ruiz: la saturación está bajando.", "Perdone que le moleste, es que no sé si es importante…", "Hola, ¿qué tal? ¿Cómo va la guardia?"], solution: { index: 0 }, tags: [sbar] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Creo que ___ verlo ya. (o senhor deveria)" }, options: ["debería", "debe de", "debía"], solution: { accepted: ["debería"] }, tags: [sbar] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Si empeora, llámeme." }, options: ["Si empeora, llámeme.", "Si mejora, llámeme.", "Si empeora, no me llame."], solution: { index: 0 }, tags: [sbar, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A saturação está caindo." }, solution: { accepted: ["La saturación está bajando."] }, tags: [sbar] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["empeorar", "piorar"], ["mejorar", "melhorar"], ["bajar", "cair / baixar"], ["subir", "aumentar"]], tags: [sbar] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Creo que debería verlo ya." }, solution: { accepted: ["Creo que debería verlo ya."] }, tags: [sbar, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estou ligando por causa da paciente do leito cinco." }, distractors: ["llama", "porque"], solution: { accepted: ["Le llamo por la paciente de la cama cinco."] }, tags: [sbar] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Si la fiebre ___, avísame. (subir)" }, options: ["sube", "suba", "subirá"], solution: { accepted: ["sube"] }, explanation: "Depois de *si* (condição real) vem presente do indicativo.", tags: [sbar] }
+  - title: "Alta e orientações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["alta", "alta hospitalar"], ["reposo", "repouso"], ["vendaje", "curativo"], ["puntos", "pontos"]], tags: [discharge] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ hacer reposo una semana. (o senhor deveria)" }, options: ["Debería", "Debe de", "Debía"], solution: { accepted: ["Debería"] }, tags: [deberia-consejo] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "No puede coger peso durante un mes." }, options: ["No puede coger peso durante un mes.", "Puede coger peso durante un mes.", "No puede coger peso durante una semana."], solution: { index: 0 }, tags: [deberia-consejo, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Mantenha a ferida seca." }, solution: { accepted: ["Mantenga la herida seca."] }, tags: [discharge] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Mañana le dan el alta' significa…" }, options: ["Amanhã o senhor recebe alta.", "Amanhã a pressão vai estar alta.", "Amanhã o senhor sobe de andar."], solution: { index: 0 }, tags: [discharge] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le quitan los puntos en diez días." }, solution: { accepted: ["Le quitan los puntos en diez días.", "Le quitan los puntos en 10 días."] }, tags: [discharge, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Troque o curativo a cada dois dias." }, distractors: ["cambia", "puntos"], solution: { accepted: ["Cambie el vendaje cada dos días."] }, tags: [discharge] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor tem consulta de retorno no dia vinte." }, solution: { accepted: ["Tiene cita de control el día veinte.", "Tiene una cita de control el día veinte."] }, tags: [discharge] }
