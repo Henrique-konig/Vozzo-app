@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "vale la pena", translation: "vale a pena", example: "No vale la pena discutir." }
   - { kind: phrase, term: "tienes razón", translation: "você tem razão", example: "Tienes razón, no lo había pensado." }
   - { kind: phrase, term: "a mi juicio", translation: "a meu ver", example: "A mi juicio, es un error." }
+  - { kind: word, term: "debate", translation: "debate", example: "El debate fue muy intenso." }
+  - { kind: word, term: "argumento", translation: "argumento", example: "Tu argumento no me convence." }
+  - { kind: phrase, term: "por un lado", translation: "por um lado", example: "Por un lado es barato; por otro, es lento." }
+  - { kind: word, term: "convencer", translation: "convencer", example: "No me has convencido." }
 story:
   title: "¿Teletrabajo sí o no?"
   lines:
@@ -63,6 +67,11 @@ lessons:
         prompt: { audioText: "Por lo tanto, voto a favor." }
         solution: { accepted: ["Por lo tanto, voto a favor."] }
         tags: [connectors, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["sin embargo", "no entanto"], ["además", "além disso"], ["por lo tanto", "portanto"], ["en cambio", "por outro lado"]], tags: [connectors] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es caro; ___, vale la pena." }, options: ["sin embargo", "además", "por lo tanto"], solution: { accepted: ["sin embargo"] }, tags: [connectors] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Llovía mucho; ___, cancelamos el viaje." }, options: ["por lo tanto", "sin embargo", "en cambio"], solution: { accepted: ["por lo tanto"] }, tags: [connectors] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Por un lado es barato; por otro, es lento." }, options: ["Por un lado es barato; por otro, es lento.", "Por un lado es caro; por otro, es lento.", "Por un lado es barato; por otro, es rápido."], solution: { index: 0 }, tags: [connectors, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Além disso, é mais rápido." }, solution: { accepted: ["Además, es más rápido."] }, tags: [connectors] }
   - title: "Concordar e discordar"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -86,6 +95,10 @@ lessons:
         distractors: ["ver", "en"]
         solution: { accepted: ["A mi juicio, es un error."] }
         tags: [opinion]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Para concordar totalmente:" }, options: ["Estoy totalmente de acuerdo.", "Estoy de acuerdo contigo un poco no.", "Tengo acuerdo."], solution: { index: 0 }, tags: [opinion] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Seu argumento não me convence." }, solution: { accepted: ["Tu argumento no me convence.", "Su argumento no me convence."] }, items: ["convencer"], tags: [opinion] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "No estoy de acuerdo contigo." }, solution: { accepted: ["No estoy de acuerdo contigo."] }, tags: [opinion, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você tem razão, mas não totalmente." }, distractors: ["eres", "acuerdo"], solution: { accepted: ["Tienes razón, pero no del todo."] }, tags: [opinion] }
   - title: "Embora"
     exercises:
       - type: FILL_BLANK
@@ -115,6 +128,10 @@ lessons:
         options: ["No vale la pena discutir.", "Vale la pena discutir.", "No vale la pena dormir."]
         solution: { index: 0 }
         tags: [opinion, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aunque ___ mañana, iremos a la playa. (llover)" }, options: ["llueva", "llueve", "lloverá"], solution: { accepted: ["llueva"] }, explanation: "*Aunque* + subjuntivo = mesmo que (hipótese).", tags: [aunque] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Aunque ___ cansado, fui a trabajar. (estar, yo)" }, options: ["estaba", "esté", "estuviera"], solution: { accepted: ["estaba"] }, explanation: "Fato real no passado: indicativo.", tags: [aunque] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Mesmo que seja caro, vou comprar." }, solution: { accepted: ["Aunque sea caro, lo voy a comprar.", "Aunque sea caro, lo compraré.", "Aunque sea caro, voy a comprarlo."] }, tags: [aunque] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Aunque no te guste, es la verdad." }, options: ["Aunque no te guste, es la verdad.", "Aunque no te gusta, es la verdad.", "Aunque te guste, es mentira."], solution: { index: 0 }, tags: [aunque, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MATCH_PAIRS
@@ -141,3 +158,7 @@ lessons:
         prompt: { audioText: "Aunque sea difícil, lo intentaré." }
         solution: { accepted: ["Aunque sea difícil, lo intentaré."] }
         tags: [aunque, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es importante que todos ___ su opinión. (dar)" }, options: ["den", "dan", "darán"], solution: { accepted: ["den"] }, tags: [es-subjuntivo] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es evidente que el debate ___ útil. (ser)" }, options: ["fue", "fuera", "sea"], solution: { accepted: ["fue"] }, explanation: "*Es evidente que* afirma um fato: indicativo.", tags: [es-subjuntivo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "É necessário que você me escute." }, solution: { accepted: ["Es necesario que me escuches.", "Es necesario que me escuche."] }, tags: [es-subjuntivo] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "No me has convencido." }, options: ["No me has convencido.", "Me has convencido.", "No te he convencido."], solution: { index: 0 }, tags: [opinion, listening] }

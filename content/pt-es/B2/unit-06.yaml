@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "se me olvidó", translation: "esqueci", example: "Se me olvidó el cargador." }
   - { kind: word, term: "enchufar", translation: "ligar na tomada", example: "Enchúfalo aquí." }
   - { kind: word, term: "actualizar", translation: "atualizar", example: "Hay que actualizar el sistema." }
+  - { kind: word, term: "aplicación", translation: "aplicativo", example: "Descarga la aplicación del banco." }
+  - { kind: word, term: "archivo", translation: "arquivo", example: "Te envío el archivo por correo." }
+  - { kind: word, term: "enlace", translation: "link", example: "Haz clic en el enlace." }
+  - { kind: phrase, term: "copia de seguridad", translation: "backup", example: "Haz una copia de seguridad antes." }
 story:
   title: "Soporte técnico"
   lines:
@@ -63,6 +67,10 @@ lessons:
         prompt: { text: "Meu celular está sem bateria." }
         solution: { accepted: ["Mi celular no tiene batería.", "Mi móvil no tiene batería.", "Mi celular está sin batería.", "Mi móvil está sin batería."] }
         tags: [tech]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["aplicación", "aplicativo"], ["archivo", "arquivo"], ["enlace", "link"], ["copia de seguridad", "backup"]], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Ordenador' (Espanha) é…" }, options: ["computador", "organizador", "impressora"], solution: { index: 0 }, tags: [tech, variants] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me he quedado sin batería." }, options: ["Me he quedado sin batería.", "Me he quedado sin cargador.", "Me he quedado sin pantalla."], solution: { index: 0 }, tags: [tech, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Te envio o arquivo por e-mail." }, solution: { accepted: ["Te envío el archivo por correo.", "Te mando el archivo por correo.", "Te envío el archivo por email."] }, tags: [tech] }
   - title: "Foi sem querer"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -93,6 +101,10 @@ lessons:
         prompt: { audioText: "Se me olvidó el cargador." }
         solution: { accepted: ["Se me olvidó el cargador."] }
         tags: [se-accidental, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se ___ cayó el móvil al agua." }, options: ["me", "mi", "yo"], solution: { accepted: ["me"] }, tags: [se-accidental] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se me ___ las llaves." }, options: ["olvidaron", "olvidó", "olvidé"], solution: { accepted: ["olvidaron"] }, explanation: "O verbo concorda com a coisa (*las llaves*).", tags: [se-accidental] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quebrou a tela do meu celular (sem querer)." }, solution: { accepted: ["Se me rompió la pantalla del móvil.", "Se me rompió la pantalla del celular."] }, tags: [se-accidental] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Se me olvidó la contraseña." }, solution: { accepted: ["Se me olvidó la contraseña."] }, tags: [se-accidental, listening] }
   - title: "Instruções"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -124,6 +136,10 @@ lessons:
         items: ["enchufar"]
         solution: { accepted: ["Enchúfalo aquí.", "Enchúfala aquí.", "Enchufa aquí."] }
         tags: [imperative-pronouns]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El móvil está apagado. ___ ahora. (encender, tú + lo)" }, options: ["Enciéndelo", "Lo enciende", "Encendelo"], solution: { accepted: ["Enciéndelo"] }, tags: [imperative-pronouns] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No ___ el portátil todavía. (apagar, tú + lo)" }, options: ["lo apagues", "apágalo", "lo apagas"], solution: { accepted: ["lo apagues"] }, explanation: "Ordem negativa: pronome antes e subjuntivo.", tags: [imperative-pronouns] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Clique no link." }, solution: { accepted: ["Haz clic en el enlace.", "Pulsa en el enlace.", "Haga clic en el enlace."] }, tags: [imperative-pronouns] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Descárgala y reinicia el móvil." }, options: ["Descárgala y reinicia el móvil.", "Descárgalo y reinicia el móvil.", "No la descargues y reinicia el móvil."], solution: { index: 0 }, tags: [imperative-pronouns, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -145,3 +161,7 @@ lessons:
         prompt: { audioText: "La pantalla está rota." }
         solution: { accepted: ["La pantalla está rota."] }
         tags: [tech, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Faça um backup antes de atualizar." }, distractors: ["hace", "actualiza"], solution: { accepted: ["Haz una copia de seguridad antes de actualizar."] }, tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "No México, o 'móvil' da Espanha se chama…" }, options: ["celular", "portátil", "teléfono fijo"], solution: { index: 0 }, tags: [tech, variants] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Baixe o aplicativo do banco." }, solution: { accepted: ["Descarga la aplicación del banco.", "Descargue la aplicación del banco.", "Bájate la aplicación del banco."] }, tags: [tech] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Enchufa el cargador, por favor." }, options: ["Enchufa el cargador, por favor.", "Desenchufa el cargador, por favor.", "Enchufa el portátil, por favor."], solution: { index: 0 }, tags: [tech, listening] }

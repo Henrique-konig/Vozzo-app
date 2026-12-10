@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "herido", translation: "ferido", example: "Hay tres heridos leves." }
   - { kind: phrase, term: "redes sociales", translation: "redes sociais", example: "La noticia se hizo viral en redes sociales." }
   - { kind: word, term: "encuesta", translation: "pesquisa (de opinião)", example: "Según una encuesta, el 60 % está de acuerdo." }
+  - { kind: word, term: "prensa", translation: "imprensa", example: "La prensa publicó la noticia." }
+  - { kind: word, term: "desmentir", translation: "desmentir", example: "El Gobierno desmintió el rumor." }
+  - { kind: word, term: "portavoz", translation: "porta-voz", example: "Según el portavoz, no hay heridos." }
+  - { kind: word, term: "acusado", translation: "acusado / réu", example: "El acusado niega los hechos." }
 story:
   title: "¿Es verdad?"
   lines:
@@ -63,6 +67,10 @@ lessons:
         prompt: { audioText: "Leo el periódico cada mañana." }
         solution: { accepted: ["Leo el periódico cada mañana."] }
         tags: [media, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["prensa", "imprensa"], ["portavoz", "porta-voz"], ["periódico", "jornal"], ["bulo", "notícia falsa"]], tags: [news] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Un bulo' é…" }, options: ["uma notícia falsa", "um bolo", "um boato confirmado"], solution: { index: 0 }, tags: [news] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El Gobierno desmintió el rumor." }, options: ["El Gobierno desmintió el rumor.", "El Gobierno confirmó el rumor.", "El Gobierno difundió el rumor."], solution: { index: 0 }, items: ["desmentir"], tags: [news, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A imprensa publicou a notícia ontem." }, solution: { accepted: ["La prensa publicó la noticia ayer.", "Ayer la prensa publicó la noticia."] }, tags: [news] }
   - title: "Passiva e fontes"
     exercises:
       - type: FILL_BLANK
@@ -100,6 +108,11 @@ lessons:
         items: ["herido"]
         solution: { index: 0 }
         tags: [media, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El ladrón fue ___ por la policía." }, options: ["detenido", "detuvo", "detenida"], solution: { accepted: ["detenido"] }, tags: [pasiva] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ vendieron mil entradas en una hora." }, options: ["Se", "Le", "Lo"], solution: { accepted: ["Se"] }, explanation: "Passiva com *se*: comum na fala e na imprensa.", tags: [pasiva] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Segundo o porta-voz, não há feridos." }, solution: { accepted: ["Según el portavoz, no hay heridos."] }, tags: [segun] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Según fuentes oficiales, no hay heridos." }, solution: { accepted: ["Según fuentes oficiales, no hay heridos."] }, tags: [segun, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A ponte foi inaugurada pelo prefeito." }, distractors: ["inauguró", "se"], solution: { accepted: ["El puente fue inaugurado por el alcalde."] }, tags: [pasiva] }
   - title: "Manchetes"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -122,6 +135,10 @@ lessons:
         prompt: { text: "A notícia viralizou nas redes sociais." }
         solution: { accepted: ["La noticia se hizo viral en redes sociales.", "La noticia se hizo viral en las redes sociales.", "La noticia se volvió viral en las redes sociales."] }
         tags: [media]
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Manchete: 'Dimite el ministro de Sanidad'. O que aconteceu?" }, options: ["O ministro renunciou.", "O ministro foi preso.", "O ministro foi nomeado."], solution: { index: 0 }, tags: [titulares] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Manchete: 'Detenido un hombre por robar en un museo'. Em português:" }, options: ["Homem é preso por roubar em museu.", "Homem detém ladrão em museu.", "Museu é roubado por um homem detido."], solution: { index: 0 }, explanation: "Manchetes cortam o verbo auxiliar: *(Ha sido) detenido…*", tags: [titulares] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tres heridos en un accidente de tráfico." }, options: ["Tres heridos en un accidente de tráfico.", "Tres detenidos en un accidente de tráfico.", "Trece heridos en un accidente de tráfico."], solution: { index: 0 }, tags: [titulares, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O acusado nega os fatos." }, solution: { accepted: ["El acusado niega los hechos."] }, tags: [news] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -143,3 +160,7 @@ lessons:
         prompt: { audioText: "Según la policía, no hay heridos." }
         solution: { accepted: ["Según la policía, no hay heridos."] }
         tags: [segun, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Según la encuesta, la mayoría ___ a favor." }, options: ["está", "están", "estamos"], solution: { accepted: ["está"] }, tags: [segun] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não compartilhe notícias sem verificar a fonte." }, distractors: ["comparte", "bulo"], solution: { accepted: ["No compartas noticias sin comprobar la fuente."] }, tags: [news] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La noticia se hizo viral en las redes sociales." }, options: ["La noticia se hizo viral en las redes sociales.", "La noticia se hizo vieja en las redes sociales.", "La noticia no salió en las redes sociales."], solution: { index: 0 }, tags: [news, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Segundo a pesquisa, os jovens leem menos jornais." }, solution: { accepted: ["Según la encuesta, los jóvenes leen menos periódicos."] }, tags: [segun] }

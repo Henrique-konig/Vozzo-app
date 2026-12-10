@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "mensaje", translation: "mensagem", example: "Me dejó un mensaje." }
   - { kind: word, term: "recado", translation: "recado", example: "¿Quiere dejar un recado?" }
   - { kind: word, term: "prometió", translation: "prometeu", example: "Prometió que lo haría." }
+  - { kind: word, term: "aviso", translation: "aviso", example: "Te dejo un aviso en la puerta." }
+  - { kind: word, term: "comentó", translation: "comentou", example: "Comentó que estaba cansado." }
+  - { kind: word, term: "explicó", translation: "explicou", example: "Me explicó que no podía venir." }
+  - { kind: word, term: "mintió", translation: "mentiu", example: "Me mintió: dijo que estaba enfermo." }
 story:
   title: "El recado"
   lines:
@@ -70,6 +74,11 @@ lessons:
         prompt: { audioText: "Dijo que estaba cansado." }
         solution: { accepted: ["Dijo que estaba cansado."] }
         tags: [estilo-indirecto, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["comentó", "comentou"], ["explicó", "explicou"], ["mintió", "mentiu"], ["aseguró", "garantiu"]], tags: [reported-speech] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estoy cansado.' → Dijo que ___ cansado." }, options: ["estaba", "está", "estuvo"], solution: { accepted: ["estaba"] }, tags: [estilo-indirecto] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Iré mañana.' → Dijo que ___ al día siguiente." }, options: ["iría", "irá", "iba a ir mañana"], solution: { accepted: ["iría"] }, tags: [estilo-indirecto] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele me explicou que não podia vir." }, solution: { accepted: ["Me explicó que no podía venir."] }, tags: [estilo-indirecto] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Comentó que estaba cansado." }, options: ["Comentó que estaba cansado.", "Comentó que está cansado.", "Contestó que estaba cansado."], solution: { index: 0 }, tags: [estilo-indirecto, listening] }
   - title: "Pediu que"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -92,6 +101,10 @@ lessons:
         prompt: { text: "Ele prometeu que faria." }
         solution: { accepted: ["Prometió que lo haría."] }
         tags: [estilo-indirecto]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me pidió que la ___. (llamar, yo)" }, options: ["llamara", "llamo", "llamaré"], solution: { accepted: ["llamara"] }, tags: [pedir-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ela me pediu que eu chegasse cedo." }, solution: { accepted: ["Me pidió que llegara temprano.", "Me pidió que llegase temprano."] }, tags: [pedir-que] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me dijo que no me preocupara." }, solution: { accepted: ["Me dijo que no me preocupara."] }, tags: [pedir-que, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Cierra la puerta', me dijo. → Me dijo que…" }, options: ["cerrara la puerta.", "cierro la puerta.", "cerraba la puerta."], solution: { index: 0 }, explanation: "Ordem relatada vira subjuntivo.", tags: [pedir-que] }
   - title: "Perguntou se"
     exercises:
       - type: FILL_BLANK
@@ -115,6 +128,10 @@ lessons:
         options: ["Me preguntó si quería ir.", "Me preguntó si quiero ir.", "Le pregunté si quería ir."]
         solution: { index: 0 }
         tags: [preguntar-si, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me preguntó ___ tenía hambre." }, options: ["si", "que", "se"], solution: { accepted: ["si"] }, tags: [preguntar-si] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Le pregunté ___ vivía." }, options: ["dónde", "donde que", "si dónde"], solution: { accepted: ["dónde"] }, tags: [preguntar-si] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele me perguntou se eu queria café." }, solution: { accepted: ["Me preguntó si quería café.", "Me preguntó si quería un café."] }, tags: [preguntar-si] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me preguntó a qué hora salía el tren." }, options: ["Me preguntó a qué hora salía el tren.", "Me preguntó si salía el tren.", "Le pregunté a qué hora salía el tren."], solution: { index: 0 }, tags: [preguntar-si, listening] }
   - title: "Recados"
     exercises:
       - type: MATCH_PAIRS
@@ -147,3 +164,6 @@ lessons:
         prompt: { audioText: "Aseguró que no lo sabía." }
         solution: { accepted: ["Aseguró que no lo sabía."] }
         tags: [estilo-indirecto, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ele mentiu: disse que estava doente." }, distractors: ["está", "mentió"], solution: { accepted: ["Mintió: dijo que estaba enfermo."] }, tags: [estilo-indirecto] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Deixei um recado para você na porta." }, solution: { accepted: ["Te dejé un recado en la puerta.", "Te dejé un aviso en la puerta.", "Te he dejado un recado en la puerta."] }, tags: [recados] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Prometió que vendría a la fiesta." }, options: ["Prometió que vendría a la fiesta.", "Prometió que vendrá a la fiesta.", "Prometí que vendría a la fiesta."], solution: { index: 0 }, tags: [estilo-indirecto, listening] }
