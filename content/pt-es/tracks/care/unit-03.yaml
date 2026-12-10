@@ -1,0 +1,132 @@
+course: pt-es
+track: care
+level: B1
+unit: 3
+status: reviewed
+title: "Cuidar personas mayores"
+goal: "Consigo ajudar um idoso no dia a dia, controlar remédios e relatar mudanças à família"
+grammar:
+  - key: le-pronoun
+    note: "Com *usted*, o objeto indireto é *le*: *¿Le ayudo a levantarse?*, *Le doy la medicina*."
+    contrast: "Português falado usa 'te ajudo'. Com idoso, sempre *usted* e *le*."
+  - key: notar
+    note: "Relatar mudança: *Lo noto más cansado*, *Ha comido menos de lo normal*."
+    contrast: "'Achei ele mais cansado' = *lo noto/lo he notado más cansado*."
+items:
+  - { kind: phrase, term: "persona mayor", translation: "idoso(a)", example: "Cuido a una persona mayor." }
+  - { kind: word, term: "cuidadora", translation: "cuidadora", example: "Soy cuidadora desde hace cinco años." }
+  - { kind: word, term: "levantarse", translation: "levantar-se", example: "¿Le ayudo a levantarse?" }
+  - { kind: word, term: "andador", translation: "andador", example: "Use el andador, por favor." }
+  - { kind: word, term: "silla de ruedas", translation: "cadeira de rodas", example: "Lo llevo en silla de ruedas al parque." }
+  - { kind: word, term: "pastillero", translation: "porta-comprimidos", example: "Preparo el pastillero cada domingo." }
+  - { kind: word, term: "dosis", translation: "dose", example: "No se salte ninguna dosis." }
+  - { kind: word, term: "tensión", translation: "pressão (arterial)", example: "Le tomo la tensión cada mañana." }
+  - { kind: word, term: "caída", translation: "queda", example: "Hay que evitar las caídas." }
+  - { kind: word, term: "desorientado", translation: "desorientado", example: "Hoy estaba un poco desorientado." }
+  - { kind: phrase, term: "lo noto", translation: "acho ele / percebo ele", example: "Lo noto más cansado." }
+  - { kind: word, term: "apetito", translation: "apetite", example: "Ha perdido el apetito." }
+story:
+  title: "Informe para la familia"
+  lines:
+    - { speaker: "Ana", text: "Buenos días, don Manuel. ¿Le ayudo a levantarse?", translation: "Bom dia, seu Manuel. Ajudo o senhor a se levantar?" }
+    - { speaker: "Don Manuel", text: "Sí, hija. Dame el andador.", translation: "Sim, filha. Me dá o andador." }
+    - { speaker: "Ana", text: "Le he tomado la tensión y está bien. Aquí tiene su dosis de la mañana.", translation: "Medi a pressão do senhor e está boa. Aqui está a dose da manhã." }
+    - { speaker: "Ana", text: "Señora Carmen, lo noto más cansado y ha perdido el apetito.", translation: "Dona Carmen, acho ele mais cansado e perdeu o apetite." }
+    - { speaker: "Hija", text: "Gracias por avisar. Llamaré a su médico hoy.", translation: "Obrigada por avisar. Vou ligar para o médico dele hoje." }
+lessons:
+  - title: "O dia a dia"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["andador", "andador para caminhar"], ["silla de ruedas", "cadeira de rodas"], ["caída", "queda"], ["persona mayor", "idoso"]]
+        tags: [elderly-care]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿___ ayudo a levantarse? (usted)" }
+        options: ["Le", "Te", "Lo"]
+        solution: { accepted: ["Le"] }
+        tags: [le-pronoun]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Use o andador, por favor." }
+        solution: { accepted: ["Use el andador, por favor."] }
+        tags: [elderly-care]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hay que evitar las caídas." }
+        solution: { accepted: ["Hay que evitar las caídas."] }
+        tags: [elderly-care, listening]
+  - title: "Remédios"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["pastillero", "porta-comprimidos"], ["dosis", "dose"], ["tensión", "pressão arterial"], ["apetito", "apetite"]]
+        tags: [medication]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Le tomo la tensión\" significa:" }
+        options: ["Meço a pressão do senhor.", "Deixo o senhor tenso.", "Tomo o remédio do senhor."]
+        solution: { index: 0 }
+        tags: [medication]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Preparo o porta-comprimidos todo domingo." }
+        solution: { accepted: ["Preparo el pastillero cada domingo.", "Preparo el pastillero todos los domingos."] }
+        tags: [medication]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "No se salte ninguna dosis." }
+        options: ["No se salte ninguna dosis.", "No tome ninguna dosis.", "Tome dos dosis."]
+        solution: { index: 0 }
+        tags: [medication, listening]
+  - title: "Relatar à família"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Acho ele mais cansado\":" }
+        options: ["Lo noto más cansado.", "Lo acho más cansado.", "Le noto de cansado."]
+        solution: { index: 0 }
+        tags: [notar]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele perdeu o apetite." }
+        distractors: ["perdió", "la"]
+        solution: { accepted: ["Ha perdido el apetito."] }
+        tags: [notar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Hoje ele estava um pouco desorientado." }
+        solution: { accepted: ["Hoy estaba un poco desorientado."] }
+        tags: [notar]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, o que a filha vai fazer?" }
+        options: ["Ligar para o médico", "Trocar de cuidadora", "Comprar remédios"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Sou cuidadora há cinco anos." }
+        solution: { accepted: ["Soy cuidadora desde hace cinco años.", "Llevo cinco años de cuidadora.", "Llevo cinco años como cuidadora."] }
+        tags: [elderly-care]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Lo llevo en silla de ruedas al parque." }
+        solution: { accepted: ["Lo llevo en silla de ruedas al parque."] }
+        tags: [elderly-care, listening]

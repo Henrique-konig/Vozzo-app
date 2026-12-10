@@ -1,0 +1,137 @@
+course: pt-es
+track: care
+level: B1
+unit: 2
+status: reviewed
+title: "Cuidar niños"
+goal: "Consigo entender a rotina das crianças, impor limites com carinho e contar aos pais como foi o dia"
+grammar:
+  - key: imperative-negative
+    note: "Limite com *tú*: *No toques eso*, *No corras*, *No grites*. O negativo usa subjuntivo."
+    contrast: "Afirmativo *corre*, negativo *no corras*. Em português: 'corre' / 'não corra'."
+  - key: diminutives-kids
+    note: "Com criança se usa muito diminutivo: *un ratito*, *la camita*, *un poquito*."
+    contrast: "Igual ao português 'um pouquinho', 'caminha'."
+items:
+  - { kind: word, term: "canguro", translation: "babá (Espanha)", example: "Busco canguro para los viernes." }
+  - { kind: word, term: "niñera", translation: "babá", example: "Soy la niñera de Pablo." }
+  - { kind: word, term: "pañal", translation: "fralda", example: "Hay que cambiarle el pañal." }
+  - { kind: word, term: "siesta", translation: "soneca", example: "Duerme la siesta a las tres." }
+  - { kind: word, term: "merienda", translation: "lanche da tarde", example: "La merienda es fruta y yogur." }
+  - { kind: word, term: "deberes", translation: "lição de casa", example: "Primero los deberes, luego la tele." }
+  - { kind: word, term: "bañar", translation: "dar banho", example: "Lo baño a las siete." }
+  - { kind: phrase, term: "no toques", translation: "não mexa", example: "¡No toques el horno!" }
+  - { kind: word, term: "portarse", translation: "comportar-se", example: "Se ha portado muy bien." }
+  - { kind: word, term: "rabieta", translation: "birra", example: "Tuvo una rabieta en el parque." }
+  - { kind: word, term: "chupete", translation: "chupeta", example: "¿Dónde está el chupete?" }
+  - { kind: phrase, term: "un ratito", translation: "um pouquinho (de tempo)", example: "Puedes jugar un ratito más." }
+story:
+  title: "Un día con Pablo"
+  lines:
+    - { speaker: "Madre", text: "Pablo duerme la siesta a las tres. La merienda está en la nevera.", translation: "O Pablo tira a soneca às três. O lanche está na geladeira." }
+    - { speaker: "Ana", text: "¿Y los deberes?", translation: "E a lição de casa?" }
+    - { speaker: "Madre", text: "Primero los deberes, luego la tele. Y báñalo a las siete.", translation: "Primeiro a lição, depois a TV. E dá banho nele às sete." }
+    - { speaker: "Ana", text: "¡Pablo, no toques el horno! Ven, jugamos un ratito.", translation: "Pablo, não mexa no forno! Vem, vamos brincar um pouquinho." }
+    - { speaker: "Ana", text: "Se ha portado muy bien, aunque tuvo una pequeña rabieta en el parque.", translation: "Ele se comportou muito bem, embora tenha feito uma pequena birra no parque." }
+lessons:
+  - title: "A rotina"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["siesta", "soneca"], ["merienda", "lanche da tarde"], ["deberes", "lição de casa"], ["pañal", "fralda"], ["chupete", "chupeta"]]
+        tags: [childcare]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Na Espanha, \"busco canguro\" num anúncio significa…" }
+        options: ["procuro babá", "procuro um canguru", "procuro um pulador"]
+        solution: { index: 0 }
+        tags: [childcare, culture]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Primeiro a lição de casa, depois a TV." }
+        solution: { accepted: ["Primero los deberes, luego la tele.", "Primero los deberes, después la tele."] }
+        tags: [childcare]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hay que cambiarle el pañal." }
+        solution: { accepted: ["Hay que cambiarle el pañal."] }
+        tags: [childcare, listening]
+  - title: "Limites com carinho"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¡No ___ el horno! (tocar, tú)" }
+        options: ["toques", "toca", "tocas"]
+        solution: { accepted: ["toques"] }
+        tags: [imperative-negative]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¡No ___ en casa! (correr, tú)" }
+        options: ["corras", "corre", "corres"]
+        solution: { accepted: ["corras"] }
+        tags: [imperative-negative]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você pode brincar um pouquinho mais." }
+        solution: { accepted: ["Puedes jugar un ratito más."] }
+        tags: [diminutives-kids]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "¡No toques el horno!" }
+        options: ["¡No toques el horno!", "¡No toques el perro!", "¡Toca el horno!"]
+        solution: { index: 0 }
+        tags: [imperative-negative, listening]
+  - title: "Contar aos pais"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Tuvo una rabieta\":" }
+        options: ["Fez uma birra.", "Teve febre.", "Ganhou um coelho."]
+        items: ["rabieta"]
+        solution: { index: 0 }
+        tags: [childcare]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ele se comportou muito bem." }
+        distractors: ["comportó", "mucho"]
+        items: ["portarse"]
+        solution: { accepted: ["Se ha portado muy bien."] }
+        tags: [childcare]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ele tira a soneca às três." }
+        solution: { accepted: ["Duerme la siesta a las tres."] }
+        tags: [childcare]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, a que horas o Pablo toma banho?" }
+        items: ["bañar"]
+        options: ["Às sete", "Às três", "Depois do lanche"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu sou a babá do Pablo." }
+        solution: { accepted: ["Soy la niñera de Pablo.", "Soy la canguro de Pablo."] }
+        tags: [childcare]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "La merienda es fruta y yogur." }
+        solution: { accepted: ["La merienda es fruta y yogur."] }
+        tags: [childcare, listening]
