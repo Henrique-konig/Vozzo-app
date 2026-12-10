@@ -29,6 +29,8 @@ items:
   - { kind: word, term: "otro", translation: "outro / mais um", example: "Otro café, por favor." }
   - { kind: word, term: "rico", translation: "gostoso", example: "¡Qué rico!" }
   - { kind: word, term: "exquisita", translation: "deliciosa", example: "La comida está exquisita." }
+  - { kind: word, term: "té", translation: "chá", example: "Un té con limón, por favor." }
+  - { kind: word, term: "fruta", translation: "fruta", example: "Me gusta la fruta." }
 story:
   title: "En el café"
   lines:
@@ -80,6 +82,9 @@ lessons:
         solution: { accepted: ["Un agua sin gas, por favor."] }
         explanation: "*agua* é feminina, mas usa *un* porque começa com 'a' tônico."
         tags: [food, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["té", "chá"], ["fruta", "fruta fresca"], ["arroz", "arroz branco"], ["cerveza", "cerveja"]], tags: [food] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Un café con leche, por favor." }, options: ["Un café con leche, por favor.", "Un té con leche, por favor.", "Un café solo, por favor."], solution: { index: 0 }, tags: [food, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Um chá com limão, por favor." }, solution: { accepted: ["Un té con limón, por favor."] }, tags: [food] }
   - title: "Pedir"
     exercises:
       - type: FILL_BLANK
@@ -130,6 +135,8 @@ lessons:
         prompt: { audioText: "La cuenta, por favor." }
         solution: { accepted: ["La cuenta, por favor."] }
         tags: [ordering, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ana ___ un agua sin gas." }, options: ["quiere", "quiero", "quieres"], solution: { accepted: ["quiere"] }, tags: [ordering, verb-conjugation] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pedir água sem gás:" }, options: ["Un agua sin gas, por favor.", "Una agua sin gas, por favor.", "Un agua con gas, gracias."], solution: { index: 0 }, explanation: "*agua* usa *un* por começar com 'a' tônico.", tags: [ordering] }
   - title: "Gosto de…"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -177,6 +184,8 @@ lessons:
         options: ["Me gusta el café.", "No me gusta el café.", "Me gustan los cafés."]
         solution: { index: 0 }
         tags: [gustar, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu gosto de fruta." }, solution: { accepted: ["Me gusta la fruta."] }, commonErrorKeys: [gustar], tags: [gustar] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "No me gusta el queso." }, solution: { accepted: ["No me gusta el queso."] }, tags: [gustar, listening] }
   - title: "Que gostoso!"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -215,3 +224,8 @@ lessons:
         prompt: { audioText: "Para mí, un café con leche." }
         solution: { accepted: ["Para mí, un café con leche."] }
         tags: [ordering, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Que gostoso! Gosto deste café." }, distractors: ["gusto", "esto"], solution: { accepted: ["¡Qué rico! Me gusta este café."] }, commonErrorKeys: [gustar], tags: [gustar] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, o que a Ana pede?" }, options: ["Café com leite", "Água sem gás", "Cerveja"], solution: { index: 0 }, tags: [reading] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ cerveza, por favor. (mais uma)" }, options: ["Otra", "Una otra", "Otro"], solution: { accepted: ["Otra"] }, commonErrorKeys: [un-otro], tags: [ordering] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["la cuenta", "a conta"], ["quiero", "eu quero"], ["me gusta", "eu gosto"], ["rico", "gostoso"]], tags: [ordering] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quiero pollo con arroz." }, options: ["Quiero pollo con arroz.", "Quiero pulpo con arroz.", "Quiero pan con queso."], solution: { index: 0 }, tags: [ordering, listening] }

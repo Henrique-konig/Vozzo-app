@@ -29,6 +29,8 @@ items:
   - { kind: word, term: "nunca", translation: "nunca", example: "Nunca ceno tarde." }
   - { kind: phrase, term: "voy a", translation: "vou (+ verbo)", example: "Voy a estudiar." }
   - { kind: phrase, term: "estoy en casa", translation: "estou em casa", example: "Hoy estoy en casa." }
+  - { kind: word, term: "llego", translation: "eu chego", example: "Llego a casa a las seis." }
+  - { kind: word, term: "salgo", translation: "eu saio", example: "Salgo de casa a las ocho." }
 story:
   title: "Un día normal"
   lines:
@@ -86,6 +88,8 @@ lessons:
         prompt: { audioText: "Me levanto a las siete." }
         solution: { accepted: ["Me levanto a las siete.", "Me levanto a las 7."] }
         tags: [routine, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["me levanto", "eu me levanto"], ["salgo", "eu saio"], ["llego", "eu chego"], ["trabajo", "eu trabalho"]], tags: [routine] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Yo ___ de casa a las ocho. (salir)" }, options: ["salgo", "salo", "sale"], solution: { accepted: ["salgo"] }, tags: [verb-conjugation] }
   - title: "Trabalho e almoço"
     exercises:
       - type: FILL_BLANK
@@ -130,6 +134,8 @@ lessons:
         prompt: { audioText: "Trabajo en una oficina." }
         solution: { accepted: ["Trabajo en una oficina."] }
         tags: [routine, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu chego em casa às seis." }, solution: { accepted: ["Llego a casa a las seis."] }, tags: [routine, time] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El almuerzo es a la una." }, options: ["El almuerzo es a la una.", "El almuerzo es a las dos.", "La cena es a la una."], solution: { index: 0 }, tags: [routine, listening] }
   - title: "À noite"
     exercises:
       - type: MATCH_PAIRS
@@ -173,6 +179,9 @@ lessons:
         options: ["Ceno a las nueve.", "Ceno a las nueve y media.", "Desayuno a las nueve."]
         solution: { index: 0 }
         tags: [routine, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ana se ___ a las once. (acostarse)" }, options: ["acuesta", "acosta", "acuesto"], solution: { accepted: ["acuesta"] }, tags: [reflexive, stem-change] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu durmo oito horas." }, solution: { accepted: ["Duermo ocho horas.", "Yo duermo ocho horas."] }, tags: [stem-change] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me acuesto a las once." }, solution: { accepted: ["Me acuesto a las once.", "Me acuesto a las 11."] }, tags: [reflexive, listening] }
   - title: "Amanhã vou…"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -225,3 +234,6 @@ lessons:
         prompt: { audioText: "Mañana voy a estudiar español." }
         solution: { accepted: ["Mañana voy a estudiar español."] }
         tags: [ir-a, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Vas ___ cenar en casa?" }, options: ["a", "de", "en"], solution: { accepted: ["a"] }, commonErrorKeys: [ir-a], tags: [ir-a] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nós vamos comer agora." }, solution: { accepted: ["Vamos a comer ahora."] }, commonErrorKeys: [ir-a], tags: [ir-a] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Voy a estudiar." }, options: ["Voy a estudiar.", "Voy estudiar.", "Vas a estudiar."], solution: { index: 0 }, tags: [ir-a, listening] }

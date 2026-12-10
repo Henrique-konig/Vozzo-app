@@ -163,6 +163,7 @@ lessons:
         prompt: { audioText: "¿Cómo te llamas?" }
         solution: { accepted: ["¿Cómo te llamas?"] }
         tags: [introductions, listening]
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Como se diz 'você é o Leo?' (informal)" }, options: ["¿Eres Leo?", "¿Es Leo tú?", "¿Soy Leo?"], solution: { index: 0 }, tags: [verb-conjugation] }
   - title: "Como vai?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -217,6 +218,7 @@ lessons:
         prompt: { audioText: "Estoy bien, gracias." }
         solution: { accepted: ["Estoy bien, gracias."] }
         tags: [small-talk, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Muito bem, obrigado." }, solution: { accepted: ["Muy bien, gracias."] }, tags: [small-talk] }
   - title: "Tú ou usted"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -274,3 +276,4 @@ lessons:
         options: ["Bien, gracias. ¿Y tú?", "Me llamo Ana.", "Sí, soy nueva."]
         solution: { index: 0 }
         tags: [reading]
+      - { type: MATCH_PAIRS, skill: GRAMMAR, difficulty: 2, pairs: [["yo soy", "eu sou"], ["tú eres", "você é (informal)"], ["usted es", "o senhor é"]], tags: [verb-conjugation, tu-usted] }
