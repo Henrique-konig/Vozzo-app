@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "vamos", translation: "quer dizer / enfim", example: "Es caro, vamos, carísimo." }
   - { kind: phrase, term: "en plan", translation: "tipo (gíria)", example: "Estaba en plan muy raro." }
   - { kind: word, term: "oye", translation: "ei / escuta", example: "Oye, ¿tienes un minuto?" }
+  - { kind: word, term: "hombre", translation: "ora / cara (interjeição)", example: "¡Hombre, claro que sí!" }
+  - { kind: word, term: "mira", translation: "olha (para começar a explicar)", example: "Mira, te lo explico." }
+  - { kind: word, term: "fíjate", translation: "imagina / repara só", example: "Fíjate, ganó la lotería." }
+  - { kind: word, term: "total", translation: "enfim / resumindo", example: "Total, que no vino nadie." }
 story:
   title: "Planes de viernes"
   lines:
@@ -56,6 +60,10 @@ lessons:
         prompt: { audioText: "Vale, nos vemos a las ocho." }
         solution: { accepted: ["Vale, nos vemos a las ocho.", "Vale, nos vemos a las 8."] }
         tags: [colloquial, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["vale", "beleza / ok"], ["o sea", "ou seja"], ["venga", "vamos lá"], ["total", "enfim"]], tags: [discourse-markers] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'¡Hombre, claro que sí!' expressa…" }, options: ["concordância enfática", "surpresa com um homem", "irritação"], solution: { index: 0 }, items: ["hombre"], tags: [discourse-markers] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mira, te lo explico." }, options: ["Mira, te lo explico.", "Mira, te lo explicaré.", "Mira, me lo explicas."], solution: { index: 0 }, tags: [discourse-markers, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Enfim, ninguém veio." }, solution: { accepted: ["Total, que no vino nadie.", "Total, no vino nadie.", "En fin, no vino nadie."] }, tags: [discourse-markers] }
   - title: "Pues e es que"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -85,6 +93,10 @@ lessons:
         options: ["O sea, que no vienes.", "O sea, que vienes.", "Oye, ¿no vienes?"]
         solution: { index: 0 }
         tags: [discourse-markers, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "—¿Vienes? —No puedo, ___ tengo que trabajar." }, options: ["es que", "porque es", "pues que"], solution: { accepted: ["es que"] }, tags: [es-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "É que estou muito cansado." }, solution: { accepted: ["Es que estoy muy cansado.", "Es que estoy muy cansada."] }, tags: [es-que] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Pues no sé, la verdad." }, solution: { accepted: ["Pues no sé, la verdad."] }, tags: [es-que, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Em '¿Qué hacemos? —Pues… vamos al cine', 'pues' serve para…" }, options: ["ganhar tempo antes de responder", "dar uma causa", "fazer uma ordem"], solution: { index: 0 }, tags: [es-que] }
   - title: "Né?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -116,6 +128,10 @@ lessons:
         items: ["en plan"]
         solution: { index: 0 }
         tags: [colloquial]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mañana no trabajas, ¿___?" }, options: ["verdad", "cierto que", "sí que"], solution: { accepted: ["verdad"] }, tags: [tags] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você vem amanhã, né?" }, solution: { accepted: ["Vienes mañana, ¿no?", "Vienes mañana, ¿verdad?", "Mañana vienes, ¿no?"] }, tags: [tags] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Fíjate, ganó la lotería." }, options: ["Fíjate, ganó la lotería.", "Fíjate, perdió la lotería.", "Fíjate en la lotería."], solution: { index: 0 }, tags: [discourse-markers, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Oye' no começo da frase serve para…" }, options: ["chamar a atenção", "mandar ouvir música", "pedir silêncio"], solution: { index: 0 }, tags: [discourse-markers] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -143,3 +159,7 @@ lessons:
         prompt: { audioText: "¡Venga, que llegamos tarde!" }
         solution: { accepted: ["¡Venga, que llegamos tarde!"] }
         tags: [colloquial, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ok, então nos vemos às oito." }, distractors: ["pues", "luego"], solution: { accepted: ["Vale, entonces nos vemos a las ocho."] }, tags: [discourse-markers] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Olha, vamos ver, não é tão difícil." }, solution: { accepted: ["Mira, a ver, no es tan difícil.", "Mira, vamos a ver, no es tan difícil."] }, tags: [discourse-markers] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Venga, que llegamos tarde." }, options: ["Venga, que llegamos tarde.", "Ven, que llegamos tarde.", "Venga, que llegamos pronto."], solution: { index: 0 }, tags: [discourse-markers, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Em contexto formal, 'en plan' deve ser trocado por…" }, options: ["por ejemplo / como", "o sea", "vale"], solution: { index: 0 }, explanation: "*En plan* é bem coloquial e jovem.", tags: [register] }

@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "estudio", translation: "estudo", example: "Según un estudio reciente…" }
   - { kind: word, term: "resultado", translation: "resultado", example: "Los resultados son prometedores." }
   - { kind: word, term: "prometedor", translation: "promissor", example: "Es un tratamiento prometedor." }
+  - { kind: word, term: "laboratorio", translation: "laboratório", example: "El experimento se hizo en un laboratorio de Madrid." }
+  - { kind: word, term: "datos", translation: "dados", example: "Los datos no son concluyentes." }
+  - { kind: word, term: "publicar", translation: "publicar", example: "El estudio se publicará en una revista científica." }
+  - { kind: word, term: "evidencia", translation: "evidência / prova", example: "No hay evidencia suficiente." }
 story:
   title: "Dormir para recordar"
   lines:
@@ -64,6 +68,10 @@ lessons:
         solution: { accepted: ["Los resultados son prometedores."] }
         items: ["resultado"]
         tags: [science, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["hallazgo", "descoberta"], ["muestra", "amostra"], ["datos", "dados"], ["laboratorio", "laboratório"]], tags: [science] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Los datos no son concluyentes' quer dizer…" }, options: ["Os dados não permitem uma conclusão.", "Os dados não foram concluídos.", "Os dados estão incompletos por erro."], solution: { index: 0 }, tags: [science] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "No hay evidencia suficiente." }, options: ["No hay evidencia suficiente.", "Hay evidencia suficiente.", "No hay experiencia suficiente."], solution: { index: 0 }, tags: [science, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os resultados são promissores." }, solution: { accepted: ["Los resultados son prometedores."] }, tags: [science] }
   - title: "Nominalizar"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -87,6 +95,10 @@ lessons:
         prompt: { text: "É uma descoberta importante." }
         solution: { accepted: ["Es un hallazgo importante.", "Es un descubrimiento importante."] }
         tags: [science]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El ___ de las temperaturas preocupa a los científicos. (aumentar)" }, options: ["aumento", "aumentar", "aumentado"], solution: { accepted: ["aumento"] }, tags: [nominalization] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "La ___ de los resultados será en marzo. (publicar)" }, options: ["publicación", "publicada", "publicamiento"], solution: { accepted: ["publicación"] }, tags: [nominalization] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A descoberta mudou tudo." }, solution: { accepted: ["El hallazgo lo cambió todo.", "El descubrimiento lo cambió todo.", "El hallazgo cambió todo."] }, tags: [nominalization] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La investigación duró diez años." }, solution: { accepted: ["La investigación duró diez años.", "La investigación duró 10 años."] }, tags: [nominalization, listening] }
   - title: "Passiva com se"
     exercises:
       - type: FILL_BLANK
@@ -118,6 +130,10 @@ lessons:
         options: ["Se ha demostrado que dormir mejora la memoria.", "Se ha demostrado que dormir empeora la memoria.", "No se ha demostrado que dormir mejore la memoria."]
         solution: { index: 0 }
         tags: [se-pasiva, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se ___ más de mil muestras." }, options: ["analizaron", "analizó", "analizaba"], solution: { accepted: ["analizaron"] }, tags: [se-pasiva-refleja] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O estudo será publicado numa revista científica." }, solution: { accepted: ["El estudio se publicará en una revista científica.", "El estudio será publicado en una revista científica."] }, tags: [se-pasiva-refleja] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Se ha demostrado que el ejercicio mejora la memoria." }, options: ["Se ha demostrado que el ejercicio mejora la memoria.", "Se ha demostrado que el ejercicio empeora la memoria.", "No se ha demostrado que el ejercicio mejore la memoria."], solution: { index: 0 }, tags: [se-pasiva-refleja, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O experimento foi feito num laboratório." }, distractors: ["hecho", "fue"], solution: { accepted: ["El experimento se hizo en un laboratorio."] }, tags: [se-pasiva-refleja] }
   - title: "Cautela"
     exercises:
       - type: FILL_BLANK
@@ -154,3 +170,7 @@ lessons:
         prompt: { audioText: "La muestra incluía mil personas de distintas edades." }
         solution: { accepted: ["La muestra incluía mil personas de distintas edades.", "La muestra incluía 1000 personas de distintas edades."] }
         tags: [science, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El aumento ___ deberse al cambio climático." }, options: ["podría", "puede que", "pudo ser"], solution: { accepted: ["podría"] }, tags: [hedging] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual frase soa mais cautelosa?" }, options: ["Todo indica que el fármaco funciona.", "El fármaco funciona.", "Está claro que el fármaco funciona."], solution: { index: 0 }, tags: [hedging] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ainda não há evidência suficiente." }, solution: { accepted: ["Todavía no hay evidencia suficiente.", "Aún no hay evidencia suficiente.", "Todavía no hay suficiente evidencia."] }, tags: [hedging] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Los resultados parecen indicar una mejora." }, options: ["Los resultados parecen indicar una mejora.", "Los resultados demuestran una mejora.", "Los resultados parecen indicar un empeoramiento."], solution: { index: 0 }, tags: [hedging, listening] }

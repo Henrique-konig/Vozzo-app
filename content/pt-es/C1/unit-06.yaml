@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "quería", translation: "queria (educado)", example: "Quería comentar una cosa." }
   - { kind: word, term: "encargarse", translation: "encarregar-se", example: "Yo me encargo del informe." }
   - { kind: word, term: "informe", translation: "relatório", example: "El informe está listo." }
+  - { kind: word, term: "asistentes", translation: "participantes / presentes", example: "Gracias a todos los asistentes." }
+  - { kind: word, term: "votación", translation: "votação", example: "Lo decidimos por votación." }
+  - { kind: word, term: "aplazar", translation: "adiar", example: "Hay que aplazar la reunión." }
+  - { kind: word, term: "consenso", translation: "consenso", example: "No hemos llegado a un consenso." }
 story:
   title: "Lunes, 9:00"
   lines:
@@ -57,6 +61,11 @@ lessons:
         prompt: { audioText: "El plazo termina el viernes." }
         solution: { accepted: ["El plazo termina el viernes."] }
         tags: [meetings, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["orden del día", "pauta"], ["acta", "ata"], ["aplazar", "adiar"], ["presupuesto", "orçamento"]], tags: [meeting] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Presupuesto' em reunião é…" }, options: ["orçamento", "pressuposto", "previsão do tempo"], solution: { index: 0 }, tags: [meeting, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay que aplazar la reunión." }, options: ["Hay que aplazar la reunión.", "Hay que adelantar la reunión.", "Hay que empezar la reunión."], solution: { index: 0 }, tags: [meeting, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Obrigado a todos os presentes." }, solution: { accepted: ["Gracias a todos los asistentes."] }, tags: [meeting] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Decidimos por votação." }, solution: { accepted: ["Lo decidimos por votación.", "Decidimos por votación."] }, tags: [meeting] }
   - title: "Propor com educação"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -79,6 +88,10 @@ lessons:
         prompt: { text: "Tenho uma proposta." }
         solution: { accepted: ["Tengo una propuesta."] }
         tags: [meetings]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ proponer un cambio en el plazo. (eu queria)" }, options: ["Quería", "Quise", "Quiero que"], solution: { accepted: ["Quería"] }, explanation: "*Quería* no imperfeito suaviza o pedido.", tags: [softening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿___ revisar el presupuesto? (vocês poderiam)" }, options: ["Podríais", "Podéis que", "Pudisteis"], solution: { accepted: ["Podríais"] }, tags: [softening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Talvez seria melhor adiar a decisão." }, solution: { accepted: ["Quizás sería mejor aplazar la decisión.", "Tal vez sería mejor aplazar la decisión.", "Quizá sería mejor aplazar la decisión."] }, tags: [softening] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "No hemos llegado a un consenso." }, solution: { accepted: ["No hemos llegado a un consenso."] }, tags: [agreements, listening] }
   - title: "Interromper"
     exercises:
       - type: FILL_BLANK
@@ -103,6 +116,10 @@ lessons:
         options: ["Perdona que te interrumpa, pero hay un problema.", "Perdona, no te interrumpo más.", "Perdona que llegue tarde, hay un problema."]
         solution: { index: 0 }
         tags: [interrupting, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Interromper com educação:" }, options: ["Perdona que te interrumpa, pero…", "Cállate un momento.", "Espera, que hablo yo."], solution: { index: 0 }, tags: [interrupting] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Perdona que te ___, pero no estoy de acuerdo." }, options: ["interrumpa", "interrumpo", "interrumpí"], solution: { accepted: ["interrumpa"] }, tags: [interrupting] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Se me permite, queria acrescentar algo." }, solution: { accepted: ["Si me permites, quería añadir algo.", "Si me permite, quería añadir algo.", "Si me permitís, quería añadir algo."] }, tags: [interrupting] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Déjame terminar, por favor." }, options: ["Déjame terminar, por favor.", "Déjame empezar, por favor.", "Déjalo terminar, por favor."], solution: { index: 0 }, tags: [interrupting, listening] }
   - title: "Fechar acordos"
     exercises:
       - type: FILL_BLANK
@@ -138,3 +155,7 @@ lessons:
         prompt: { audioText: "Queda pendiente la decisión final." }
         solution: { accepted: ["Queda pendiente la decisión final."] }
         tags: [agreements, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quedamos en que Ana se ___ del informe. (encargar)" }, options: ["encarga", "encargue", "encargará de"], solution: { accepted: ["encarga"] }, tags: [agreements] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Em resumo, fica pendente o orçamento." }, distractors: ["queda", "plazo"], solution: { accepted: ["En resumen, el presupuesto sigue pendiente."] }, tags: [agreements] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quem fica encarregado da ata?" }, solution: { accepted: ["¿Quién se encarga del acta?"] }, tags: [agreements] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El plazo termina el viernes." }, options: ["El plazo termina el viernes.", "El plazo empieza el viernes.", "El plazo termina el martes."], solution: { index: 0 }, tags: [agreements, listening] }

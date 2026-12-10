@@ -27,6 +27,10 @@ items:
   - { kind: phrase, term: "si hubiera sabido", translation: "se eu tivesse sabido", example: "Si hubiera sabido, te habría avisado." }
   - { kind: word, term: "avisar", translation: "avisar", example: "¿Por qué no me avisaste?" }
   - { kind: word, term: "culpa", translation: "culpa", example: "No fue culpa tuya." }
+  - { kind: word, term: "remordimiento", translation: "remorso", example: "Siento remordimiento por lo que dije." }
+  - { kind: word, term: "consuelo", translation: "consolo", example: "Me queda el consuelo de haberlo intentado." }
+  - { kind: word, term: "error", translation: "erro", example: "Fue un error no decírselo." }
+  - { kind: word, term: "decisión", translation: "decisão", example: "Fue la mejor decisión de mi vida." }
 story:
   title: "La oferta perdida"
   lines:
@@ -65,6 +69,10 @@ lessons:
         prompt: { audioText: "Perdí una gran oportunidad." }
         solution: { accepted: ["Perdí una gran oportunidad."] }
         tags: [regret, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ojalá ___ más tiempo ayer. (tener, yo)" }, options: ["hubiera tenido", "tenga", "tuviera ayer"], solution: { accepted: ["hubiera tenido"] }, tags: [ojala] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ojalá ___ mañana. (llover)" }, options: ["llueva", "hubiera llovido", "lloverá"], solution: { accepted: ["llueva"] }, explanation: "Desejo para o futuro: presente do subjuntivo.", tags: [ojala] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tomara que você tivesse vindo." }, solution: { accepted: ["Ojalá hubieras venido.", "Ojalá hubieses venido.", "Ojalá hubiera venido."] }, tags: [ojala] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ojalá lo hubiera sabido antes." }, options: ["Ojalá lo hubiera sabido antes.", "Ojalá lo supiera antes.", "Ojalá lo sepa antes."], solution: { index: 0 }, tags: [ojala, listening] }
   - title: "Se eu tivesse…"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -95,6 +103,10 @@ lessons:
         options: ["Si hubiera sabido, te habría avisado.", "Si sé, te aviso.", "Si supiera, te avisaría."]
         solution: { index: 0 }
         tags: [pluscuamperfecto-subjuntivo, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Si hubiera estudiado, ___. (aprobar)" }, options: ["habría aprobado", "aprobaría ayer", "hubiera aprobar"], solution: { accepted: ["habría aprobado"] }, tags: [pluscuamperfecto-subjuntivo] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Si me ___, te habría ayudado. (avisar, tú)" }, options: ["hubieras avisado", "habrías avisado", "avisaras"], solution: { accepted: ["hubieras avisado"] }, tags: [pluscuamperfecto-subjuntivo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Se eu soubesse, não teria vindo." }, solution: { accepted: ["Si lo hubiera sabido, no habría venido.", "Si lo hubiera sabido, no hubiera venido.", "De haberlo sabido, no habría venido."] }, tags: [pluscuamperfecto-subjuntivo] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Fue un error no decírselo." }, solution: { accepted: ["Fue un error no decírselo."] }, tags: [regret, listening] }
   - title: "Arrependimento"
     exercises:
       - type: MATCH_PAIRS
@@ -122,6 +134,10 @@ lessons:
         solution: { accepted: ["¿Por qué no me avisaste?", "¿Por qué no me avisó?"] }
         items: ["avisar"]
         tags: [regret]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["remordimiento", "remorso"], ["consuelo", "consolo"], ["culpa", "culpa (responsabilidade)"], ["arrepentirse", "arrepender-se"]], tags: [regret] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me arrepiento ___ no haber ido." }, options: ["de", "por", "a"], solution: { accepted: ["de"] }, tags: [regret] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sinto remorso pelo que eu disse." }, solution: { accepted: ["Siento remordimiento por lo que dije.", "Tengo remordimientos por lo que dije."] }, tags: [regret] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "A estas alturas, ya da igual." }, options: ["A estas alturas, ya da igual.", "A estas horas, ya da igual.", "A estas alturas, no da igual."], solution: { index: 0 }, tags: [regret, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -149,3 +165,7 @@ lessons:
         prompt: { audioText: "Si hubiera estudiado, habría aprobado." }
         solution: { accepted: ["Si hubiera estudiado, habría aprobado."] }
         tags: [pluscuamperfecto-subjuntivo, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "De ___ sabido, te habría llamado." }, options: ["haberlo", "habiéndolo", "hubiera"], solution: { accepted: ["haberlo"] }, tags: [de-haber-sabido] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Foi a melhor decisão da minha vida." }, distractors: ["mayor", "era"], solution: { accepted: ["Fue la mejor decisión de mi vida."] }, tags: [regret] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Me resta o consolo de ter tentado." }, solution: { accepted: ["Me queda el consuelo de haberlo intentado."] }, tags: [regret] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Si hubieras llegado antes, lo habrías visto." }, options: ["Si hubieras llegado antes, lo habrías visto.", "Si llegaras antes, lo verías.", "Si hubieras llegado antes, no lo habrías visto."], solution: { index: 0 }, tags: [pluscuamperfecto-subjuntivo, listening] }
