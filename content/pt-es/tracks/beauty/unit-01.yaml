@@ -1,0 +1,153 @@
+course: pt-es
+track: beauty
+level: A2
+unit: 1
+status: reviewed
+title: "En la peluquería"
+goal: "Consigo receber a cliente, marcar horário e entender que corte ela quer"
+grammar:
+  - key: como-lo-quiere
+    note: "Perguntar o que a cliente quer: *¿Cómo lo quiere?*, *¿Cuánto le corto?*, *¿Qué se va a hacer hoy?*"
+    contrast: "Com cliente, use *usted*: *¿Cómo lo quiere?*, não *¿Cómo lo quieres?*"
+  - key: cortar-las-puntas
+    note: "Quantidade: *solo las puntas*, *un poco más corto*, *dos dedos*, *dos centímetros*."
+    contrast: "'Só as pontas' = *solo las puntas*. 'Repicado' = *en capas*."
+items:
+  - { kind: word, term: "peluquería", translation: "salão de cabeleireiro", example: "La peluquería abre a las nueve." }
+  - { kind: phrase, term: "pedir cita", translation: "marcar horário", example: "Quería pedir cita para el sábado." }
+  - { kind: phrase, term: "sin cita", translation: "sem hora marcada", example: "¿Atienden sin cita?" }
+  - { kind: phrase, term: "solo las puntas", translation: "só as pontas", example: "Solo las puntas, por favor." }
+  - { kind: word, term: "flequillo", translation: "franja", example: "¿Le dejo el flequillo?" }
+  - { kind: phrase, term: "en capas", translation: "repicado / em camadas", example: "Un corte en capas da volumen." }
+  - { kind: word, term: "secar", translation: "secar", example: "¿Se lo seco con secador?" }
+  - { kind: phrase, term: "lavar y cortar", translation: "lavar e cortar", example: "Lavar y cortar cuesta veinte euros." }
+  - { kind: word, term: "peluquera", translation: "cabeleireira", example: "Su peluquera viene enseguida." }
+  - { kind: phrase, term: "puntas abiertas", translation: "pontas duplas", example: "Tiene algunas puntas abiertas." }
+  - { kind: word, term: "lavacabezas", translation: "lavatório", example: "Pase al lavacabezas, por favor." }
+  - { kind: word, term: "corto", translation: "curto", example: "Lo quiero más corto por los lados." }
+story:
+  title: "Una clienta nueva"
+  lines:
+    - { speaker: "Ana", text: "Buenos días. ¿Tiene cita?", translation: "Bom dia. A senhora tem horário marcado?" }
+    - { speaker: "Clienta", text: "No, vengo sin cita. ¿Puede atenderme?", translation: "Não, vim sem hora marcada. Pode me atender?" }
+    - { speaker: "Ana", text: "Sí, claro. ¿Qué se va a hacer hoy?", translation: "Sim, claro. O que a senhora vai fazer hoje?" }
+    - { speaker: "Clienta", text: "Lavar y cortar. Solo las puntas, tengo algunas puntas abiertas.", translation: "Lavar e cortar. Só as pontas, tenho algumas pontas duplas." }
+    - { speaker: "Ana", text: "Perfecto. ¿Le dejo el flequillo? Pase al lavacabezas, por favor.", translation: "Perfeito. Mantenho a franja? Pode ir para o lavatório, por favor." }
+lessons:
+  - title: "Marcar horário"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["peluquería", "salão"], ["pedir cita", "marcar horário"], ["sin cita", "sem hora marcada"], ["peluquera", "cabeleireira"]]
+        tags: [beauty]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "A cliente entra. Você pergunta se ela marcou horário:" }
+        options: ["¿Tiene cita?", "¿Tiene cito?", "¿Tiene hora marcada usted de?"]
+        solution: { index: 0 }
+        tags: [beauty]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu queria marcar horário para sábado." }
+        solution: { accepted: ["Quería pedir cita para el sábado.", "Quisiera pedir cita para el sábado."] }
+        tags: [beauty]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "¿Atienden sin cita?" }
+        options: ["¿Atienden sin cita?", "¿Atienden con cita?", "¿Abren sin cita?"]
+        solution: { index: 0 }
+        tags: [beauty, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "La peluquería abre a las nueve." }
+        solution: { accepted: ["La peluquería abre a las nueve.", "La peluquería abre a las 9."] }
+        tags: [beauty, listening]
+  - title: "O corte"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["flequillo", "franja"], ["en capas", "repicado"], ["puntas abiertas", "pontas duplas"], ["lavacabezas", "lavatório"]]
+        tags: [beauty]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Solo las puntas, por favor\":" }
+        options: ["Só as pontas, por favor.", "Só a franja, por favor.", "Bem curto, por favor."]
+        solution: { index: 0 }
+        tags: [beauty]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Lo quiero más ___ por los lados." }
+        options: ["corto", "corta", "cortado"]
+        solution: { accepted: ["corto"] }
+        tags: [beauty]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Um corte repicado dá volume." }
+        distractors: ["de", "capa"]
+        solution: { accepted: ["Un corte en capas da volumen."] }
+        tags: [beauty]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Solo las puntas, por favor." }
+        solution: { accepted: ["Solo las puntas, por favor.", "Sólo las puntas, por favor."] }
+        tags: [beauty, listening]
+  - title: "Atender"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Perguntar à cliente (formal) como ela quer:" }
+        options: ["¿Cómo lo quiere?", "¿Cómo lo quieres?", "¿Cómo quiere lo?"]
+        solution: { index: 0 }
+        tags: [beauty]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¿Le ___ el flequillo? (dejar, yo)" }
+        options: ["dejo", "deja", "dejas"]
+        solution: { accepted: ["dejo"] }
+        tags: [beauty]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Lavar e cortar custa vinte euros." }
+        solution: { accepted: ["Lavar y cortar cuesta veinte euros.", "Lavar y cortar cuesta 20 euros."] }
+        tags: [beauty]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Seco com o secador?" }
+        items: ["secar"]
+        solution: { accepted: ["¿Se lo seco con secador?", "¿Lo seco con secador?", "¿Se lo seco con el secador?"] }
+        tags: [beauty]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que a cliente quer?" }
+        options: ["Lavar e cortar só as pontas", "Tingir o cabelo", "Cortar bem curto"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Pode ir para o lavatório, por favor." }
+        solution: { accepted: ["Pase al lavacabezas, por favor."] }
+        tags: [beauty]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Su peluquera viene enseguida." }
+        solution: { accepted: ["Su peluquera viene enseguida."] }
+        tags: [beauty, listening]
