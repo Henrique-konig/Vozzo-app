@@ -1,0 +1,71 @@
+course: pt-es
+track: office
+level: B2
+unit: 3
+status: reviewed
+title: "Cifras y negociación"
+goal: "Consigo apresentar números, descrever tendências e negociar uma proposta"
+grammar:
+  - key: subir-un
+    note: "Variação: *Las ventas subieron un 10 %* (quanto mudou), *hasta los dos millones* (onde chegou), *del 5 % al 8 %* (de-até)."
+    contrast: "Português 'subiram 10%' sem artigo. Em espanhol o normal é com *un*: *crecieron un diez por ciento*."
+  - key: condicional-negociar
+    note: "Negociar com cortesia: *Podríamos bajar el precio si…*, *¿Estaría dispuesto a firmar por dos años?*, *Nos interesaría…*."
+    contrast: "*Si* + presente + presente/futuro (*si firman hoy, bajamos*); *si* + imperfeito do subjuntivo + condicional (*si firmaran hoy, bajaríamos*). Nunca *si bajaríamos*."
+items:
+  - { kind: word, term: "cifra", translation: "número / cifra", example: "Las cifras del trimestre son buenas." }
+  - { kind: word, term: "porcentaje", translation: "porcentagem", example: "¿Qué porcentaje del total es?" }
+  - { kind: word, term: "facturación", translation: "faturamento", example: "La facturación creció un ocho por ciento." }
+  - { kind: word, term: "crecer", translation: "crescer", example: "Las ventas crecieron un diez por ciento." }
+  - { kind: word, term: "beneficio", translation: "lucro", example: "El beneficio bajó este año." }
+  - { kind: word, term: "tendencia", translation: "tendência", example: "La tendencia es positiva." }
+  - { kind: word, term: "contraoferta", translation: "contraproposta", example: "Le hacemos una contraoferta." }
+  - { kind: word, term: "margen", translation: "margem", example: "No tenemos mucho margen." }
+  - { kind: phrase, term: "estar dispuesto a", translation: "estar disposto a", example: "¿Estaría dispuesto a firmar por dos años?" }
+  - { kind: phrase, term: "cerrar un trato", translation: "fechar negócio", example: "Queremos cerrar el trato hoy." }
+  - { kind: phrase, term: "cuota de mercado", translation: "participação de mercado", example: "Ganamos cuota de mercado." }
+  - { kind: word, term: "previsión", translation: "previsão", example: "La previsión para el año que viene es buena." }
+  - { kind: word, term: "trimestre", translation: "trimestre", example: "En el primer trimestre bajamos un poco." }
+  - { kind: word, term: "condiciones", translation: "condições", example: "Estas son nuestras condiciones." }
+  - { kind: word, term: "ventas", translation: "vendas", example: "Las ventas subieron hasta los dos millones." }
+  - { kind: word, term: "podríamos", translation: "poderíamos", example: "Podríamos bajar el precio un cinco por ciento." }
+story:
+  title: "La oferta"
+  lines:
+    - { speaker: "Elena", text: "Las ventas crecieron un doce por ciento en el último trimestre.", translation: "As vendas cresceram doze por cento no último trimestre." }
+    - { speaker: "Cliente", text: "Buenas cifras. Pero su precio sigue siendo alto.", translation: "Bons números. Mas o preço de vocês continua alto." }
+    - { speaker: "Elena", text: "Podríamos bajarlo un cinco por ciento si firman por dos años.", translation: "Poderíamos baixar cinco por cento se assinarem por dois anos." }
+    - { speaker: "Cliente", text: "Un año. Esa es nuestra contraoferta.", translation: "Um ano. Essa é nossa contraproposta." }
+    - { speaker: "Elena", text: "No tenemos mucho margen… ¿Estaría dispuesto a un año y medio?", translation: "Não temos muita margem… O senhor estaria disposto a um ano e meio?" }
+    - { speaker: "Cliente", text: "De acuerdo. Cerramos el trato.", translation: "De acordo. Fechamos negócio." }
+lessons:
+  - title: "Números e tendências"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["facturación", "faturamento"], ["beneficio", "lucro"], ["previsión", "previsão"], ["tendencia", "tendência"]], tags: [figures] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'As vendas cresceram 10%':" }, options: ["Las ventas crecieron un diez por ciento.", "Las ventas crecieron en diez por ciento de.", "Las ventas crecieron a diez por ciento."], solution: { index: 0 }, items: ["porcentaje"], tags: [figures] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La facturación creció un ocho por ciento." }, options: ["La facturación creció un ocho por ciento.", "La facturación cayó un ocho por ciento.", "La facturación creció un dieciocho por ciento."], solution: { index: 0 }, items: ["crecer"], tags: [figures, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Las ventas subieron ___ los dos millones." }, options: ["hasta", "un", "en"], solution: { accepted: ["hasta"] }, explanation: "*Hasta* = até onde chegou. *Un* = quanto mudou.", tags: [figures] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Beneficio', num relatório financeiro, é…" }, options: ["lucro", "benefício social", "bônus de funcionário"], solution: { index: 0 }, tags: [figures, false-friends] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os números do trimestre são bons." }, solution: { accepted: ["Las cifras del trimestre son buenas."] }, items: ["cifra"], tags: [figures] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "En el primer trimestre bajamos un poco." }, solution: { accepted: ["En el primer trimestre bajamos un poco."] }, tags: [figures, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A margem passou de cinco para oito por cento." }, distractors: ["hasta", "un"], solution: { accepted: ["El margen pasó del cinco al ocho por ciento."] }, tags: [figures] }
+  - title: "Proposta"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mais cortês para negociar:" }, options: ["Podríamos bajar el precio.", "Bajamos el precio y ya.", "Baja tú el precio."], solution: { index: 0 }, tags: [proposal] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Estaría ___ a firmar por dos años?" }, options: ["dispuesto", "dispuesta de", "disponible"], solution: { accepted: ["dispuesto"] }, tags: [proposal] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Podríamos bajar el precio un cinco por ciento." }, options: ["Podríamos bajar el precio un cinco por ciento.", "Podemos bajar el precio un cinco por ciento.", "Podríamos subir el precio un cinco por ciento."], solution: { index: 0 }, tags: [proposal, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["contraoferta", "contraproposta"], ["margen", "margem"], ["condiciones", "condições"], ["cuota de mercado", "participação de mercado"]], tags: [proposal] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não temos muita margem." }, solution: { accepted: ["No tenemos mucho margen."] }, tags: [proposal] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Si firmaran hoy, ___ el precio." }, options: ["bajaríamos", "bajamos", "bajaremos"], solution: { accepted: ["bajaríamos"] }, tags: [proposal] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Estas son nuestras condiciones." }, solution: { accepted: ["Estas son nuestras condiciones."] }, tags: [proposal, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Se assinarem hoje, baixamos o preço." }, distractors: ["bajaríamos", "firmaran"], solution: { accepted: ["Si firman hoy, bajamos el precio."] }, tags: [proposal] }
+  - title: "Fechando acordo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Cerramos el trato' quer dizer…" }, options: ["Fechamos negócio.", "Cancelamos o contrato.", "Fechamos a loja."], solution: { index: 0 }, items: ["cerrar un trato"], tags: [deal] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Le hacemos una ___: un año en vez de dos." }, options: ["contraoferta", "tendencia", "previsión"], solution: { accepted: ["contraoferta"] }, tags: [deal] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Queremos cerrar el trato hoy." }, options: ["Queremos cerrar el trato hoy.", "Queremos cerrar el trato mañana.", "Querríamos cerrar el trato hoy."], solution: { index: 0 }, tags: [deal, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 4, prompt: { text: "Qual está ERRADO?" }, options: ["Si bajaríamos el precio, firmarían.", "Si bajáramos el precio, firmarían.", "Si bajamos el precio, firmarán."], solution: { index: 0 }, explanation: "Depois de *si* nunca vem condicional.", tags: [deal] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Ganhamos participação de mercado este ano." }, solution: { accepted: ["Ganamos cuota de mercado este año.", "Este año ganamos cuota de mercado.", "Hemos ganado cuota de mercado este año."] }, tags: [deal] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "La ___ para el año que viene es buena." }, options: ["previsión", "prevista", "previsto"], solution: { accepted: ["previsión"] }, tags: [deal] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "¿Estaría dispuesto a firmar por dos años?" }, solution: { accepted: ["¿Estaría dispuesto a firmar por dos años?"] }, items: ["estar dispuesto a"], tags: [deal, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "A tendência é positiva, mas o lucro caiu." }, distractors: ["subió", "beneficios"], solution: { accepted: ["La tendencia es positiva, pero el beneficio bajó."] }, tags: [deal] }
