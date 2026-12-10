@@ -181,6 +181,23 @@ test("não sei: pulling the handle swaps for an easier question and the lesson s
   await expect(page.getByRole("heading", { name: /Lição (concluída|perfeita)/ })).toBeVisible();
 });
 
+test("reportar problema: after answering, a report is sent and Enter in the note doesn't skip ahead", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/lesson/pt-en.A1.u01.l01");
+  await answerCorrectly(page);
+  await page.waitForTimeout(450);
+  await page.getByRole("button", { name: "Verificar" }).click();
+  await page.getByRole("button", { name: "Reportar problema" }).click();
+  await page.getByRole("radio", { name: "Minha resposta estava certa" }).click();
+  const note = page.getByLabel("Detalhes (opcional)");
+  await note.fill("teste");
+  await note.press("Enter");
+  await expect(page.getByRole("heading", { name: "O que está errado?" })).toBeVisible();
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByText("Obrigado! Vamos conferir esse exercício.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Continuar" })).toBeVisible();
+});
+
 test("network drop mid-lesson: answer is sent when the connection returns", async ({ page, context }) => {
   await signUp(page);
   await page.goto("/lesson/pt-en.A1.u01.l01");

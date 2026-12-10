@@ -38,7 +38,8 @@ export const auth = betterAuth({
   // Only for local/CI end-to-end tests. Never set E2E_AUTH in production (MVP = OAuth only).
   emailAndPassword: { enabled: process.env.E2E_AUTH === "true" && process.env.VERCEL !== "1" },
   session: { cookieCache: { enabled: true, maxAge: 5 * 60 } }, // fewer DB hits (Neon compute)
-  rateLimit: { enabled: true, window: 60, max: 30 },
+  // Off only for the local e2e suite, which signs up a dozen users from one IP in a minute.
+  rateLimit: { enabled: !e2eAuth, window: 60, max: 30 },
   user: {
     additionalFields: {
       username: { type: "string", required: false, input: false },
