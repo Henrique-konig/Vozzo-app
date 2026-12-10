@@ -1,0 +1,71 @@
+course: pt-es
+track: driving
+level: A2
+unit: 1
+status: reviewed
+title: "Servicio de conductor"
+goal: "Consigo confirmar o passageiro, combinar o trajeto e conversar o básico durante a corrida"
+grammar:
+  - key: adonde-vamos
+    note: "Confirmar destino: *¿Adónde vamos?*, *¿Me confirma la dirección?*, *¿Es usted Ana?*"
+    contrast: "Com passageiro, use *usted*: *¿Le pongo el aire?*, não *¿Te pongo el aire?*"
+  - key: imperativo-usted
+    note: "Pedidos educados com *usted*: *Suba, por favor*, *Abróchese el cinturón*, *Deje la maleta atrás*."
+    contrast: "Com *tú*: *sube*, *abróchate*. Com *usted*: *suba*, *abróchese*."
+items:
+  - { kind: word, term: "pasajero", translation: "passageiro", example: "El pasajero espera en la puerta." }
+  - { kind: word, term: "destino", translation: "destino", example: "¿Cuál es su destino?" }
+  - { kind: phrase, term: "aire acondicionado", translation: "ar-condicionado", example: "¿Le pongo el aire acondicionado?" }
+  - { kind: word, term: "maletero", translation: "porta-malas", example: "Pongo la maleta en el maletero." }
+  - { kind: word, term: "cinturón", translation: "cinto de segurança", example: "Abróchese el cinturón, por favor." }
+  - { kind: word, term: "atajo", translation: "atalho", example: "Conozco un atajo." }
+  - { kind: word, term: "tráfico", translation: "trânsito", example: "Hay mucho tráfico en el centro." }
+  - { kind: word, term: "recibo", translation: "recibo", example: "¿Quiere recibo?" }
+  - { kind: word, term: "tarifa", translation: "tarifa", example: "La tarifa sale en la aplicación." }
+  - { kind: word, term: "propina", translation: "gorjeta", example: "Gracias por la propina." }
+  - { kind: word, term: "parada", translation: "parada", example: "Haga una parada en la farmacia." }
+  - { kind: phrase, term: "¿adónde vamos?", translation: "para onde vamos?", example: "Buenas tardes, ¿adónde vamos?" }
+  - { kind: word, term: "suba", translation: "suba / entre (no carro)", example: "Suba, por favor." }
+  - { kind: word, term: "aquí mismo", translation: "aqui mesmo", example: "Déjeme aquí mismo." }
+  - { kind: word, term: "conductor", translation: "motorista", example: "Soy su conductor." }
+  - { kind: word, term: "música", translation: "música", example: "¿Le molesta la música?" }
+story:
+  title: "Recogiendo a Ana"
+  lines:
+    - { speaker: "Diego", text: "Buenas tardes. ¿Es usted Ana?", translation: "Boa tarde. A senhora é a Ana?" }
+    - { speaker: "Ana", text: "Sí, soy yo. Voy al aeropuerto.", translation: "Sim, sou eu. Vou para o aeroporto." }
+    - { speaker: "Diego", text: "Perfecto. Deje la maleta, yo la pongo en el maletero.", translation: "Perfeito. Deixe a mala, eu coloco no porta-malas." }
+    - { speaker: "Ana", text: "Gracias. ¿Hay mucho tráfico?", translation: "Obrigada. Tem muito trânsito?" }
+    - { speaker: "Diego", text: "Un poco, pero conozco un atajo. ¿Le pongo el aire?", translation: "Um pouco, mas conheço um atalho. Ligo o ar?" }
+    - { speaker: "Ana", text: "Sí, por favor. Hace mucho calor.", translation: "Sim, por favor. Está muito calor." }
+lessons:
+  - title: "Pegando o passageiro"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["pasajero", "passageiro"], ["maletero", "porta-malas"], ["cinturón", "cinto"], ["conductor", "motorista"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "Para confirmar o passageiro:" }, options: ["¿Es usted Ana?", "¿Eres tú Ana de usted?", "¿Ana es?"], solution: { index: 0 }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Buenas tardes, ¿adónde vamos?" }, options: ["Buenas tardes, ¿adónde vamos?", "Buenas noches, ¿adónde vamos?", "Buenas tardes, ¿dónde estamos?"], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___, por favor. (entre no carro, usted)" }, options: ["Suba", "Sube", "Subir"], solution: { accepted: ["Suba"] }, tags: [imperative] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu coloco a mala no porta-malas." }, solution: { accepted: ["Pongo la maleta en el maletero.", "Yo pongo la maleta en el maletero."] }, tags: [driving] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Abróche___ el cinturón, por favor. (usted)" }, options: ["se", "te", "le"], solution: { accepted: ["se"] }, tags: [imperative] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El pasajero espera en la puerta." }, solution: { accepted: ["El pasajero espera en la puerta."] }, tags: [driving, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Qual é o seu destino?" }, distractors: ["adónde", "tu"], solution: { accepted: ["¿Cuál es su destino?"] }, tags: [driving] }
+  - title: "No caminho"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["atajo", "atalho"], ["tráfico", "trânsito"], ["parada", "parada rápida"], ["aire acondicionado", "ar-condicionado"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Oferecer ligar o ar ao passageiro:" }, options: ["¿Le pongo el aire acondicionado?", "¿Te pones el aire?", "¿Quiere aire de la ventana?"], solution: { index: 0 }, tags: [driving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Hay mucho tráfico en el centro." }, options: ["Hay mucho tráfico en el centro.", "Hay poco tráfico en el centro.", "Hay mucho tráfico en la autopista."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Conheço um atalho." }, solution: { accepted: ["Conozco un atajo.", "Yo conozco un atajo."] }, tags: [driving] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Le ___ la música?" }, options: ["molesta", "molestan", "molesto"], solution: { accepted: ["molesta"] }, tags: [driving] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Haga una parada en la farmacia." }, solution: { accepted: ["Haga una parada en la farmacia."] }, tags: [driving, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Tem muito trânsito, mas conheço um atalho." }, distractors: ["muy", "conoce"], solution: { accepted: ["Hay mucho tráfico, pero conozco un atajo."] }, commonErrorKeys: [muy-mucho], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, para onde a Ana vai?" }, options: ["Para o aeroporto", "Para a farmácia", "Para o centro"], solution: { index: 0 }, tags: [reading] }
+  - title: "Fim da corrida"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["recibo", "recibo da corrida"], ["propina", "gorjeta"], ["tarifa", "preço da corrida"], ["aquí mismo", "aqui mesmo"]], tags: [driving] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Propina' em espanhol é…" }, options: ["gorjeta", "suborno", "propaganda"], solution: { index: 0 }, tags: [driving, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Déjeme aquí mismo." }, options: ["Déjeme aquí mismo.", "Déjeme allí mismo.", "Déjeme en la esquina."], solution: { index: 0 }, tags: [driving, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Quer recibo?" }, solution: { accepted: ["¿Quiere recibo?", "¿Quiere un recibo?", "¿Quieres recibo?"] }, tags: [driving] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Gracias por la ___." }, options: ["propina", "tarifa", "parada"], solution: { accepted: ["propina"] }, tags: [driving] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La tarifa sale en la aplicación." }, solution: { accepted: ["La tarifa sale en la aplicación."] }, tags: [driving, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Chegamos. Bom voo!" }, distractors: ["llegamos", "viaje"], solution: { accepted: ["Ya hemos llegado. ¡Buen vuelo!"] }, tags: [driving] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Obrigado e tenha um bom dia." }, solution: { accepted: ["Gracias y que tenga un buen día.", "Gracias, que tenga un buen día."] }, tags: [driving] }
