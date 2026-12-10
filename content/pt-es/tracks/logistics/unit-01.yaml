@@ -1,0 +1,71 @@
+course: pt-es
+track: logistics
+level: A2
+unit: 1
+status: reviewed
+title: "En el almacén"
+goal: "Consigo trabalhar no armazém: estoque, recebimento e turno em espanhol"
+grammar:
+  - key: hay-quedan
+    note: "Para dizer que tem: *Hay veinte cajas*, *No queda cinta adhesiva* (acabou), *Quedan tres palés* (sobraram)."
+    contrast: "*Hay* = existe. *Queda/quedan* = ainda resta. 'Acabou a fita' = *no queda cinta*."
+  - key: turnos
+    note: "Turnos: *Tengo turno de noche*, *Mi turno termina a las seis*, *¿Me cubres el turno?* (me cobre)."
+    contrast: "*Fichar* = bater o ponto. *Salir* = sair do turno."
+items:
+  - { kind: word, term: "almacén", translation: "armazém / depósito", example: "Trabajo en un almacén de Zaragoza." }
+  - { kind: word, term: "palé", translation: "palete", example: "Hay veinte palés en el muelle." }
+  - { kind: phrase, term: "carretilla elevadora", translation: "empilhadeira", example: "¿Tienes carné de carretilla elevadora?" }
+  - { kind: word, term: "estantería", translation: "prateleira / porta-palete", example: "Pon las cajas en la estantería." }
+  - { kind: word, term: "pasillo", translation: "corredor", example: "Está en el pasillo cinco." }
+  - { kind: word, term: "muelle", translation: "doca", example: "El camión está en el muelle dos." }
+  - { kind: word, term: "albarán", translation: "nota de entrega / romaneio", example: "Firma el albarán, por favor." }
+  - { kind: word, term: "caja", translation: "caixa", example: "Faltan dos cajas." }
+  - { kind: word, term: "inventario", translation: "inventário", example: "Mañana hacemos inventario." }
+  - { kind: word, term: "fichar", translation: "bater o ponto", example: "No olvides fichar al salir." }
+  - { kind: phrase, term: "turno de noche", translation: "turno da noite", example: "Esta semana tengo turno de noche." }
+  - { kind: phrase, term: "¿me cubres?", translation: "me cobre?", example: "¿Me cubres el turno del sábado?" }
+  - { kind: phrase, term: "cinta adhesiva", translation: "fita adesiva", example: "No queda cinta adhesiva." }
+  - { kind: word, term: "quedan", translation: "restam / sobram", example: "Quedan tres palés por descargar." }
+  - { kind: word, term: "mercancía", translation: "mercadoria", example: "La mercancía llega a las ocho." }
+  - { kind: word, term: "recibir", translation: "receber", example: "Hoy recibimos dos camiones." }
+story:
+  title: "Llega el camión"
+  lines:
+    - { speaker: "Encargada", text: "Buenos días. El camión de Madrid está en el muelle dos.", translation: "Bom dia. O caminhão de Madri está na doca dois." }
+    - { speaker: "Diego", text: "¿Cuántos palés trae?", translation: "Quantos paletes ele traz?" }
+    - { speaker: "Encargada", text: "Veinte. Revisa el albarán antes de firmar.", translation: "Vinte. Confere o romaneio antes de assinar." }
+    - { speaker: "Diego", text: "Vale. Oye, no queda cinta adhesiva.", translation: "Beleza. Olha, acabou a fita adesiva." }
+    - { speaker: "Encargada", text: "Hay más en el pasillo cinco. Y Diego, ¿me cubres el turno del sábado?", translation: "Tem mais no corredor cinco. E Diego, me cobre no turno de sábado?" }
+    - { speaker: "Diego", text: "Sin problema.", translation: "Sem problema." }
+lessons:
+  - title: "No armazém"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["almacén", "armazém"], ["palé", "palete"], ["pasillo", "corredor"], ["muelle", "doca"]], tags: [logistics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Carretilla elevadora' é…" }, options: ["empilhadeira", "carrinho de mão", "elevador de carga"], solution: { index: 0 }, tags: [logistics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Está en el pasillo cinco." }, options: ["Está en el pasillo cinco.", "Está en el pasillo quince.", "Está en el muelle cinco."], solution: { index: 0 }, tags: [logistics, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ veinte palés en el muelle." }, options: ["Hay", "Están", "Es"], solution: { accepted: ["Hay"] }, tags: [hay-quedan] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Coloque as caixas na prateleira." }, solution: { accepted: ["Pon las cajas en la estantería.", "Ponga las cajas en la estantería."] }, tags: [logistics] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Trabajo en un almacén." }, solution: { accepted: ["Trabajo en un almacén."] }, tags: [logistics, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Acabou a fita adesiva." }, distractors: ["hay", "quedan"], solution: { accepted: ["No queda cinta adhesiva."] }, tags: [hay-quedan] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, onde está o caminhão?" }, options: ["Na doca dois", "No corredor cinco", "Em Madri"], solution: { index: 0 }, tags: [reading] }
+  - title: "Recebimento"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["albarán", "romaneio"], ["mercancía", "mercadoria"], ["recibir", "receber"], ["caja", "caixa"]], tags: [receiving] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La mercancía llega a las ocho." }, options: ["La mercancía llega a las ocho.", "La mercancía llega a las doce.", "La mercancía sale a las ocho."], solution: { index: 0 }, tags: [receiving, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ tres palés por descargar." }, options: ["Quedan", "Queda", "Hay que"], solution: { accepted: ["Quedan"] }, tags: [hay-quedan] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Assine o romaneio, por favor." }, solution: { accepted: ["Firma el albarán, por favor.", "Firme el albarán, por favor."] }, tags: [receiving] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Faltam duas caixas' em espanhol:" }, options: ["Faltan dos cajas.", "Falta dos cajas.", "Faltan dos caja."], solution: { index: 0 }, tags: [receiving] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hoy recibimos dos camiones." }, solution: { accepted: ["Hoy recibimos dos camiones."] }, tags: [receiving, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Confere o romaneio antes de assinar." }, distractors: ["firma", "revisas"], solution: { accepted: ["Revisa el albarán antes de firmar."] }, tags: [receiving] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quantos paletes o caminhão traz?" }, solution: { accepted: ["¿Cuántos palés trae el camión?"] }, tags: [receiving] }
+  - title: "Estoque e turno"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["fichar", "bater o ponto"], ["inventario", "inventário"], ["turno de noche", "turno da noite"], ["¿me cubres?", "me cobre?"]], tags: [shift] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mi turno ___ a las seis." }, options: ["termina", "terminas", "termino"], solution: { accepted: ["termina"] }, tags: [turnos] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Esta semana tengo turno de noche." }, options: ["Esta semana tengo turno de noche.", "Esta semana tengo turno de mañana.", "Este mes tengo turno de noche."], solution: { index: 0 }, tags: [turnos, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você me cobre no turno de sábado?" }, solution: { accepted: ["¿Me cubres el turno del sábado?"] }, tags: [turnos] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'No olvides fichar al salir' quer dizer…" }, options: ["Não esqueça de bater o ponto ao sair.", "Não esqueça de fechar ao sair.", "Não esqueça da ficha ao sair."], solution: { index: 0 }, tags: [turnos] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mañana hacemos inventario." }, solution: { accepted: ["Mañana hacemos inventario.", "Mañana hacemos el inventario."] }, tags: [shift, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tem mais fita no corredor cinco." }, distractors: ["está", "quedan"], solution: { accepted: ["Hay más cinta en el pasillo cinco."] }, tags: [hay-quedan] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você tem licença de empilhadeira?" }, solution: { accepted: ["¿Tienes carné de carretilla elevadora?", "¿Tiene carné de carretilla elevadora?"] }, tags: [shift] }

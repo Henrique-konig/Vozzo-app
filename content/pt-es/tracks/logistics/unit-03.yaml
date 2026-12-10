@@ -1,0 +1,71 @@
+course: pt-es
+track: logistics
+level: B1
+unit: 3
+status: reviewed
+title: "Seguridad, retrasos y devoluciones"
+goal: "Consigo seguir regras de segurança, avisar atraso de carga e tratar devolução"
+grammar:
+  - key: obligatorio-no-hace-falta
+    note: "Regra: *Es obligatorio llevar chaleco*, *No se puede estar debajo de la carga*, *No hace falta llevar guantes* (não é obrigatório)."
+    contrast: "*No hace falta* = não precisa. *No se puede* = proibido. Trocar os dois no armazém é perigoso."
+  - key: tenia-que
+    note: "O que era para ter acontecido: *El camión tenía que llegar a las nueve*, *Se suponía que llegaba hoy*."
+    contrast: "*Tenía que llegar* (era para chegar, e não chegou) ≠ *tuvo que llegar* (precisou chegar)."
+items:
+  - { kind: phrase, term: "botas de seguridad", translation: "botas de segurança", example: "Las botas de seguridad son obligatorias." }
+  - { kind: phrase, term: "chaleco", translation: "colete", example: "Es obligatorio llevar chaleco." }
+  - { kind: word, term: "carga", translation: "carga", example: "No se ponga debajo de la carga." }
+  - { kind: word, term: "atrapado", translation: "preso / prensado", example: "Cuidado, te puedes quedar atrapado." }
+  - { kind: phrase, term: "no hace falta", translation: "não precisa", example: "No hace falta llevar guantes aquí." }
+  - { kind: phrase, term: "tenía que llegar", translation: "era para chegar", example: "El camión tenía que llegar a las nueve." }
+  - { kind: phrase, term: "se suponía que", translation: "era para / supostamente", example: "Se suponía que llegaba hoy." }
+  - { kind: word, term: "atasco", translation: "engarrafamento", example: "Hay un atasco en la autovía." }
+  - { kind: word, term: "devolución", translation: "devolução", example: "Tenemos una devolución del cliente." }
+  - { kind: word, term: "dañado", translation: "danificado", example: "El producto llegó dañado." }
+  - { kind: word, term: "faltan", translation: "faltam", example: "Faltan cuatro unidades." }
+  - { kind: word, term: "sobran", translation: "sobram", example: "Sobran dos cajas." }
+  - { kind: word, term: "lote", translation: "lote", example: "Apunta el número de lote." }
+  - { kind: word, term: "incidencia", translation: "ocorrência / problema", example: "Abro una incidencia en el sistema." }
+  - { kind: word, term: "reembolso", translation: "reembolso", example: "El cliente pide un reembolso." }
+  - { kind: word, term: "avisar", translation: "avisar", example: "Avisa al cliente del retraso." }
+story:
+  title: "El camión no llega"
+  lines:
+    - { speaker: "Encargada", text: "El camión de Valencia tenía que llegar a las nueve y son las once.", translation: "O caminhão de Valência era para chegar às nove e já são onze." }
+    - { speaker: "Diego", text: "He llamado al conductor: hay un atasco en la autovía.", translation: "Liguei para o motorista: tem um engarrafamento na rodovia." }
+    - { speaker: "Encargada", text: "Vale. Avisa al cliente del retraso.", translation: "Ok. Avisa o cliente do atraso." }
+    - { speaker: "Diego", text: "Y otra cosa: ha llegado una devolución. Dos cajas vienen dañadas.", translation: "E outra coisa: chegou uma devolução. Duas caixas vieram danificadas." }
+    - { speaker: "Encargada", text: "Haz fotos, apunta el número de lote y abre una incidencia.", translation: "Tira fotos, anota o número do lote e abre uma ocorrência." }
+    - { speaker: "Diego", text: "Ahora mismo.", translation: "Agora mesmo." }
+lessons:
+  - title: "Segurança"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["botas de seguridad", "botas de segurança"], ["chaleco", "colete"], ["carga", "carga suspensa"], ["atrapado", "prensado"]], tags: [safety] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'No hace falta llevar guantes' significa…" }, options: ["Não precisa usar luvas.", "É proibido usar luvas.", "Faltam luvas."], solution: { index: 0 }, tags: [obligatorio-no-hace-falta] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Es obligatorio llevar chaleco." }, options: ["Es obligatorio llevar chaleco.", "No es obligatorio llevar chaleco.", "Es obligatorio llevar casco."], solution: { index: 0 }, tags: [safety, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No se ___ estar debajo de la carga." }, options: ["puede", "hace", "debe de"], solution: { accepted: ["puede"] }, tags: [obligatorio-no-hace-falta] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "As botas de segurança são obrigatórias." }, solution: { accepted: ["Las botas de seguridad son obligatorias."] }, tags: [safety] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Cuidado, te puedes quedar atrapado." }, solution: { accepted: ["Cuidado, te puedes quedar atrapado."] }, tags: [safety, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Não fique embaixo da carga." }, distractors: ["encima", "pone"], solution: { accepted: ["No se ponga debajo de la carga."] }, tags: [safety] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Qual frase é uma PROIBIÇÃO?" }, options: ["No se puede fumar aquí.", "No hace falta fichar hoy.", "No queda cinta."], solution: { index: 0 }, tags: [obligatorio-no-hace-falta] }
+  - title: "Atrasos"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El camión ___ que llegar a las nueve, pero no ha llegado." }, options: ["tenía", "tuvo", "tiene"], solution: { accepted: ["tenía"] }, tags: [tenia-que] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay un atasco en la autovía." }, options: ["Hay un atasco en la autovía.", "Hay un accidente en la autovía.", "Hay un atasco en el centro."], solution: { index: 0 }, tags: [delays, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Avisa o cliente do atraso." }, solution: { accepted: ["Avisa al cliente del retraso.", "Avise al cliente del retraso."] }, tags: [delays] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Se suponía que llegaba hoy' quer dizer…" }, options: ["Era para chegar hoje (e não chegou).", "Supõe-se que chega hoje.", "Chegou hoje, como previsto."], solution: { index: 0 }, tags: [tenia-que] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["atasco", "engarrafamento"], ["avisar", "comunicar"], ["tenía que llegar", "era para chegar"], ["se suponía que", "supostamente"]], tags: [delays] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El camión tenía que llegar a las nueve." }, solution: { accepted: ["El camión tenía que llegar a las nueve.", "El camión tenía que llegar a las 9."] }, tags: [tenia-que, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Liguei para o motorista; ele chega às onze." }, distractors: ["llamo", "doce"], solution: { accepted: ["He llamado al conductor; llega a las once."] }, tags: [delays] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na história, por que o caminhão atrasou?" }, options: ["Engarrafamento na rodovia", "Pane no motor", "Carga danificada"], solution: { index: 0 }, tags: [reading] }
+  - title: "Devoluções"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["devolución", "devolução"], ["dañado", "danificado"], ["incidencia", "ocorrência"], ["lote", "número do lote"]], tags: [returns] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ cuatro unidades; el pedido no está completo." }, options: ["Faltan", "Sobran", "Falta"], solution: { accepted: ["Faltan"] }, tags: [returns] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El producto llegó dañado." }, options: ["El producto llegó dañado.", "El producto llegó tarde.", "El producto no llegó."], solution: { index: 0 }, tags: [returns, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O cliente pede um reembolso." }, solution: { accepted: ["El cliente pide un reembolso."] }, tags: [returns] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Sobran dos cajas' quer dizer…" }, options: ["Sobram duas caixas.", "Faltam duas caixas.", "Duas caixas por cima."], solution: { index: 0 }, items: ["sobran"], tags: [returns] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Abro una incidencia en el sistema." }, solution: { accepted: ["Abro una incidencia en el sistema."] }, tags: [returns, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tira fotos e anota o número do lote." }, distractors: ["haces", "apuntar"], solution: { accepted: ["Haz fotos y apunta el número de lote."] }, tags: [returns] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Chegou uma devolução do cliente." }, solution: { accepted: ["Ha llegado una devolución del cliente.", "Llegó una devolución del cliente."] }, tags: [returns] }
