@@ -23,6 +23,17 @@ export const COURSES = {
     languageTool: "de-DE",
     journalPlaceholder: "Heute bin ich früh aufgestanden und habe einen Kaffee getrunken…",
   },
+  "pt-es": {
+    id: "pt-es",
+    lang: "es",
+    name: "Espanhol",
+    flag: "🇪🇸",
+    accents: { "es-MX": "América Latina", "es-ES": "Espanha" },
+    sample: { text: "¡Mucho gusto, Ana! ¿Cómo estás?", audio: "d83ed316fc09" },
+    defaultAccent: "es-MX",
+    languageTool: "es",
+    journalPlaceholder: "Hoy me levanté temprano y desayuné pan con café…",
+  },
 } as const;
 
 export type CourseId = keyof typeof COURSES;

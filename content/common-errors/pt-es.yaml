@@ -1,0 +1,44 @@
+course: pt-es
+errors:
+  - key: article-possessive
+    category: literal-translation
+    title: "Sem artigo antes de *mi*, *tu*, *su*"
+    explanation: "Em português dá para dizer 'a minha mãe'. Em espanhol o possessivo já basta: *mi madre*."
+    wrong: ["La mi madre es profesora."]
+    right: ["Mi madre es profesora."]
+    patterns: ["\\b(el|la|los|las) (mi|mis|tu|tus|su|sus)\\b"]
+  - key: muy-mucho
+    category: grammar
+    title: "*muy* com adjetivo, *mucho* com substantivo e verbo"
+    explanation: "Antes de adjetivo ou advérbio vem *muy*: *muy bien*, *muy cansado*. *mucho* vai com substantivo ou verbo: *mucho trabajo*, *trabajo mucho*."
+    wrong: ["Estoy mucho cansado."]
+    right: ["Estoy muy cansado."]
+    patterns: ["\\bmucho (bien|mal|cansad[oa]s?|bonit[oa]s?|buen[oa]s?|grande|pequeñ[oa]s?|caro|cara|rápido|tarde|temprano)\\b"]
+  - key: gustar
+    category: literal-translation
+    title: "*gustar* funciona ao contrário"
+    explanation: "Não é 'eu gosto de café'. A coisa é que agrada você: *Me gusta el café*. Plural: *Me gustan los perros*."
+    wrong: ["Yo gusto de café."]
+    right: ["Me gusta el café."]
+    patterns: ["\\b(yo )?gusto de\\b", "\\b(tú )?gustas de\\b"]
+  - key: un-otro
+    category: literal-translation
+    title: "*otro* sem *un*"
+    explanation: "Em português é 'um outro café'. Em espanhol o *un* sai: *otro café, por favor*."
+    wrong: ["Un otro café, por favor."]
+    right: ["Otro café, por favor."]
+    patterns: ["\\bun(a)? otr[oa]s?\\b"]
+  - key: ir-a
+    category: grammar
+    title: "Futuro próximo leva *a*: *voy a comer*"
+    explanation: "Em português 'vou comer'. Em espanhol é obrigatório o *a* entre *ir* e o infinitivo: *Voy a comer*."
+    wrong: ["Voy comer ahora."]
+    right: ["Voy a comer ahora."]
+    patterns: ["\\b(voy|vas|va|vamos|van) (hacer|comer|trabajar|estudiar|ver|tener|ser|estar|salir|dormir|beber|comprar|viajar|llamar|cocinar|leer)\\b"]
+  - key: estar-location
+    category: grammar
+    title: "Onde alguém está: *estar*, não *ser*"
+    explanation: "Localização de pessoa ou coisa usa *estar*: *Estoy en casa*, *Madrid está en España*."
+    wrong: ["Soy en casa."]
+    right: ["Estoy en casa."]
+    patterns: ["\\b(soy|eres|somos) en\\b"]

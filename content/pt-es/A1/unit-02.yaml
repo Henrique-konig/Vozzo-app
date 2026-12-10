@@ -1,0 +1,249 @@
+course: pt-es
+level: A1
+unit: 2
+status: reviewed
+title: "¿De dónde eres?"
+goal: "Consigo dizer de onde sou, onde moro e que línguas falo"
+grammar:
+  - key: ser-de
+    note: "Origem usa *ser de*: *Soy de Brasil*, *¿De dónde eres?*"
+    contrast: "Igual ao português ('sou do Brasil'), mas em espanhol não se contrai: *de Brasil*, sem artigo."
+  - key: present-ar
+    note: "Verbos em -ar no presente: *hablo, hablas, habla, hablamos, hablan*. *vivir* (-ir): *vivo, vives, vive*."
+    contrast: "A terminação de 'eu' é *-o*, como em português: *hablo* = falo, *vivo* = moro."
+  - key: vivir-en
+    note: "Onde você mora: *Vivo en São Paulo*. Pergunta: *¿Dónde vives?*"
+    contrast: "'Morar' em espanhol é *vivir*. *morar* quase não se usa."
+items:
+  - { kind: phrase, term: "¿De dónde eres?", translation: "de onde você é?", example: "Hola, ¿de dónde eres?" }
+  - { kind: phrase, term: "soy de", translation: "sou de", example: "Soy de Brasil." }
+  - { kind: word, term: "Brasil", translation: "Brasil", example: "Soy de Brasil." }
+  - { kind: word, term: "España", translation: "Espanha", example: "Carmen es de España." }
+  - { kind: word, term: "México", translation: "México", example: "Diego es de México." }
+  - { kind: word, term: "Argentina", translation: "Argentina", example: "Lucía es de Argentina." }
+  - { kind: word, term: "vivo", translation: "eu moro", example: "Vivo en Río." }
+  - { kind: word, term: "hablo", translation: "eu falo", example: "Hablo portugués." }
+  - { kind: word, term: "portugués", translation: "português", example: "Hablo portugués y un poco de español." }
+  - { kind: word, term: "español", translation: "espanhol", example: "Hablo un poco de español." }
+  - { kind: word, term: "inglés", translation: "inglês", example: "¿Hablas inglés?" }
+  - { kind: phrase, term: "un poco", translation: "um pouco", example: "Hablo un poco de inglés." }
+  - { kind: word, term: "dónde", translation: "onde", example: "¿Dónde vives?" }
+  - { kind: word, term: "ciudad", translation: "cidade", example: "Mi ciudad es grande." }
+  - { kind: word, term: "brasileño", translation: "brasileiro", example: "Soy brasileño." }
+story:
+  title: "En la clase"
+  lines:
+    - { speaker: "Diego", text: "Hola, ¿de dónde eres?", translation: "Oi, de onde você é?" }
+    - { speaker: "Ana", text: "Soy de Brasil. ¿Y tú?", translation: "Sou do Brasil. E você?" }
+    - { speaker: "Diego", text: "Soy de México, pero vivo en Madrid.", translation: "Sou do México, mas moro em Madri." }
+    - { speaker: "Ana", text: "¡Qué bien! Yo vivo en São Paulo.", translation: "Que legal! Eu moro em São Paulo." }
+    - { speaker: "Diego", text: "¿Hablas inglés?", translation: "Você fala inglês?" }
+    - { speaker: "Ana", text: "Sí, y un poco de español.", translation: "Sim, e um pouco de espanhol." }
+lessons:
+  - title: "Países"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"Espanha\"?" }
+        options: ["España", "Español", "Espanha"]
+        solution: { index: 0 }
+        tags: [countries]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["España", "Espanha"], ["brasileño", "brasileiro"], ["ciudad", "cidade"], ["dónde", "onde"]]
+        tags: [countries]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Soy ___ Brasil." }
+        options: ["de", "en", "a"]
+        solution: { accepted: ["de"] }
+        tags: [countries]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "De onde você é?" }
+        distractors: ["cómo", "es"]
+        solution: { accepted: ["¿De dónde eres?"] }
+        tags: [w-questions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "Soy de México." }
+        options: ["Soy de México.", "Soy de España.", "Soy de Brasil."]
+        solution: { index: 0 }
+        tags: [countries, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu sou do Brasil." }
+        solution: { accepted: ["Soy de Brasil.", "Yo soy de Brasil."] }
+        explanation: "Sem artigo: *de Brasil*, não *del Brasil*."
+        tags: [countries]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"eu sou brasileiro\"?" }
+        options: ["Soy brasileño.", "Soy brasilero de.", "Soy Brasil."]
+        solution: { index: 0 }
+        tags: [countries]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Carmen es de España." }
+        solution: { accepted: ["Carmen es de España."] }
+        tags: [countries, listening]
+  - title: "Onde você mora?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "O que significa \"¿Dónde vives?\"" }
+        options: ["Onde você mora?", "De onde você é?", "Como você está?"]
+        solution: { index: 0 }
+        tags: [w-questions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ en Río." }
+        options: ["vivo", "vives", "vive"]
+        solution: { accepted: ["vivo"] }
+        tags: [verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ana ___ en São Paulo." }
+        options: ["vive", "vivo", "vives"]
+        solution: { accepted: ["vive"] }
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Onde você mora?" }
+        solution: { accepted: ["¿Dónde vives?", "¿Dónde vive?", "¿Dónde vive usted?"] }
+        tags: [w-questions, verb-conjugation]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu moro em Madri, mas sou do México." }
+        distractors: ["vive", "vives"]
+        solution: { accepted: ["Vivo en Madrid, pero soy de México."] }
+        tags: [verb-conjugation, countries]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"cidade\"?" }
+        options: ["ciudad", "cidade", "país"]
+        solution: { index: 0 }
+        tags: [vocabulary]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Mi ciudad es grande." }
+        options: ["Mi ciudad es grande.", "Mi casa es grande.", "Mi ciudad es bonita."]
+        solution: { index: 0 }
+        tags: [vocabulary, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "¿Dónde vives?" }
+        solution: { accepted: ["¿Dónde vives?"] }
+        tags: [w-questions, listening]
+  - title: "Línguas"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["portugués", "português"], ["español", "espanhol"], ["inglés", "inglês"], ["un poco", "um pouco"]]
+        tags: [languages]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ portugués." }
+        options: ["hablo", "hablas", "habla"]
+        solution: { accepted: ["hablo"] }
+        tags: [verb-conjugation, languages]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Tú ___ inglés?" }
+        options: ["hablas", "hablo", "hablan"]
+        solution: { accepted: ["hablas"] }
+        tags: [verb-conjugation, languages]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu falo um pouco de espanhol." }
+        solution: { accepted: ["Hablo un poco de español.", "Yo hablo un poco de español."] }
+        tags: [languages]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Línguas em espanhol se escrevem…" }
+        options: ["com letra minúscula: español", "com letra maiúscula: Español"]
+        solution: { index: 0 }
+        explanation: "Igual ao português: *español*, *inglés*, *portugués*."
+        tags: [languages]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você fala inglês?" }
+        distractors: ["hablo", "de"]
+        solution: { accepted: ["¿Hablas inglés?"] }
+        tags: [languages]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hablo portugués y un poco de español." }
+        solution: { accepted: ["Hablo portugués y un poco de español."] }
+        tags: [languages, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Nosotros ___ en Brasil." }
+        options: ["vivimos", "vive", "viven"]
+        solution: { accepted: ["vivimos"] }
+        tags: [verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ellos ___ español." }
+        options: ["hablan", "habla", "hablamos"]
+        solution: { accepted: ["hablan"] }
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O Diego é do México, mas mora em Madri." }
+        solution: { accepted: ["Diego es de México, pero vive en Madrid."] }
+        tags: [countries, verb-conjugation]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, onde o Diego mora?" }
+        options: ["Em Madri", "No México", "Em São Paulo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A Lucía é da Argentina e fala inglês." }
+        solution: { accepted: ["Lucía es de Argentina y habla inglés."] }
+        tags: [countries, languages]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Soy de México, pero vivo en Madrid." }
+        options: ["Soy de México, pero vivo en Madrid.", "Soy de Madrid, pero vivo en México.", "Vivo en México."]
+        solution: { index: 0 }
+        tags: [countries, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Lucía es de Argentina." }
+        solution: { accepted: ["Lucía es de Argentina."] }
+        tags: [countries, listening]

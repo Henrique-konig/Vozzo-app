@@ -1,0 +1,1 @@
+voices/es_MX-claude-high.onnx v2

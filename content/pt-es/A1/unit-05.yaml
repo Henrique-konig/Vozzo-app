@@ -1,0 +1,217 @@
+course: pt-es
+level: A1
+unit: 5
+status: reviewed
+title: "Comer y beber"
+goal: "Consigo pedir comida e bebida num café ou restaurante"
+grammar:
+  - key: querer
+    note: "Para pedir: *Quiero un café* ou, mais educado, *Quisiera un café*. *querer*: *quiero, quieres, quiere*."
+    contrast: "O 'e' vira 'ie' quando é tônico: *querer* → *quiero*. Em português não muda."
+  - key: gustar
+    note: "*Me gusta el café* (uma coisa). *Me gustan las frutas* (várias). Negar: *No me gusta*."
+    contrast: "Não existe 'eu gosto de': a coisa é o sujeito. *Me gusta el té*, nunca *Yo gusto de té*."
+  - key: otro
+    note: "Mais um: *otro café*, *otra cerveza*. Sem *un* antes."
+    contrast: "Português diz 'um outro'. Espanhol corta o *un*: *otro*."
+items:
+  - { kind: word, term: "café", translation: "café", example: "Un café con leche, por favor." }
+  - { kind: word, term: "agua", translation: "água", example: "Un agua sin gas, por favor." }
+  - { kind: word, term: "leche", translation: "leite", example: "Café con leche." }
+  - { kind: word, term: "pan", translation: "pão", example: "Pan con tomate." }
+  - { kind: word, term: "queso", translation: "queijo", example: "Un bocadillo de queso." }
+  - { kind: word, term: "pollo", translation: "frango", example: "Quiero pollo con arroz." }
+  - { kind: word, term: "arroz", translation: "arroz", example: "Pollo con arroz." }
+  - { kind: word, term: "cerveza", translation: "cerveja", example: "Una cerveza, por favor." }
+  - { kind: phrase, term: "quiero", translation: "eu quero", example: "Quiero un té." }
+  - { kind: phrase, term: "me gusta", translation: "eu gosto", example: "Me gusta el café." }
+  - { kind: phrase, term: "la cuenta", translation: "a conta", example: "La cuenta, por favor." }
+  - { kind: word, term: "otro", translation: "outro / mais um", example: "Otro café, por favor." }
+  - { kind: word, term: "rico", translation: "gostoso", example: "¡Qué rico!" }
+  - { kind: word, term: "exquisita", translation: "deliciosa", example: "La comida está exquisita." }
+story:
+  title: "En el café"
+  lines:
+    - { speaker: "Camarero", text: "Buenas tardes. ¿Qué quieren?", translation: "Boa tarde. O que vocês querem?" }
+    - { speaker: "Ana", text: "Un café con leche, por favor.", translation: "Um café com leite, por favor." }
+    - { speaker: "Diego", text: "Para mí, un agua sin gas y pan con queso.", translation: "Para mim, uma água sem gás e pão com queijo." }
+    - { speaker: "Ana", text: "¡Mmm, qué rico! Me gusta este café.", translation: "Hum, que gostoso! Gosto deste café." }
+    - { speaker: "Diego", text: "Otro café, por favor. ¡Y la cuenta!", translation: "Mais um café, por favor. E a conta!" }
+lessons:
+  - title: "Comida e bebida"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["agua", "água"], ["leche", "leite"], ["pan", "pão"], ["queso", "queijo"], ["pollo", "frango"]]
+        tags: [food]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"cerveja\"?" }
+        options: ["cerveza", "cereza", "cerveja"]
+        solution: { index: 0 }
+        tags: [food]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "pollo con arroz" }
+        options: ["pollo con arroz", "pan con queso", "café con leche"]
+        solution: { index: 0 }
+        tags: [food, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Em espanhol, \"pollo\" é…" }
+        options: ["frango", "polvo", "pão"]
+        solution: { index: 0 }
+        explanation: "Falso amigo: *pollo* é frango. Polvo é *pulpo*."
+        tags: [food, false-friends]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Café com leite." }
+        solution: { accepted: ["Café con leche."] }
+        tags: [food]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Un agua sin gas, por favor." }
+        solution: { accepted: ["Un agua sin gas, por favor."] }
+        explanation: "*agua* é feminina, mas usa *un* porque começa com 'a' tônico."
+        tags: [food, listening]
+  - title: "Pedir"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ un té." }
+        options: ["quiero", "quiere", "queres"]
+        solution: { accepted: ["quiero"] }
+        tags: [ordering, verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Qué ___ tú?" }
+        options: ["quieres", "quiero", "queres"]
+        solution: { accepted: ["quieres"] }
+        tags: [ordering, verb-conjugation]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu quero frango com arroz." }
+        distractors: ["quiere", "de"]
+        solution: { accepted: ["Quiero pollo con arroz."] }
+        tags: [ordering]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Você quer pagar. O que diz?" }
+        options: ["La cuenta, por favor.", "El cuento, por favor.", "La cuenta, gracias de nada."]
+        solution: { index: 0 }
+        tags: [ordering]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como se pede \"mais um café\"?" }
+        options: ["Otro café, por favor.", "Un otro café, por favor.", "Más uno café."]
+        solution: { index: 0 }
+        commonErrorKeys: [un-otro]
+        tags: [ordering]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Uma cerveja, por favor." }
+        solution: { accepted: ["Una cerveza, por favor."] }
+        tags: [ordering]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "La cuenta, por favor." }
+        solution: { accepted: ["La cuenta, por favor."] }
+        tags: [ordering, listening]
+  - title: "Gosto de…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como se diz \"eu gosto de café\"?" }
+        options: ["Me gusta el café.", "Yo gusto de café.", "Me gusto el café."]
+        solution: { index: 0 }
+        commonErrorKeys: [gustar]
+        tags: [gustar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Me ___ las frutas." }
+        options: ["gustan", "gusta", "gusto"]
+        solution: { accepted: ["gustan"] }
+        explanation: "Várias coisas: *gustan*."
+        tags: [gustar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "No me ___ el queso." }
+        options: ["gusta", "gustan", "gusto"]
+        solution: { accepted: ["gusta"] }
+        tags: [gustar]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu não gosto de cerveja." }
+        distractors: ["gusto", "de"]
+        solution: { accepted: ["No me gusta la cerveza."] }
+        commonErrorKeys: [gustar]
+        tags: [gustar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu gosto de pão com queijo." }
+        solution: { accepted: ["Me gusta el pan con queso.", "Me gusta pan con queso."] }
+        commonErrorKeys: [gustar]
+        tags: [gustar]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Me gusta el café." }
+        options: ["Me gusta el café.", "No me gusta el café.", "Me gustan los cafés."]
+        solution: { index: 0 }
+        tags: [gustar, listening]
+  - title: "Que gostoso!"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"La comida está exquisita\" significa:" }
+        options: ["A comida está deliciosa.", "A comida está esquisita.", "A comida está fria."]
+        solution: { index: 0 }
+        explanation: "Falso amigo: *exquisito* é elogio, quer dizer delicioso."
+        items: ["exquisita"]
+        tags: [false-friends]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se diz \"que gostoso!\"?" }
+        options: ["¡Qué rico!", "¡Qué gustoso!", "¡Qué caro!"]
+        solution: { index: 0 }
+        tags: [food]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que o Diego pede?" }
+        options: ["Água sem gás e pão com queijo", "Café com leite", "Frango com arroz"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Mais um café e a conta, por favor." }
+        solution: { accepted: ["Otro café y la cuenta, por favor."] }
+        commonErrorKeys: [un-otro]
+        tags: [ordering]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Para mí, un café con leche." }
+        solution: { accepted: ["Para mí, un café con leche."] }
+        tags: [ordering, listening]
