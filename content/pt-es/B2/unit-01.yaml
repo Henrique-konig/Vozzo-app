@@ -1,0 +1,145 @@
+course: pt-es
+level: B2
+unit: 1
+status: reviewed
+title: "Noticias y medios"
+goal: "Consigo entender e comentar uma notícia"
+grammar:
+  - key: pasiva
+    note: "Voz passiva: *ser* + particípio (*fue detenido*), comum em notícia. No dia a dia prefere-se *se*: *se detuvo a dos personas*."
+    contrast: "Igual ao português 'foi preso'. Mas *detener* = prender, não 'deter' no sentido de parar."
+  - key: segun
+    note: "Fonte: *según la policía*, *de acuerdo con el informe*. Condicional de rumor: *el ministro habría dimitido*."
+    contrast: "O condicional jornalístico também existe em português ('o ministro teria renunciado')."
+  - key: titulares
+    note: "Manchetes usam presente e cortam artigos: *Detienen a dos ladrones en Madrid*."
+    contrast: "Mesmo estilo das manchetes brasileiras."
+items:
+  - { kind: word, term: "noticia", translation: "notícia", example: "¿Has visto la noticia?" }
+  - { kind: word, term: "periódico", translation: "jornal", example: "Leo el periódico cada mañana." }
+  - { kind: word, term: "titular", translation: "manchete", example: "El titular es exagerado." }
+  - { kind: word, term: "periodista", translation: "jornalista", example: "Mi prima es periodista." }
+  - { kind: word, term: "detenido", translation: "preso", example: "El sospechoso fue detenido ayer." }
+  - { kind: word, term: "dimitir", translation: "renunciar (a um cargo)", example: "El ministro ha dimitido." }
+  - { kind: word, term: "según", translation: "segundo / de acordo com", example: "Según la policía, no hay heridos." }
+  - { kind: word, term: "bulo", translation: "notícia falsa / boato", example: "Eso es un bulo, no lo compartas." }
+  - { kind: word, term: "fuente", translation: "fonte", example: "¿Cuál es la fuente?" }
+  - { kind: word, term: "herido", translation: "ferido", example: "Hay tres heridos leves." }
+  - { kind: phrase, term: "redes sociales", translation: "redes sociais", example: "La noticia se hizo viral en redes sociales." }
+  - { kind: word, term: "encuesta", translation: "pesquisa (de opinião)", example: "Según una encuesta, el 60 % está de acuerdo." }
+story:
+  title: "¿Es verdad?"
+  lines:
+    - { speaker: "Lucía", text: "¿Has visto la noticia? Dicen que el ministro ha dimitido.", translation: "Você viu a notícia? Dizem que o ministro renunciou." }
+    - { speaker: "Leo", text: "¿Cuál es la fuente? Puede ser un bulo.", translation: "Qual é a fonte? Pode ser fake news." }
+    - { speaker: "Lucía", text: "La vi en redes sociales…", translation: "Eu vi nas redes sociais…" }
+    - { speaker: "Leo", text: "Mira el periódico. Según el titular, habría dimitido, pero no está confirmado.", translation: "Olha o jornal. Segundo a manchete, ele teria renunciado, mas não está confirmado." }
+lessons:
+  - title: "A notícia"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["periódico", "jornal"], ["titular", "manchete"], ["fuente", "fonte"], ["encuesta", "pesquisa de opinião"], ["bulo", "boato"]]
+        tags: [media]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"El ministro ha dimitido\" significa:" }
+        items: ["dimitir"]
+        options: ["O ministro renunciou.", "O ministro foi demitido.", "O ministro diminuiu."]
+        solution: { index: 0 }
+        tags: [media]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Fue detenido\" significa:" }
+        options: ["Foi preso.", "Foi detido no trânsito apenas.", "Foi impedido de falar."]
+        solution: { index: 0 }
+        tags: [media, pasiva]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Leo el periódico cada mañana." }
+        solution: { accepted: ["Leo el periódico cada mañana."] }
+        tags: [media, listening]
+  - title: "Passiva e fontes"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "El sospechoso ___ detenido ayer." }
+        options: ["fue", "estuvo", "ha"]
+        solution: { accepted: ["fue"] }
+        tags: [pasiva]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ la policía, no hay heridos." }
+        options: ["Según", "Segundo", "Conforme a"]
+        solution: { accepted: ["Según"] }
+        tags: [segun]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"El ministro habría dimitido\" indica que…" }
+        options: ["a notícia não está confirmada", "ele vai renunciar amanhã", "ele renunciou com certeza"]
+        solution: { index: 0 }
+        tags: [segun]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Segundo uma pesquisa, 60% concordam." }
+        solution: { accepted: ["Según una encuesta, el 60 % está de acuerdo.", "Según una encuesta, el 60% está de acuerdo.", "Según una encuesta, el sesenta por ciento está de acuerdo."] }
+        tags: [segun]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hay tres heridos leves." }
+        options: ["Hay tres heridos leves.", "Hay tres heridos graves.", "No hay heridos."]
+        items: ["herido"]
+        solution: { index: 0 }
+        tags: [media, listening]
+  - title: "Manchetes"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Manchete: \"Detienen a dos ladrones en Madrid\". O que aconteceu?" }
+        options: ["Dois ladrões foram presos em Madri.", "Dois ladrões fugiram de Madri.", "Dois ladrões detiveram a polícia."]
+        solution: { index: 0 }
+        tags: [titulares]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Isso é fake news, não compartilhe." }
+        distractors: ["comparte", "noticia"]
+        solution: { accepted: ["Eso es un bulo, no lo compartas."] }
+        tags: [media]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A notícia viralizou nas redes sociais." }
+        solution: { accepted: ["La noticia se hizo viral en redes sociales.", "La noticia se hizo viral en las redes sociales.", "La noticia se volvió viral en las redes sociales."] }
+        tags: [media]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, por que o Leo desconfia?" }
+        options: ["A notícia veio das redes e não está confirmada", "O jornal não fala do ministro", "A Lucía é jornalista"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Minha prima é jornalista." }
+        solution: { accepted: ["Mi prima es periodista."] }
+        tags: [media]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Según la policía, no hay heridos." }
+        solution: { accepted: ["Según la policía, no hay heridos."] }
+        tags: [segun, listening]

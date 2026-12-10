@@ -1,0 +1,152 @@
+course: pt-es
+level: B2
+unit: 4
+status: reviewed
+title: "Aprender toda la vida"
+goal: "Consigo falar de estudos, cursos e objetivos de aprendizagem"
+grammar:
+  - key: para-que
+    note: "Finalidade com outra pessoa: *para que* + subjuntivo: *Estudio para que mis hijos tengan futuro*."
+    contrast: "Igual ao português 'para que tenham'."
+  - key: por-para
+    note: "*para* = finalidade, destino, prazo (*para aprobar*, *para el lunes*). *por* = causa, meio, troca (*por eso*, *por internet*, *gracias por*)."
+    contrast: "Português usa 'para' e 'por' parecido, mas 'pelo/pela' vira *por el/por la*."
+  - key: llevar-gerundio
+    note: "*Llevo dos años estudiando* (estou há dois anos estudando). *Sigo estudiando* (continuo estudando)."
+    contrast: "'Continuo estudando' = *sigo estudiando*."
+items:
+  - { kind: word, term: "carrera", translation: "faculdade / curso superior", example: "Estudié la carrera de Derecho." }
+  - { kind: word, term: "aprobar", translation: "passar (em prova)", example: "¡He aprobado el examen!" }
+  - { kind: word, term: "suspender", translation: "reprovar", example: "Suspendí matemáticas." }
+  - { kind: word, term: "beca", translation: "bolsa de estudos", example: "Conseguí una beca para estudiar fuera." }
+  - { kind: word, term: "asignatura", translation: "matéria / disciplina", example: "Mi asignatura favorita es historia." }
+  - { kind: word, term: "nota", translation: "nota", example: "Saqué buena nota." }
+  - { kind: phrase, term: "para que", translation: "para que", example: "Te lo explico para que lo entiendas." }
+  - { kind: phrase, term: "sigo estudiando", translation: "continuo estudando", example: "Sigo estudiando por las noches." }
+  - { kind: word, term: "matrícula", translation: "matrícula", example: "La matrícula cuesta trescientos euros." }
+  - { kind: word, term: "máster", translation: "mestrado", example: "Quiero hacer un máster." }
+  - { kind: phrase, term: "en línea", translation: "online", example: "Hago un curso en línea." }
+  - { kind: word, term: "esfuerzo", translation: "esforço", example: "Con esfuerzo todo se consigue." }
+story:
+  title: "Nunca es tarde"
+  lines:
+    - { speaker: "Ana", text: "¿Sabes que mi madre está haciendo un máster?", translation: "Sabia que minha mãe está fazendo um mestrado?" }
+    - { speaker: "Leo", text: "¿En serio? ¿A los sesenta?", translation: "Sério? Aos sessenta?" }
+    - { speaker: "Ana", text: "Sí, en línea. Lleva un año estudiando y ha aprobado todas las asignaturas.", translation: "Sim, online. Está há um ano estudando e passou em todas as matérias." }
+    - { speaker: "Leo", text: "¡Qué esfuerzo! ¿Por qué lo hace?", translation: "Que esforço! Por que ela faz isso?" }
+    - { speaker: "Ana", text: "Para seguir aprendiendo. Dice que nunca es tarde.", translation: "Para continuar aprendendo. Diz que nunca é tarde." }
+lessons:
+  - title: "Estudos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["carrera", "faculdade"], ["beca", "bolsa de estudos"], ["asignatura", "matéria"], ["máster", "mestrado"]]
+        tags: [education]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Suspendí matemáticas\" significa:" }
+        items: ["suspender"]
+        options: ["Reprovei em matemática.", "Suspendi as aulas de matemática.", "Passei em matemática."]
+        solution: { index: 0 }
+        explanation: "Falso amigo: *suspender* um exame = reprovar."
+        tags: [education, false-friends]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"He aprobado el examen\":" }
+        options: ["Passei na prova.", "Aprovei a prova (como professor).", "Fiz a prova."]
+        solution: { index: 0 }
+        tags: [education]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Conseguí una beca para estudiar fuera." }
+        solution: { accepted: ["Conseguí una beca para estudiar fuera."] }
+        tags: [education, listening]
+  - title: "Por ou para"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Estudio ___ aprobar." }
+        options: ["para", "por"]
+        solution: { accepted: ["para"] }
+        tags: [por-para]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Gracias ___ tu ayuda." }
+        options: ["por", "para"]
+        solution: { accepted: ["por"] }
+        tags: [por-para]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "El trabajo es ___ el lunes." }
+        options: ["para", "por"]
+        solution: { accepted: ["para"] }
+        tags: [por-para]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Hago el curso ___ internet." }
+        options: ["por", "para"]
+        solution: { accepted: ["por"] }
+        tags: [por-para]
+  - title: "Para que"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Te lo explico para que lo ___. (entender, tú)" }
+        options: ["entiendas", "entiendes", "entender"]
+        solution: { accepted: ["entiendas"] }
+        tags: [para-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu trabalho para que meus filhos estudem." }
+        solution: { accepted: ["Trabajo para que mis hijos estudien.", "Yo trabajo para que mis hijos estudien."] }
+        tags: [para-que]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Continuo estudando à noite." }
+        distractors: ["continúo", "a"]
+        solution: { accepted: ["Sigo estudiando por las noches."] }
+        tags: [llevar-gerundio]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hago un curso en línea." }
+        options: ["Hago un curso en línea.", "Hago un curso de lengua.", "Hice un curso en línea."]
+        solution: { index: 0 }
+        tags: [education, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["matrícula", "inscrição paga"], ["nota", "nota da prova"], ["esfuerzo", "esforço"], ["en línea", "online"]]
+        tags: [education]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, por que a mãe da Ana estuda?" }
+        options: ["Para continuar aprendendo", "Para mudar de emprego", "Porque ganhou uma bolsa"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quero fazer um mestrado." }
+        solution: { accepted: ["Quiero hacer un máster."] }
+        tags: [education]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Con esfuerzo todo se consigue." }
+        solution: { accepted: ["Con esfuerzo todo se consigue."] }
+        tags: [education, listening]
