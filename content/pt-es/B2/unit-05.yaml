@@ -1,0 +1,149 @@
+course: pt-es
+level: B2
+unit: 5
+status: reviewed
+title: "Me dijo que…"
+goal: "Consigo contar o que outra pessoa disse"
+grammar:
+  - key: estilo-indirecto
+    note: "Discurso indireto no passado: presente → imperfeito (*Dijo que estaba cansado*); indefinido → mais-que-perfeito (*Dijo que había llegado*); futuro → condicional (*Dijo que vendría*)."
+    contrast: "Mesmas mudanças do português: 'disse que estava', 'disse que tinha chegado', 'disse que viria'."
+  - key: pedir-que
+    note: "Pedido ou ordem relatada: *Me pidió que lo llamara*. Passado + *que* + imperfeito do subjuntivo."
+    contrast: "Português: 'pediu que eu ligasse'. Espanhol: *me pidió que llamara*."
+  - key: preguntar-si
+    note: "Pergunta indireta: *Me preguntó si quería ir*, *Me preguntó dónde vivía*."
+    contrast: "'Perguntou se' = *preguntó si*."
+items:
+  - { kind: word, term: "dijo", translation: "disse", example: "Dijo que estaba cansado." }
+  - { kind: word, term: "contó", translation: "contou", example: "Me contó que se casaba." }
+  - { kind: word, term: "preguntó", translation: "perguntou", example: "Me preguntó si quería ir." }
+  - { kind: word, term: "pidió", translation: "pediu", example: "Me pidió que lo llamara." }
+  - { kind: word, term: "vendría", translation: "viria", example: "Dijo que vendría a la fiesta." }
+  - { kind: phrase, term: "había llegado", translation: "tinha chegado", example: "Dijo que había llegado tarde." }
+  - { kind: word, term: "aseguró", translation: "garantiu", example: "Aseguró que no lo sabía." }
+  - { kind: word, term: "llamara", translation: "ligasse", example: "Me pidió que la llamara." }
+  - { kind: word, term: "chisme", translation: "fofoca", example: "¡No me cuentes chismes!" }
+  - { kind: word, term: "mensaje", translation: "mensagem", example: "Me dejó un mensaje." }
+  - { kind: word, term: "recado", translation: "recado", example: "¿Quiere dejar un recado?" }
+  - { kind: word, term: "prometió", translation: "prometeu", example: "Prometió que lo haría." }
+story:
+  title: "El recado"
+  lines:
+    - { speaker: "Lucía", text: "Ha llamado Diego. Dijo que estaba en el aeropuerto.", translation: "O Diego ligou. Disse que estava no aeroporto." }
+    - { speaker: "Ana", text: "¿Y qué más dijo?", translation: "E o que mais disse?" }
+    - { speaker: "Lucía", text: "Me contó que su vuelo había llegado tarde y que vendría a cenar.", translation: "Me contou que o voo dele tinha chegado atrasado e que viria jantar." }
+    - { speaker: "Ana", text: "¿Me preguntó algo?", translation: "Ele me perguntou alguma coisa?" }
+    - { speaker: "Lucía", text: "Te pidió que lo llamaras cuando pudieras.", translation: "Pediu que você ligasse quando pudesse." }
+lessons:
+  - title: "Ele disse que…"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["dijo", "disse"], ["contó", "contou"], ["preguntó", "perguntou"], ["prometió", "prometeu"], ["aseguró", "garantiu"]]
+        tags: [reported-speech]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Estoy cansado.\" → Dijo que ___ cansado." }
+        options: ["estaba", "está", "estuvo"]
+        solution: { accepted: ["estaba"] }
+        tags: [estilo-indirecto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Llegué tarde.\" → Dijo que ___ llegado tarde." }
+        options: ["había", "ha", "habría"]
+        solution: { accepted: ["había"] }
+        tags: [estilo-indirecto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Vendré a la fiesta.\" → Dijo que ___ a la fiesta." }
+        options: ["vendría", "vendrá", "venía"]
+        solution: { accepted: ["vendría"] }
+        tags: [estilo-indirecto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Dijo que estaba cansado." }
+        solution: { accepted: ["Dijo que estaba cansado."] }
+        tags: [estilo-indirecto, listening]
+  - title: "Pediu que"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Ele me pediu que eu ligasse\":" }
+        options: ["Me pidió que lo llamara.", "Me pidió que lo llamo.", "Me pidió de llamarlo."]
+        solution: { index: 0 }
+        tags: [pedir-que]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Te pidió que lo ___ cuando pudieras. (llamar, tú)" }
+        options: ["llamaras", "llames", "llamabas"]
+        solution: { accepted: ["llamaras"] }
+        tags: [pedir-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele prometeu que faria." }
+        solution: { accepted: ["Prometió que lo haría."] }
+        tags: [estilo-indirecto]
+  - title: "Perguntou se"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Me preguntó ___ quería ir." }
+        options: ["si", "que", "se"]
+        solution: { accepted: ["si"] }
+        tags: [preguntar-si]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Ele me perguntou onde eu morava." }
+        distractors: ["vivo", "si"]
+        solution: { accepted: ["Me preguntó dónde vivía."] }
+        tags: [preguntar-si]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Me preguntó si quería ir." }
+        options: ["Me preguntó si quería ir.", "Me preguntó si quiero ir.", "Le pregunté si quería ir."]
+        solution: { index: 0 }
+        tags: [preguntar-si, listening]
+  - title: "Recados"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["chisme", "fofoca"], ["mensaje", "mensagem"], ["recado", "recado deixado"], ["pidió", "pediu"]]
+        tags: [reported-speech]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Quer deixar um recado?" }
+        solution: { accepted: ["¿Quiere dejar un recado?", "¿Quieres dejar un recado?", "¿Quiere dejar un mensaje?"] }
+        tags: [reported-speech]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, o que o Diego disse?" }
+        options: ["Que o voo atrasou e que viria jantar", "Que perdeu o voo", "Que não viria jantar"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ela me contou que ia se casar." }
+        solution: { accepted: ["Me contó que se casaba.", "Me contó que se iba a casar.", "Me contó que iba a casarse."] }
+        tags: [estilo-indirecto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Aseguró que no lo sabía." }
+        solution: { accepted: ["Aseguró que no lo sabía."] }
+        tags: [estilo-indirecto, listening]

@@ -1,0 +1,154 @@
+course: pt-es
+level: B2
+unit: 2
+status: reviewed
+title: "Empezar de nuevo en el extranjero"
+goal: "Consigo falar de mudar de país, burocracia e adaptação"
+grammar:
+  - key: cuando-subjuntivo
+    note: "Futuro após *cuando*, *en cuanto*, *hasta que* pede subjuntivo: *Cuando llegue, te llamo*."
+    contrast: "Português usa futuro do subjuntivo ('quando eu chegar'). Espanhol usa presente do subjuntivo: *cuando llegue*."
+  - key: echar-de-menos
+    note: "Saudade: *Echo de menos a mi familia* (Espanha) ou *Extraño a mi familia* (América)."
+    contrast: "Não existe uma palavra única para 'saudade'. Use *echar de menos* ou *extrañar*."
+  - key: acostumbrarse
+    note: "*acostumbrarse a*: *Me he acostumbrado al frío*."
+    contrast: "Leva *a*, como em português: 'acostumar-se a'."
+items:
+  - { kind: word, term: "extranjero", translation: "exterior / estrangeiro", example: "Quiero vivir en el extranjero." }
+  - { kind: word, term: "trámites", translation: "burocracia / papelada", example: "Los trámites son muy lentos." }
+  - { kind: word, term: "empadronarse", translation: "registrar residência", example: "Primero hay que empadronarse." }
+  - { kind: phrase, term: "permiso de residencia", translation: "visto de residência", example: "Ya tengo el permiso de residencia." }
+  - { kind: phrase, term: "echo de menos", translation: "sinto saudade", example: "Echo de menos a mi familia." }
+  - { kind: word, term: "extraño", translation: "sinto falta / estranho", example: "Extraño la comida brasileña." }
+  - { kind: word, term: "acostumbrarse", translation: "acostumar-se", example: "Me he acostumbrado al frío." }
+  - { kind: phrase, term: "en cuanto", translation: "assim que", example: "En cuanto llegue, te escribo." }
+  - { kind: word, term: "cita", translation: "agendamento / horário marcado", example: "Necesito una cita para la oficina." }
+  - { kind: word, term: "mudanza", translation: "mudança (de casa)", example: "La mudanza fue un caos." }
+  - { kind: word, term: "nostalgia", translation: "nostalgia", example: "A veces siento nostalgia." }
+  - { kind: word, term: "desafío", translation: "desafio", example: "Vivir fuera es un desafío." }
+story:
+  title: "Un año en Barcelona"
+  lines:
+    - { speaker: "Leo", text: "¿Qué tal tu primer año en Barcelona?", translation: "Como foi seu primeiro ano em Barcelona?" }
+    - { speaker: "Ana", text: "Bien, pero los trámites fueron un desafío.", translation: "Bem, mas a burocracia foi um desafio." }
+    - { speaker: "Leo", text: "¿Ya tienes el permiso de residencia?", translation: "Você já tem o visto de residência?" }
+    - { speaker: "Ana", text: "Sí, por fin. Me he acostumbrado a todo menos al frío.", translation: "Sim, finalmente. Me acostumei com tudo, menos com o frio." }
+    - { speaker: "Leo", text: "¿Echas de menos Brasil?", translation: "Sente saudade do Brasil?" }
+    - { speaker: "Ana", text: "Mucho. Cuando tenga vacaciones, iré a verlos.", translation: "Muita. Quando eu tiver férias, vou visitá-los." }
+lessons:
+  - title: "Burocracia"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["trámites", "papelada"], ["cita", "horário marcado"], ["mudanza", "mudança de casa"], ["desafío", "desafio"]]
+        tags: [abroad]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Espanha, \"empadronarse\" é…" }
+        options: ["registrar seu endereço na prefeitura", "virar padrinho", "tirar passaporte"]
+        solution: { index: 0 }
+        tags: [abroad, culture]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "\"Necesito una cita\" num órgão público é…" }
+        options: ["preciso de um horário marcado", "preciso de uma citação", "preciso de um encontro romântico"]
+        solution: { index: 0 }
+        tags: [abroad]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Já tenho o visto de residência." }
+        solution: { accepted: ["Ya tengo el permiso de residencia."] }
+        tags: [abroad]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Los trámites son muy lentos." }
+        solution: { accepted: ["Los trámites son muy lentos."] }
+        tags: [abroad, listening]
+  - title: "Saudade"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Sinto saudade da minha família\" (Espanha):" }
+        options: ["Echo de menos a mi familia.", "Tengo saudade de mi familia.", "Echo menos mi familia."]
+        solution: { index: 0 }
+        tags: [echar-de-menos]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ la comida brasileña. (extrañar, yo)" }
+        options: ["Extraño", "Echo", "Extrañé de"]
+        solution: { accepted: ["Extraño"] }
+        tags: [echar-de-menos]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Me acostumei com o frio." }
+        distractors: ["con", "acostumbré"]
+        items: ["acostumbrarse"]
+        solution: { accepted: ["Me he acostumbrado al frío."] }
+        tags: [acostumbrarse]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "A veces siento nostalgia." }
+        options: ["A veces siento nostalgia.", "A veces siento alegría.", "Nunca siento nostalgia."]
+        solution: { index: 0 }
+        tags: [echar-de-menos, listening]
+  - title: "Quando eu chegar"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Cuando ___, te llamo. (llegar, yo)" }
+        options: ["llegue", "llegaré", "llego"]
+        solution: { accepted: ["llegue"] }
+        explanation: "Futuro após *cuando* = presente do subjuntivo."
+        tags: [cuando-subjuntivo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Cuando ___ vacaciones, iré a verlos. (tener, yo)" }
+        options: ["tenga", "tendré", "tuviera"]
+        solution: { accepted: ["tenga"] }
+        tags: [cuando-subjuntivo]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Assim que eu chegar, te escrevo\":" }
+        options: ["En cuanto llegue, te escribo.", "En cuanto llegaré, te escribo.", "En cuanto llegar, te escribo."]
+        solution: { index: 0 }
+        tags: [cuando-subjuntivo]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quando eu tiver dinheiro, vou morar no exterior." }
+        solution: { accepted: ["Cuando tenga dinero, viviré en el extranjero.", "Cuando tenga dinero, voy a vivir en el extranjero.", "Cuando tenga dinero, me iré a vivir al extranjero."] }
+        tags: [cuando-subjuntivo]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, a que a Ana ainda não se acostumou?" }
+        options: ["Ao frio", "À comida", "À burocracia"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A mudança foi um caos." }
+        solution: { accepted: ["La mudanza fue un caos."] }
+        tags: [abroad]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Primero hay que empadronarse." }
+        solution: { accepted: ["Primero hay que empadronarse."] }
+        tags: [abroad, listening]
