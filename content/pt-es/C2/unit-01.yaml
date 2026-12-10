@@ -1,0 +1,152 @@
+course: pt-es
+level: C2
+unit: 1
+status: reviewed
+title: "Frases hechas"
+goal: "Consigo entender e usar expressões idiomáticas comuns"
+grammar:
+  - key: idioms-body
+    note: "Muitas expressões usam o corpo: *costar un ojo de la cara* (custar os olhos da cara), *no tener pelos en la lengua* (não ter papas na língua), *echar una mano* (dar uma mão)."
+    contrast: "Algumas são iguais ao português, outras mudam de imagem: 'papas na língua' vira *pelos en la lengua*."
+  - key: idioms-food
+    note: "Comida: *ser pan comido* (ser moleza), *importar un pimiento* (não ligar), *estar como un tomate* (vermelho de vergonha)."
+    contrast: "'Moleza' = *pan comido*."
+  - key: register
+    note: "Expressões são informais. Em texto formal, prefira o sentido literal: *es muy caro* em vez de *cuesta un ojo de la cara*."
+    contrast: "Mesmo cuidado que no português."
+items:
+  - { kind: phrase, term: "costar un ojo de la cara", translation: "custar os olhos da cara", example: "Ese coche cuesta un ojo de la cara." }
+  - { kind: phrase, term: "no tener pelos en la lengua", translation: "não ter papas na língua", example: "Mi abuela no tiene pelos en la lengua." }
+  - { kind: phrase, term: "echar una mano", translation: "dar uma mão", example: "¿Me echas una mano con la mudanza?" }
+  - { kind: phrase, term: "ser pan comido", translation: "ser moleza", example: "El examen fue pan comido." }
+  - { kind: phrase, term: "estar como un tomate", translation: "ficar vermelho (de vergonha)", example: "Cuando lo vi, me puse como un tomate." }
+  - { kind: phrase, term: "meter la pata", translation: "pisar na bola", example: "Metí la pata con mi jefe." }
+  - { kind: phrase, term: "tomar el pelo", translation: "zoar / tirar sarro", example: "¿Me estás tomando el pelo?" }
+  - { kind: phrase, term: "estar en las nubes", translation: "estar no mundo da lua", example: "Hoy estás en las nubes." }
+  - { kind: phrase, term: "ponerse las pilas", translation: "se ligar / acordar pra vida", example: "Tienes que ponerte las pilas." }
+  - { kind: phrase, term: "dar en el clavo", translation: "acertar em cheio", example: "Has dado en el clavo." }
+  - { kind: phrase, term: "estar hasta las narices", translation: "estar de saco cheio", example: "Estoy hasta las narices del ruido." }
+  - { kind: phrase, term: "no pegar ojo", translation: "não pregar o olho", example: "Anoche no pegué ojo." }
+story:
+  title: "Un mal día"
+  lines:
+    - { speaker: "Leo", text: "Hoy he metido la pata con mi jefe.", translation: "Hoje pisei na bola com meu chefe." }
+    - { speaker: "Lucía", text: "¿Qué pasó? ¿Estabas en las nubes otra vez?", translation: "O que aconteceu? Estava no mundo da lua de novo?" }
+    - { speaker: "Leo", text: "Anoche no pegué ojo y olvidé la reunión.", translation: "Ontem à noite não preguei o olho e esqueci a reunião." }
+    - { speaker: "Lucía", text: "Pues tienes que ponerte las pilas. Te echo una mano con el informe.", translation: "Então você tem que se ligar. Te dou uma mão com o relatório." }
+    - { speaker: "Leo", text: "¡Gracias! Para ti esto es pan comido.", translation: "Obrigado! Para você isso é moleza." }
+lessons:
+  - title: "O corpo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["costar un ojo de la cara", "custar os olhos da cara"], ["no tener pelos en la lengua", "não ter papas na língua"], ["echar una mano", "dar uma mão"], ["no pegar ojo", "não pregar o olho"]]
+        tags: [idioms]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Mi abuela no tiene pelos en la lengua\" significa:" }
+        options: ["Minha avó fala o que pensa, sem rodeios.", "Minha avó é careca.", "Minha avó não fala muito."]
+        solution: { index: 0 }
+        tags: [idioms]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Esse carro custa os olhos da cara." }
+        solution: { accepted: ["Ese coche cuesta un ojo de la cara.", "Ese auto cuesta un ojo de la cara.", "Ese carro cuesta un ojo de la cara."] }
+        tags: [idioms]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Anoche no pegué ojo." }
+        solution: { accepted: ["Anoche no pegué ojo."] }
+        tags: [idioms, listening]
+  - title: "Pisar na bola"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Pisei na bola\":" }
+        options: ["Metí la pata.", "Pisé la pelota.", "Tomé el pelo."]
+        items: ["meter la pata"]
+        solution: { index: 0 }
+        tags: [idioms]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"¿Me estás tomando el pelo?\" significa:" }
+        options: ["Você está me zoando?", "Você está cortando meu cabelo?", "Você está me puxando?"]
+        solution: { index: 0 }
+        tags: [idioms]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Hoy estás en las ___: no escuchas nada." }
+        items: ["estar en las nubes"]
+        options: ["nubes", "lunas", "estrellas"]
+        solution: { accepted: ["nubes"] }
+        tags: [idioms]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Metí la pata con mi jefe." }
+        options: ["Metí la pata con mi jefe.", "Metí la mano con mi jefe.", "Me tomó el pelo mi jefe."]
+        solution: { index: 0 }
+        tags: [idioms, listening]
+  - title: "Comida e cores"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"El examen fue pan comido\":" }
+        options: ["A prova foi moleza.", "A prova foi no refeitório.", "A prova foi difícil."]
+        items: ["ser pan comido"]
+        solution: { index: 0 }
+        tags: [idioms]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Cuando lo vi, me puse como un ___." }
+        items: ["estar como un tomate"]
+        options: ["tomate", "pimiento", "pan"]
+        solution: { accepted: ["tomate"] }
+        tags: [idioms]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você acertou em cheio." }
+        solution: { accepted: ["Has dado en el clavo.", "Diste en el clavo."] }
+        tags: [idioms]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["ponerse las pilas", "se ligar"], ["estar hasta las narices", "estar de saco cheio"], ["dar en el clavo", "acertar em cheio"], ["tomar el pelo", "zoar"]]
+        tags: [idioms]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, por que o Leo esqueceu a reunião?" }
+        options: ["Não dormiu nada", "Estava de saco cheio", "Foi zoado pela Lucía"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Estou de saco cheio do barulho." }
+        solution: { accepted: ["Estoy hasta las narices del ruido."] }
+        tags: [idioms]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Você me dá uma mão com a mudança?" }
+        solution: { accepted: ["¿Me echas una mano con la mudanza?", "¿Me echa una mano con la mudanza?"] }
+        tags: [idioms]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Tienes que ponerte las pilas." }
+        solution: { accepted: ["Tienes que ponerte las pilas."] }
+        tags: [idioms, listening]

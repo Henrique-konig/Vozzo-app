@@ -1,0 +1,144 @@
+course: pt-es
+level: C2
+unit: 2
+status: reviewed
+title: "Vos, vosotros, ustedes"
+goal: "Consigo reconhecer as principais variações do espanhol no mundo"
+grammar:
+  - key: vosotros
+    note: "Na Espanha, 'vocês' informal é *vosotros*: *¿Vosotros venís?* Na América, sempre *ustedes*: *¿Ustedes vienen?*"
+    contrast: "No Brasil 'vocês' serve para tudo, como o *ustedes* latino-americano."
+  - key: voseo
+    note: "Argentina, Uruguai e partes da América Central usam *vos* no lugar de *tú*: *vos sos*, *vos tenés*, *¿vos querés?*"
+    contrast: "O acento cai no fim: *tenés*, *querés*. Imperativo: *vení*, *decime*."
+  - key: lexical-variation
+    note: "Vocabulário muda: carro = *coche* (ES) / *carro* (MX) / *auto* (AR); ônibus = *autobús* / *camión* (MX) / *colectivo* (AR)."
+    contrast: "Como 'ônibus' e 'busão', mas entre países. Entenda todas, use a da sua região."
+items:
+  - { kind: word, term: "vosotros", translation: "vocês (Espanha, informal)", example: "¿Vosotros venís a la cena?" }
+  - { kind: word, term: "ustedes", translation: "vocês", example: "¿Ustedes vienen a la cena?" }
+  - { kind: word, term: "vos", translation: "você (Argentina)", example: "¿Vos sos de Buenos Aires?" }
+  - { kind: word, term: "sos", translation: "você é (voseo)", example: "Vos sos muy simpático." }
+  - { kind: word, term: "tenés", translation: "você tem (voseo)", example: "¿Tenés hora?" }
+  - { kind: word, term: "che", translation: "ei / cara (Argentina)", example: "Che, ¿vamos a tomar mate?" }
+  - { kind: word, term: "güey", translation: "cara / mano (México)", example: "¿Qué onda, güey?" }
+  - { kind: word, term: "colectivo", translation: "ônibus (Argentina)", example: "Tomo el colectivo a las ocho." }
+  - { kind: word, term: "camión", translation: "ônibus (México)", example: "El camión pasa cada diez minutos." }
+  - { kind: word, term: "auto", translation: "carro (Argentina, Chile)", example: "Dejé el auto en casa." }
+  - { kind: word, term: "chévere", translation: "legal (Caribe, Venezuela)", example: "¡Qué chévere tu casa!" }
+  - { kind: word, term: "guay", translation: "legal (Espanha)", example: "¡Qué guay!" }
+story:
+  title: "Tres acentos en un piso"
+  lines:
+    - { speaker: "Carmen", text: "¿Vosotros venís a la cena del sábado? ¡Será muy guay!", translation: "Vocês vêm ao jantar de sábado? Vai ser muito legal!" }
+    - { speaker: "Mateo", text: "Che, ¿vos sabés si hay que llevar algo?", translation: "Ei, você sabe se tem que levar alguma coisa?" }
+    - { speaker: "Diego", text: "¡Qué onda, güey! Yo llevo los tacos.", translation: "E aí, mano! Eu levo os tacos." }
+    - { speaker: "Carmen", text: "Perfecto. ¿Venís en coche?", translation: "Perfeito. Vocês vêm de carro?" }
+    - { speaker: "Mateo", text: "No, en colectivo… digo, en autobús.", translation: "Não, de ônibus… quer dizer, de ônibus (como se diz aqui)." }
+lessons:
+  - title: "Vosotros e ustedes"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Em Madri, entre amigos: \"Vocês vêm?\"" }
+        options: ["¿Vosotros venís?", "¿Vosotros vienen?", "¿Ustedes venís?"]
+        solution: { index: 0 }
+        tags: [vosotros]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "¿Vosotros ___ hambre? (tener)" }
+        options: ["tenéis", "tienen", "tenés"]
+        solution: { accepted: ["tenéis"] }
+        tags: [vosotros]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "En México: ¿Ustedes ___ hambre? (tener)" }
+        options: ["tienen", "tenéis", "tenés"]
+        solution: { accepted: ["tienen"] }
+        tags: [vosotros]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "¿Vosotros venís a la cena?" }
+        solution: { accepted: ["¿Vosotros venís a la cena?"] }
+        tags: [vosotros, listening]
+  - title: "Voseo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Em Buenos Aires: \"Você é daqui?\"" }
+        options: ["¿Vos sos de acá?", "¿Vos eres de aquí?", "¿Vos es de acá?"]
+        solution: { index: 0 }
+        tags: [voseo]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["vos sos", "tú eres"], ["vos tenés", "tú tienes"], ["vos querés", "tú quieres"], ["vení", "ven"]]
+        tags: [voseo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Che, ¿vos ___ hora? (tener)" }
+        options: ["tenés", "tienes", "tenéis"]
+        solution: { accepted: ["tenés"] }
+        tags: [voseo]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Vos sos muy simpático." }
+        options: ["Vos sos muy simpático.", "Tú eres muy simpático.", "Vosotros sois muy simpáticos."]
+        solution: { index: 0 }
+        tags: [voseo, listening]
+  - title: "Palavras de cada país"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["colectivo", "ônibus na Argentina"], ["camión", "ônibus no México"], ["auto", "carro na Argentina"], ["guay", "legal na Espanha"], ["chévere", "legal na Venezuela"]]
+        tags: [lexical-variation]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Um mexicano diz \"¿Qué onda, güey?\". Ele está…" }
+        options: ["cumprimentando um amigo de forma bem informal", "perguntando sobre o mar", "ofendendo alguém"]
+        items: ["güey"]
+        solution: { index: 0 }
+        tags: [lexical-variation]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"Che\" é típico de…" }
+        options: ["Argentina e Uruguai", "México", "Espanha"]
+        solution: { index: 0 }
+        tags: [lexical-variation]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, de onde provavelmente é o Mateo?" }
+        options: ["Argentina", "México", "Espanha"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Que legal a sua casa! (Caribe)" }
+        solution: { accepted: ["¡Qué chévere tu casa!"] }
+        tags: [lexical-variation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Pego o ônibus às oito. (Argentina)" }
+        solution: { accepted: ["Tomo el colectivo a las ocho."] }
+        tags: [lexical-variation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "El camión pasa cada diez minutos." }
+        solution: { accepted: ["El camión pasa cada diez minutos.", "El camión pasa cada 10 minutos."] }
+        tags: [lexical-variation, listening]
