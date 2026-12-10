@@ -1,0 +1,71 @@
+course: pt-es
+track: hospitality
+level: A2
+unit: 2
+status: reviewed
+title: "En la cocina profesional"
+goal: "Consigo entender e responder às ordens da cozinha, falar de preparo e ponto da carne"
+grammar:
+  - key: comandas
+    note: "Cozinha profissional é curta: *¡Dos entrecots al punto!*, *¡Marcha la mesa seis!*, *¡Sí, chef!*, *¡Ojo, detrás!*"
+    contrast: "*Marchar* na cozinha = começar a preparar. *¡Marchando!* = já está saindo."
+  - key: dejar-reposar
+    note: "Deixar acontecer: *Deja reposar la carne cinco minutos*, *Deja que la salsa hierva a fuego lento*."
+    contrast: "*Dejar* + infinitivo = deixar fazer. *Dejar de* + infinitivo = parar de: *deja de remover*."
+items:
+  - { kind: word, term: "comanda", translation: "comanda", example: "Entra una comanda para la mesa cuatro." }
+  - { kind: word, term: "¡marchando!", translation: "saindo!", example: "—¡Dos cafés! —¡Marchando!" }
+  - { kind: phrase, term: "al punto", translation: "ao ponto", example: "Un entrecot al punto." }
+  - { kind: phrase, term: "poco hecho", translation: "malpassado", example: "La carne, poco hecha, por favor." }
+  - { kind: phrase, term: "muy hecho", translation: "bem passado", example: "El filete muy hecho." }
+  - { kind: phrase, term: "a la plancha", translation: "na chapa / grelhado", example: "Pescado a la plancha." }
+  - { kind: word, term: "olla", translation: "panela", example: "La olla está en el fuego." }
+  - { kind: phrase, term: "tabla de cortar", translation: "tábua de corte", example: "Usa la tabla roja para la carne." }
+  - { kind: word, term: "emplatar", translation: "empratar", example: "Emplata la mesa seis." }
+  - { kind: word, term: "cámara", translation: "câmara fria", example: "Saca el pescado de la cámara." }
+  - { kind: word, term: "caducado", translation: "vencido", example: "Este yogur está caducado." }
+  - { kind: word, term: "reposar", translation: "descansar (massa, carne)", example: "Deja reposar la carne." }
+  - { kind: phrase, term: "fuego lento", translation: "fogo baixo", example: "Cocina la salsa a fuego lento." }
+  - { kind: word, term: "remover", translation: "mexer", example: "Remueve el arroz de vez en cuando." }
+  - { kind: word, term: "pelar", translation: "descascar", example: "Pela las patatas." }
+  - { kind: phrase, term: "en cinco minutos", translation: "em cinco minutos", example: "La mesa seis sale en cinco minutos." }
+story:
+  title: "Hora punta"
+  lines:
+    - { speaker: "Chef", text: "¡Entra comanda! Mesa seis: dos entrecots, uno poco hecho y uno al punto.", translation: "Entrou comanda! Mesa seis: dois entrecots, um malpassado e um ao ponto." }
+    - { speaker: "Diego", text: "¡Sí, chef! ¡Marchando!", translation: "Sim, chef! Saindo!" }
+    - { speaker: "Chef", text: "Deja reposar la carne tres minutos antes de emplatar.", translation: "Deixa a carne descansar três minutos antes de empratar." }
+    - { speaker: "Diego", text: "Chef, el salmón de la cámara está caducado.", translation: "Chef, o salmão da câmara fria está vencido." }
+    - { speaker: "Chef", text: "Tíralo. Hoy el pescado es merluza a la plancha.", translation: "Joga fora. Hoje o peixe é merluza na chapa." }
+    - { speaker: "Diego", text: "Mesa seis sale en cinco minutos.", translation: "Mesa seis sai em cinco minutos." }
+lessons:
+  - title: "Ordens da cozinha"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["comanda", "pedido da mesa"], ["¡marchando!", "saindo!"], ["emplatar", "empratar"], ["cámara", "câmara fria"]], tags: [kitchen] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Entra una comanda para la mesa cuatro." }, options: ["Entra una comanda para la mesa cuatro.", "Entra una comanda para la mesa catorce.", "Sale una comanda para la mesa cuatro."], solution: { index: 0 }, tags: [kitchen, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O garçom pede dois cafés. Você responde rápido:" }, options: ["¡Marchando!", "¡Marchado!", "¡Ya marché!"], solution: { index: 0 }, tags: [comandas] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "___ la mesa seis, que ya sale." }, options: ["Emplata", "Plata", "Empleta"], solution: { accepted: ["Emplata"] }, tags: [kitchen] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mesa seis sai em cinco minutos." }, solution: { accepted: ["La mesa seis sale en cinco minutos.", "Mesa seis sale en cinco minutos."] }, tags: [kitchen] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Saca el pescado de la cámara." }, solution: { accepted: ["Saca el pescado de la cámara."] }, tags: [kitchen, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Este iogurte está vencido." }, distractors: ["es", "caduca"], solution: { accepted: ["Este yogur está caducado."] }, tags: [kitchen] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, o que estava vencido?" }, options: ["O salmão", "A merluza", "A carne"], solution: { index: 0 }, tags: [reading] }
+  - title: "Ponto e preparo"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["poco hecho", "malpassado"], ["al punto", "ao ponto"], ["muy hecho", "bem passado"], ["a la plancha", "na chapa"]], tags: [cooking] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Un entrecot poco hecho y otro al punto." }, options: ["Un entrecot poco hecho y otro al punto.", "Un entrecot muy hecho y otro al punto.", "Dos entrecots al punto."], solution: { index: 0 }, tags: [cooking, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Deja ___ la carne cinco minutos." }, options: ["reposar", "de reposar", "reposa"], solution: { accepted: ["reposar"] }, tags: [dejar-reposar] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Cozinhe o molho em fogo baixo." }, solution: { accepted: ["Cocina la salsa a fuego lento.", "Cocine la salsa a fuego lento."] }, tags: [cooking] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Deja de remover' quer dizer…" }, options: ["Para de mexer.", "Deixa mexendo.", "Mexe de novo."], solution: { index: 0 }, tags: [dejar-reposar] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Remueve el arroz de vez en cuando." }, solution: { accepted: ["Remueve el arroz de vez en cuando."] }, tags: [cooking, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Descasca as batatas e corta em cubos." }, distractors: ["pelo", "cortas"], solution: { accepted: ["Pela las patatas y córtalas en dados."] }, tags: [cooking] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Usa la ___ roja para la carne." }, options: ["tabla", "mesa", "olla"], solution: { accepted: ["tabla"] }, items: ["tabla de cortar"], tags: [cooking] }
+  - title: "Tempo e serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Olla' é…" }, options: ["panela", "olho", "jarra"], solution: { index: 0 }, tags: [kitchen, false-friends] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "La mesa cuatro sale ___ diez minutos." }, options: ["en", "por", "a"], solution: { accepted: ["en"] }, tags: [service] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hoy el pescado es merluza a la plancha." }, options: ["Hoy el pescado es merluza a la plancha.", "Hoy el pescado es salmón a la plancha.", "Hoy la carne es a la plancha."], solution: { index: 0 }, tags: [service, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Joga fora, está vencido." }, solution: { accepted: ["Tíralo, está caducado.", "Tíralo, que está caducado."] }, tags: [service] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["remover", "mexer"], ["pelar", "descascar"], ["reposar", "descansar"], ["fuego lento", "fogo baixo"]], tags: [cooking] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La olla está en el fuego." }, solution: { accepted: ["La olla está en el fuego."] }, tags: [service, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sim, chef! Saindo em dois minutos!" }, distractors: ["marcha", "doce"], solution: { accepted: ["¡Sí, chef! ¡Marchando en dos minutos!"] }, tags: [comandas] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Peixe grelhado na chapa, por favor." }, solution: { accepted: ["Pescado a la plancha, por favor."] }, tags: [service] }

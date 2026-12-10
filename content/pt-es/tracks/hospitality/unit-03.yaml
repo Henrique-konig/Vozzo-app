@@ -1,0 +1,71 @@
+course: pt-es
+track: hospitality
+level: B1
+unit: 3
+status: reviewed
+title: "Quejas y peticiones"
+goal: "Consigo lidar com reclamação de hóspede, oferecer solução e fazer upgrade com educação"
+grammar:
+  - key: disculpa-oferta
+    note: "Reclamação: desculpa + ação + oferta: *Lo siento muchísimo. Ahora mismo mando a alguien. ¿Le puedo ofrecer el desayuno?*"
+    contrast: "Não discuta quem tem razão. Primeiro *lo siento*, depois a solução."
+  - key: preferiria
+    note: "Oferecer opção: *¿Preferiría una habitación más tranquila?*, *¿Quiere que le pida un taxi?*"
+    contrast: "*¿Quiere que…?* pede subjuntivo: *¿Quiere que le suba las maletas?*"
+items:
+  - { kind: word, term: "almohada", translation: "travesseiro", example: "¿Me trae otra almohada?" }
+  - { kind: phrase, term: "cambiar de habitación", translation: "trocar de quarto", example: "Quiero cambiar de habitación." }
+  - { kind: phrase, term: "disculpe las molestias", translation: "desculpe o transtorno", example: "Disculpe las molestias." }
+  - { kind: phrase, term: "ahora mismo", translation: "agora mesmo", example: "Ahora mismo mando a alguien." }
+  - { kind: word, term: "compensación", translation: "compensação", example: "Como compensación, el desayuno es gratis." }
+  - { kind: word, term: "tranquila", translation: "tranquila / silenciosa", example: "¿Preferiría una habitación más tranquila?" }
+  - { kind: word, term: "vistas", translation: "vista", example: "Una habitación con vistas al mar." }
+  - { kind: phrase, term: "no funciona", translation: "não funciona", example: "El aire acondicionado no funciona." }
+  - { kind: word, term: "atascado", translation: "entupido", example: "El lavabo está atascado." }
+  - { kind: word, term: "mantenimiento", translation: "manutenção", example: "Llamo a mantenimiento." }
+  - { kind: word, term: "suite", translation: "suíte", example: "Le subimos a una suite sin cargo." }
+  - { kind: phrase, term: "sin cargo", translation: "sem custo", example: "El cambio es sin cargo." }
+  - { kind: word, term: "preferiría", translation: "preferiria", example: "¿Preferiría otra planta?" }
+  - { kind: phrase, term: "¿quiere que…?", translation: "quer que…?", example: "¿Quiere que le pida un taxi?" }
+  - { kind: word, term: "lo siento", translation: "sinto muito", example: "Lo siento muchísimo." }
+  - { kind: word, term: "petición", translation: "pedido / solicitação", example: "¿Alguna petición especial?" }
+story:
+  title: "La habitación 312"
+  lines:
+    - { speaker: "Huésped", text: "Perdone, el aire acondicionado no funciona y hay mucho ruido de la calle.", translation: "Com licença, o ar-condicionado não funciona e tem muito barulho da rua." }
+    - { speaker: "Recepcionista", text: "Lo siento muchísimo. Ahora mismo llamo a mantenimiento.", translation: "Sinto muitíssimo. Agora mesmo chamo a manutenção." }
+    - { speaker: "Recepcionista", text: "¿Preferiría una habitación más tranquila? Tengo una con vistas al jardín.", translation: "O senhor preferiria um quarto mais silencioso? Tenho um com vista para o jardim." }
+    - { speaker: "Huésped", text: "Sí, por favor.", translation: "Sim, por favor." }
+    - { speaker: "Recepcionista", text: "El cambio es sin cargo, y como compensación el desayuno es gratis. Disculpe las molestias.", translation: "A troca é sem custo, e como compensação o café é grátis. Desculpe o transtorno." }
+    - { speaker: "Recepcionista", text: "¿Quiere que le suban las maletas?", translation: "Quer que levem suas malas?" }
+lessons:
+  - title: "Pedidos do hóspede"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["almohada", "travesseiro"], ["vistas", "vista"], ["petición", "pedido"], ["suite", "suíte"]], tags: [requests] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Me trae otra almohada?" }, options: ["¿Me trae otra almohada?", "¿Me trae otra toalla?", "¿Me trae otra manta?"], solution: { index: 0 }, tags: [requests, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Quiere que le ___ un taxi? (pedir, eu)" }, options: ["pida", "pido", "pediré"], solution: { accepted: ["pida"] }, tags: [preferiria] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Um quarto com vista para o mar." }, solution: { accepted: ["Una habitación con vistas al mar.", "Una habitación con vista al mar."] }, tags: [requests] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'¿Alguna petición especial?' pergunta…" }, options: ["se tem algum pedido especial", "se quer pagar algo extra", "se tem alguma reclamação"], solution: { index: 0 }, tags: [requests] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Quiere que le pida un taxi?" }, solution: { accepted: ["¿Quiere que le pida un taxi?"] }, tags: [preferiria, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quer que levem as suas malas?" }, distractors: ["suben", "maleta"], solution: { accepted: ["¿Quiere que le suban las maletas?"] }, tags: [preferiria] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, qual é a vista do novo quarto?" }, options: ["Para o jardim", "Para o mar", "Para a rua"], solution: { index: 0 }, tags: [reading] }
+  - title: "Reclamações"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["atascado", "entupido"], ["mantenimiento", "manutenção"], ["no funciona", "não funciona"], ["lo siento", "sinto muito"]], tags: [complaints] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El lavabo está atascado." }, options: ["El lavabo está atascado.", "El lavabo está roto.", "El baño está ocupado."], solution: { index: 0 }, tags: [complaints, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "El aire acondicionado no ___." }, options: ["funciona", "funcionan", "funcione"], solution: { accepted: ["funciona"] }, tags: [complaints] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Agora mesmo chamo a manutenção." }, solution: { accepted: ["Ahora mismo llamo a mantenimiento."] }, tags: [complaints] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "A melhor primeira resposta a uma reclamação:" }, options: ["Lo siento muchísimo.", "Eso no es posible.", "Es culpa de mantenimiento."], solution: { index: 0 }, tags: [disculpa-oferta] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quiero cambiar de habitación." }, solution: { accepted: ["Quiero cambiar de habitación."] }, tags: [complaints, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sinto muitíssimo, desculpe o transtorno." }, distractors: ["siente", "molesta"], solution: { accepted: ["Lo siento muchísimo, disculpe las molestias."] }, tags: [disculpa-oferta] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O ar-condicionado não funciona." }, solution: { accepted: ["El aire acondicionado no funciona.", "El aire no funciona."] }, tags: [complaints] }
+  - title: "Oferecendo soluções"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿___ una habitación más tranquila? (o senhor preferiria)" }, options: ["Preferiría", "Prefiere que", "Prefirió"], solution: { accepted: ["Preferiría"] }, tags: [preferiria] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["compensación", "compensação"], ["sin cargo", "sem custo"], ["tranquila", "silenciosa"], ["ahora mismo", "agora mesmo"]], tags: [solutions] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le subimos a una suite sin cargo." }, options: ["Le subimos a una suite sin cargo.", "Le bajamos a una suite sin cargo.", "Le subimos a una suite con cargo."], solution: { index: 0 }, tags: [solutions, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Como compensação, o café da manhã é grátis." }, solution: { accepted: ["Como compensación, el desayuno es gratis.", "Como compensación, el desayuno es gratuito."] }, tags: [solutions] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El cambio es sin cargo' quer dizer…" }, options: ["A troca não tem custo.", "A troca não tem carga.", "O troco é sem moedas."], solution: { index: 0 }, tags: [solutions] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Preferiría otra planta?" }, solution: { accepted: ["¿Preferiría otra planta?"] }, tags: [solutions, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Posso lhe oferecer o café da manhã?" }, distractors: ["puedes", "desayunar"], solution: { accepted: ["¿Le puedo ofrecer el desayuno?"] }, tags: [disculpa-oferta] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A troca é sem custo." }, solution: { accepted: ["El cambio es sin cargo.", "El cambio no tiene coste."] }, tags: [solutions] }
