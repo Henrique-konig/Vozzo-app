@@ -4,12 +4,15 @@ import { LessonPlayer } from "@/components/lesson/player";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { daysBetween, localDate } from "@/server/domain/dates";
-import { dueCount, nextReviewAt } from "@/server/services/review";
+import { dueCount, nextReviewAt, weekMistakesCount } from "@/server/services/review";
 import { getViewer } from "@/server/services/user";
 
 /** Review session: only due cards (SRS). Also the installed app's "Revisão" shortcut, so it needs an empty state. */
-export default async function PracticePage() {
+export default async function PracticePage({ searchParams }: { searchParams: Promise<{ erros?: string }> }) {
   const v = await getViewer();
+  // "Treinar erros da semana" from /review: missed or swapped words, due or not.
+  if ((await searchParams).erros === "1" && (await weekMistakesCount(v.user.id, v.courseId)) > 0)
+    return <LessonPlayer start={{ kind: "review", mistakes: true }} accent={v.accent} backTo="/review" />;
   if ((await dueCount(v.user.id, v.courseId)) > 0)
     return <LessonPlayer start={{ kind: "review" }} accent={v.accent} backTo="/review" />;
 

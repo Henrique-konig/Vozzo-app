@@ -91,6 +91,16 @@ test("sign up → onboarding → complete a lesson → streak lit, next lesson u
   await expect(page.getByRole("link", { name: "Meu nome é…", exact: true })).toBeVisible();
 });
 
+test("treinar erros da semana: a missed word opens a focused session", async ({ page }) => {
+  await signUp(page);
+  await page.getByRole("link", { name: "Cumprimentos" }).click();
+  await finishLesson(page, { makeOneMistake: true });
+  await page.goto("/review");
+  await page.getByRole("link", { name: /Treinar erros da semana \(\d+\)/ }).click();
+  await expect(page).toHaveURL(/practice\?erros=1/);
+  await expect(page.locator('section[data-state="open"]')).toHaveCount(1);
+});
+
 test("daily lesson and the mistake notebook", async ({ page }) => {
   await signUp(page);
   await page.goto("/daily?min=5");

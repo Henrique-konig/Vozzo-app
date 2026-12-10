@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowRight, Brain, CheckCircle2, ChevronDown, FileText, Flame, Map as MapIcon, Mic, NotebookPen, Sparkles } from "lucide-react";
 import { Md } from "@/lib/md";
 import { commonErrorsFor } from "@/server/content";
-import { memoryMap, mistakeNotebook } from "@/server/services/review";
+import { memoryMap, mistakeNotebook, weekMistakesCount } from "@/server/services/review";
+import { buttonVariants } from "@/components/ui/button";
 import { getViewer } from "@/server/services/user";
 
 export const metadata: Metadata = { title: "Revisão" };
@@ -24,7 +25,7 @@ const FREE = [
 
 export default async function ReviewPage() {
   const v = await getViewer();
-  const [mem, notebook] = await Promise.all([memoryMap(v.user.id, v.courseId, v.user.timezone), mistakeNotebook(v.user.id, v.courseId)]);
+  const [mem, notebook, weekMistakes] = await Promise.all([memoryMap(v.user.id, v.courseId, v.user.timezone), mistakeNotebook(v.user.id, v.courseId), weekMistakesCount(v.user.id, v.courseId)]);
   const active = mem.items.filter((i) => !i.suspended);
   const mastered = mem.items.filter((i) => i.mastered).length;
   const fading = active.filter((i) => i.strength < 80).length; // same cut as /memory
@@ -127,6 +128,11 @@ export default async function ReviewPage() {
               ? `${plural(mistakes, "erro", "erros")} em ${plural(notebook.length, "regra", "regras")}, das mais erradas para as menos.`
               : "Nada aqui ainda. Os exercícios que você errar aparecem agrupados por regra, com a explicação."}
           </p>
+          {weekMistakes > 0 && (
+            <Link href="/practice?erros=1" className={buttonVariants({ className: "mt-3" })}>
+              Treinar erros da semana ({weekMistakes}) <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          )}
         </div>
         {notebook.map((g) => {
           const entry = (e: (typeof g.entries)[number]) => (

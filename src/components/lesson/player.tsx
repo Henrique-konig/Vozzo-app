@@ -16,7 +16,7 @@ import { ExerciseView } from "./exercises";
 import { Celebration, type Summary } from "./celebration";
 import { titleFor, type Answer, type PublicExercise } from "./types";
 
-type Start = { kind: "lesson"; lessonId: string } | { kind: "daily"; minutes: 5 | 10 | 15 } | { kind: "review" };
+type Start = { kind: "lesson"; lessonId: string } | { kind: "daily"; minutes: 5 | 10 | 15 } | { kind: "review"; mistakes?: boolean };
 type Feedback = {
   result: "correct" | "almost" | "wrong";
   correctAnswer: string;
@@ -52,7 +52,7 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
     if (started.current) return;
     started.current = true;
     (async () => {
-      const r = await (start.kind === "lesson" ? startLessonAction(start.lessonId) : start.kind === "daily" ? startDailyAction(start.minutes) : startReviewAction());
+      const r = await (start.kind === "lesson" ? startLessonAction(start.lessonId) : start.kind === "daily" ? startDailyAction(start.minutes) : startReviewAction(start.mistakes ? "mistakes" : undefined));
       if (!r.ok) return setError(r.error);
       setAttemptId(r.data.attemptId);
       setQueue(r.data.exercises);
