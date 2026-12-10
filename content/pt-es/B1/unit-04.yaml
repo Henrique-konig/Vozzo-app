@@ -1,0 +1,159 @@
+course: pt-es
+level: B1
+unit: 4
+status: reviewed
+title: "Describir a personas"
+goal: "Consigo descrever aparência e personalidade de alguém"
+grammar:
+  - key: ser-estar-adjectives
+    note: "*ser* = característica (*es alto*, *es simpático*). *estar* = estado (*está cansado*, *está guapa hoy*)."
+    contrast: "Alguns mudam de sentido: *es listo* (esperto) × *está listo* (pronto); *es aburrido* (chato) × *está aburrido* (entediado)."
+  - key: tener-llevar
+    note: "Aparência: *tiene el pelo largo*, *tiene los ojos verdes*. Roupa e acessórios: *lleva gafas*."
+    contrast: "'Usa óculos' = *lleva gafas*, não *usa gafas* (soa estranho)."
+  - key: relative-que
+    note: "*el chico que lleva gafas*, *la mujer que vive arriba*."
+    contrast: "Igual ao português 'que'."
+items:
+  - { kind: word, term: "alto", translation: "alto", example: "Mi hermano es alto." }
+  - { kind: word, term: "delgado", translation: "magro", example: "Es alta y delgada." }
+  - { kind: word, term: "pelo", translation: "cabelo", example: "Tiene el pelo rizado." }
+  - { kind: word, term: "ojos", translation: "olhos", example: "Tiene los ojos verdes." }
+  - { kind: word, term: "gafas", translation: "óculos", example: "Lleva gafas." }
+  - { kind: word, term: "barba", translation: "barba", example: "Mi padre lleva barba." }
+  - { kind: word, term: "simpático", translation: "simpático", example: "Tu vecino es muy simpático." }
+  - { kind: word, term: "listo", translation: "esperto / pronto", example: "Es muy listo." }
+  - { kind: word, term: "guapo", translation: "bonito (pessoa)", example: "Estás muy guapa hoy." }
+  - { kind: word, term: "rizado", translation: "cacheado", example: "Tiene el pelo rizado." }
+  - { kind: word, term: "terco", translation: "teimoso", example: "Mi abuelo es muy terco." }
+  - { kind: word, term: "amable", translation: "gentil", example: "La profesora es muy amable." }
+story:
+  title: "¿Quién es?"
+  lines:
+    - { speaker: "Ana", text: "¿Conoces al chico nuevo?", translation: "Você conhece o menino novo?" }
+    - { speaker: "Lucía", text: "¿El que lleva gafas y tiene el pelo rizado?", translation: "O que usa óculos e tem cabelo cacheado?" }
+    - { speaker: "Ana", text: "Sí, ese. Es muy listo y amable.", translation: "Sim, esse. É muito esperto e gentil." }
+    - { speaker: "Lucía", text: "Hoy está muy guapo, ¿no?", translation: "Hoje ele está muito bonito, né?" }
+    - { speaker: "Ana", text: "¡Ja, ja! Está listo para la fiesta.", translation: "Haha! Ele está pronto para a festa." }
+lessons:
+  - title: "Aparência"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["pelo", "cabelo"], ["gafas", "óculos"], ["delgado", "magro"], ["rizado", "cacheado"], ["ojos", "olhos"]]
+        tags: [appearance]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Em espanhol, \"pelo\" é…" }
+        options: ["cabelo", "pelo do corpo apenas", "pela"]
+        solution: { index: 0 }
+        tags: [appearance, false-friends]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Mi padre ___ gafas." }
+        options: ["lleva", "usa", "tiene puesto"]
+        solution: { accepted: ["lleva"] }
+        tags: [tener-llevar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela tem os olhos verdes." }
+        solution: { accepted: ["Tiene los ojos verdes."] }
+        tags: [tener-llevar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Es alta y delgada." }
+        solution: { accepted: ["Es alta y delgada."] }
+        tags: [appearance, listening]
+  - title: "Personalidade"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["terco", "teimoso"], ["amable", "gentil"], ["simpático", "agradável"], ["listo", "esperto"]]
+        tags: [personality]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Estás muy guapa hoy\" é…" }
+        options: ["um elogio: você está linda hoje", "uma crítica", "uma pergunta sobre roupa"]
+        items: ["guapo"]
+        solution: { index: 0 }
+        tags: [personality]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "La profesora es muy amable." }
+        options: ["La profesora es muy amable.", "La profesora es muy terca.", "La profesora está muy cansada."]
+        solution: { index: 0 }
+        tags: [personality, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu avô é muito teimoso." }
+        solution: { accepted: ["Mi abuelo es muy terco."] }
+        commonErrorKeys: [muy-mucho]
+        tags: [personality]
+  - title: "Ser ou estar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Ele está pronto\":" }
+        options: ["Está listo.", "Es listo.", "Es pronto."]
+        solution: { index: 0 }
+        explanation: "*es listo* = é esperto; *está listo* = está pronto."
+        tags: [ser-estar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Mi hermano ___ alto." }
+        options: ["es", "está"]
+        solution: { accepted: ["es"] }
+        tags: [ser-estar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Hoy Ana ___ muy guapa." }
+        options: ["está", "es"]
+        solution: { accepted: ["está"] }
+        tags: [ser-estar]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Es aburrido\" quer dizer…" }
+        options: ["é chato", "está entediado", "está bravo"]
+        solution: { index: 0 }
+        tags: [ser-estar]
+  - title: "Juntando tudo"
+    exercises:
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O menino que usa óculos é meu irmão." }
+        distractors: ["usa", "quien"]
+        solution: { accepted: ["El chico que lleva gafas es mi hermano."] }
+        tags: [relative-que, tener-llevar]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, como é o menino novo?" }
+        options: ["Esperto e gentil", "Teimoso e chato", "Alto e tímido"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Ele tem cabelo cacheado e usa barba." }
+        solution: { accepted: ["Tiene el pelo rizado y lleva barba."] }
+        tags: [tener-llevar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Tu vecino es muy simpático." }
+        solution: { accepted: ["Tu vecino es muy simpático."] }
+        tags: [personality, listening]

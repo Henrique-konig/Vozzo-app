@@ -1,0 +1,150 @@
+course: pt-es
+level: B1
+unit: 6
+status: reviewed
+title: "El medio ambiente"
+goal: "Consigo opinar sobre o meio ambiente e propor soluções"
+grammar:
+  - key: opinion
+    note: "Opinião: *Creo que*, *Pienso que*, *En mi opinión*. Negativo pede subjuntivo: *No creo que sea fácil*."
+    contrast: "Português também: 'não acho que seja'. Espanhol: *no creo que sea*."
+  - key: hay-que
+    note: "Obrigação geral: *Hay que reciclar* (é preciso reciclar)."
+    contrast: "'É preciso' = *hay que* + infinitivo. Sem sujeito."
+  - key: future
+    note: "Futuro simples: *reciclaremos*, *habrá*, *tendremos*. Irregulares: *haré*, *tendré*, *podré*, *habrá*."
+    contrast: "Como o futuro do presente do português: *habrá* = haverá."
+items:
+  - { kind: phrase, term: "medio ambiente", translation: "meio ambiente", example: "Hay que cuidar el medio ambiente." }
+  - { kind: word, term: "reciclar", translation: "reciclar", example: "Hay que reciclar el plástico." }
+  - { kind: word, term: "basura", translation: "lixo", example: "Hay mucha basura en la playa." }
+  - { kind: word, term: "contaminación", translation: "poluição", example: "La contaminación es un problema grave." }
+  - { kind: phrase, term: "cambio climático", translation: "mudança climática", example: "El cambio climático nos afecta a todos." }
+  - { kind: phrase, term: "hay que", translation: "é preciso", example: "Hay que usar menos el coche." }
+  - { kind: phrase, term: "creo que", translation: "acho que", example: "Creo que es importante." }
+  - { kind: word, term: "habrá", translation: "haverá", example: "En el futuro habrá menos agua." }
+  - { kind: word, term: "bosque", translation: "floresta / bosque", example: "Los bosques están en peligro." }
+  - { kind: word, term: "coche", translation: "carro", example: "Voy en bici, no en coche." }
+  - { kind: word, term: "grave", translation: "grave / sério", example: "Es un problema grave." }
+story:
+  title: "Debate en clase"
+  lines:
+    - { speaker: "Profesora", text: "¿Qué podemos hacer por el medio ambiente?", translation: "O que podemos fazer pelo meio ambiente?" }
+    - { speaker: "Leo", text: "Creo que hay que reciclar más y usar menos el coche.", translation: "Acho que é preciso reciclar mais e usar menos o carro." }
+    - { speaker: "Lucía", text: "No creo que sea suficiente. La contaminación es muy grave.", translation: "Não acho que seja suficiente. A poluição é muito grave." }
+    - { speaker: "Leo", text: "Es verdad. Si no hacemos nada, habrá menos agua en el futuro.", translation: "É verdade. Se não fizermos nada, haverá menos água no futuro." }
+lessons:
+  - title: "O planeta"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["basura", "lixo"], ["contaminación", "poluição"], ["coche", "carro"], ["bosque", "floresta"]]
+        tags: [environment]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Cambio climático\" significa…" }
+        options: ["mudança climática", "câmbio do clima", "troca de clima"]
+        solution: { index: 0 }
+        tags: [environment]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Tem muito lixo na praia." }
+        solution: { accepted: ["Hay mucha basura en la playa."] }
+        tags: [environment, hay]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "La contaminación es un problema grave." }
+        solution: { accepted: ["La contaminación es un problema grave."] }
+        tags: [environment, listening]
+  - title: "É preciso"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ que reciclar el plástico." }
+        options: ["Hay", "Tiene", "Es"]
+        solution: { accepted: ["Hay"] }
+        tags: [hay-que]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "É preciso economizar água." }
+        distractors: ["tiene", "de"]
+        solution: { accepted: ["Hay que ahorrar agua."] }
+        tags: [hay-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "É preciso cuidar do meio ambiente." }
+        solution: { accepted: ["Hay que cuidar el medio ambiente."] }
+        explanation: "*cuidar* sem *de*: *cuidar el medio ambiente*."
+        tags: [hay-que]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Hay que usar menos el coche." }
+        options: ["Hay que usar menos el coche.", "Hay que usar más el coche.", "Hay que comprar menos coches."]
+        solution: { index: 0 }
+        tags: [hay-que, listening]
+  - title: "Opinião"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "No creo que ___ suficiente. (ser)" }
+        options: ["sea", "es", "será"]
+        solution: { accepted: ["sea"] }
+        tags: [opinion, subjuntivo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Creo que ___ importante. (ser)" }
+        options: ["es", "sea"]
+        solution: { accepted: ["es"] }
+        explanation: "Afirmativo (*creo que*) usa indicativo; negativo (*no creo que*) pede subjuntivo."
+        tags: [opinion]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Não acho que seja fácil." }
+        solution: { accepted: ["No creo que sea fácil.", "No pienso que sea fácil."] }
+        tags: [opinion, subjuntivo]
+  - title: "O futuro"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "En el futuro ___ menos agua. (haber)" }
+        options: ["habrá", "haberá", "hay"]
+        solution: { accepted: ["habrá"] }
+        tags: [future]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Futuro de *tener* (nosotros):" }
+        options: ["tendremos", "teneremos", "tenemos"]
+        solution: { index: 0 }
+        tags: [future]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que a Lucía acha?" }
+        options: ["Que reciclar não basta", "Que a poluição não é grave", "Que é preciso usar mais o carro"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu vou de bicicleta, não de carro." }
+        solution: { accepted: ["Voy en bici, no en coche.", "Voy en bicicleta, no en coche."] }
+        tags: [environment]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "El cambio climático nos afecta a todos." }
+        solution: { accepted: ["El cambio climático nos afecta a todos."] }
+        tags: [environment, listening]

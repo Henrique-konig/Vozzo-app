@@ -1,0 +1,165 @@
+course: pt-es
+level: B1
+unit: 2
+status: reviewed
+title: "Cuando era niño"
+goal: "Consigo contar como era minha vida antes e o que eu costumava fazer"
+grammar:
+  - key: imperfecto
+    note: "Imperfeito: *-ar* → *jugaba, jugabas, jugaba*; *-er/-ir* → *comía, vivía*. Irregulares: *era*, *iba*, *veía*."
+    contrast: "Funciona como o imperfeito do português: *jugaba* = brincava."
+  - key: imperfecto-indefinido
+    note: "Imperfeito descreve o cenário ou hábito; indefinido conta o fato: *Llovía cuando llegué*."
+    contrast: "Mesma lógica do português: 'chovia quando cheguei'."
+  - key: soler
+    note: "*soler* + infinitivo = costumar: *Solía ir a la playa*."
+    contrast: "'Eu costumava' = *solía*. *acostumbraba* existe, mas *solía* é bem mais natural."
+items:
+  - { kind: word, term: "era", translation: "era", example: "Cuando era niño vivía en el campo." }
+  - { kind: word, term: "jugaba", translation: "brincava / jogava", example: "Jugaba al fútbol todos los días." }
+  - { kind: word, term: "vivía", translation: "morava", example: "Vivía con mis abuelos." }
+  - { kind: word, term: "iba", translation: "ia", example: "Iba al colegio a pie." }
+  - { kind: word, term: "solía", translation: "costumava", example: "Solía leer antes de dormir." }
+  - { kind: word, term: "niño", translation: "criança / menino", example: "De niño era muy tímido." }
+  - { kind: word, term: "colegio", translation: "escola", example: "Mi colegio era pequeño." }
+  - { kind: word, term: "campo", translation: "campo / interior", example: "Vivíamos en el campo." }
+  - { kind: word, term: "antes", translation: "antes", example: "Antes no había internet." }
+  - { kind: phrase, term: "todos los días", translation: "todos os dias", example: "Jugaba todos los días." }
+  - { kind: word, term: "tímido", translation: "tímido", example: "Era muy tímido." }
+  - { kind: word, term: "juguete", translation: "brinquedo", example: "Mi juguete favorito era una pelota." }
+story:
+  title: "Recuerdos"
+  lines:
+    - { speaker: "Abuela", text: "Cuando era niña, vivíamos en el campo.", translation: "Quando eu era criança, morávamos no interior." }
+    - { speaker: "Ana", text: "¿Y cómo ibas al colegio?", translation: "E como você ia para a escola?" }
+    - { speaker: "Abuela", text: "Iba a pie. El colegio estaba lejos.", translation: "Ia a pé. A escola ficava longe." }
+    - { speaker: "Ana", text: "¿Y qué hacías después?", translation: "E o que você fazia depois?" }
+    - { speaker: "Abuela", text: "Solía jugar con mis hermanos. Antes no había televisión.", translation: "Costumava brincar com meus irmãos. Antes não havia televisão." }
+lessons:
+  - title: "Antigamente"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["niño", "criança"], ["colegio", "escola"], ["juguete", "brinquedo"], ["antes", "antigamente"]]
+        tags: [childhood]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Em espanhol, \"colegio\" é…" }
+        options: ["escola", "colégio eleitoral", "colega"]
+        solution: { index: 0 }
+        tags: [childhood]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Cuando ___ niño, vivía en el campo." }
+        options: ["era", "fui", "soy"]
+        solution: { accepted: ["era"] }
+        tags: [imperfecto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "De niño era muy tímido." }
+        solution: { accepted: ["De niño era muy tímido."] }
+        tags: [imperfecto, listening]
+  - title: "O imperfeito"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Yo ___ al fútbol todos los días. (jugar)" }
+        options: ["jugaba", "jugué", "juego"]
+        solution: { accepted: ["jugaba"] }
+        tags: [imperfecto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nosotros ___ con mis abuelos. (vivir)" }
+        options: ["vivíamos", "vivimos", "vivíais"]
+        solution: { accepted: ["vivíamos"] }
+        tags: [imperfecto]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Imperfeito de *ir* (yo):" }
+        options: ["iba", "fui", "ía"]
+        solution: { index: 0 }
+        tags: [imperfecto]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Eu ia para a escola a pé." }
+        distractors: ["fui", "de"]
+        solution: { accepted: ["Iba al colegio a pie."] }
+        tags: [imperfecto]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Antes não havia internet." }
+        solution: { accepted: ["Antes no había internet."] }
+        tags: [imperfecto]
+  - title: "Costumava"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Eu costumava ler antes de dormir\":" }
+        options: ["Solía leer antes de dormir.", "Costumaba leer antes de dormir.", "Suelo leía antes de dormir."]
+        solution: { index: 0 }
+        tags: [soler]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Mis padres ___ ir a la playa en verano." }
+        options: ["solían", "solía", "suelen ir"]
+        solution: { accepted: ["solían"] }
+        tags: [soler]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu brinquedo favorito era uma bola." }
+        solution: { accepted: ["Mi juguete favorito era una pelota.", "Mi juguete favorito era un balón."] }
+        tags: [imperfecto]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Solía leer antes de dormir." }
+        options: ["Solía leer antes de dormir.", "Suelo leer antes de dormir.", "Solía comer antes de dormir."]
+        solution: { index: 0 }
+        tags: [soler, listening]
+  - title: "Cenário e fato"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ cuando llegué a casa. (llover)" }
+        options: ["Llovía", "Llovió", "Llueve"]
+        solution: { accepted: ["Llovía"] }
+        tags: [imperfecto-indefinido]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Leía un libro cuando ___ el teléfono. (sonar)" }
+        options: ["sonó", "sonaba", "suena"]
+        solution: { accepted: ["sonó"] }
+        tags: [imperfecto-indefinido]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, como a avó ia para a escola?" }
+        options: ["A pé", "De ônibus", "De bicicleta"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quando eu era criança, morava com meus avós." }
+        solution: { accepted: ["Cuando era niño, vivía con mis abuelos.", "Cuando era niña, vivía con mis abuelos."] }
+        tags: [imperfecto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Vivíamos en el campo." }
+        solution: { accepted: ["Vivíamos en el campo."] }
+        tags: [imperfecto, listening]

@@ -1,0 +1,159 @@
+course: pt-es
+level: B1
+unit: 3
+status: reviewed
+title: "Emociones y tiempo libre"
+goal: "Consigo falar do que sinto, de planos e do meu tempo livre"
+grammar:
+  - key: ponerse
+    note: "Mudança de emoção: *ponerse* + adjetivo. *Me pongo nervioso*, *Se puso triste*."
+    contrast: "'Ficar nervoso' não é *quedarse nervioso*: o natural é *ponerse nervioso*."
+  - key: subjuntivo-emocion
+    note: "Emoção sobre outra pessoa pede subjuntivo: *Me alegra que vengas*, *Espero que estés bien*."
+    contrast: "Português também: 'fico feliz que você venha'. A forma muda: *vengas*, *estés*."
+  - key: quedar
+    note: "*quedar* = combinar um encontro: *¿Quedamos a las ocho?*"
+    contrast: "Em português 'ficar' é outra coisa. *quedar con alguien* = marcar com alguém."
+items:
+  - { kind: word, term: "nervioso", translation: "nervoso", example: "Me pongo nervioso en los exámenes." }
+  - { kind: word, term: "triste", translation: "triste", example: "Se puso triste con la noticia." }
+  - { kind: word, term: "contento", translation: "contente / feliz", example: "Estoy contento con el resultado." }
+  - { kind: word, term: "enfadado", translation: "bravo / irritado", example: "Mi jefe está enfadado." }
+  - { kind: word, term: "aburrido", translation: "entediado / chato", example: "Estoy aburrido en casa." }
+  - { kind: phrase, term: "me pongo", translation: "eu fico (emoção)", example: "Me pongo nervioso." }
+  - { kind: word, term: "quedamos", translation: "combinamos / marcamos", example: "¿Quedamos a las ocho?" }
+  - { kind: phrase, term: "tiempo libre", translation: "tempo livre", example: "En mi tiempo libre leo." }
+  - { kind: word, term: "senderismo", translation: "trilha / caminhada", example: "Los domingos hago senderismo." }
+  - { kind: phrase, term: "espero que", translation: "espero que", example: "Espero que estés bien." }
+  - { kind: word, term: "ganas", translation: "vontade", example: "Tengo ganas de ir al concierto." }
+  - { kind: word, term: "estupendo", translation: "ótimo", example: "¡Estupendo! Nos vemos allí." }
+story:
+  title: "¿Quedamos?"
+  lines:
+    - { speaker: "Lucía", text: "¿Qué haces en tu tiempo libre?", translation: "O que você faz no seu tempo livre?" }
+    - { speaker: "Leo", text: "Hago senderismo y voy a conciertos.", translation: "Faço trilha e vou a shows." }
+    - { speaker: "Lucía", text: "¡Tengo ganas de ir a un concierto! ¿Quedamos el sábado?", translation: "Estou com vontade de ir a um show! Vamos marcar no sábado?" }
+    - { speaker: "Leo", text: "¡Estupendo! Me alegra que vengas.", translation: "Ótimo! Fico feliz que você venha." }
+    - { speaker: "Lucía", text: "Pero me pongo nerviosa con tanta gente…", translation: "Mas eu fico nervosa com tanta gente…" }
+lessons:
+  - title: "Emoções"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["contento", "feliz"], ["enfadado", "irritado"], ["aburrido", "entediado"], ["nervioso", "nervoso"], ["triste", "tristonho"]]
+        tags: [emotions]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Estoy aburrido\" significa:" }
+        options: ["Estou entediado.", "Estou aborrecido (irritado).", "Estou abafado."]
+        solution: { index: 0 }
+        explanation: "Falso amigo: *aburrido* = entediado. Irritado = *enfadado* (Espanha) ou *enojado* (América)."
+        tags: [emotions, false-friends]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Me ___ nervioso en los exámenes." }
+        options: ["pongo", "quedo", "hago"]
+        solution: { accepted: ["pongo"] }
+        tags: [ponerse]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ela ficou triste com a notícia." }
+        solution: { accepted: ["Se puso triste con la noticia."] }
+        tags: [ponerse]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Estoy contento con el resultado." }
+        solution: { accepted: ["Estoy contento con el resultado."] }
+        tags: [emotions, listening]
+  - title: "Tempo livre"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Senderismo\" é…" }
+        options: ["fazer trilha", "fazer sendas de costura", "senado"]
+        solution: { index: 0 }
+        tags: [free-time]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "No meu tempo livre eu leio." }
+        distractors: ["leo", "del"]
+        solution: { accepted: ["En mi tiempo libre leo."] }
+        tags: [free-time]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou com vontade de ir ao show." }
+        solution: { accepted: ["Tengo ganas de ir al concierto."] }
+        tags: [free-time]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Los domingos hago senderismo." }
+        options: ["Los domingos hago senderismo.", "Los domingos voy al cine.", "Los sábados hago senderismo."]
+        solution: { index: 0 }
+        tags: [free-time, listening]
+  - title: "Marcar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"¿Quedamos a las ocho?\" significa:" }
+        options: ["Vamos nos encontrar às oito?", "Ficamos até as oito?", "Paramos às oito?"]
+        items: ["quedamos"]
+        solution: { index: 0 }
+        tags: [quedar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "He ___ con Lucía para el sábado." }
+        options: ["quedado", "ficado", "puesto"]
+        solution: { accepted: ["quedado"] }
+        tags: [quedar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Ótimo! Nos vemos lá." }
+        solution: { accepted: ["¡Estupendo! Nos vemos allí.", "¡Estupendo! Nos vemos allá."] }
+        tags: [quedar]
+  - title: "Espero que…"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Espero que ___ bien. (estar, tú)" }
+        options: ["estés", "estás", "estar"]
+        solution: { accepted: ["estés"] }
+        tags: [subjuntivo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Me alegra que ___ a la fiesta. (venir, tú)" }
+        options: ["vengas", "vienes", "venir"]
+        solution: { accepted: ["vengas"] }
+        tags: [subjuntivo]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, por que a Lucía fica nervosa?" }
+        options: ["Com muita gente", "Com o Leo", "Com a música"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Espero que você goste do show." }
+        solution: { accepted: ["Espero que te guste el concierto.", "Espero que le guste el concierto."] }
+        tags: [subjuntivo, gustar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Me alegra que vengas." }
+        solution: { accepted: ["Me alegra que vengas."] }
+        tags: [subjuntivo, listening]
