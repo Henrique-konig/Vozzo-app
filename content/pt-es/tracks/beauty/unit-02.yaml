@@ -1,0 +1,140 @@
+course: pt-es
+track: beauty
+level: B1
+unit: 2
+status: reviewed
+title: "Color y uñas"
+goal: "Consigo explicar uma coloração, avisar sobre teste de alergia e atender na manicure"
+grammar:
+  - key: antes-de-que
+    note: "*antes de que* + subjuntivo: *Antes de que le aplique el tinte, haré una prueba*."
+    contrast: "Português: 'antes que eu aplique'. Espanhol: *antes de que aplique*."
+  - key: recomendar-que
+    note: "Recomendação: *Le recomiendo que no se lave el pelo en 48 horas*."
+    contrast: "*recomendar que* + subjuntivo, como 'recomendo que não lave'."
+items:
+  - { kind: word, term: "tinte", translation: "tintura", example: "¿Qué tinte usa normalmente?" }
+  - { kind: word, term: "mechas", translation: "mechas / luzes", example: "Quiero unas mechas rubias." }
+  - { kind: word, term: "raíz", translation: "raiz", example: "Se le notan las raíces." }
+  - { kind: phrase, term: "prueba de alergia", translation: "teste de alergia", example: "Primero hacemos una prueba de alergia." }
+  - { kind: word, term: "decolorar", translation: "descolorir", example: "Para ese rubio hay que decolorar." }
+  - { kind: word, term: "manicura", translation: "manicure", example: "¿Quiere manicura también?" }
+  - { kind: word, term: "esmalte", translation: "esmalte", example: "¿De qué color quiere el esmalte?" }
+  - { kind: phrase, term: "uñas de gel", translation: "unhas de gel", example: "Las uñas de gel duran tres semanas." }
+  - { kind: word, term: "cutícula", translation: "cutícula", example: "Le empujo la cutícula." }
+  - { kind: word, term: "lima", translation: "lixa de unha", example: "Uso una lima suave." }
+  - { kind: word, term: "picor", translation: "coceira", example: "Si siente picor, avíseme." }
+  - { kind: word, term: "rubio", translation: "loiro", example: "Un rubio ceniza le quedaría bien." }
+story:
+  title: "Mechas y manicura"
+  lines:
+    - { speaker: "Clienta", text: "Quiero unas mechas rubias. Se me notan mucho las raíces.", translation: "Quero umas mechas loiras. Minhas raízes estão aparecendo muito." }
+    - { speaker: "Ana", text: "Antes de que le aplique el tinte, hacemos una prueba de alergia.", translation: "Antes de aplicar a tintura, fazemos um teste de alergia." }
+    - { speaker: "Clienta", text: "Vale. ¿Hay que decolorar?", translation: "Tá. Precisa descolorir?" }
+    - { speaker: "Ana", text: "Un poco. Si siente picor, avíseme. Y le recomiendo que no se lave el pelo en 48 horas.", translation: "Um pouco. Se sentir coceira, me avise. E recomendo que não lave o cabelo por 48 horas." }
+    - { speaker: "Clienta", text: "¿Y me hace también la manicura? Esmalte rojo.", translation: "E faz também a manicure? Esmalte vermelho." }
+lessons:
+  - title: "Coloração"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["tinte", "tintura"], ["mechas", "luzes"], ["raíz", "raiz"], ["rubio", "loiro"], ["decolorar", "descolorir"]]
+        tags: [beauty]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Se le notan las raíces\" significa:" }
+        options: ["Suas raízes estão aparecendo.", "Suas raízes estão fracas.", "Você tem raízes bonitas."]
+        solution: { index: 0 }
+        tags: [beauty]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Quero umas mechas loiras." }
+        solution: { accepted: ["Quiero unas mechas rubias.", "Quiero mechas rubias."] }
+        tags: [beauty]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "¿Qué tinte usa normalmente?" }
+        solution: { accepted: ["¿Qué tinte usa normalmente?"] }
+        tags: [beauty, listening]
+  - title: "Segurança"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Antes de que le ___ el tinte, hacemos una prueba. (aplicar, yo)" }
+        options: ["aplique", "aplico", "aplicaré"]
+        solution: { accepted: ["aplique"] }
+        tags: [antes-de-que]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Le recomiendo que no se ___ el pelo en 48 horas. (lavar)" }
+        options: ["lave", "lava", "lavar"]
+        solution: { accepted: ["lave"] }
+        tags: [recomendar-que]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Si siente picor, avíseme\":" }
+        options: ["Se sentir coceira, me avise.", "Se sentir calor, me avise.", "Se sentir dor, saia."]
+        items: ["picor"]
+        solution: { index: 0 }
+        tags: [beauty]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Primeiro fazemos um teste de alergia." }
+        solution: { accepted: ["Primero hacemos una prueba de alergia."] }
+        tags: [beauty]
+  - title: "Manicure"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["esmalte", "esmalte de unha"], ["lima", "lixa"], ["cutícula", "cutícula da unha"], ["uñas de gel", "unhas de gel"]]
+        tags: [nails]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "De que cor quer o esmalte?" }
+        distractors: ["cuál", "la"]
+        solution: { accepted: ["¿De qué color quiere el esmalte?"] }
+        tags: [nails]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Las uñas de gel duran tres semanas." }
+        options: ["Las uñas de gel duran tres semanas.", "Las uñas de gel duran dos semanas.", "El esmalte dura tres semanas."]
+        solution: { index: 0 }
+        tags: [nails, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "A senhora quer manicure também?" }
+        solution: { accepted: ["¿Quiere manicura también?", "¿Quiere también manicura?"] }
+        tags: [nails]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que a cabeleireira recomenda?" }
+        options: ["Não lavar o cabelo por 48 horas", "Não pintar as unhas", "Descolorir tudo"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Um loiro acinzentado ficaria bem na senhora." }
+        solution: { accepted: ["Un rubio ceniza le quedaría bien."] }
+        tags: [beauty]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Para ese rubio hay que decolorar." }
+        solution: { accepted: ["Para ese rubio hay que decolorar."] }
+        tags: [beauty, listening]

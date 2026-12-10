@@ -1,0 +1,133 @@
+course: pt-es
+track: beauty
+level: B1
+unit: 3
+status: reviewed
+title: "Citas, productos y clientas descontentas"
+goal: "Consigo remarcar horários, recomendar produto e lidar com cliente que não gostou do resultado"
+grammar:
+  - key: siento-que
+    note: "Desculpar-se: *Siento mucho que no le guste*, *Lamento que haya tenido que esperar*."
+    contrast: "*sentir que* + subjuntivo = lamentar. 'Sinto muito que não tenha gostado'."
+  - key: cambiar-cita
+    note: "Remarcar: *cambiar la cita*, *adelantar* (antecipar), *atrasar* (adiar)."
+    contrast: "'Remarcar' em espanhol se diz *cambiar la cita*."
+items:
+  - { kind: phrase, term: "cambiar la cita", translation: "remarcar o horário", example: "¿Puedo cambiar la cita al jueves?" }
+  - { kind: word, term: "adelantar", translation: "antecipar", example: "¿Podemos adelantar la cita una hora?" }
+  - { kind: word, term: "anular", translation: "cancelar", example: "Quiero anular mi cita." }
+  - { kind: word, term: "mascarilla", translation: "máscara capilar", example: "Esta mascarilla hidrata mucho." }
+  - { kind: word, term: "champú", translation: "xampu", example: "Use un champú sin sulfatos." }
+  - { kind: word, term: "acondicionador", translation: "condicionador", example: "El acondicionador, solo en las puntas." }
+  - { kind: word, term: "descontenta", translation: "insatisfeita", example: "La clienta está descontenta con el color." }
+  - { kind: phrase, term: "no me gusta cómo ha quedado", translation: "não gostei de como ficou", example: "No me gusta cómo ha quedado." }
+  - { kind: word, term: "retocar", translation: "retocar", example: "Se lo retoco sin coste." }
+  - { kind: phrase, term: "sin coste", translation: "sem custo", example: "Le arreglamos el color sin coste." }
+  - { kind: word, term: "lamento", translation: "lamento", example: "Lamento que haya tenido que esperar." }
+  - { kind: word, term: "hidratar", translation: "hidratar", example: "Hay que hidratar el pelo." }
+story:
+  title: "Una clienta descontenta"
+  lines:
+    - { speaker: "Clienta", text: "Mire, no me gusta cómo ha quedado. El color es demasiado oscuro.", translation: "Olha, não gostei de como ficou. A cor está escura demais." }
+    - { speaker: "Ana", text: "Siento mucho que no le guste. Se lo retoco sin coste.", translation: "Sinto muito que a senhora não tenha gostado. Retoco sem custo." }
+    - { speaker: "Clienta", text: "Hoy no puedo. ¿Podemos cambiar la cita al jueves?", translation: "Hoje não posso. Podemos remarcar para quinta?" }
+    - { speaker: "Ana", text: "Claro. Mientras tanto, use esta mascarilla. Hidrata mucho.", translation: "Claro. Enquanto isso, use esta máscara. Hidrata muito." }
+lessons:
+  - title: "Remarcar"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["cambiar la cita", "remarcar"], ["adelantar", "antecipar"], ["anular", "cancelar"], ["sin coste", "sem custo"]]
+        tags: [appointments]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Posso remarcar para quinta?" }
+        solution: { accepted: ["¿Puedo cambiar la cita al jueves?", "¿Podemos cambiar la cita al jueves?"] }
+        tags: [appointments]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Podemos antecipar o horário uma hora?" }
+        distractors: ["atrasar", "de"]
+        solution: { accepted: ["¿Podemos adelantar la cita una hora?"] }
+        tags: [appointments]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Quiero anular mi cita." }
+        solution: { accepted: ["Quiero anular mi cita."] }
+        tags: [appointments, listening]
+  - title: "Produtos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["champú", "xampu"], ["acondicionador", "condicionador"], ["mascarilla", "máscara capilar"], ["hidratar", "hidratar o cabelo"]]
+        tags: [products]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "No salão, \"mascarilla\" é…" }
+        options: ["máscara capilar", "máscara de proteção", "maquiagem"]
+        solution: { index: 0 }
+        tags: [products]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Use um xampu sem sulfatos." }
+        solution: { accepted: ["Use un champú sin sulfatos.", "Usa un champú sin sulfatos."] }
+        tags: [products]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "El acondicionador, solo en las puntas." }
+        options: ["El acondicionador, solo en las puntas.", "El champú, solo en las raíces.", "La mascarilla, en todo el pelo."]
+        solution: { index: 0 }
+        tags: [products, listening]
+  - title: "Cliente insatisfeita"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Siento mucho que no le ___. (gustar)" }
+        options: ["guste", "gusta", "gustó"]
+        solution: { accepted: ["guste"] }
+        tags: [siento-que]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Lamento que ___ tenido que esperar. (haber, usted)" }
+        options: ["haya", "ha", "había"]
+        solution: { accepted: ["haya"] }
+        tags: [siento-que]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "A cliente diz \"No me gusta cómo ha quedado\". Melhor resposta:" }
+        options: ["Siento mucho que no le guste. Se lo retoco sin coste.", "Pues a mí me gusta.", "No es mi culpa."]
+        items: ["no me gusta cómo ha quedado", "retocar"]
+        solution: { index: 0 }
+        tags: [siento-que]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, qual é o problema?" }
+        options: ["A cor ficou escura demais", "O corte ficou curto", "A cliente esperou muito"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "A cliente está insatisfeita com a cor." }
+        solution: { accepted: ["La clienta está descontenta con el color."] }
+        tags: [siento-que]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Le arreglamos el color sin coste." }
+        solution: { accepted: ["Le arreglamos el color sin coste."] }
+        tags: [siento-que, listening]
