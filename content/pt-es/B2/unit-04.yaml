@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "máster", translation: "mestrado", example: "Quiero hacer un máster." }
   - { kind: phrase, term: "en línea", translation: "online", example: "Hago un curso en línea." }
   - { kind: word, term: "esfuerzo", translation: "esforço", example: "Con esfuerzo todo se consigue." }
+  - { kind: word, term: "título", translation: "diploma / título", example: "Tengo el título de ingeniera." }
+  - { kind: word, term: "formación", translation: "formação / capacitação", example: "La empresa ofrece formación." }
+  - { kind: word, term: "repasar", translation: "revisar (matéria)", example: "Tengo que repasar para el examen." }
+  - { kind: word, term: "apuntes", translation: "anotações (de aula)", example: "¿Me dejas tus apuntes?" }
 story:
   title: "Nunca es tarde"
   lines:
@@ -65,6 +69,10 @@ lessons:
         prompt: { audioText: "Conseguí una beca para estudiar fuera." }
         solution: { accepted: ["Conseguí una beca para estudiar fuera."] }
         tags: [education, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["aprobar", "passar (na prova)"], ["suspender", "reprovar"], ["beca", "bolsa de estudos"], ["apuntes", "anotações"]], tags: [studies] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'He suspendido matemáticas' quer dizer…" }, options: ["Reprovei em matemática.", "Parei de estudar matemática.", "Matemática foi suspensa."], solution: { index: 0 }, tags: [studies, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tengo que repasar para el examen." }, options: ["Tengo que repasar para el examen.", "Tengo que pasar el examen.", "Tengo que repetir el examen."], solution: { index: 0 }, tags: [studies, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você me empresta suas anotações?" }, solution: { accepted: ["¿Me dejas tus apuntes?", "¿Me prestas tus apuntes?"] }, tags: [studies] }
   - title: "Por ou para"
     exercises:
       - type: FILL_BLANK
@@ -95,6 +103,10 @@ lessons:
         options: ["por", "para"]
         solution: { accepted: ["por"] }
         tags: [por-para]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estudio ___ ser médica." }, options: ["para", "por", "a"], solution: { accepted: ["para"] }, tags: [por-para] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Gracias ___ tu ayuda." }, options: ["por", "para", "de"], solution: { accepted: ["por"] }, tags: [por-para] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El trabajo es ___ el lunes." }, options: ["para", "por", "en"], solution: { accepted: ["para"] }, explanation: "Prazo: *para*.", tags: [por-para] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Estudo à noite por causa do trabalho." }, solution: { accepted: ["Estudio por la noche por el trabajo.", "Estudio de noche por el trabajo.", "Estudio por la noche a causa del trabajo."] }, tags: [por-para] }
   - title: "Para que"
     exercises:
       - type: FILL_BLANK
@@ -124,6 +136,10 @@ lessons:
         options: ["Hago un curso en línea.", "Hago un curso de lengua.", "Hice un curso en línea."]
         solution: { index: 0 }
         tags: [education, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Te dejo mis apuntes para que ___. (estudiar, tú)" }, options: ["estudies", "estudias", "estudiar"], solution: { accepted: ["estudies"] }, tags: [para-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Falo devagar para que você entenda." }, solution: { accepted: ["Hablo despacio para que entiendas.", "Hablo despacio para que me entiendas.", "Hablo despacio para que lo entiendas."] }, tags: [para-que] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La empresa ofrece formación." }, solution: { accepted: ["La empresa ofrece formación."] }, tags: [studies, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual está correta?" }, options: ["Estudio para aprobar.", "Estudio para que apruebe.", "Estudio para que aprobar."], solution: { index: 0 }, explanation: "Mesmo sujeito: *para* + infinitivo.", tags: [para-que] }
   - title: "Juntando tudo"
     exercises:
       - type: MATCH_PAIRS
@@ -150,3 +166,8 @@ lessons:
         prompt: { audioText: "Con esfuerzo todo se consigue." }
         solution: { accepted: ["Con esfuerzo todo se consigue."] }
         tags: [education, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Llevo dos años ___ alemán. (estudiar)" }, options: ["estudiando", "estudiado", "estudiar"], solution: { accepted: ["estudiando"] }, tags: [llevar-gerundio] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Continuo estudando à noite." }, solution: { accepted: ["Sigo estudiando por la noche.", "Sigo estudiando de noche."] }, tags: [llevar-gerundio] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tenho diploma de engenheira." }, distractors: ["carrera", "soy"], solution: { accepted: ["Tengo el título de ingeniera."] }, tags: [studies] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me han dado una beca para el máster." }, options: ["Me han dado una beca para el máster.", "Me han quitado la beca del máster.", "Me han dado una beca para la carrera."], solution: { index: 0 }, tags: [studies, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nunca é tarde para aprender." }, solution: { accepted: ["Nunca es tarde para aprender."] }, tags: [studies] }

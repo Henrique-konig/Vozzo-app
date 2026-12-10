@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "mudanza", translation: "mudança (de casa)", example: "La mudanza fue un caos." }
   - { kind: word, term: "nostalgia", translation: "nostalgia", example: "A veces siento nostalgia." }
   - { kind: word, term: "desafío", translation: "desafio", example: "Vivir fuera es un desafío." }
+  - { kind: word, term: "nacionalidad", translation: "nacionalidade", example: "¿Cuál es su nacionalidad?" }
+  - { kind: word, term: "papeleo", translation: "papelada / burocracia", example: "El papeleo tarda meses." }
+  - { kind: word, term: "adaptarse", translation: "adaptar-se", example: "Me costó adaptarme al clima." }
+  - { kind: word, term: "idioma", translation: "idioma / língua", example: "Aprender el idioma es lo más importante." }
 story:
   title: "Un año en Barcelona"
   lines:
@@ -70,6 +74,10 @@ lessons:
         prompt: { audioText: "Los trámites son muy lentos." }
         solution: { accepted: ["Los trámites son muy lentos."] }
         tags: [abroad, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["papeleo", "papelada"], ["trámites", "procedimentos"], ["cita", "horário marcado"], ["empadronarse", "registrar residência"]], tags: [bureaucracy] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Na repartição: 'Necesita pedir cita previa'. Você precisa…" }, options: ["marcar horário antes", "trazer uma testemunha", "pagar uma taxa"], solution: { index: 0 }, tags: [bureaucracy] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El papeleo tarda meses." }, options: ["El papeleo tarda meses.", "El papeleo tarda semanas.", "El papeleo no tarda nada."], solution: { index: 0 }, tags: [bureaucracy, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Preciso renovar a minha autorização de residência." }, solution: { accepted: ["Necesito renovar mi permiso de residencia.", "Tengo que renovar mi permiso de residencia."] }, tags: [bureaucracy] }
   - title: "Saudade"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -101,6 +109,10 @@ lessons:
         options: ["A veces siento nostalgia.", "A veces siento alegría.", "Nunca siento nostalgia."]
         solution: { index: 0 }
         tags: [echar-de-menos, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ de menos a mi familia." }, options: ["Echo", "Hecho", "Extraño de"], solution: { accepted: ["Echo"] }, explanation: "*Echar de menos* (Espanha) = *extrañar* (América) = sentir saudade.", tags: [echar-de-menos] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Echas de menos ___ tus amigos?" }, options: ["a", "de", "los"], solution: { accepted: ["a"] }, tags: [echar-de-menos] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sinto saudade da comida brasileira." }, solution: { accepted: ["Echo de menos la comida brasileña.", "Extraño la comida brasileña."] }, tags: [echar-de-menos] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me costó adaptarme al clima." }, solution: { accepted: ["Me costó adaptarme al clima."] }, items: ["adaptarse"], tags: [acostumbrarse, listening] }
   - title: "Quando eu chegar"
     exercises:
       - type: FILL_BLANK
@@ -131,6 +143,10 @@ lessons:
         prompt: { text: "Quando eu tiver dinheiro, vou morar no exterior." }
         solution: { accepted: ["Cuando tenga dinero, viviré en el extranjero.", "Cuando tenga dinero, voy a vivir en el extranjero.", "Cuando tenga dinero, me iré a vivir al extranjero."] }
         tags: [cuando-subjuntivo]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuando ___ el idioma, buscaré trabajo. (hablar, yo)" }, options: ["hable", "hablo", "hablaré"], solution: { accepted: ["hable"] }, explanation: "*Cuando* + futuro pede subjuntivo.", tags: [cuando-subjuntivo] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "En cuanto ___ los papeles, te llamo. (tener, yo)" }, options: ["tenga", "tengo", "tendré"], solution: { accepted: ["tenga"] }, tags: [cuando-subjuntivo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quando eu chegar, te mando uma mensagem." }, solution: { accepted: ["Cuando llegue, te mando un mensaje.", "Cuando llegue, te envío un mensaje.", "Cuando llegue, te escribo."] }, tags: [cuando-subjuntivo] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Cuando tenga la nacionalidad, votaré." }, options: ["Cuando tenga la nacionalidad, votaré.", "Cuando tengo la nacionalidad, voto.", "Cuando tuve la nacionalidad, voté."], solution: { index: 0 }, tags: [cuando-subjuntivo, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -152,3 +168,7 @@ lessons:
         prompt: { audioText: "Primero hay que empadronarse." }
         solution: { accepted: ["Primero hay que empadronarse."] }
         tags: [abroad, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ainda não me acostumei aos horários." }, distractors: ["acostumbro", "nunca"], solution: { accepted: ["Todavía no me he acostumbrado a los horarios."] }, tags: [acostumbrarse] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual frase está correta?" }, options: ["Cuando vuelva a Brasil, iré a la playa.", "Cuando volveré a Brasil, iré a la playa.", "Cuando vuelvo a Brasil, iría a la playa."], solution: { index: 0 }, tags: [cuando-subjuntivo] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Aprender o idioma é o mais importante." }, solution: { accepted: ["Aprender el idioma es lo más importante."] }, tags: [abroad] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vivir fuera es un desafío enorme." }, options: ["Vivir fuera es un desafío enorme.", "Vivir fuera es un desafío menor.", "Vivir aquí es un desafío enorme."], solution: { index: 0 }, tags: [abroad, listening] }
