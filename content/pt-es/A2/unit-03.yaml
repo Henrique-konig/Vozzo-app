@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "parada", translation: "ponto (de ônibus)", example: "La parada está enfrente." }
   - { kind: word, term: "enfrente", translation: "em frente", example: "El hotel está enfrente del parque." }
   - { kind: word, term: "perdone", translation: "com licença / desculpe", example: "Perdone, ¿dónde está el metro?" }
+  - { kind: word, term: "plaza", translation: "praça", example: "La plaza está en el centro." }
+  - { kind: word, term: "semáforo", translation: "semáforo", example: "Gire en el semáforo." }
+  - { kind: word, term: "cruce", translation: "cruzamento", example: "En el cruce, a la izquierda." }
+  - { kind: word, term: "museo", translation: "museu", example: "El museo cierra los lunes." }
 story:
   title: "¿Dónde está el museo?"
   lines:
@@ -70,6 +74,10 @@ lessons:
         prompt: { text: "É perto?" }
         solution: { accepted: ["¿Está cerca?"] }
         tags: [directions]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["plaza", "praça"], ["semáforo", "farol (sinal)"], ["cruce", "cruzamento"], ["museo", "museu"]], tags: [city] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Gire a la izquierda en el semáforo." }, options: ["Gire a la izquierda en el semáforo.", "Gire a la derecha en el semáforo.", "Gire a la izquierda en la plaza."], solution: { index: 0 }, tags: [directions, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Vire à direita." }, solution: { accepted: ["Gire a la derecha.", "Gira a la derecha.", "Doble a la derecha."] }, tags: [directions] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Todo recto' quer dizer…" }, options: ["sempre reto", "tudo certo", "à direita"], solution: { index: 0 }, tags: [directions] }
   - title: "Onde fica?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -107,6 +115,10 @@ lessons:
         prompt: { audioText: "En la esquina hay una farmacia." }
         solution: { accepted: ["En la esquina hay una farmacia."] }
         tags: [city, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "El museo ___ al lado de la plaza." }, options: ["está", "es", "hay"], solution: { accepted: ["está"] }, commonErrorKeys: [estar-location], tags: [estar-location] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Está al lado ___ museo." }, options: ["del", "de el", "do"], solution: { accepted: ["del"] }, explanation: "*de + el* vira *del*.", tags: [contractions] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La parada está enfrente." }, solution: { accepted: ["La parada está enfrente."] }, tags: [directions, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Com licença, onde fica o museu?" }, solution: { accepted: ["Perdone, ¿dónde está el museo?", "Perdona, ¿dónde está el museo?", "Disculpe, ¿dónde está el museo?"] }, commonErrorKeys: [estar-location], tags: [directions] }
   - title: "Siga reto"
     exercises:
       - type: FILL_BLANK
@@ -141,6 +153,9 @@ lessons:
         options: ["Siga todo recto y gire a la izquierda.", "Siga todo recto y gire a la derecha.", "Gire a la izquierda y siga todo recto."]
         solution: { index: 0 }
         tags: [imperative, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Siga reto e no cruzamento vire à esquerda." }, distractors: ["derecha", "plaza"], solution: { accepted: ["Siga todo recto y en el cruce gire a la izquierda."] }, tags: [directions, imperative] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tome el metro." }, options: ["Tome el metro.", "Toma el metro.", "Tome el tren."], solution: { index: 0 }, tags: [imperative, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ordem educada (usted) para 'cruzar':" }, options: ["Cruce la calle.", "Cruza la calle.", "Cruzar la calle usted."], solution: { index: 0 }, tags: [imperative] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -162,3 +177,7 @@ lessons:
         prompt: { audioText: "La parada está enfrente." }
         solution: { accepted: ["La parada está enfrente."] }
         tags: [city, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Fica perto ou longe?" }, solution: { accepted: ["¿Está cerca o lejos?"] }, tags: [directions] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "En la esquina hay una farmacia." }, options: ["En la esquina hay una farmacia.", "En la esquina está una farmacia.", "En la plaza hay una farmacia."], solution: { index: 0 }, tags: [hay, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "En la plaza ___ un museo muy bonito." }, options: ["hay", "está", "es"], solution: { accepted: ["hay"] }, explanation: "Algo indefinido (*un museo*) usa *hay*.", tags: [hay] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O hotel fica em frente ao parque." }, distractors: ["hay", "lejos"], solution: { accepted: ["El hotel está enfrente del parque."] }, tags: [directions] }
