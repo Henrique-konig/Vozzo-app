@@ -30,7 +30,7 @@ export function ChoiceExercise({ exercise, value, onChange, locked, accent }: Ex
     <div className="grid gap-6">
       {exercise.type === "LISTEN_SELECT" ? (
         <div className="flex justify-center">
-          <AudioButton url={exercise.audioUrl} text={exercise.ttsText} accent={accent} autoPlay big />
+          <AudioButton url={exercise.audioUrl} text={exercise.ttsText} accent={accent} autoPlay big slowOnReplay />
         </div>
       ) : (
         <p className="text-2xl font-bold">{exercise.prompt}</p>
@@ -65,7 +65,7 @@ export function TypeExercise({ exercise, value, onChange, locked, accent }: Exer
     <div className="grid gap-6">
       {listen ? (
         <div className="flex justify-center">
-          <AudioButton url={exercise.audioUrl} text={exercise.ttsText} accent={accent} autoPlay big />
+          <AudioButton url={exercise.audioUrl} text={exercise.ttsText} accent={accent} autoPlay big slowOnReplay />
         </div>
       ) : exercise.type === "FILL_BLANK" ? (
         <p className="text-2xl font-bold">
