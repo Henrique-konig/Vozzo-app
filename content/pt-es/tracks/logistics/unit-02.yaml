@@ -1,0 +1,71 @@
+course: pt-es
+track: logistics
+level: A2
+unit: 2
+status: reviewed
+title: "Preparar y embalar pedidos"
+goal: "Consigo separar pedido, embalar, conferir e despachar"
+grammar:
+  - key: donde-esta
+    note: "Localização: *Está en el pasillo cinco, en la estantería de arriba*, *en el segundo nivel*, *al lado de la puerta*."
+    contrast: "'Na prateleira de cima' = *en la estantería de arriba*. 'De baixo' = *de abajo*."
+  - key: ya-todavia
+    note: "Conferência: *¿Ya has comprobado la cantidad?* — *Sí, ya* / *No, todavía no*."
+    contrast: "*Ya* = já. *Todavía no* = ainda não. *Todavía* sozinho = ainda."
+items:
+  - { kind: phrase, term: "preparar pedidos", translation: "separar pedidos", example: "Hoy preparo pedidos en la zona B." }
+  - { kind: word, term: "embalar", translation: "embalar", example: "Embala bien los vasos." }
+  - { kind: word, term: "etiqueta", translation: "etiqueta", example: "Pega la etiqueta en la caja." }
+  - { kind: word, term: "frágil", translation: "frágil", example: "Cuidado, es frágil." }
+  - { kind: word, term: "báscula", translation: "balança", example: "Pesa la caja en la báscula." }
+  - { kind: phrase, term: "plástico de burbujas", translation: "plástico bolha", example: "Envuélvelo en plástico de burbujas." }
+  - { kind: phrase, term: "código de barras", translation: "código de barras", example: "Escanea el código de barras." }
+  - { kind: word, term: "envío", translation: "envio", example: "El envío sale hoy." }
+  - { kind: word, term: "transportista", translation: "transportadora", example: "El transportista viene a las cinco." }
+  - { kind: word, term: "cantidad", translation: "quantidade", example: "¿Has comprobado la cantidad?" }
+  - { kind: word, term: "nivel", translation: "nível (da prateleira)", example: "Está en el segundo nivel." }
+  - { kind: phrase, term: "de arriba", translation: "de cima", example: "En la estantería de arriba." }
+  - { kind: phrase, term: "de abajo", translation: "de baixo", example: "Las cajas pesadas, abajo." }
+  - { kind: word, term: "lector", translation: "leitor (de código)", example: "El lector no funciona." }
+  - { kind: phrase, term: "todavía no", translation: "ainda não", example: "No, todavía no." }
+  - { kind: word, term: "comprobar", translation: "conferir", example: "Comprueba la cantidad antes de cerrar." }
+story:
+  title: "El pedido 4520"
+  lines:
+    - { speaker: "Encargada", text: "Diego, prepara el pedido 4520. Son seis cajas de vasos.", translation: "Diego, separa o pedido 4520. São seis caixas de copos." }
+    - { speaker: "Diego", text: "¿Dónde están los vasos?", translation: "Onde estão os copos?" }
+    - { speaker: "Encargada", text: "En el pasillo tres, en la estantería de arriba. Ojo, son frágiles.", translation: "No corredor três, na prateleira de cima. Cuidado, são frágeis." }
+    - { speaker: "Diego", text: "Los envuelvo en plástico de burbujas.", translation: "Embrulho em plástico bolha." }
+    - { speaker: "Encargada", text: "¿Ya has comprobado la cantidad?", translation: "Já conferiu a quantidade?" }
+    - { speaker: "Diego", text: "Todavía no. Ahora la compruebo y pego las etiquetas.", translation: "Ainda não. Agora confiro e colo as etiquetas." }
+lessons:
+  - title: "Separação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["preparar pedidos", "separar pedidos"], ["nivel", "nível da prateleira"], ["de arriba", "de cima"], ["de abajo", "de baixo"]], tags: [picking] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Está en el segundo nivel." }, options: ["Está en el segundo nivel.", "Está en el primer nivel.", "Está en el segundo pasillo."], solution: { index: 0 }, tags: [picking, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Los vasos están ___ la estantería de arriba." }, options: ["en", "a", "sobre de"], solution: { accepted: ["en"] }, tags: [donde-esta] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Hoje separo pedidos na zona B." }, solution: { accepted: ["Hoy preparo pedidos en la zona B."] }, tags: [picking] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Las cajas pesadas, abajo' quer dizer…" }, options: ["As caixas pesadas ficam embaixo.", "As caixas pesadas descem agora.", "As caixas pesadas são baratas."], solution: { index: 0 }, tags: [donde-esta] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Escanea el código de barras." }, solution: { accepted: ["Escanea el código de barras."] }, tags: [picking, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Está no corredor três, na prateleira de cima." }, distractors: ["abajo", "es"], solution: { accepted: ["Está en el pasillo tres, en la estantería de arriba."] }, tags: [donde-esta] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, quantas caixas tem o pedido 4520?" }, options: ["Seis", "Três", "Dezesseis"], solution: { index: 0 }, tags: [reading] }
+  - title: "Embalagem"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["embalar", "empacotar"], ["etiqueta", "etiqueta adesiva"], ["báscula", "balança"], ["plástico de burbujas", "plástico bolha"]], tags: [packing] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Cuidado, es frágil." }, options: ["Cuidado, es frágil.", "Cuidado, es pesado.", "Cuidado, está frío."], solution: { index: 0 }, tags: [packing, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Pesa la caja en la ___." }, options: ["báscula", "bascula de", "balanza de mano"], solution: { accepted: ["báscula"] }, tags: [packing] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Embrulha em plástico bolha." }, solution: { accepted: ["Envuélvelo en plástico de burbujas.", "Envuélvelos en plástico de burbujas."] }, tags: [packing] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Pega la etiqueta' quer dizer…" }, options: ["Cola a etiqueta.", "Pega a etiqueta na mão.", "Bate na etiqueta."], solution: { index: 0 }, tags: [packing, false-friends] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Embala bien los vasos." }, solution: { accepted: ["Embala bien los vasos."] }, tags: [packing, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cola a etiqueta na caixa." }, distractors: ["pegue", "cajas"], solution: { accepted: ["Pega la etiqueta en la caja."] }, tags: [packing] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O leitor não funciona." }, solution: { accepted: ["El lector no funciona."] }, tags: [packing] }
+  - title: "Conferência e despacho"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "—¿Ya has comprobado la cantidad? —No, ___ no." }, options: ["todavía", "ya", "nunca"], solution: { accepted: ["todavía"] }, tags: [ya-todavia] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["envío", "envio"], ["transportista", "transportadora"], ["cantidad", "quantidade"], ["comprobar", "conferir"]], tags: [dispatch] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El transportista viene a las cinco." }, options: ["El transportista viene a las cinco.", "El transportista viene a las once.", "El transportista vino a las cinco."], solution: { index: 0 }, tags: [dispatch, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Já conferiu a quantidade?" }, solution: { accepted: ["¿Ya has comprobado la cantidad?", "¿Has comprobado ya la cantidad?", "¿Ya comprobaste la cantidad?"] }, tags: [ya-todavia] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Sim, já' em espanhol:" }, options: ["Sí, ya.", "Sí, todavía.", "Sí, aún no."], solution: { index: 0 }, tags: [ya-todavia] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El envío sale hoy." }, solution: { accepted: ["El envío sale hoy."] }, tags: [dispatch, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Confere a quantidade antes de fechar." }, distractors: ["comprobar", "abrir"], solution: { accepted: ["Comprueba la cantidad antes de cerrar."] }, tags: [dispatch] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ainda não, agora eu confiro." }, solution: { accepted: ["Todavía no, ahora lo compruebo.", "Todavía no, ahora la compruebo.", "Aún no, ahora lo compruebo."] }, tags: [ya-todavia] }
