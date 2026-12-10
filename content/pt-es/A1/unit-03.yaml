@@ -1,0 +1,233 @@
+course: pt-es
+level: A1
+unit: 3
+status: reviewed
+title: "Mi familia"
+goal: "Consigo falar da minha família, idade e artigos el/la"
+grammar:
+  - key: articles
+    note: "Artigos: *el* (masculino), *la* (feminino), *los*, *las* (plural). *un/una* = um/uma."
+    contrast: "Quase igual ao português, mas o masculino é *el*, não 'o': *el padre*, *la madre*."
+  - key: possessives
+    note: "*mi* (meu/minha), *tu* (teu/seu), *su* (dele/dela/do senhor). Plural: *mis, tus, sus*."
+    contrast: "Em espanhol não se usa artigo antes do possessivo: *mi madre*, nunca *la mi madre*."
+  - key: tener-anos
+    note: "Idade usa *tener*: *Tengo 25 años*. Pergunta: *¿Cuántos años tienes?*"
+    contrast: "Igual ao português ('tenho 25 anos'). Cuidado com *años* (anos) e *anos*, que é outra coisa!"
+items:
+  - { kind: word, term: "familia", translation: "família", example: "Mi familia es grande." }
+  - { kind: word, term: "madre", translation: "mãe", example: "Mi madre se llama Rosa." }
+  - { kind: word, term: "padre", translation: "pai", example: "Mi padre es profesor." }
+  - { kind: word, term: "hermano", translation: "irmão", example: "Tengo un hermano." }
+  - { kind: word, term: "hermana", translation: "irmã", example: "Mi hermana vive en Lima." }
+  - { kind: word, term: "hijo", translation: "filho", example: "Su hijo tiene cinco años." }
+  - { kind: word, term: "hija", translation: "filha", example: "Mi hija es pequeña." }
+  - { kind: word, term: "abuelo", translation: "avô", example: "Mi abuelo tiene ochenta años." }
+  - { kind: word, term: "abuela", translation: "avó", example: "Mi abuela cocina muy bien." }
+  - { kind: word, term: "padres", translation: "pais", example: "Mis padres viven en Bahía." }
+  - { kind: word, term: "tengo", translation: "eu tenho", example: "Tengo dos hermanos." }
+  - { kind: word, term: "años", translation: "anos (idade)", example: "Tengo veinte años." }
+  - { kind: word, term: "perro", translation: "cachorro", example: "Tenemos un perro." }
+  - { kind: word, term: "casado", translation: "casado", example: "Mi hermano está casado." }
+story:
+  title: "La foto"
+  lines:
+    - { speaker: "Diego", text: "¿Quién es ella?", translation: "Quem é ela?" }
+    - { speaker: "Ana", text: "Es mi hermana, Clara. Tiene dieciocho años.", translation: "É minha irmã, Clara. Ela tem dezoito anos." }
+    - { speaker: "Diego", text: "¿Y ellos?", translation: "E eles?" }
+    - { speaker: "Ana", text: "Son mis padres. Viven en Bahía.", translation: "São meus pais. Moram na Bahia." }
+    - { speaker: "Diego", text: "¿Tienes hermanos?", translation: "Você tem irmãos?" }
+    - { speaker: "Ana", text: "Sí, un hermano y una hermana. ¡Y un perro!", translation: "Sim, um irmão e uma irmã. E um cachorro!" }
+lessons:
+  - title: "A família"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["madre", "mãe"], ["padre", "pai"], ["hermano", "irmão"], ["hermana", "irmã"], ["abuela", "avó"]]
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"filho\"?" }
+        options: ["hijo", "hermano", "abuelo"]
+        solution: { index: 0 }
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "O que significa \"mis padres\"?" }
+        options: ["meus pais (pai e mãe)", "meus padres", "meus avós"]
+        solution: { index: 0 }
+        explanation: "*padres* no plural = pai e mãe juntos."
+        tags: [family]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "Mi abuelo" }
+        options: ["Mi abuelo", "Mi abuela", "Mi hermano"]
+        solution: { index: 0 }
+        tags: [family, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Minha família é grande." }
+        solution: { accepted: ["Mi familia es grande."] }
+        tags: [family, possessives]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["hija", "filha"], ["abuelo", "avô"], ["padres", "pais"], ["perro", "cachorro"]]
+        tags: [family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mi madre se llama Rosa." }
+        solution: { accepted: ["Mi madre se llama Rosa."] }
+        tags: [family, listening]
+  - title: "Meu, minha"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Como se diz \"minha mãe\"?" }
+        options: ["mi madre", "la mi madre", "mía madre"]
+        solution: { index: 0 }
+        explanation: "Sem artigo antes do possessivo: *mi madre*."
+        commonErrorKeys: [article-possessive]
+        tags: [possessives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ padres viven en Bahía." }
+        options: ["Mis", "Mi", "Los mis"]
+        solution: { accepted: ["Mis"] }
+        tags: [possessives]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ hermano es profesor." }
+        options: ["El", "La", "Los"]
+        solution: { accepted: ["El"] }
+        tags: [articles]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ abuela cocina muy bien." }
+        options: ["La", "El", "Las"]
+        solution: { accepted: ["La"] }
+        tags: [articles]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Minha irmã mora em Lima." }
+        distractors: ["la", "vivo"]
+        solution: { accepted: ["Mi hermana vive en Lima."] }
+        commonErrorKeys: [article-possessive]
+        tags: [possessives, family]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Meu pai é professor." }
+        solution: { accepted: ["Mi padre es profesor."] }
+        commonErrorKeys: [article-possessive]
+        tags: [possessives]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Su hijo tiene cinco años." }
+        options: ["Su hijo tiene cinco años.", "Su hija tiene cinco años.", "Mi hijo tiene cinco años."]
+        solution: { index: 0 }
+        tags: [possessives, listening]
+  - title: "Idade"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Como se diz \"eu tenho 20 anos\"?" }
+        options: ["Tengo veinte años.", "Soy veinte años.", "Tengo veinte anos."]
+        solution: { index: 0 }
+        explanation: "Com til: *años*. Sem o til é outra palavra, bem diferente!"
+        tags: [age]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ veinte años." }
+        options: ["tengo", "tienes", "tiene"]
+        solution: { accepted: ["tengo"] }
+        tags: [age, verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Cuántos años ___?" }
+        options: ["tienes", "tengo", "eres"]
+        solution: { accepted: ["tienes"] }
+        tags: [age, verb-conjugation]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Quantos anos você tem?" }
+        distractors: ["eres", "cuánto"]
+        solution: { accepted: ["¿Cuántos años tienes?"] }
+        tags: [age]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Minha irmã tem dezoito anos." }
+        solution: { accepted: ["Mi hermana tiene dieciocho años.", "Mi hermana tiene 18 años."] }
+        tags: [age, family]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mi abuelo tiene ochenta años." }
+        solution: { accepted: ["Mi abuelo tiene ochenta años.", "Mi abuelo tiene 80 años."] }
+        tags: [age, listening]
+  - title: "Você tem irmãos?"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Nosotros ___ un perro." }
+        options: ["tenemos", "tienen", "tengo"]
+        solution: { accepted: ["tenemos"] }
+        tags: [verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu tenho dois irmãos." }
+        solution: { accepted: ["Tengo dos hermanos.", "Yo tengo dos hermanos."] }
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Mi hermano está casado\" significa:" }
+        options: ["Meu irmão é casado.", "Meu irmão está cansado.", "Meu irmão tem casa."]
+        solution: { index: 0 }
+        explanation: "Estado civil costuma usar *estar*: *está casado*."
+        tags: [family]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você tem irmãos?" }
+        distractors: ["tengo", "los"]
+        solution: { accepted: ["¿Tienes hermanos?"] }
+        tags: [family]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, quem é a Clara?" }
+        options: ["A irmã da Ana", "A mãe da Ana", "A avó da Ana"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meus pais moram na Bahia e têm um cachorro." }
+        solution: { accepted: ["Mis padres viven en Bahía y tienen un perro."] }
+        tags: [family, possessives]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Tengo un hermano y una hermana." }
+        solution: { accepted: ["Tengo un hermano y una hermana."] }
+        tags: [family, listening]

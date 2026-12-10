@@ -27,6 +27,10 @@ const VOICES: Record<string, Record<string, string>> = {
   "pt-de": {
     "de-DE": "voices/de_DE-thorsten-high.onnx",
   },
+  "pt-es": {
+    "es-MX": "voices/es_MX-claude-high.onnx",
+    "es-ES": "voices/es_ES-davefx-medium.onnx",
+  },
 };
 
 const runs: Promise<void>[] = [];

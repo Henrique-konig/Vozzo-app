@@ -1,0 +1,222 @@
+course: pt-es
+level: A1
+unit: 4
+status: reviewed
+title: "Números y horas"
+goal: "Consigo dizer números, horas e dias da semana"
+grammar:
+  - key: numbers
+    note: "De 16 a 29 se escreve junto: *dieciséis*, *veintiuno*. A partir de 31 separado com *y*: *treinta y uno*."
+    contrast: "Em português 'vinte e um' são três palavras. Em espanhol: *veintiuno*, uma só."
+  - key: time
+    note: "Hora: *¿Qué hora es?* — *Es la una*, *Son las dos*, *Son las tres y media*."
+    contrast: "Uma hora é singular (*es la una*), o resto é plural (*son las...*), como 'é uma hora' e 'são duas'."
+  - key: days
+    note: "Dias com artigo: *el lunes* (na segunda), *los lunes* (às segundas). Minúsculos."
+    contrast: "'Segunda-feira' em espanhol é *lunes*, sem 'feira'. Os nomes vêm dos planetas."
+items:
+  - { kind: word, term: "uno", translation: "um", example: "Uno, dos, tres." }
+  - { kind: word, term: "dos", translation: "dois", example: "Son las dos." }
+  - { kind: word, term: "tres", translation: "três", example: "Tengo tres hermanos." }
+  - { kind: word, term: "cinco", translation: "cinco", example: "Son las cinco." }
+  - { kind: word, term: "diez", translation: "dez", example: "Son las diez de la mañana." }
+  - { kind: word, term: "quince", translation: "quinze", example: "Tengo quince años." }
+  - { kind: word, term: "veinte", translation: "vinte", example: "Tengo veinte años." }
+  - { kind: word, term: "treinta", translation: "trinta", example: "Tengo treinta años." }
+  - { kind: phrase, term: "¿Qué hora es?", translation: "que horas são?", example: "Perdón, ¿qué hora es?" }
+  - { kind: phrase, term: "y media", translation: "e meia", example: "Son las tres y media." }
+  - { kind: word, term: "lunes", translation: "segunda-feira", example: "El lunes trabajo." }
+  - { kind: word, term: "viernes", translation: "sexta-feira", example: "¡Hoy es viernes!" }
+  - { kind: word, term: "sábado", translation: "sábado", example: "El sábado no trabajo." }
+  - { kind: word, term: "domingo", translation: "domingo", example: "El domingo como con mi familia." }
+  - { kind: word, term: "hoy", translation: "hoje", example: "Hoy es lunes." }
+  - { kind: word, term: "mañana", translation: "amanhã / manhã", example: "Mañana es martes." }
+story:
+  title: "La cita"
+  lines:
+    - { speaker: "Ana", text: "Diego, ¿qué hora es?", translation: "Diego, que horas são?" }
+    - { speaker: "Diego", text: "Son las tres y media.", translation: "São três e meia." }
+    - { speaker: "Ana", text: "¡Uy! Tengo clase a las cuatro.", translation: "Opa! Tenho aula às quatro." }
+    - { speaker: "Diego", text: "¿Hoy? Hoy es viernes.", translation: "Hoje? Hoje é sexta." }
+    - { speaker: "Ana", text: "Sí, los viernes tengo clase de español.", translation: "Sim, às sextas tenho aula de espanhol." }
+    - { speaker: "Diego", text: "¡Hasta mañana, entonces!", translation: "Até amanhã, então!" }
+lessons:
+  - title: "Números"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["uno", "1"], ["dos", "2"], ["tres", "3"], ["cinco", "5"], ["diez", "10"]]
+        tags: [numbers]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Qual é o número 15?" }
+        options: ["quince", "cinco", "cincuenta"]
+        solution: { index: 0 }
+        tags: [numbers]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "veinte" }
+        options: ["20", "12", "30"]
+        solution: { index: 0 }
+        tags: [numbers, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se escreve 21?" }
+        options: ["veintiuno", "veinte y uno", "vinte e um"]
+        solution: { index: 0 }
+        explanation: "De 16 a 29 tudo junto: *veintiuno*."
+        tags: [numbers]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Como se escreve 31?" }
+        options: ["treinta y uno", "treintiuno", "treinta uno"]
+        solution: { index: 0 }
+        tags: [numbers]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["quince", "15"], ["veinte", "20"], ["treinta", "30"], ["dieciséis", "16"]]
+        tags: [numbers]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Tengo treinta años." }
+        solution: { accepted: ["Tengo treinta años.", "Tengo 30 años."] }
+        tags: [numbers, listening]
+  - title: "Que horas são?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se pergunta \"que horas são?\"" }
+        options: ["¿Qué hora es?", "¿Cuántas horas son?", "¿Qué horas son tú?"]
+        solution: { index: 0 }
+        tags: [time]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ la una." }
+        options: ["Es", "Son"]
+        solution: { accepted: ["Es"] }
+        tags: [time]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ las cinco." }
+        options: ["Son", "Es"]
+        solution: { accepted: ["Son"] }
+        tags: [time]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Son las tres y media." }
+        options: ["3:30", "3:15", "2:30"]
+        solution: { index: 0 }
+        tags: [time, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "São dez da manhã." }
+        distractors: ["es", "tarde"]
+        solution: { accepted: ["Son las diez de la mañana."] }
+        tags: [time]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "São duas e meia." }
+        solution: { accepted: ["Son las dos y media."] }
+        tags: [time]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "¿Qué hora es?" }
+        solution: { accepted: ["¿Qué hora es?"] }
+        tags: [time, listening]
+  - title: "Dias da semana"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["lunes", "segunda"], ["viernes", "sexta"], ["hoy", "hoje"], ["mañana", "amanhã"]]
+        tags: [days]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "O que significa \"hoy\"?" }
+        options: ["hoje", "amanhã", "ontem"]
+        solution: { index: 0 }
+        tags: [days]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Mañana es martes\" significa:" }
+        options: ["Amanhã é terça.", "De manhã é terça.", "Hoje é terça."]
+        solution: { index: 0 }
+        explanation: "*mañana* sozinho = amanhã. *la mañana* = a manhã."
+        tags: [days]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ lunes trabajo." }
+        options: ["El", "En", "La"]
+        solution: { accepted: ["El"] }
+        explanation: "'Na segunda' = *el lunes*, sem *en*."
+        tags: [days]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Hoje é sexta-feira!" }
+        solution: { accepted: ["¡Hoy es viernes!", "Hoy es viernes."] }
+        tags: [days]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "El sábado no trabajo." }
+        solution: { accepted: ["El sábado no trabajo."] }
+        tags: [days, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Às sextas eu tenho aula de espanhol." }
+        distractors: ["el", "tienes"]
+        solution: { accepted: ["Los viernes tengo clase de español."] }
+        tags: [days]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "No domingo eu almoço com a minha família." }
+        solution: { accepted: ["El domingo como con mi familia."] }
+        tags: [days]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, a que horas a Ana tem aula?" }
+        options: ["Às quatro", "Às três e meia", "Às cinco"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Tengo clase ___ las cuatro." }
+        options: ["a", "en", "de"]
+        solution: { accepted: ["a"] }
+        tags: [time]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Amanhã eu tenho aula às dez." }
+        solution: { accepted: ["Mañana tengo clase a las diez."] }
+        tags: [time, days]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Son las diez de la mañana." }
+        solution: { accepted: ["Son las diez de la mañana."] }
+        tags: [time, listening]

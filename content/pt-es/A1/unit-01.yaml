@@ -1,0 +1,276 @@
+course: pt-es
+level: A1
+unit: 1
+status: reviewed
+title: "¡Hola!"
+goal: "Consigo cumprimentar e me apresentar em espanhol"
+grammar:
+  - key: ser-yo-tu
+    note: "O verbo *ser*: *yo soy*, *tú eres*, *usted es*. Igual ao português, só muda a forma: *soy* em vez de 'sou'."
+    contrast: "'Você' informal é *tú*, e o verbo muda: *tú eres*, nunca *tú es*."
+  - key: llamarse
+    note: "Para dizer o nome: *Me llamo Ana*. Para perguntar: *¿Cómo te llamas?* (informal) ou *¿Cómo se llama?* (formal)."
+    contrast: "Em português dá para dizer 'Chamo Ana'. Em espanhol o *me* é obrigatório: *Me llamo Ana*."
+  - key: tu-usted
+    note: "*tú* é para amigos, família e gente da sua idade. *usted* é para desconhecidos mais velhos, clientes e chefes."
+    contrast: "Na América Latina *usted* é mais comum que 'o senhor' no Brasil. Na dúvida com um adulto desconhecido, use *usted*."
+  - key: punctuation
+    note: "Pergunta e exclamação abrem com o sinal invertido: *¿Cómo estás?*, *¡Hola!*"
+    contrast: "Em português não existe ¿ nem ¡. No app você pode digitar sem eles."
+items:
+  - { kind: word, term: "hola", translation: "olá / oi", example: "¡Hola! Soy Ana." }
+  - { kind: phrase, term: "buenos días", translation: "bom dia", example: "Buenos días, señora López." }
+  - { kind: phrase, term: "buenas tardes", translation: "boa tarde", example: "Buenas tardes, ¿cómo está?" }
+  - { kind: phrase, term: "buenas noches", translation: "boa noite", example: "Buenas noches, hasta mañana." }
+  - { kind: word, term: "adiós", translation: "tchau / adeus", example: "Adiós, Ana." }
+  - { kind: phrase, term: "hasta luego", translation: "até logo", example: "¡Hasta luego, Leo!" }
+  - { kind: phrase, term: "me llamo", translation: "eu me chamo", example: "Me llamo Leo." }
+  - { kind: phrase, term: "¿Cómo estás?", translation: "como você está?", example: "Hola, Ana. ¿Cómo estás?" }
+  - { kind: word, term: "bien", translation: "bem", example: "Estoy bien, gracias." }
+  - { kind: word, term: "gracias", translation: "obrigado(a)", example: "Muy bien, gracias." }
+  - { kind: phrase, term: "por favor", translation: "por favor", example: "Un café, por favor." }
+  - { kind: phrase, term: "de nada", translation: "de nada", example: "¡Gracias! — De nada." }
+  - { kind: word, term: "sí", translation: "sim", example: "Sí, soy Ana." }
+  - { kind: word, term: "no", translation: "não", example: "No, soy Leo." }
+  - { kind: word, term: "mucho gusto", translation: "muito prazer", example: "Soy Ana. — ¡Mucho gusto!" }
+  - { kind: word, term: "también", translation: "também", example: "Yo también estoy bien." }
+story:
+  title: "El primer día"
+  lines:
+    - { speaker: "Leo", text: "¡Hola! Soy Leo.", translation: "Oi! Eu sou o Leo." }
+    - { speaker: "Ana", text: "Hola, Leo. Me llamo Ana.", translation: "Oi, Leo. Eu me chamo Ana." }
+    - { speaker: "Leo", text: "¡Mucho gusto, Ana! ¿Cómo estás?", translation: "Muito prazer, Ana! Como você está?" }
+    - { speaker: "Ana", text: "Bien, gracias. ¿Y tú?", translation: "Bem, obrigada. E você?" }
+    - { speaker: "Leo", text: "¡También bien! ¿Eres nueva aquí?", translation: "Bem também! Você é nova aqui?" }
+    - { speaker: "Ana", text: "Sí, soy nueva.", translation: "Sim, sou nova." }
+    - { speaker: "Leo", text: "¡Genial! Hasta luego, Ana.", translation: "Legal! Até logo, Ana." }
+lessons:
+  - title: "Cumprimentos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"olá\"?" }
+        options: ["hola", "adiós", "gracias", "no"]
+        solution: { index: 0 }
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"até logo\"?" }
+        options: ["buenos días", "hasta luego", "por favor", "sí"]
+        solution: { index: 1 }
+        tags: [greetings]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 1
+        prompt: { audioText: "Buenos días" }
+        options: ["Buenas noches", "Buenos días", "Buenas tardes"]
+        solution: { index: 1 }
+        tags: [greetings, listening]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["hola", "olá"], ["adiós", "tchau"], ["sí", "sim"], ["no", "não"], ["gracias", "obrigado"]]
+        tags: [greetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "São 15h. Como você cumprimenta alguém?" }
+        options: ["Buenos días", "Buenas tardes", "Buenas noches"]
+        solution: { index: 1 }
+        explanation: "*Buenas tardes* vale da hora do almoço até escurecer."
+        tags: [greetings, culture]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Buenas ___, hasta mañana." }
+        options: ["noches", "días", "gracias"]
+        solution: { accepted: ["noches"] }
+        tags: [greetings]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 1
+        prompt: { text: "Bom dia!" }
+        solution: { accepted: ["¡Buenos días!", "Buenos días"] }
+        tags: [greetings]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Hasta luego" }
+        solution: { accepted: ["Hasta luego"] }
+        tags: [greetings, listening]
+  - title: "Me apresentar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Como se diz \"eu me chamo Ana\"?" }
+        options: ["Llamo Ana.", "Me llamo Ana.", "Yo llamo Ana."]
+        solution: { index: 1 }
+        explanation: "O *me* é obrigatório: *Me llamo Ana*."
+        tags: [introductions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ Leo." }
+        options: ["soy", "eres", "es"]
+        solution: { accepted: ["soy"] }
+        tags: [verb-conjugation]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Tú ___ Ana?" }
+        options: ["eres", "soy", "es"]
+        solution: { accepted: ["eres"] }
+        tags: [verb-conjugation]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como você se chama?" }
+        distractors: ["llamo", "me"]
+        solution: { accepted: ["¿Cómo te llamas?"] }
+        tags: [introductions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu me chamo Leo." }
+        solution: { accepted: ["Me llamo Leo.", "Yo me llamo Leo."] }
+        tags: [introductions]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Alguém se apresenta. Você responde:" }
+        options: ["¡Mucho gusto!", "¡Adiós!", "De nada."]
+        solution: { index: 0 }
+        tags: [introductions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Me llamo Ana." }
+        options: ["Me llamo Ana.", "Me llamo Anna.", "Soy Ana."]
+        solution: { index: 0 }
+        tags: [introductions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Sim, eu sou a Ana." }
+        solution: { accepted: ["Sí, soy Ana.", "Sí, yo soy Ana."] }
+        tags: [introductions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "¿Cómo te llamas?" }
+        solution: { accepted: ["¿Cómo te llamas?"] }
+        tags: [introductions, listening]
+  - title: "Como vai?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "O que significa \"¿Cómo estás?\"" }
+        options: ["Como você está?", "Como você se chama?", "De onde você é?"]
+        solution: { index: 0 }
+        tags: [small-talk]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Estoy ___, gracias." }
+        options: ["bien", "hola", "adiós"]
+        solution: { accepted: ["bien"] }
+        tags: [small-talk]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Bem, obrigado. E você?" }
+        distractors: ["usted", "por"]
+        solution: { accepted: ["Bien, gracias. ¿Y tú?"] }
+        tags: [small-talk]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["bien", "bem"], ["también", "também"], ["mucho gusto", "muito prazer"], ["gracias", "obrigado"]]
+        tags: [small-talk]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Alguém diz \"¡Gracias!\". Você responde:" }
+        options: ["De nada.", "Por favor.", "Hasta luego."]
+        solution: { index: 0 }
+        tags: [small-talk]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu também estou bem." }
+        solution: { accepted: ["Yo también estoy bien.", "También estoy bien."] }
+        tags: [small-talk]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Muy bien, gracias." }
+        options: ["Muy bien, gracias.", "Muy bien, ¿y tú?", "No muy bien."]
+        solution: { index: 0 }
+        tags: [small-talk, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Estoy bien, gracias." }
+        solution: { accepted: ["Estoy bien, gracias."] }
+        tags: [small-talk, listening]
+  - title: "Tú ou usted"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você fala com um senhor desconhecido. Qual pergunta usa?" }
+        options: ["¿Cómo se llama?", "¿Cómo te llamas?"]
+        solution: { index: 0 }
+        explanation: "Com desconhecido mais velho, *usted*: *¿Cómo se llama?*"
+        tags: [tu-usted, culture]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você fala com um amigo. Qual pergunta usa?" }
+        options: ["¿Cómo está usted?", "¿Cómo estás?"]
+        solution: { index: 1 }
+        tags: [tu-usted]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¿Usted ___ la señora López?" }
+        options: ["es", "eres", "soy"]
+        solution: { accepted: ["es"] }
+        explanation: "*usted* conjuga como ele/ela: *usted es*."
+        tags: [tu-usted, verb-conjugation]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Boa tarde, como o senhor está?" }
+        solution: { accepted: ["Buenas tardes, ¿cómo está?", "Buenas tardes, ¿cómo está usted?"] }
+        tags: [tu-usted, greetings]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Um café, por favor." }
+        distractors: ["una", "gracias"]
+        solution: { accepted: ["Un café, por favor."] }
+        tags: [small-talk]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você é nova aqui?" }
+        solution: { accepted: ["¿Eres nueva aquí?", "¿Tú eres nueva aquí?", "¿Es nueva aquí?", "¿Usted es nueva aquí?"] }
+        tags: [verb-conjugation]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Buenas noches, hasta mañana." }
+        solution: { accepted: ["Buenas noches, hasta mañana."] }
+        tags: [greetings, listening]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que a Ana responde a \"¿Cómo estás?\"" }
+        options: ["Bien, gracias. ¿Y tú?", "Me llamo Ana.", "Sí, soy nueva."]
+        solution: { index: 0 }
+        tags: [reading]

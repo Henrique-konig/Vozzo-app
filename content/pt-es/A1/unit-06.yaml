@@ -1,0 +1,227 @@
+course: pt-es
+level: A1
+unit: 6
+status: reviewed
+title: "Mi día"
+goal: "Consigo contar minha rotina do dia"
+grammar:
+  - key: reflexive
+    note: "Verbos reflexivos levam pronome: *me levanto* (eu me levanto), *te duchas*, *se acuesta*."
+    contrast: "Em português falado o 'me' some ('eu levanto'). Em espanhol ele é obrigatório: *me levanto*."
+  - key: stem-change
+    note: "Alguns verbos mudam a vogal: *dormir* → *duermo*, *empezar* → *empiezo*, *volver* → *vuelvo*."
+    contrast: "Em português 'durmo' muda pouco. Em espanhol o 'o' vira 'ue': *duermo*."
+  - key: ir-a
+    note: "Futuro próximo: *ir a* + infinitivo. *Voy a trabajar*, *¿Vas a salir?*"
+    contrast: "Português: 'vou trabalhar'. Espanhol exige o *a*: *voy a trabajar*."
+items:
+  - { kind: phrase, term: "me levanto", translation: "eu me levanto", example: "Me levanto a las siete." }
+  - { kind: phrase, term: "me ducho", translation: "eu tomo banho", example: "Me ducho por la mañana." }
+  - { kind: word, term: "desayuno", translation: "eu tomo café da manhã", example: "Desayuno pan y café." }
+  - { kind: word, term: "trabajo", translation: "eu trabalho / trabalho", example: "Trabajo en una oficina." }
+  - { kind: word, term: "almuerzo", translation: "almoço", example: "El almuerzo es a la una." }
+  - { kind: word, term: "ceno", translation: "eu janto", example: "Ceno a las nueve." }
+  - { kind: word, term: "duermo", translation: "eu durmo", example: "Duermo ocho horas." }
+  - { kind: phrase, term: "me acuesto", translation: "eu vou deitar", example: "Me acuesto a las once." }
+  - { kind: word, term: "temprano", translation: "cedo", example: "Me levanto temprano." }
+  - { kind: word, term: "tarde", translation: "tarde", example: "Llego tarde." }
+  - { kind: word, term: "siempre", translation: "sempre", example: "Siempre desayuno café." }
+  - { kind: word, term: "nunca", translation: "nunca", example: "Nunca ceno tarde." }
+  - { kind: phrase, term: "voy a", translation: "vou (+ verbo)", example: "Voy a estudiar." }
+  - { kind: phrase, term: "estoy en casa", translation: "estou em casa", example: "Hoy estoy en casa." }
+story:
+  title: "Un día normal"
+  lines:
+    - { speaker: "Ana", text: "Me levanto a las siete y me ducho.", translation: "Eu me levanto às sete e tomo banho." }
+    - { speaker: "Ana", text: "Desayuno pan y café.", translation: "Tomo café da manhã com pão e café." }
+    - { speaker: "Ana", text: "Trabajo de nueve a cinco en una oficina.", translation: "Trabalho das nove às cinco num escritório." }
+    - { speaker: "Ana", text: "Por la noche estoy en casa y ceno con mi hermana.", translation: "À noite estou em casa e janto com minha irmã." }
+    - { speaker: "Ana", text: "Me acuesto a las once. ¡Duermo muy bien!", translation: "Vou deitar às onze. Durmo muito bem!" }
+    - { speaker: "Ana", text: "Mañana voy a estudiar español.", translation: "Amanhã vou estudar espanhol." }
+lessons:
+  - title: "De manhã"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "O que significa \"me levanto\"?" }
+        options: ["eu me levanto", "eu me deito", "eu tomo banho"]
+        solution: { index: 0 }
+        tags: [routine]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "___ levanto a las siete." }
+        options: ["Me", "Te", "Se"]
+        solution: { accepted: ["Me"] }
+        tags: [reflexive]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["me ducho", "tomo banho"], ["desayuno", "tomo café da manhã"], ["temprano", "cedo"], ["siempre", "sempre"]]
+        tags: [routine]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Me levanto temprano." }
+        options: ["Me levanto temprano.", "Me levanto tarde.", "Me acuesto temprano."]
+        solution: { index: 0 }
+        tags: [routine, listening]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu tomo banho de manhã." }
+        distractors: ["se", "tarde"]
+        solution: { accepted: ["Me ducho por la mañana."] }
+        tags: [reflexive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu sempre tomo café da manhã com pão e café." }
+        solution: { accepted: ["Siempre desayuno pan y café.", "Siempre desayuno pan con café."] }
+        tags: [routine]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Me levanto a las siete." }
+        solution: { accepted: ["Me levanto a las siete.", "Me levanto a las 7."] }
+        tags: [routine, listening]
+  - title: "Trabalho e almoço"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 1
+        prompt: { text: "Yo ___ en una oficina." }
+        options: ["trabajo", "trabajas", "trabaja"]
+        solution: { accepted: ["trabajo"] }
+        tags: [verb-conjugation]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"El almuerzo es a la una\" significa:" }
+        options: ["O almoço é à uma.", "O café da manhã é à uma.", "O jantar é à uma."]
+        solution: { index: 0 }
+        tags: [routine]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu trabalho das nove às cinco." }
+        solution: { accepted: ["Trabajo de nueve a cinco.", "Yo trabajo de nueve a cinco."] }
+        tags: [routine, time]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Você está em casa. Como diz?" }
+        options: ["Estoy en casa.", "Soy en casa.", "Estoy a casa."]
+        solution: { index: 0 }
+        commonErrorKeys: [estar-location]
+        tags: [ser-estar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Hoy ___ en casa." }
+        options: ["estoy", "soy", "es"]
+        solution: { accepted: ["estoy"] }
+        commonErrorKeys: [estar-location]
+        tags: [ser-estar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Trabajo en una oficina." }
+        solution: { accepted: ["Trabajo en una oficina."] }
+        tags: [routine, listening]
+  - title: "À noite"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["ceno", "janto"], ["duermo", "durmo"], ["me acuesto", "vou deitar"], ["almuerzo", "almoço"]]
+        tags: [routine]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Yo ___ ocho horas." }
+        options: ["duermo", "dormo", "durmo"]
+        solution: { accepted: ["duermo"] }
+        explanation: "*dormir*: o 'o' vira 'ue' → *duermo*."
+        tags: [stem-change]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Eu vou deitar às onze." }
+        distractors: ["se", "en"]
+        solution: { accepted: ["Me acuesto a las once."] }
+        tags: [reflexive, time]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu nunca janto tarde." }
+        solution: { accepted: ["Nunca ceno tarde.", "Yo nunca ceno tarde."] }
+        tags: [routine]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Durmo muito bem\" em espanhol:" }
+        options: ["Duermo muy bien.", "Duermo mucho bien.", "Dormo muy bien."]
+        solution: { index: 0 }
+        commonErrorKeys: [muy-mucho]
+        tags: [stem-change, muy-mucho]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Ceno a las nueve." }
+        options: ["Ceno a las nueve.", "Ceno a las nueve y media.", "Desayuno a las nueve."]
+        solution: { index: 0 }
+        tags: [routine, listening]
+  - title: "Amanhã vou…"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Como se diz \"vou estudar\"?" }
+        options: ["Voy a estudiar.", "Voy estudiar.", "Voy de estudiar."]
+        solution: { index: 0 }
+        commonErrorKeys: [ir-a]
+        tags: [ir-a]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Mañana voy ___ trabajar." }
+        options: ["a", "de", "en"]
+        solution: { accepted: ["a"] }
+        commonErrorKeys: [ir-a]
+        tags: [ir-a]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Você vai sair hoje?" }
+        distractors: ["voy", "de"]
+        solution: { accepted: ["¿Vas a salir hoy?"] }
+        commonErrorKeys: [ir-a]
+        tags: [ir-a]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Amanhã eu vou estudar espanhol." }
+        solution: { accepted: ["Mañana voy a estudiar español.", "Mañana yo voy a estudiar español."] }
+        commonErrorKeys: [ir-a]
+        tags: [ir-a]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, com quem a Ana janta?" }
+        options: ["Com a irmã", "Com o Diego", "Com a mãe"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu me levanto cedo e tomo banho." }
+        solution: { accepted: ["Me levanto temprano y me ducho.", "Yo me levanto temprano y me ducho."] }
+        tags: [reflexive]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Mañana voy a estudiar español." }
+        solution: { accepted: ["Mañana voy a estudiar español."] }
+        tags: [ir-a, listening]
