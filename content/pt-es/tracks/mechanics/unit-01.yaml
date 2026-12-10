@@ -1,0 +1,71 @@
+course: pt-es
+track: mechanics
+level: B1
+unit: 1
+status: reviewed
+title: "En el taller"
+goal: "Consigo falar de peças, descrever o defeito e passar orçamento em espanhol"
+grammar:
+  - key: hay-que-cambiar
+    note: "O que precisa ser feito: *Hay que cambiar las pastillas* (geral) ou *Las pastillas se tienen que cambiar*. Mais pessoal: *Tenemos que cambiar el filtro*."
+    contrast: "Em português 'precisa trocar'. Em espanhol *necesita cambiar* soa estranho para coisas; use *hay que cambiar* ou *hace falta cambiar*."
+  - key: ruidos
+    note: "Barulhos: *chirría* (chia), *roza* (raspa), *golpea* (bate), *vibra* (vibra). *Chirría al frenar* = chia ao frear."
+    contrast: "*Al + infinitivo* = 'ao + infinitivo': *al frenar*, *al arrancar*, *al girar*. Igualzinho ao português."
+items:
+  - { kind: word, term: "taller", translation: "oficina mecânica", example: "Llevé el coche al taller." }
+  - { kind: phrase, term: "pastillas de freno", translation: "pastilhas de freio", example: "Las pastillas de freno están gastadas." }
+  - { kind: word, term: "neumático", translation: "pneu", example: "El neumático delantero está pinchado." }
+  - { kind: word, term: "aceite", translation: "óleo", example: "Hay que cambiar el aceite." }
+  - { kind: phrase, term: "filtro de aire", translation: "filtro de ar", example: "El filtro de aire está muy sucio." }
+  - { kind: phrase, term: "mano de obra", translation: "mão de obra", example: "La mano de obra son dos horas." }
+  - { kind: word, term: "pieza", translation: "peça", example: "La pieza llega mañana." }
+  - { kind: word, term: "chirriar", translation: "chiar", example: "Los frenos chirrían al frenar." }
+  - { kind: word, term: "rozar", translation: "raspar / roçar", example: "Algo roza en la rueda." }
+  - { kind: word, term: "golpear", translation: "bater", example: "Algo golpea debajo del coche." }
+  - { kind: word, term: "revisión", translation: "revisão", example: "Le toca la revisión de los treinta mil." }
+  - { kind: phrase, term: "cambiar el aceite", translation: "trocar o óleo", example: "Vengo a cambiar el aceite." }
+  - { kind: word, term: "frenar", translation: "frear", example: "Chirría al frenar." }
+  - { kind: word, term: "mecánico", translation: "mecânico", example: "El mecánico ya lo está mirando." }
+  - { kind: word, term: "pinchado", translation: "furado (pneu)", example: "Tengo un neumático pinchado." }
+  - { kind: word, term: "gastado", translation: "gasto", example: "El neumático está muy gastado." }
+story:
+  title: "El cliente de las nueve"
+  lines:
+    - { speaker: "Cliente", text: "Buenos días. El coche chirría al frenar.", translation: "Bom dia. O carro chia ao frear." }
+    - { speaker: "Mecánico", text: "Vale, vamos a mirarlo. ¿Desde cuándo?", translation: "Beleza, vamos olhar. Desde quando?" }
+    - { speaker: "Cliente", text: "Desde la semana pasada. Y también vibra un poco.", translation: "Desde a semana passada. E também vibra um pouco." }
+    - { speaker: "Mecánico", text: "Las pastillas están gastadas. Hay que cambiarlas.", translation: "As pastilhas estão gastas. Precisa trocar." }
+    - { speaker: "Cliente", text: "¿Cuánto me va a costar?", translation: "Quanto vai me custar?" }
+    - { speaker: "Mecánico", text: "Ciento veinte euros, con la mano de obra incluida.", translation: "Cento e vinte euros, com a mão de obra incluída." }
+lessons:
+  - title: "Peças"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["taller", "oficina"], ["aceite", "óleo"], ["neumático", "pneu"], ["pieza", "peça"]], tags: [mechanics] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "'Pastillas de freno' são…" }, options: ["pastilhas de freio", "comprimidos", "freios de mão"], solution: { index: 0 }, items: ["pastillas de freno"], tags: [mechanics] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Vengo a cambiar el aceite." }, options: ["Vengo a cambiar el aceite.", "Vengo a cambiar el filtro.", "Vengo a cambiar la rueda."], solution: { index: 0 }, tags: [mechanics, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Tengo un neumático ___." }, options: ["pinchado", "gastando", "roto de"], solution: { accepted: ["pinchado"] }, tags: [mechanics] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "O filtro de ar está muito sujo." }, solution: { accepted: ["El filtro de aire está muy sucio."] }, tags: [mechanics] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["mecánico", "mecânico"], ["revisión", "revisão"], ["gastado", "gasto"], ["filtro de aire", "filtro de ar"]], tags: [mechanics] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La pieza llega mañana." }, solution: { accepted: ["La pieza llega mañana."] }, tags: [mechanics, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Levei o carro à oficina." }, distractors: ["mecánico", "lleve"], solution: { accepted: ["Llevé el coche al taller."] }, tags: [mechanics] }
+  - title: "Diagnóstico"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Chirría al frenar' quer dizer…" }, options: ["Chia ao frear.", "Bate ao frear.", "Vibra ao acelerar."], solution: { index: 0 }, tags: [diagnosis] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Algo ___ en la rueda: suena como metal contra metal." }, options: ["roza", "frena", "gasta"], solution: { accepted: ["roza"] }, items: ["rozar"], tags: [diagnosis] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Algo golpea debajo del coche." }, options: ["Algo golpea debajo del coche.", "Algo gotea debajo del coche.", "Algo roza detrás del coche."], solution: { index: 0 }, items: ["golpear"], tags: [diagnosis, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Ao frear' em espanhol:" }, options: ["al frenar", "a frenar", "en frenando"], solution: { index: 0 }, tags: [diagnosis] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os freios chiam ao frear." }, solution: { accepted: ["Los frenos chirrían al frenar."] }, items: ["chirriar"], tags: [diagnosis] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Las pastillas están gastadas. ___ que cambiarlas." }, options: ["Hay", "Es", "Tiene"], solution: { accepted: ["Hay"] }, tags: [diagnosis] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El neumático está muy gastado." }, solution: { accepted: ["El neumático está muy gastado."] }, tags: [diagnosis, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O mecânico já está olhando." }, distractors: ["mira", "taller"], solution: { accepted: ["El mecánico ya lo está mirando."] }, tags: [diagnosis] }
+  - title: "Orçamento"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Mano de obra' é…" }, options: ["o trabalho do mecânico (horas)", "a peça nova", "o imposto"], solution: { index: 0 }, tags: [quote] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Le toca la ___ de los treinta mil kilómetros." }, options: ["revisión", "pieza", "mano"], solution: { accepted: ["revisión"] }, tags: [quote] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ciento veinte euros, con la mano de obra incluida." }, options: ["Ciento veinte euros, con la mano de obra incluida.", "Ciento veinte euros, sin la mano de obra.", "Ciento treinta euros, con la mano de obra incluida."], solution: { index: 0 }, tags: [quote, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mão de obra são duas horas." }, solution: { accepted: ["La mano de obra son dos horas.", "La mano de obra es de dos horas."] }, tags: [quote] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual soa natural para 'o pneu precisa ser trocado'?" }, options: ["Hay que cambiar el neumático.", "El neumático necesita cambiar.", "El neumático tiene cambiar."], solution: { index: 0 }, tags: [quote] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Cuánto me va a ___?" }, options: ["costar", "cuesta", "pagar de"], solution: { accepted: ["costar"] }, tags: [quote] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay que cambiar el aceite y el filtro." }, solution: { accepted: ["Hay que cambiar el aceite y el filtro."] }, tags: [quote, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A peça chega amanhã e o carro fica pronto à tarde." }, distractors: ["preparado", "llegan"], solution: { accepted: ["La pieza llega mañana y el coche está listo por la tarde."] }, tags: [quote] }
