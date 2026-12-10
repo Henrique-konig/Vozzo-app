@@ -1,0 +1,137 @@
+course: pt-es
+level: C2
+unit: 3
+status: reviewed
+title: "Como si fuera un sueño"
+goal: "Consigo usar comparações irreais e concessivas sofisticadas"
+grammar:
+  - key: como-si
+    note: "*como si* sempre com imperfeito ou mais-que-perfeito do subjuntivo: *Habla como si fuera el jefe*, *como si no hubiera pasado nada*."
+    contrast: "Português: 'como se fosse'. Nunca *como si es*."
+  - key: por-mucho-que
+    note: "Concessão intensa: *por mucho que*, *por más que* + subjuntivo: *Por mucho que insistas, no iré*."
+    contrast: "'Por mais que você insista' = *por más que insistas*."
+  - key: reduplicated-subjunctive
+    note: "*Pase lo que pase* (aconteça o que acontecer), *digan lo que digan*, *sea como sea*."
+    contrast: "Estrutura igual ao português 'aconteça o que acontecer'."
+items:
+  - { kind: phrase, term: "como si", translation: "como se", example: "Habla como si fuera el jefe." }
+  - { kind: phrase, term: "como si nada", translation: "como se nada tivesse acontecido", example: "Entró como si nada." }
+  - { kind: phrase, term: "por mucho que", translation: "por mais que", example: "Por mucho que insistas, no iré." }
+  - { kind: phrase, term: "por más que", translation: "por mais que", example: "Por más que lo intento, no me sale." }
+  - { kind: phrase, term: "pase lo que pase", translation: "aconteça o que acontecer", example: "Pase lo que pase, te apoyo." }
+  - { kind: phrase, term: "digan lo que digan", translation: "digam o que disserem", example: "Digan lo que digan, lo haré." }
+  - { kind: phrase, term: "sea como sea", translation: "seja como for", example: "Sea como sea, hay que terminar hoy." }
+  - { kind: word, term: "insistir", translation: "insistir", example: "No insistas más." }
+  - { kind: word, term: "fingir", translation: "fingir", example: "Fingió que no me conocía." }
+  - { kind: word, term: "apoyar", translation: "apoiar", example: "Siempre te voy a apoyar." }
+story:
+  title: "El reencuentro"
+  lines:
+    - { speaker: "Ana", text: "Vi a mi ex en la calle. Me saludó como si nada.", translation: "Vi meu ex na rua. Ele me cumprimentou como se nada tivesse acontecido." }
+    - { speaker: "Lucía", text: "¿Y tú qué hiciste?", translation: "E você, o que fez?" }
+    - { speaker: "Ana", text: "Fingí que no lo conocía. Por mucho que lo intente, no puedo olvidarlo.", translation: "Fingi que não o conhecia. Por mais que eu tente, não consigo esquecê-lo." }
+    - { speaker: "Lucía", text: "Pase lo que pase, aquí estoy para apoyarte.", translation: "Aconteça o que acontecer, estou aqui para te apoiar." }
+lessons:
+  - title: "Como se"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Fala como se fosse o chefe\":" }
+        options: ["Habla como si fuera el jefe.", "Habla como si es el jefe.", "Habla como si sea el jefe."]
+        solution: { index: 0 }
+        tags: [como-si]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Actuó como si no ___ pasado nada." }
+        options: ["hubiera", "haya", "había"]
+        solution: { accepted: ["hubiera"] }
+        tags: [como-si]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Parecia um sonho." }
+        solution: { accepted: ["Parecía un sueño.", "Era como un sueño."] }
+        tags: [como-si]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Entró como si nada." }
+        solution: { accepted: ["Entró como si nada."] }
+        tags: [como-si, listening]
+  - title: "Por mais que"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Por mucho que ___, no iré. (insistir, tú)" }
+        options: ["insistas", "insistes", "insistirás"]
+        solution: { accepted: ["insistas"] }
+        tags: [por-mucho-que]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "\"Por más que lo intento, no me sale\" (indicativo) indica…" }
+        items: ["por más que"]
+        options: ["que eu de fato tento, repetidamente", "uma hipótese", "um pedido"]
+        solution: { index: 0 }
+        explanation: "Com indicativo é fato real; com subjuntivo (*intente*) é hipótese ou concessão geral."
+        tags: [por-mucho-que]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Por mais que eu tente, não consigo esquecê-lo." }
+        distractors: ["intento", "de"]
+        solution: { accepted: ["Por mucho que lo intente, no puedo olvidarlo."] }
+        tags: [por-mucho-que]
+  - title: "Aconteça o que acontecer"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 4
+        pairs: [["pase lo que pase", "aconteça o que acontecer"], ["digan lo que digan", "digam o que disserem"], ["sea como sea", "seja como for"], ["como si nada", "como se nada"]]
+        tags: [reduplicated-subjunctive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Aconteça o que acontecer, eu te apoio." }
+        solution: { accepted: ["Pase lo que pase, te apoyo.", "Pase lo que pase, yo te apoyo."] }
+        items: ["apoyar"]
+        tags: [reduplicated-subjunctive]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Digan lo que digan, lo haré." }
+        options: ["Digan lo que digan, lo haré.", "Digan lo que quieran, lo haré.", "Diga lo que diga, no lo haré."]
+        solution: { index: 0 }
+        tags: [reduplicated-subjunctive, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, o que a Ana fez ao ver o ex?" }
+        options: ["Fingiu que não o conhecia", "Cumprimentou como se nada", "Foi conversar com ele"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Seja como for, é preciso terminar hoje." }
+        solution: { accepted: ["Sea como sea, hay que terminar hoy."] }
+        tags: [reduplicated-subjunctive]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não insista mais." }
+        solution: { accepted: ["No insistas más.", "No insista más."] }
+        tags: [por-mucho-que]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Fingió que no me conocía." }
+        solution: { accepted: ["Fingió que no me conocía."] }
+        items: ["fingir"]
+        tags: [como-si, listening]

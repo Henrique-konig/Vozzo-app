@@ -1,0 +1,139 @@
+course: pt-es
+level: C2
+unit: 6
+status: reviewed
+title: "Refranes y juegos de palabras"
+goal: "Consigo entender ditados populares e o humor com palavras"
+grammar:
+  - key: refranes
+    note: "Refrões (*refranes*) resumem sabedoria popular: *Más vale tarde que nunca*, *A quien madruga, Dios le ayuda*."
+    contrast: "Muitos existem em português com outra imagem: *En casa de herrero, cuchillo de palo* = 'casa de ferreiro, espeto de pau'."
+  - key: double-meaning
+    note: "Humor com palavras de dois sentidos: *banco* (banco/assento), *sierra* (serra/montanha), *gato* (animal/macaco de carro)."
+    contrast: "Igual ao português, mas os pares mudam."
+  - key: diminutives
+    note: "Diminutivo muda o tom: *-ito/-ita* (carinho: *cafecito*), *-illo* (pequeno/irônico). No México: *ahorita* (daqui a pouco… ou nunca)."
+    contrast: "'Agorinha' no Brasil é 'agora mesmo'. *Ahorita* no México pode ser 'mais tarde'."
+items:
+  - { kind: phrase, term: "más vale tarde que nunca", translation: "antes tarde do que nunca", example: "Llegaste tarde, pero más vale tarde que nunca." }
+  - { kind: phrase, term: "a quien madruga, Dios le ayuda", translation: "Deus ajuda quem cedo madruga", example: "Me levanto a las seis: a quien madruga, Dios le ayuda." }
+  - { kind: phrase, term: "en casa de herrero, cuchillo de palo", translation: "casa de ferreiro, espeto de pau", example: "Es dentista y tiene caries: en casa de herrero, cuchillo de palo." }
+  - { kind: phrase, term: "no hay mal que por bien no venga", translation: "há males que vêm para bem", example: "Perdí el tren, pero no hay mal que por bien no venga." }
+  - { kind: phrase, term: "dime con quién andas", translation: "diga-me com quem andas", example: "Dime con quién andas y te diré quién eres." }
+  - { kind: phrase, term: "camarón que se duerme", translation: "quem dorme no ponto perde a vez", example: "Camarón que se duerme se lo lleva la corriente." }
+  - { kind: word, term: "refrán", translation: "ditado / provérbio", example: "Mi abuela tiene un refrán para todo." }
+  - { kind: word, term: "ahorita", translation: "agorinha / daqui a pouco (México)", example: "Ahorita lo hago." }
+  - { kind: word, term: "cafecito", translation: "cafezinho", example: "¿Un cafecito?" }
+  - { kind: word, term: "chiste", translation: "piada", example: "Cuéntame un chiste." }
+  - { kind: word, term: "juego de palabras", translation: "trocadilho", example: "Es un juego de palabras muy bueno." }
+  - { kind: word, term: "madrugar", translation: "acordar cedo", example: "No me gusta madrugar." }
+story:
+  title: "La abuela y sus refranes"
+  lines:
+    - { speaker: "Leo", text: "Abuela, perdí el autobús y llegué tarde a la entrevista.", translation: "Vó, perdi o ônibus e cheguei atrasado na entrevista." }
+    - { speaker: "Abuela", text: "Hijo, a quien madruga, Dios le ayuda.", translation: "Filho, Deus ajuda quem cedo madruga." }
+    - { speaker: "Leo", text: "Ya, pero al final me contrataron.", translation: "Tá, mas no fim me contrataram." }
+    - { speaker: "Abuela", text: "¡Pues no hay mal que por bien no venga! ¿Un cafecito para celebrar?", translation: "Então há males que vêm para bem! Um cafezinho para comemorar?" }
+    - { speaker: "Leo", text: "Ahorita, abuela. Primero cuéntame otro refrán.", translation: "Já já, vó. Primeiro me conta outro ditado." }
+lessons:
+  - title: "Ditados"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["más vale tarde que nunca", "antes tarde do que nunca"], ["en casa de herrero, cuchillo de palo", "casa de ferreiro, espeto de pau"], ["no hay mal que por bien no venga", "há males que vêm para bem"], ["a quien madruga, Dios le ayuda", "Deus ajuda quem cedo madruga"]]
+        tags: [refranes]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "\"Camarón que se duerme se lo lleva la corriente\" equivale a…" }
+        options: ["Quem dorme no ponto perde a vez.", "Quem não tem cão caça com gato.", "Água mole em pedra dura…"]
+        items: ["camarón que se duerme"]
+        solution: { index: 0 }
+        tags: [refranes]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Más vale tarde que ___." }
+        options: ["nunca", "jamás", "temprano"]
+        solution: { accepted: ["nunca"] }
+        tags: [refranes]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Mi abuela tiene un refrán para todo." }
+        solution: { accepted: ["Mi abuela tiene un refrán para todo."] }
+        tags: [refranes, listening]
+  - title: "Completar o ditado"
+    exercises:
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "Dime con quién ___ y te diré quién eres." }
+        options: ["andas", "vives", "hablas"]
+        solution: { accepted: ["andas"] }
+        tags: [refranes]
+      - type: FILL_BLANK
+        skill: VOCABULARY
+        difficulty: 5
+        prompt: { text: "En casa de herrero, cuchillo de ___." }
+        options: ["palo", "hierro", "madera"]
+        solution: { accepted: ["palo"] }
+        tags: [refranes]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Um dentista com cáries. Qual ditado?" }
+        options: ["En casa de herrero, cuchillo de palo.", "Más vale tarde que nunca.", "A quien madruga, Dios le ayuda."]
+        solution: { index: 0 }
+        tags: [refranes]
+  - title: "Duplo sentido e diminutivos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "No México, \"Ahorita lo hago\" pode significar…" }
+        options: ["Faço daqui a pouco (ou bem depois)", "Fiz agora há pouco", "Nunca vou fazer, com certeza"]
+        items: ["ahorita"]
+        solution: { index: 0 }
+        tags: [diminutives, culture]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Num pneu furado, você pede \"el gato\". Você quer…" }
+        options: ["o macaco do carro", "um gato", "uma chave de roda"]
+        solution: { index: 0 }
+        tags: [double-meaning]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["chiste", "piada"], ["juego de palabras", "trocadilho"], ["cafecito", "cafezinho"], ["madrugar", "acordar cedo"]]
+        tags: [humor]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Me conta uma piada." }
+        solution: { accepted: ["Cuéntame un chiste."] }
+        tags: [humor]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, por que a avó diz \"no hay mal que por bien no venga\"?" }
+        options: ["O Leo atrasou mas foi contratado", "O Leo acordou cedo", "O Leo perdeu o emprego"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Não gosto de acordar cedo." }
+        solution: { accepted: ["No me gusta madrugar."] }
+        commonErrorKeys: [gustar]
+        tags: [humor]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Más vale tarde que nunca." }
+        solution: { accepted: ["Más vale tarde que nunca."] }
+        tags: [refranes, listening]

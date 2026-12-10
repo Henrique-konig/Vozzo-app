@@ -1,0 +1,147 @@
+course: pt-es
+level: C2
+unit: 5
+status: reviewed
+title: "Dicen que será rico"
+goal: "Consigo expressar boatos, suposições e graus de certeza"
+grammar:
+  - key: future-conjecture
+    note: "Futuro para suposição no presente: *Será rico* (deve ser rico). Condicional para suposição no passado: *Tendría unos 30 años* (devia ter uns 30)."
+    contrast: "Português usa 'deve ser'. Espanhol coloquial prefere o futuro: *¿Dónde estará Leo?* (onde será que o Leo está?)."
+  - key: deber-de
+    note: "*deber de* + infinitivo = probabilidade: *Debe de estar en casa*. *deber* sem *de* = obrigação: *Debes estudiar*."
+    contrast: "Na fala muitos confundem os dois; a norma distingue: *debe de* (deve ser que) × *debe* (tem que)."
+  - key: hearsay
+    note: "Boato: *al parecer*, *por lo visto*, *según dicen*, *se rumorea que*."
+    contrast: "'Pelo visto' = *por lo visto*, igual ao português."
+items:
+  - { kind: word, term: "será", translation: "deve ser / será", example: "Será rico, tiene tres coches." }
+  - { kind: word, term: "estará", translation: "estará / será que está", example: "¿Dónde estará Leo?" }
+  - { kind: word, term: "tendría", translation: "teria / devia ter", example: "Tendría unos treinta años." }
+  - { kind: phrase, term: "debe de", translation: "deve (probabilidade)", example: "Debe de estar en casa." }
+  - { kind: phrase, term: "al parecer", translation: "ao que parece", example: "Al parecer, se han separado." }
+  - { kind: phrase, term: "por lo visto", translation: "pelo visto", example: "Por lo visto, no viene." }
+  - { kind: phrase, term: "se rumorea que", translation: "dizem por aí que", example: "Se rumorea que la empresa cierra." }
+  - { kind: word, term: "rumor", translation: "boato", example: "Es solo un rumor." }
+  - { kind: phrase, term: "a lo mejor", translation: "talvez", example: "A lo mejor llueve." }
+  - { kind: word, term: "quizás", translation: "talvez", example: "Quizás tenga razón." }
+  - { kind: phrase, term: "estoy convencido", translation: "estou convencido", example: "Estoy convencido de que vendrá." }
+  - { kind: phrase, term: "ni idea", translation: "não faço ideia", example: "—¿Dónde está? —Ni idea." }
+story:
+  title: "El vecino misterioso"
+  lines:
+    - { speaker: "Lucía", text: "¿Has visto al vecino nuevo? Será rico: tiene tres coches.", translation: "Você viu o vizinho novo? Deve ser rico: tem três carros." }
+    - { speaker: "Leo", text: "Por lo visto, trabaja desde casa. Debe de ser informático.", translation: "Pelo visto, trabalha de casa. Deve ser da área de informática." }
+    - { speaker: "Lucía", text: "Se rumorea que es actor.", translation: "Dizem por aí que é ator." }
+    - { speaker: "Leo", text: "Es solo un rumor. A lo mejor es simplemente un hombre tranquilo.", translation: "É só um boato. Talvez seja simplesmente um homem tranquilo." }
+    - { speaker: "Lucía", text: "¿Cuántos años tendrá?", translation: "Quantos anos será que ele tem?" }
+    - { speaker: "Leo", text: "Ni idea. Tendrá unos cuarenta.", translation: "Não faço ideia. Deve ter uns quarenta." }
+lessons:
+  - title: "Deve ser"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "\"Será rico\" (sobre o vizinho) significa:" }
+        options: ["Deve ser rico.", "Ele vai ficar rico.", "Ele foi rico."]
+        solution: { index: 0 }
+        tags: [future-conjecture]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "¿Dónde ___ Leo? No contesta. (estar, suposição)" }
+        options: ["estará", "está", "estuvo"]
+        solution: { accepted: ["estará"] }
+        tags: [future-conjecture]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Cuando lo conocí, ___ unos treinta años. (tener, suposição no passado)" }
+        options: ["tendría", "tendrá", "tenga"]
+        solution: { accepted: ["tendría"] }
+        tags: [future-conjecture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "¿Dónde estará Leo?" }
+        solution: { accepted: ["¿Dónde estará Leo?"] }
+        tags: [future-conjecture, listening]
+  - title: "Deber de"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Qual frase indica PROBABILIDADE (norma culta)?" }
+        options: ["Debe de estar en casa.", "Debe estar en casa ahora mismo, es una orden.", "Debes estar en casa."]
+        solution: { index: 0 }
+        tags: [deber-de]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Tienes examen: ___ estudiar. (obrigação)" }
+        options: ["debes", "debes de"]
+        solution: { accepted: ["debes"] }
+        tags: [deber-de]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Deve ser informático." }
+        solution: { accepted: ["Debe de ser informático.", "Será informático."] }
+        tags: [deber-de]
+  - title: "Boatos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["al parecer", "ao que parece"], ["por lo visto", "pelo visto"], ["se rumorea que", "dizem por aí que"], ["ni idea", "não faço ideia"]]
+        tags: [hearsay]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Dizem por aí que a empresa vai fechar." }
+        distractors: ["dicen", "va"]
+        solution: { accepted: ["Se rumorea que la empresa cierra."] }
+        tags: [hearsay]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Al parecer, se han separado." }
+        options: ["Al parecer, se han separado.", "Al parecer, se han casado.", "Está claro que se han separado."]
+        solution: { index: 0 }
+        tags: [hearsay, listening]
+  - title: "Graus de certeza"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Depois de *a lo mejor* vem…" }
+        options: ["indicativo: a lo mejor llueve", "subjuntivo: a lo mejor llueva", "infinitivo: a lo mejor llover"]
+        solution: { index: 0 }
+        tags: [certainty]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Quizás ___ razón. (tener, él)" }
+        options: ["tenga", "tener", "tendrá de"]
+        solution: { accepted: ["tenga"] }
+        tags: [certainty]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, o que o Leo acha do boato?" }
+        options: ["Que é só boato; o vizinho deve ser só tranquilo", "Que é verdade", "Que o vizinho é perigoso"]
+        items: ["rumor"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Estou convencido de que ele virá." }
+        solution: { accepted: ["Estoy convencido de que vendrá.", "Estoy convencida de que vendrá."] }
+        tags: [certainty]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Por lo visto, no viene." }
+        solution: { accepted: ["Por lo visto, no viene."] }
+        tags: [hearsay, listening]

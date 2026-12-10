@@ -1,0 +1,140 @@
+course: pt-es
+level: C2
+unit: 4
+status: reviewed
+title: "El lenguaje administrativo"
+goal: "Consigo entender cartas oficiais, contratos e avisos formais"
+grammar:
+  - key: formal-formulas
+    note: "Fórmulas: *Estimado/a señor/a*, *Por medio de la presente…*, *Le saluda atentamente*, *Sin otro particular*."
+    contrast: "Equivalem ao 'Prezado(a)', 'Pela presente', 'Atenciosamente'."
+  - key: future-subjunctive
+    note: "O futuro do subjuntivo quase não se usa, mas aparece em leis e contratos: *el que infringiere*, *si hubiere*."
+    contrast: "Curioso: em português ele é vivo ('se houver'), em espanhol só sobrevive no jurídico."
+  - key: gerund-legal
+    note: "Textos legais usam *el abajo firmante* (o abaixo assinado), *en virtud de* (em virtude de), *conforme a* (conforme)."
+    contrast: "Muito parecido com o 'juridiquês' brasileiro."
+items:
+  - { kind: phrase, term: "por medio de la presente", translation: "pela presente", example: "Por medio de la presente le comunicamos…" }
+  - { kind: phrase, term: "le saluda atentamente", translation: "atenciosamente", example: "Sin otro particular, le saluda atentamente." }
+  - { kind: phrase, term: "sin otro particular", translation: "sem mais para o momento", example: "Sin otro particular, me despido." }
+  - { kind: word, term: "solicitud", translation: "requerimento / solicitação", example: "Su solicitud ha sido aprobada." }
+  - { kind: word, term: "vigente", translation: "em vigor", example: "La normativa vigente lo prohíbe." }
+  - { kind: phrase, term: "en virtud de", translation: "em virtude de", example: "En virtud de la ley, tiene derecho a reclamar." }
+  - { kind: word, term: "firmante", translation: "signatário", example: "El abajo firmante declara…" }
+  - { kind: word, term: "contrato", translation: "contrato", example: "El contrato tiene una duración de un año." }
+  - { kind: word, term: "cláusula", translation: "cláusula", example: "Lea la cláusula tercera." }
+  - { kind: word, term: "rescindir", translation: "rescindir", example: "Puede rescindir el contrato con un mes de aviso." }
+  - { kind: word, term: "reclamación", translation: "reclamação formal", example: "Presenté una reclamación." }
+story:
+  title: "Carta del ayuntamiento"
+  lines:
+    - { speaker: "Carta", text: "Estimada señora Souza: por medio de la presente le comunicamos que su solicitud ha sido aprobada.", translation: "Prezada senhora Souza: pela presente comunicamos que seu requerimento foi aprovado." }
+    - { speaker: "Carta", text: "En virtud de la normativa vigente, dispone de un plazo de diez días para presentar los documentos.", translation: "Em virtude da norma em vigor, a senhora tem um prazo de dez dias para apresentar os documentos." }
+    - { speaker: "Carta", text: "Sin otro particular, le saluda atentamente.", translation: "Sem mais para o momento, atenciosamente." }
+    - { speaker: "Ana", text: "¡Por fin! Aunque no entiendo la mitad…", translation: "Finalmente! Embora eu não entenda metade…" }
+lessons:
+  - title: "Cartas formais"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["por medio de la presente", "pela presente"], ["le saluda atentamente", "atenciosamente"], ["sin otro particular", "sem mais para o momento"], ["solicitud", "requerimento"]]
+        tags: [formal]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "Como abrir uma carta formal para uma mulher?" }
+        options: ["Estimada señora:", "Querida señora:", "Hola, señora:"]
+        solution: { index: 0 }
+        tags: [formal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Seu requerimento foi aprovado." }
+        solution: { accepted: ["Su solicitud ha sido aprobada.", "Su solicitud fue aprobada."] }
+        tags: [formal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Sin otro particular, le saluda atentamente." }
+        solution: { accepted: ["Sin otro particular, le saluda atentamente."] }
+        tags: [formal, listening]
+  - title: "Contratos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"La normativa vigente\" é…" }
+        options: ["a norma em vigor", "a norma antiga", "a norma proposta"]
+        items: ["vigente"]
+        solution: { index: 0 }
+        tags: [legal]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 4
+        pairs: [["cláusula", "item do contrato"], ["rescindir", "encerrar o contrato"], ["firmante", "signatário"], ["reclamación", "reclamação formal"]]
+        tags: [legal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Pode rescindir o contrato com um mês de aviso." }
+        solution: { accepted: ["Puede rescindir el contrato con un mes de aviso.", "Puede rescindir el contrato con un mes de antelación."] }
+        tags: [legal]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "El contrato tiene una duración de un año." }
+        options: ["El contrato tiene una duración de un año.", "El contrato tiene una duración de un mes.", "El contrato no tiene duración."]
+        solution: { index: 0 }
+        tags: [legal, listening]
+  - title: "Juridiquês"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "En ___ de la ley, tiene derecho a reclamar." }
+        options: ["virtud", "vista", "razón"]
+        solution: { accepted: ["virtud"] }
+        tags: [gerund-legal]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Num regulamento: \"El que infringiere esta norma será sancionado\". *infringiere* é…" }
+        options: ["futuro do subjuntivo, só usado em textos legais", "um erro de digitação", "imperfeito do indicativo"]
+        solution: { index: 0 }
+        tags: [future-subjunctive]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "No dia a dia, \"se houver problemas\" se diz…" }
+        options: ["si hay problemas", "si hubiere problemas", "si habrá problemas"]
+        solution: { index: 0 }
+        tags: [future-subjunctive]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 4
+        prompt: { text: "Na história, quanto tempo a Ana tem para entregar os documentos?" }
+        options: ["Dez dias", "Um mês", "Quinze dias"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Apresentei uma reclamação." }
+        solution: { accepted: ["Presenté una reclamación.", "He presentado una reclamación."] }
+        tags: [legal]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Leia a terceira cláusula." }
+        solution: { accepted: ["Lea la cláusula tercera.", "Lea la tercera cláusula.", "Lee la tercera cláusula.", "Lee la cláusula tercera."] }
+        tags: [legal]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "El plazo de entrega vence el día 15." }
+        solution: { accepted: ["El plazo de entrega vence el día 15.", "El plazo de entrega vence el día quince."] }
+        tags: [formal, listening]
