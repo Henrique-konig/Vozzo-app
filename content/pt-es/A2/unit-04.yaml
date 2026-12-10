@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "rebajas", translation: "liquidação", example: "En enero hay rebajas." }
   - { kind: word, term: "tienda", translation: "loja", example: "La tienda abre a las diez." }
   - { kind: word, term: "efectivo", translation: "dinheiro vivo", example: "Pago en efectivo." }
+  - { kind: word, term: "vestido", translation: "vestido", example: "Este vestido es precioso." }
+  - { kind: word, term: "pantalones", translation: "calça", example: "Busco unos pantalones negros." }
+  - { kind: word, term: "devolver", translation: "devolver", example: "¿Puedo devolver la camisa?" }
+  - { kind: word, term: "descuento", translation: "desconto", example: "Hay un descuento del veinte por ciento." }
 story:
   title: "En la tienda"
   lines:
@@ -70,6 +74,10 @@ lessons:
         options: ["liquidação", "rebaixamento", "rebanho"]
         solution: { index: 0 }
         tags: [shopping]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["vestido", "vestido longo"], ["pantalones", "calça"], ["devolver", "devolver algo"], ["descuento", "desconto"]], tags: [shopping] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Cuánto cuestan los zapatos?" }, options: ["¿Cuánto cuestan los zapatos?", "¿Cuánto cuesta la camisa?", "¿Cuántos zapatos hay?"], solution: { index: 0 }, tags: [shopping, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Cuánto ___ estos pantalones?" }, options: ["cuestan", "cuesta", "costan"], solution: { accepted: ["cuestan"] }, explanation: "Plural: *cuestan*. E o radical muda: *o* vira *ue*.", tags: [shopping, stem-change] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Pantalones' quer dizer…" }, options: ["calça", "pantufas", "shorts"], solution: { index: 0 }, tags: [shopping, false-friends] }
   - title: "Este, ese, aquel"
     exercises:
       - type: FILL_BLANK
@@ -100,6 +108,10 @@ lessons:
         prompt: { audioText: "Esta camisa es bonita." }
         solution: { accepted: ["Esta camisa es bonita."] }
         tags: [demonstratives, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Me gusta ___ vestido que tienes en la mano." }, options: ["ese", "aquel", "este"], solution: { accepted: ["ese"] }, explanation: "Perto de quem ouve: *ese*.", tags: [demonstratives] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ zapatos de aquí son baratos." }, options: ["Estos", "Esos", "Aquellos"], solution: { accepted: ["Estos"] }, tags: [demonstratives] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Aquela loja é muito cara." }, solution: { accepted: ["Aquella tienda es muy cara."] }, commonErrorKeys: [muy-mucho], tags: [demonstratives] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este vestido es precioso." }, solution: { accepted: ["Este vestido es precioso."] }, tags: [demonstratives, listening] }
   - title: "Provar e levar"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -141,6 +153,9 @@ lessons:
         prompt: { audioText: "Me gusta. Me lo llevo." }
         solution: { accepted: ["Me gusta. Me lo llevo."] }
         tags: [direct-object, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Posso devolver a camisa?" }, solution: { accepted: ["¿Puedo devolver la camisa?"] }, tags: [shopping] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Qué talla usa?" }, options: ["¿Qué talla usa?", "¿Qué tienda usa?", "¿Qué hora es?"], solution: { index: 0 }, tags: [shopping, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Gostei. Vou levar." }, distractors: ["llevo", "gusto"], solution: { accepted: ["Me gusta. Me lo llevo."] }, commonErrorKeys: [gustar], tags: [shopping] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -162,3 +177,7 @@ lessons:
         prompt: { audioText: "La tienda abre a las diez." }
         solution: { accepted: ["La tienda abre a las diez.", "La tienda abre a las 10."] }
         tags: [shopping, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay un descuento del veinte por ciento." }, options: ["Hay un descuento del veinte por ciento.", "Hay un descuento del treinta por ciento.", "No hay descuento."], solution: { index: 0 }, tags: [shopping, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu pago em dinheiro." }, solution: { accepted: ["Pago en efectivo.", "Yo pago en efectivo."] }, tags: [shopping] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Em janeiro há 'rebajas'. Isto é…" }, options: ["liquidação", "rebaixamento", "devoluções"], solution: { index: 0 }, tags: [shopping] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Posso pagar no cartão?" }, distractors: ["efectivo", "pago"], solution: { accepted: ["¿Puedo pagar con tarjeta?"] }, tags: [shopping] }

@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "tuve", translation: "tive", example: "Tuve una reunión." }
   - { kind: phrase, term: "el fin de semana", translation: "o fim de semana", example: "¿Qué hiciste el fin de semana?" }
   - { kind: word, term: "película", translation: "filme", example: "Vimos una película de terror." }
+  - { kind: word, term: "salí", translation: "saí", example: "Salí con mis amigos el sábado." }
+  - { kind: word, term: "volví", translation: "voltei", example: "Volví a casa muy tarde." }
+  - { kind: word, term: "vi", translation: "vi", example: "Vi a Carlos en el metro." }
+  - { kind: word, term: "escribí", translation: "escrevi", example: "Escribí un correo a mi jefe." }
 story:
   title: "El lunes por la mañana"
   lines:
@@ -84,6 +88,7 @@ lessons:
         prompt: { audioText: "Hablé con mi madre." }
         solution: { accepted: ["Hablé con mi madre."] }
         tags: [preterito-regular, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["salí", "saí"], ["volví", "voltei"], ["vi", "eu vi"], ["escribí", "escrevi"]], tags: [preterite] }
   - title: "Fui, fiz, estive"
     exercises:
       - type: FILL_BLANK
@@ -131,6 +136,8 @@ lessons:
         prompt: { audioText: "Estuve en casa todo el día." }
         solution: { accepted: ["Estuve en casa todo el día."] }
         tags: [preterito-irregular, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Anoche ___ a casa muy tarde. (volver)" }, options: ["volví", "volvé", "vuelví"], solution: { accepted: ["volví"] }, tags: [preterite] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu vi o Carlos no metrô." }, solution: { accepted: ["Vi a Carlos en el metro."] }, explanation: "Pessoa como objeto leva *a*: *vi a Carlos*.", tags: [preterite] }
   - title: "Fim de semana"
     exercises:
       - type: WORD_BANK
@@ -168,6 +175,9 @@ lessons:
         options: ["La semana pasada fui a Lima.", "La semana que viene voy a Lima.", "La semana pasada fue a Lima."]
         solution: { index: 0 }
         tags: [time-markers, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Salí con mis amigos el sábado." }, options: ["Salí con mis amigos el sábado.", "Salgo con mis amigos el sábado.", "Salí con mis amigas el viernes."], solution: { index: 0 }, tags: [preterite, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El domingo nosotros ___ una paella. (comer)" }, options: ["comimos", "comemos", "comieron"], solution: { accepted: ["comimos"] }, explanation: "*comemos* é presente; no passado é *comimos*.", tags: [preterite] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu escrevi um e-mail para o meu chefe." }, solution: { accepted: ["Escribí un correo a mi jefe.", "Le escribí un correo a mi jefe.", "Escribí un email a mi jefe."] }, tags: [preterite] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -195,3 +205,7 @@ lessons:
         prompt: { audioText: "Comí paella en Valencia." }
         solution: { accepted: ["Comí paella en Valencia."] }
         tags: [preterito-regular, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ontem à noite eu saí e voltei tarde." }, distractors: ["salgo", "ayer"], solution: { accepted: ["Anoche salí y volví tarde."] }, tags: [preterite] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tuve una reunión ayer." }, solution: { accepted: ["Tuve una reunión ayer."] }, tags: [preterite, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Ela foi ao cinema' em espanhol:" }, options: ["Ella fue al cine.", "Ella fui al cine.", "Ella iba al cine ayer."], solution: { index: 0 }, tags: [preterite] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Há dois dias eu tive febre." }, solution: { accepted: ["Hace dos días tuve fiebre."] }, tags: [preterite] }

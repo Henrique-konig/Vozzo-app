@@ -27,6 +27,10 @@ items:
   - { kind: word, term: "pastilla", translation: "comprimido", example: "Tome una pastilla cada ocho horas." }
   - { kind: word, term: "descansar", translation: "descansar", example: "Tienes que descansar." }
   - { kind: word, term: "cansado", translation: "cansado", example: "Estoy muy cansado." }
+  - { kind: word, term: "espalda", translation: "costas", example: "Me duele la espalda." }
+  - { kind: word, term: "receta", translation: "receita (médica)", example: "Necesito una receta para este medicamento." }
+  - { kind: word, term: "jarabe", translation: "xarope", example: "Tome este jarabe para la tos." }
+  - { kind: word, term: "alergia", translation: "alergia", example: "Tengo alergia a la penicilina." }
 story:
   title: "En el médico"
   lines:
@@ -63,6 +67,10 @@ lessons:
         prompt: { text: "Estou resfriado." }
         solution: { accepted: ["Estoy resfriado.", "Estoy resfriada."] }
         tags: [health]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["espalda", "costas"], ["receta", "receita médica"], ["jarabe", "xarope"], ["alergia", "alergia a algo"]], tags: [health] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Espalda' quer dizer…" }, options: ["costas", "espada", "ombro"], solution: { index: 0 }, tags: [health, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tengo tos y fiebre." }, options: ["Tengo tos y fiebre.", "Tengo tos y frío.", "Tengo dos fiebres."], solution: { index: 0 }, tags: [health, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho alergia a penicilina." }, solution: { accepted: ["Tengo alergia a la penicilina."] }, tags: [health] }
   - title: "Me dói"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -99,6 +107,10 @@ lessons:
         prompt: { audioText: "Me duele la espalda." }
         solution: { accepted: ["Me duele la espalda."] }
         tags: [doler, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Me ___ los pies." }, options: ["duelen", "duele", "dolen"], solution: { accepted: ["duelen"] }, explanation: "Plural (*los pies*): *me duelen*.", tags: [doler] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "A Ana le ___ la espalda." }, options: ["duele", "duelen", "dolo"], solution: { accepted: ["duele"] }, tags: [doler] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Minhas costas doem." }, solution: { accepted: ["Me duele la espalda."] }, explanation: "Em espanhol a parte do corpo leva artigo: *la espalda*, não *mi espalda*.", commonErrorKeys: [article-possessive], tags: [doler] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me duele la garganta." }, solution: { accepted: ["Me duele la garganta."] }, tags: [doler, listening] }
   - title: "Conselhos"
     exercises:
       - type: FILL_BLANK
@@ -126,6 +138,9 @@ lessons:
         options: ["Tome una pastilla cada ocho horas.", "Tome dos pastillas cada hora.", "Tome una pastilla a las ocho."]
         solution: { index: 0 }
         tags: [health, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Tienes ___ descansar." }, options: ["que", "de", "a"], solution: { accepted: ["que"] }, tags: [tener-que] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tome este jarabe para la tos." }, options: ["Tome este jarabe para la tos.", "Tome esta pastilla para la tos.", "Tome este jarabe para la fiebre."], solution: { index: 0 }, tags: [health, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você tem que ir ao médico." }, solution: { accepted: ["Tienes que ir al médico.", "Tiene que ir al médico."] }, tags: [tener-que] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -154,3 +169,7 @@ lessons:
         prompt: { audioText: "La farmacia está abierta." }
         solution: { accepted: ["La farmacia está abierta."] }
         tags: [health, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Preciso de uma receita para este remédio." }, distractors: ["jarabe", "tengo"], solution: { accepted: ["Necesito una receta para este medicamento."] }, tags: [health] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estou muito cansado' em espanhol:" }, options: ["Estoy muy cansado.", "Estoy mucho cansado.", "Soy muy cansado."], solution: { index: 0 }, commonErrorKeys: [muy-mucho], tags: [health] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La farmacia está abierta." }, options: ["La farmacia está abierta.", "La farmacia está cerrada.", "La farmacia está cerca."], solution: { index: 0 }, tags: [health, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tome um comprimido a cada oito horas." }, solution: { accepted: ["Tome una pastilla cada ocho horas."] }, tags: [health] }
