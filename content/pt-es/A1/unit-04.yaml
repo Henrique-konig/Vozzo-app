@@ -88,6 +88,9 @@ lessons:
         prompt: { audioText: "Tengo treinta años." }
         solution: { accepted: ["Tengo treinta años.", "Tengo 30 años."] }
         tags: [numbers, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "quince" }, options: ["15", "50", "5"], solution: { index: 0 }, tags: [numbers, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho três irmãos." }, solution: { accepted: ["Tengo tres hermanos."] }, tags: [numbers] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Como se escreve 16?" }, options: ["dieciséis", "diez y seis", "deciseis"], solution: { index: 0 }, tags: [numbers] }
   - title: "Que horas são?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -137,6 +140,9 @@ lessons:
         prompt: { audioText: "¿Qué hora es?" }
         solution: { accepted: ["¿Qué hora es?"] }
         tags: [time, listening]
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "13h em espanhol:" }, options: ["Es la una.", "Son la una.", "Es las una."], solution: { index: 0 }, tags: [time] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "São cinco horas." }, solution: { accepted: ["Son las cinco."] }, tags: [time] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Son las dos." }, solution: { accepted: ["Son las dos.", "Son las 2."] }, tags: [time, listening] }
   - title: "Dias da semana"
     exercises:
       - type: MATCH_PAIRS
@@ -179,6 +185,8 @@ lessons:
         prompt: { audioText: "El sábado no trabajo." }
         solution: { accepted: ["El sábado no trabajo."] }
         tags: [days, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Hoy es lunes." }, options: ["Hoy es lunes.", "Hoy es martes.", "Hoy es viernes."], solution: { index: 0 }, tags: [days, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Amanhã é terça." }, distractors: ["hoy", "el"], solution: { accepted: ["Mañana es martes."] }, tags: [days] }
   - title: "Juntando tudo"
     exercises:
       - type: WORD_BANK
@@ -220,3 +228,5 @@ lessons:
         prompt: { audioText: "Son las diez de la mañana." }
         solution: { accepted: ["Son las diez de la mañana."] }
         tags: [time, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tengo clase a las cuatro." }, options: ["Tengo clase a las cuatro.", "Tengo clase a las catorce.", "Tengo clase a las cinco."], solution: { index: 0 }, tags: [time, listening] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, que dia é hoje?" }, options: ["Sexta-feira", "Segunda-feira", "Sábado"], solution: { index: 0 }, tags: [reading] }

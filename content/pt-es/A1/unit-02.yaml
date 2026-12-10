@@ -30,6 +30,7 @@ items:
   - { kind: word, term: "dónde", translation: "onde", example: "¿Dónde vives?" }
   - { kind: word, term: "ciudad", translation: "cidade", example: "Mi ciudad es grande." }
   - { kind: word, term: "brasileño", translation: "brasileiro", example: "Soy brasileño." }
+  - { kind: word, term: "mexicano", translation: "mexicano", example: "Diego es mexicano." }
 story:
   title: "En la clase"
   lines:
@@ -95,6 +96,7 @@ lessons:
         prompt: { audioText: "Carmen es de España." }
         solution: { accepted: ["Carmen es de España."] }
         tags: [countries, listening]
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "O Diego é do México. Ele é…" }, options: ["mexicano", "mexicaño", "méxico"], solution: { index: 0 }, tags: [countries] }
   - title: "Onde você mora?"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -151,6 +153,7 @@ lessons:
         prompt: { audioText: "¿Dónde vives?" }
         solution: { accepted: ["¿Dónde vives?"] }
         tags: [w-questions, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu moro no Rio." }, solution: { accepted: ["Vivo en Río.", "Yo vivo en Río.", "Vivo en Rio."] }, tags: [verb-conjugation] }
   - title: "Línguas"
     exercises:
       - type: MATCH_PAIRS
@@ -199,6 +202,8 @@ lessons:
         prompt: { audioText: "Hablo portugués y un poco de español." }
         solution: { accepted: ["Hablo portugués y un poco de español."] }
         tags: [languages, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ana ___ portugués e inglés." }, options: ["habla", "hablo", "hablas"], solution: { accepted: ["habla"] }, tags: [verb-conjugation, languages] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Hablas inglés?" }, options: ["¿Hablas inglés?", "¿Hablas español?", "Hablo inglés."], solution: { index: 0 }, tags: [languages, listening] }
   - title: "Juntando tudo"
     exercises:
       - type: FILL_BLANK
@@ -247,3 +252,5 @@ lessons:
         prompt: { audioText: "Lucía es de Argentina." }
         solution: { accepted: ["Lucía es de Argentina."] }
         tags: [countries, listening]
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Nós moramos no Brasil e falamos português." }, distractors: ["vivo", "hablan"], solution: { accepted: ["Vivimos en Brasil y hablamos portugués."] }, tags: [verb-conjugation] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O Diego é mexicano." }, solution: { accepted: ["Diego es mexicano."] }, tags: [countries] }

@@ -29,6 +29,8 @@ items:
   - { kind: word, term: "años", translation: "anos (idade)", example: "Tengo veinte años." }
   - { kind: word, term: "perro", translation: "cachorro", example: "Tenemos un perro." }
   - { kind: word, term: "casado", translation: "casado", example: "Mi hermano está casado." }
+  - { kind: word, term: "primo", translation: "primo", example: "Mi primo vive en Lima." }
+  - { kind: word, term: "tío", translation: "tio", example: "Mi tío es médico." }
 story:
   title: "La foto"
   lines:
@@ -85,6 +87,8 @@ lessons:
         prompt: { audioText: "Mi madre se llama Rosa." }
         solution: { accepted: ["Mi madre se llama Rosa."] }
         tags: [family, listening]
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["mi primo", "meu primo"], ["tío", "tio"], ["familia", "família"]], tags: [family] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Mi primo vive en Lima." }, options: ["Mi primo vive en Lima.", "Mi tío vive en Lima.", "Mi primo vive en Roma."], solution: { index: 0 }, tags: [family, listening] }
   - title: "Meu, minha"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -139,6 +143,8 @@ lessons:
         options: ["Su hijo tiene cinco años.", "Su hija tiene cinco años.", "Mi hijo tiene cinco años."]
         solution: { index: 0 }
         tags: [possessives, listening]
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ hijos son pequeños. (meus)" }, options: ["Mis", "Mi", "Los mis"], solution: { accepted: ["Mis"] }, commonErrorKeys: [article-possessive], tags: [possessives] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Cómo se llama ___ madre? (sua, informal)" }, options: ["tu", "tú", "la tu"], solution: { accepted: ["tu"] }, explanation: "*tu* sem acento = seu/sua. *tú* com acento = você.", tags: [possessives] }
   - title: "Idade"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -182,6 +188,8 @@ lessons:
         prompt: { audioText: "Mi abuelo tiene ochenta años." }
         solution: { accepted: ["Mi abuelo tiene ochenta años.", "Mi abuelo tiene 80 años."] }
         tags: [age, listening]
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tengo veinte años." }, options: ["Tengo veinte años.", "Tengo treinta años.", "Tengo doce años."], solution: { index: 0 }, tags: [age, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Quantos anos tem o seu filho?" }, solution: { accepted: ["¿Cuántos años tiene tu hijo?", "¿Cuántos años tiene su hijo?"] }, tags: [age] }
   - title: "Você tem irmãos?"
     exercises:
       - type: FILL_BLANK
@@ -231,3 +239,6 @@ lessons:
         prompt: { audioText: "Tengo un hermano y una hermana." }
         solution: { accepted: ["Tengo un hermano y una hermana."] }
         tags: [family, listening]
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu tio é médico." }, solution: { accepted: ["Mi tío es médico."] }, tags: [family] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, onde moram os pais da Ana?" }, options: ["Na Bahia", "Em Lima", "Em São Paulo"], solution: { index: 0 }, tags: [reading] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mis padres ___ un perro." }, options: ["tienen", "tiene", "tenemos"], solution: { accepted: ["tienen"] }, tags: [verb-conjugation] }
