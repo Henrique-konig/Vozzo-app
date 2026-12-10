@@ -1,0 +1,71 @@
+course: pt-es
+track: construction
+level: B1
+unit: 1
+status: reviewed
+title: "En la obra"
+goal: "Consigo falar de ferramentas, materiais, medidas e segurança na obra"
+grammar:
+  - key: hay-que-prohibido
+    note: "Obrigação: *Hay que llevar casco* (geral) ou *Tienes que…* (pessoal). Proibição: *Está prohibido fumar* / *No se puede pasar*."
+    contrast: "*No hace falta* = não precisa. 'Não pode' é *no se puede*. Confundir os dois em obra é perigoso."
+  - key: medidas
+    note: "Medidas: *La pared mide tres metros de alto*, *dos de largo*, *diez centímetros de ancho*. Ou: *tiene tres metros de altura*."
+    contrast: "Em português 'tem 3 m de altura'. Em espanhol também: *tiene tres metros de altura*, ou *mide tres metros*."
+items:
+  - { kind: word, term: "casco", translation: "capacete", example: "Ponte el casco antes de entrar." }
+  - { kind: word, term: "andamio", translation: "andaime", example: "El andamio no es seguro." }
+  - { kind: word, term: "hormigón", translation: "concreto", example: "El hormigón tiene que secar." }
+  - { kind: word, term: "ladrillo", translation: "tijolo", example: "Necesitamos doscientos ladrillos." }
+  - { kind: word, term: "taladro", translation: "furadeira", example: "Pásame el taladro." }
+  - { kind: phrase, term: "cinta métrica", translation: "trena", example: "Coge la cinta métrica." }
+  - { kind: word, term: "nivel", translation: "nível (ferramenta)", example: "Compruébalo con el nivel." }
+  - { kind: word, term: "obra", translation: "obra / canteiro", example: "La obra abre a las siete." }
+  - { kind: word, term: "viga", translation: "viga", example: "La viga de acero pesa mucho." }
+  - { kind: phrase, term: "chaleco reflectante", translation: "colete refletivo", example: "Ponte el chaleco reflectante." }
+  - { kind: phrase, term: "está prohibido", translation: "é proibido", example: "Está prohibido fumar en la obra." }
+  - { kind: word, term: "obligatorio", translation: "obrigatório", example: "El casco es obligatorio." }
+  - { kind: word, term: "cemento", translation: "cimento", example: "Faltan diez sacos de cemento." }
+  - { kind: word, term: "carretilla", translation: "carrinho de mão", example: "Lleva la arena en la carretilla." }
+  - { kind: word, term: "pala", translation: "pá", example: "Dame la pala." }
+  - { kind: word, term: "mide", translation: "mede", example: "La pared mide tres metros." }
+story:
+  title: "La reunión de la mañana"
+  lines:
+    - { speaker: "Encargado", text: "¡Buenos días! Todos con casco y chaleco, por favor.", translation: "Bom dia! Todos de capacete e colete, por favor." }
+    - { speaker: "Encargado", text: "Hoy hay que terminar la pared del segundo piso.", translation: "Hoje temos que terminar a parede do segundo andar." }
+    - { speaker: "Diego", text: "¿Cuánto mide la pared?", translation: "Quanto mede a parede?" }
+    - { speaker: "Encargado", text: "Tres metros de alto. Y el andamio del lado este no se puede usar.", translation: "Três metros de altura. E o andaime do lado leste não pode ser usado." }
+    - { speaker: "Diego", text: "Vale. ¿Tenemos suficientes ladrillos?", translation: "Beleza. Temos tijolos suficientes?" }
+    - { speaker: "Encargado", text: "El camión llega a las diez.", translation: "O caminhão chega às dez." }
+lessons:
+  - title: "Ferramentas e materiais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["ladrillo", "tijolo"], ["hormigón", "concreto"], ["taladro", "furadeira"], ["viga", "viga de aço"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "'Andamio' é…" }, options: ["andaime", "andador", "corrimão"], solution: { index: 0 }, tags: [construction] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["carretilla", "carrinho de mão"], ["pala", "pá"], ["cinta métrica", "trena"], ["nivel", "nível"]], tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Pásame el taladro." }, options: ["Pásame el taladro.", "Pásame la pala.", "Pásame el ladrillo."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Faltan diez sacos de ___." }, options: ["cemento", "casco", "nivel"], solution: { accepted: ["cemento"] }, tags: [construction] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Precisamos de duzentos tijolos." }, solution: { accepted: ["Necesitamos doscientos ladrillos."] }, tags: [construction] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lleva la arena en la carretilla." }, solution: { accepted: ["Lleva la arena en la carretilla."] }, tags: [construction, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Me dá a pá, por favor." }, distractors: ["carretilla", "taladro"], solution: { accepted: ["Dame la pala, por favor."] }, tags: [construction] }
+  - title: "Medidas"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'A parede mede três metros de altura':" }, options: ["La pared mide tres metros de alto.", "La pared es tres metros alta.", "La pared tiene alta tres metros."], solution: { index: 0 }, tags: [measures] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Cuánto ___ la ventana?" }, options: ["mide", "es", "tiene de"], solution: { accepted: ["mide"] }, tags: [measures] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Mide dos metros de largo." }, options: ["Mide dos metros de largo.", "Mide doce metros de largo.", "Mide dos metros de alto."], solution: { index: 0 }, tags: [measures, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A viga tem seis metros de comprimento." }, solution: { accepted: ["La viga tiene seis metros de largo.", "La viga mide seis metros de largo.", "La viga tiene seis metros de longitud."] }, tags: [measures] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Ancho' quer dizer…" }, options: ["largura", "comprimento", "altura"], solution: { index: 0 }, explanation: "Cuidado: *largo* em espanhol é 'comprido', não 'largo'.", tags: [measures, false-friends] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El muro tiene veinte centímetros de ___. (largura)" }, options: ["ancho", "largo", "alto"], solution: { accepted: ["ancho"] }, tags: [measures] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Compruébalo con el nivel." }, solution: { accepted: ["Compruébalo con el nivel."] }, tags: [measures, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pega a trena e mede a porta." }, distractors: ["medir", "nivel"], solution: { accepted: ["Coge la cinta métrica y mide la puerta."] }, tags: [measures] }
+  - title: "Segurança"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Placa: 'Prohibido el paso'. Significa…" }, options: ["Proibida a passagem.", "Passo obrigatório.", "Passagem livre."], solution: { index: 0 }, tags: [safety] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "El casco es ___." }, options: ["obligatorio", "obligado", "prohibido"], solution: { accepted: ["obligatorio"] }, tags: [safety] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Está prohibido fumar en la obra." }, options: ["Está prohibido fumar en la obra.", "Está permitido fumar en la obra.", "Está prohibido comer en la obra."], solution: { index: 0 }, tags: [safety, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'No hace falta llevar guantes' significa…" }, options: ["Não precisa usar luvas.", "É proibido usar luvas.", "Faltam luvas."], solution: { index: 0 }, tags: [safety] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloque o capacete antes de entrar." }, solution: { accepted: ["Ponte el casco antes de entrar.", "Póngase el casco antes de entrar."] }, tags: [safety] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Por ese andamio no se ___ pasar." }, options: ["puede", "debe de", "hace"], solution: { accepted: ["puede"] }, tags: [safety] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ponte el chaleco reflectante." }, solution: { accepted: ["Ponte el chaleco reflectante."] }, tags: [safety, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O andaime não é seguro; é preciso consertá-lo." }, distractors: ["prohibido", "son"], solution: { accepted: ["El andamio no está seguro; hay que arreglarlo."] }, tags: [safety] }

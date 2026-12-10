@@ -1,0 +1,71 @@
+course: pt-es
+track: construction
+level: B1
+unit: 2
+status: reviewed
+title: "Cimientos y estructura"
+goal: "Consigo ler a planta e falar de fundação, estrutura e quantidade de material"
+grammar:
+  - key: cantidades
+    note: "Quantidade: *un saco de cemento*, *tres metros cúbicos de arena*, *una tonelada de hierro*. *Hacen falta* + plural: *Hacen falta diez sacos*."
+    contrast: "*Hace falta* (singular) concorda com o que falta: *hace falta arena*, *hacen falta ladrillos*."
+  - key: tiene-que-estar
+    note: "Resultado necessário: *El hormigón tiene que estar seco antes del lunes*. Passiva: *La losa está hecha*."
+    contrast: "*Estar hecho* = já está feito (resultado). *Ser hecho por* = foi feito por (ação), quase só na escrita."
+items:
+  - { kind: word, term: "cimientos", translation: "fundação / alicerce", example: "Los cimientos tienen un metro de profundidad." }
+  - { kind: word, term: "plano", translation: "planta (desenho)", example: "Mira el plano antes de empezar." }
+  - { kind: word, term: "zanja", translation: "vala", example: "Hay que excavar una zanja." }
+  - { kind: word, term: "encofrado", translation: "forma (de concreto)", example: "Quitamos el encofrado mañana." }
+  - { kind: word, term: "varilla", translation: "vergalhão", example: "Las varillas son de doce milímetros." }
+  - { kind: word, term: "saco", translation: "saco", example: "Un saco de cemento pesa veinticinco kilos." }
+  - { kind: word, term: "arena", translation: "areia", example: "Necesitamos tres metros cúbicos de arena." }
+  - { kind: word, term: "grava", translation: "brita", example: "La grava llega por la tarde." }
+  - { kind: word, term: "pilar", translation: "pilar / coluna", example: "Este pilar soporta todo el peso." }
+  - { kind: word, term: "losa", translation: "laje", example: "La losa está hecha." }
+  - { kind: phrase, term: "metro cúbico", translation: "metro cúbico", example: "¿Cuántos metros cúbicos de hormigón?" }
+  - { kind: word, term: "mezclar", translation: "misturar", example: "Mezcla el cemento con la arena." }
+  - { kind: word, term: "excavar", translation: "escavar", example: "Mañana excavamos la zanja." }
+  - { kind: word, term: "tonelada", translation: "tonelada", example: "Llega una tonelada de hierro." }
+  - { kind: word, term: "muro", translation: "muro / parede", example: "El muro de carga no se toca." }
+  - { kind: phrase, term: "hace falta", translation: "é preciso / falta", example: "Hace falta más arena." }
+story:
+  title: "Leyendo el plano"
+  lines:
+    - { speaker: "Arquitecta", text: "Según el plano, los cimientos tienen un metro de profundidad.", translation: "Segundo a planta, a fundação tem um metro de profundidade." }
+    - { speaker: "Diego", text: "Entonces hay que excavar la zanja hoy.", translation: "Então temos que escavar a vala hoje." }
+    - { speaker: "Arquitecta", text: "Sí. ¿Cuánto hormigón hace falta?", translation: "Sim. Quanto concreto é preciso?" }
+    - { speaker: "Diego", text: "Unos doce metros cúbicos.", translation: "Uns doze metros cúbicos." }
+    - { speaker: "Arquitecta", text: "Y el muro de carga no se toca, ¿eh?", translation: "E a parede estrutural ninguém mexe, hein?" }
+    - { speaker: "Diego", text: "Tranquila. Solo quitamos el encofrado.", translation: "Fica tranquila. Só tiramos a forma." }
+lessons:
+  - title: "Fundação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["cimientos", "fundação"], ["zanja", "vala"], ["plano", "planta"], ["excavar", "escavar"]], tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Encofrado' é…" }, options: ["a forma de madeira para o concreto", "o telhado", "o cofre da obra"], solution: { index: 0 }, tags: [construction] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Mira el plano antes de empezar." }, options: ["Mira el plano antes de empezar.", "Mira el piso antes de empezar.", "Mira el plano después de empezar."], solution: { index: 0 }, tags: [construction, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Mañana ___ la zanja." }, options: ["excavamos", "mezclamos", "medimos"], solution: { accepted: ["excavamos"] }, tags: [construction] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A fundação tem um metro de profundidade." }, solution: { accepted: ["Los cimientos tienen un metro de profundidad."] }, tags: [construction] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quitamos el encofrado mañana." }, solution: { accepted: ["Quitamos el encofrado mañana."] }, tags: [construction, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "É preciso escavar uma vala." }, distractors: ["tiene", "zanjas"], solution: { accepted: ["Hay que excavar una zanja."] }, tags: [construction] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Varilla' na obra é…" }, options: ["vergalhão", "vareta de pescar", "vassoura"], solution: { index: 0 }, items: ["varilla"], tags: [construction] }
+  - title: "Quantidades"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["arena", "areia"], ["grava", "brita"], ["saco", "saco de cimento"], ["tonelada", "tonelada de ferro"]], tags: [quantities] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ falta diez sacos de cemento." }, options: ["Hacen", "Hace", "Hay"], solution: { accepted: ["Hacen"] }, tags: [quantities] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ falta más arena." }, options: ["Hace", "Hacen", "Tiene"], solution: { accepted: ["Hace"] }, tags: [quantities] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Necesitamos tres metros cúbicos de arena." }, options: ["Necesitamos tres metros cúbicos de arena.", "Necesitamos trece metros cúbicos de arena.", "Necesitamos tres sacos de arena."], solution: { index: 0 }, items: ["metro cúbico"], tags: [quantities, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Um saco de cimento pesa vinte e cinco quilos." }, solution: { accepted: ["Un saco de cemento pesa veinticinco kilos."] }, tags: [quantities] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Llega una tonelada de hierro." }, solution: { accepted: ["Llega una tonelada de hierro."] }, tags: [quantities, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mistura o cimento com a areia." }, distractors: ["grava", "mezclar"], solution: { accepted: ["Mezcla el cemento con la arena."] }, items: ["mezclar"], tags: [quantities] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, quanto concreto é preciso?" }, options: ["Uns doze metros cúbicos", "Dez sacos", "Uma tonelada"], solution: { index: 0 }, tags: [reading] }
+  - title: "Estrutura"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["pilar", "coluna"], ["losa", "laje"], ["muro de carga", "parede estrutural"], ["viga", "viga de concreto"]], tags: [structure] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "El hormigón tiene que ___ seco antes del lunes." }, options: ["estar", "ser", "haber"], solution: { accepted: ["estar"] }, tags: [structure] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'La losa está hecha' significa…" }, options: ["A laje já está pronta.", "A laje está sendo feita.", "A laje vai ser feita."], solution: { index: 0 }, tags: [structure] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este pilar soporta todo el peso." }, options: ["Este pilar soporta todo el peso.", "Este pilar no soporta el peso.", "Esta viga soporta todo el peso."], solution: { index: 0 }, tags: [structure, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ninguém mexe na parede estrutural." }, solution: { accepted: ["El muro de carga no se toca.", "Nadie toca el muro de carga."] }, tags: [structure] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Las ___ son de doce milímetros." }, options: ["varillas", "vigas", "losas"], solution: { accepted: ["varillas"] }, tags: [structure] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La losa está hecha." }, solution: { accepted: ["La losa está hecha."] }, tags: [structure, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A laje tem que estar seca na segunda." }, distractors: ["ser", "muro"], solution: { accepted: ["La losa tiene que estar seca el lunes."] }, tags: [structure] }

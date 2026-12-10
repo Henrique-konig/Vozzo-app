@@ -1,0 +1,71 @@
+course: pt-es
+track: construction
+level: B2
+unit: 3
+status: reviewed
+title: "Plazos, retrasos y cambios"
+goal: "Consigo explicar atraso, negociar mudança no projeto e falar com subempreiteiro"
+grammar:
+  - key: debido-a
+    note: "Causa formal: *debido a la lluvia*, *a causa del material*, *por culpa de* (com crítica)."
+    contrast: "*Por culpa de* acusa alguém. Com cliente, prefira *debido a*."
+  - key: habria-que
+    note: "Propor com cuidado: *Habría que cambiar las ventanas. Costaría unos dos mil euros.*"
+    contrast: "*Hay que* soa como ordem. *Habría que* soa como sugestão, bom para negociar."
+items:
+  - { kind: word, term: "cronograma", translation: "cronograma", example: "Vamos con dos semanas de retraso sobre el cronograma." }
+  - { kind: word, term: "entrega", translation: "entrega", example: "La entrega es el quince de marzo." }
+  - { kind: word, term: "subcontrata", translation: "empresa terceirizada", example: "La subcontrata de electricidad llega el lunes." }
+  - { kind: word, term: "modificación", translation: "alteração", example: "Cualquier modificación cuesta dinero." }
+  - { kind: word, term: "certificación", translation: "medição (para pagamento)", example: "Enviamos la certificación del mes." }
+  - { kind: word, term: "penalización", translation: "multa contratual", example: "Si nos retrasamos, hay penalización." }
+  - { kind: word, term: "acabados", translation: "acabamento", example: "Los acabados son de primera calidad." }
+  - { kind: word, term: "fontanero", translation: "encanador", example: "El fontanero viene mañana." }
+  - { kind: word, term: "pintor", translation: "pintor", example: "El pintor termina el viernes." }
+  - { kind: word, term: "inspección", translation: "vistoria", example: "La inspección es el jueves." }
+  - { kind: phrase, term: "visto bueno", translation: "aprovação / sinal verde", example: "Necesitamos el visto bueno del cliente." }
+  - { kind: phrase, term: "llave en mano", translation: "chave na mão / pronto para usar", example: "Entregamos la casa llave en mano." }
+  - { kind: phrase, term: "debido a", translation: "devido a", example: "Debido a la lluvia, paramos dos días." }
+  - { kind: phrase, term: "habría que", translation: "seria preciso", example: "Habría que cambiar las ventanas." }
+  - { kind: word, term: "imprevisto", translation: "imprevisto", example: "Surgió un imprevisto con el suelo." }
+  - { kind: word, term: "encargado", translation: "mestre de obras", example: "Hable con el encargado." }
+story:
+  title: "Llamada con el cliente"
+  lines:
+    - { speaker: "Cliente", text: "¿Cómo va la obra? ¿Llegamos a la entrega?", translation: "Como vai a obra? Chegamos na entrega?" }
+    - { speaker: "Encargado", text: "Vamos con una semana de retraso, debido a la lluvia.", translation: "Estamos uma semana atrasados, por causa da chuva." }
+    - { speaker: "Cliente", text: "¿Y las ventanas nuevas que pedí?", translation: "E as janelas novas que pedi?" }
+    - { speaker: "Encargado", text: "Habría que cambiar el presupuesto. Costaría unos dos mil euros más.", translation: "Seria preciso mudar o orçamento. Custaria uns dois mil euros a mais." }
+    - { speaker: "Cliente", text: "Vale, mándamelo por escrito y te doy el visto bueno.", translation: "Ok, me manda por escrito e eu aprovo." }
+    - { speaker: "Encargado", text: "Perfecto. La inspección es el jueves.", translation: "Perfeito. A vistoria é na quinta." }
+lessons:
+  - title: "Cronograma"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["cronograma", "cronograma da obra"], ["entrega", "data de entrega"], ["penalización", "multa contratual"], ["imprevisto", "algo inesperado"]], tags: [schedule] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ la lluvia, paramos dos días." }, options: ["Debido a", "Debido de", "Por culpa"], solution: { accepted: ["Debido a"] }, tags: [schedule] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vamos con dos semanas de retraso." }, options: ["Vamos con dos semanas de retraso.", "Vamos con dos semanas de adelanto.", "Vamos con doce semanas de retraso."], solution: { index: 0 }, tags: [schedule, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Com o cliente, qual soa mais profissional?" }, options: ["Debido a un imprevisto, vamos con retraso.", "Por culpa del fontanero, vamos tarde.", "Vamos tarde y ya está."], solution: { index: 0 }, tags: [schedule] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Se atrasarmos, tem multa." }, solution: { accepted: ["Si nos retrasamos, hay penalización.", "Si nos retrasamos, hay una penalización."] }, tags: [schedule] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Surgió un imprevisto con el suelo." }, solution: { accepted: ["Surgió un imprevisto con el suelo."] }, tags: [schedule, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A entrega é no dia quinze de março." }, distractors: ["entregar", "en"], solution: { accepted: ["La entrega es el quince de marzo."] }, tags: [schedule] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 3, prompt: { text: "Na história, por que a obra atrasou?" }, options: ["Por causa da chuva", "Por falta de material", "Por causa do encanador"], solution: { index: 0 }, tags: [reading] }
+  - title: "Mudanças no projeto"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ cambiar las ventanas. (seria preciso)" }, options: ["Habría que", "Hay que", "Habrá que"], solution: { accepted: ["Habría que"] }, tags: [changes] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Eso ___ unos dos mil euros más. (custaria)" }, options: ["costaría", "costará", "cuesta"], solution: { accepted: ["costaría"] }, tags: [changes] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Cualquier modificación cuesta dinero." }, options: ["Cualquier modificación cuesta dinero.", "Ninguna modificación cuesta dinero.", "Cualquier modificación cuesta tiempo."], solution: { index: 0 }, tags: [changes, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Precisamos da aprovação do cliente." }, solution: { accepted: ["Necesitamos el visto bueno del cliente."] }, tags: [changes] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Certificación' na obra espanhola é…" }, options: ["a medição do que foi feito, para cobrar", "o certificado de curso do pedreiro", "a escritura do imóvel"], solution: { index: 0 }, tags: [changes] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mándamelo por escrito, por favor." }, solution: { accepted: ["Mándamelo por escrito, por favor."] }, tags: [changes, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Seria preciso mudar o orçamento." }, distractors: ["hay", "costaría"], solution: { accepted: ["Habría que cambiar el presupuesto."] }, tags: [changes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Enviamos a medição do mês." }, solution: { accepted: ["Enviamos la certificación del mes."] }, tags: [changes] }
+  - title: "Equipe e entrega final"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["fontanero", "encanador"], ["pintor", "pintor de paredes"], ["encargado", "mestre de obras"], ["subcontrata", "terceirizada"]], tags: [team] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Entregamos la casa llave en mano' quer dizer…" }, options: ["Entregamos a casa pronta para morar.", "Entregamos só a chave.", "Entregamos a casa sem acabamento."], solution: { index: 0 }, items: ["llave en mano"], tags: [team] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La subcontrata de electricidad llega el lunes." }, options: ["La subcontrata de electricidad llega el lunes.", "La subcontrata de fontanería llega el lunes.", "La subcontrata de electricidad llega el martes."], solution: { index: 0 }, tags: [team, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuando el pintor ___, limpiamos todo. (terminar)" }, options: ["termine", "termina", "terminará"], solution: { accepted: ["termine"] }, tags: [team] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os acabamentos são de primeira qualidade." }, solution: { accepted: ["Los acabados son de primera calidad."] }, tags: [team] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La inspección es el jueves." }, solution: { accepted: ["La inspección es el jueves."] }, tags: [team, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fale com o mestre de obras." }, distractors: ["habla", "fontanero"], solution: { accepted: ["Hable con el encargado."] }, tags: [team] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O encanador vem amanhã." }, solution: { accepted: ["El fontanero viene mañana."] }, tags: [team] }
