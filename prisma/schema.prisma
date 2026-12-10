@@ -51,22 +51,23 @@ model User {
   reminderHour   Int? // 0-23 local hour for push reminder
   onboarded      Boolean @default(false)
 
-  sessions      Session[]
-  accounts      Account[]
-  enrollments   Enrollment[]
-  attempts      LessonAttempt[]
-  cards         ReviewCard[]
-  activities    DailyActivity[]
-  streak        Streak?
-  achievements  UserAchievement[]
-  examAttempts  ExamAttempt[]
-  following     Follow[]               @relation("Follower")
-  followers     Follow[]               @relation("Following")
-  pushSubs      PushSubscription[]
-  journal       JournalEntry[]
-  pronunciation PronunciationAttempt[]
-  imports       ImportedSource[]
-  aiUsage       AiUsage[]
+  sessions        Session[]
+  accounts        Account[]
+  enrollments     Enrollment[]
+  attempts        LessonAttempt[]
+  cards           ReviewCard[]
+  activities      DailyActivity[]
+  streak          Streak?
+  achievements    UserAchievement[]
+  examAttempts    ExamAttempt[]
+  following       Follow[]               @relation("Follower")
+  followers       Follow[]               @relation("Following")
+  pushSubs        PushSubscription[]
+  journal         JournalEntry[]
+  pronunciation   PronunciationAttempt[]
+  imports         ImportedSource[]
+  aiUsage         AiUsage[]
+  exerciseReports ExerciseReport[]
 
   @@map("user")
 }
@@ -342,6 +343,22 @@ model Report {
   context      Json?
   status       String   @default("open")
   createdAt    DateTime @default(now())
+}
+
+// "Reportar problema" on an exercise: bad audio, a right answer refused, other. One open report per user per exercise.
+model ExerciseReport {
+  id         String   @id @default(cuid())
+  userId     String
+  exerciseId String
+  kind       String // "audio" | "answer" | "other"
+  note       String?
+  answer     Json? // what the user answered, when they had answered
+  status     String   @default("open") // "open" | "done"
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, exerciseId])
+  @@index([status, createdAt])
 }
 
 model AiUsage {

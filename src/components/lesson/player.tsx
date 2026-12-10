@@ -11,6 +11,7 @@ import { Md } from "@/lib/md";
 import { fx } from "@/lib/sound";
 import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction, swapExerciseAction } from "@/server/actions/lesson";
 import { PullEasier } from "./pull-easier";
+import { ReportProblem } from "./report-problem";
 import { ExerciseView } from "./exercises";
 import { Celebration, type Summary } from "./celebration";
 import { titleFor, type Answer, type PublicExercise } from "./types";
@@ -121,6 +122,7 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Enter" || e.shiftKey) return;
+      if (document.querySelector("dialog[open]")) return; // typing in "Reportar problema"
       e.preventDefault();
       if (feedback) next();
       else check();
@@ -269,6 +271,9 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
               </div>
             )}
             {feedback.explanation && !feedback.commonError && <p className="text-sm text-muted"><Md text={feedback.explanation} /></p>}
+            <div className="mt-1">
+              <ReportProblem key={`${current.id}-${pos}`} exerciseId={current.id} answer={answer} hasAudio={!!(current.audioUrl || current.ttsText)} />
+            </div>
           </motion.div>
         )}
         <Button className="w-full" size="lg" variant={feedback ? (ok ? "success" : "danger") : "primary"} disabled={busy || (!feedback && !answer)} onClick={feedback ? next : check}>

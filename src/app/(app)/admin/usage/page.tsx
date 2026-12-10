@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { db } from "@/server/db";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/auth";
@@ -12,7 +14,7 @@ export const metadata: Metadata = { title: "Uso (admin)", robots: { index: false
 export default async function UsagePage() {
   const s = await getSession();
   if (!s || !adminEmails.includes(s.user.email.toLowerCase())) notFound();
-  const u = await usageStats();
+  const [u, exerciseReports] = await Promise.all([usageStats(), db.exerciseReport.count({ where: { status: "open" } })]);
   const pct = Math.min(100, (u.dbMb / DB_LIMIT_MB) * 100);
   const max = Math.max(1, ...u.lessons.map((d) => d.n));
   const stats: [string, number, string?][] = [
@@ -31,6 +33,9 @@ export default async function UsagePage() {
       <header>
         <p className="text-xs font-bold uppercase tracking-wider text-muted">Admin</p>
         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">Uso</h1>
+        <Link href="/admin/reports" className="mt-3 inline-flex font-semibold text-brand hover:underline">
+          Problemas reportados nos exercícios: {exerciseReports} em aberto →
+        </Link>
       </header>
 
       <Card className="grid gap-3">
