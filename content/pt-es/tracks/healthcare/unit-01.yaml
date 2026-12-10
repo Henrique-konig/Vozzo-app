@@ -1,0 +1,71 @@
+course: pt-es
+track: healthcare
+level: B1
+unit: 1
+status: reviewed
+title: "En la planta"
+goal: "Consigo perguntar sintomas, falar de medicação e passar o plantão em espanhol"
+grammar:
+  - key: doler
+    note: "Dor: *Me duele la cabeza* (minha cabeça dói) ou *Tengo dolor de cabeza*. Pergunta: *¿Dónde le duele?*"
+    contrast: "Com paciente, *usted*: *¿Le duele?*, não *¿Te duele?*. E a parte do corpo leva artigo: *la cabeza*, não *mi cabeza*."
+  - key: posologia
+    note: "Dosagem: *dos veces al día*, *cada ocho horas*, *antes de las comidas*, *en ayunas*."
+    contrast: "'De 8 em 8 horas' = *cada ocho horas*. Não use *de ocho en ocho* para remédio."
+items:
+  - { kind: word, term: "paciente", translation: "paciente", example: "El paciente de la cama tres tiene fiebre." }
+  - { kind: word, term: "planta", translation: "andar / ala (hospital)", example: "Trabajo en la planta de cardiología." }
+  - { kind: word, term: "enfermera", translation: "enfermeira", example: "Soy la enfermera de turno." }
+  - { kind: word, term: "dolor", translation: "dor", example: "¿Tiene dolor?" }
+  - { kind: word, term: "náuseas", translation: "náusea / enjoo", example: "Tiene náuseas desde esta mañana." }
+  - { kind: word, term: "mareado", translation: "tonto / com tontura", example: "Me siento mareado." }
+  - { kind: phrase, term: "cada ocho horas", translation: "de oito em oito horas", example: "Un comprimido cada ocho horas." }
+  - { kind: phrase, term: "en ayunas", translation: "em jejum", example: "Tómelo en ayunas." }
+  - { kind: phrase, term: "efecto secundario", translation: "efeito colateral", example: "Puede tener algún efecto secundario." }
+  - { kind: word, term: "turno", translation: "turno / plantão", example: "Mi turno empieza a las siete." }
+  - { kind: word, term: "relevo", translation: "passagem de plantão", example: "Hacemos el relevo a las tres." }
+  - { kind: word, term: "suero", translation: "soro", example: "Le cambio el suero." }
+  - { kind: word, term: "inyección", translation: "injeção", example: "Le pongo una inyección." }
+  - { kind: word, term: "comprimido", translation: "comprimido", example: "Dos comprimidos al día." }
+  - { kind: phrase, term: "¿dónde le duele?", translation: "onde dói?", example: "Señor Ruiz, ¿dónde le duele?" }
+  - { kind: word, term: "cama", translation: "leito / cama", example: "La paciente de la cama cinco." }
+story:
+  title: "El relevo de la tarde"
+  lines:
+    - { speaker: "Marta", text: "Te hago el relevo. El paciente de la cama tres tiene dolor abdominal.", translation: "Vou te passar o plantão. O paciente do leito três tem dor abdominal." }
+    - { speaker: "Ana", text: "¿Le has dado algo?", translation: "Você deu algo para ele?" }
+    - { speaker: "Marta", text: "Sí, paracetamol a las dos. Le toca otra dosis a las diez.", translation: "Sim, paracetamol às duas. A próxima dose é às dez." }
+    - { speaker: "Ana", text: "¿Y la señora de la cama cinco?", translation: "E a senhora do leito cinco?" }
+    - { speaker: "Marta", text: "Tiene náuseas y está un poco mareada. Hay que vigilarla.", translation: "Está com náusea e um pouco tonta. Precisa ficar de olho." }
+    - { speaker: "Ana", text: "Vale. Le cambio el suero ahora.", translation: "Ok. Troco o soro dela agora." }
+lessons:
+  - title: "Sintomas"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["dolor", "dor"], ["náuseas", "náusea"], ["mareado", "com tontura"], ["paciente", "paciente internado"]], tags: [healthcare] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Señor Ruiz, ¿dónde le ___?" }, options: ["duele", "duelen", "dolor"], solution: { accepted: ["duele"] }, tags: [doler] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Me duele mucho el estómago." }, options: ["Me duele mucho el estómago.", "Me duele un poco el estómago.", "Me duele mucho la espalda."], solution: { index: 0 }, tags: [doler, listening] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'A cabeça dele dói':" }, options: ["Le duele la cabeza.", "Le duele su cabeza.", "Él duele la cabeza."], solution: { index: 0 }, commonErrorKeys: [article-possessive], tags: [doler] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ela está com náusea desde hoje de manhã." }, solution: { accepted: ["Tiene náuseas desde esta mañana."] }, tags: [healthcare] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Me siento mareado." }, solution: { accepted: ["Me siento mareado.", "Me siento mareada."] }, tags: [healthcare, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O senhor sente dor?" }, distractors: ["duele", "tienes"], solution: { accepted: ["¿Tiene dolor?"] }, tags: [healthcare] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, o que tem o paciente do leito três?" }, options: ["Dor abdominal", "Náusea", "Febre"], solution: { index: 0 }, tags: [reading] }
+  - title: "Medicação"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["comprimido", "comprimido (remédio)"], ["inyección", "injeção"], ["suero", "soro"], ["en ayunas", "em jejum"]], tags: [medication] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Un comprimido ___ ocho horas." }, options: ["cada", "de", "por"], solution: { accepted: ["cada"] }, tags: [posologia] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tómelo en ayunas." }, options: ["Tómelo en ayunas.", "Tómelo después de comer.", "Tómelo antes de dormir."], solution: { index: 0 }, tags: [posologia, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Dois comprimidos por dia, antes das refeições." }, solution: { accepted: ["Dos comprimidos al día, antes de las comidas."] }, tags: [posologia] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Efecto secundario' é…" }, options: ["efeito colateral", "segundo efeito do dia", "efeito retardado"], solution: { index: 0 }, tags: [medication] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le pongo una inyección." }, solution: { accepted: ["Le pongo una inyección."] }, tags: [medication, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Pode ter algum efeito colateral." }, distractors: ["puedes", "segundo"], solution: { accepted: ["Puede tener algún efecto secundario."] }, tags: [medication] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Le cambio el ___ ahora." }, options: ["suero", "suelo", "sueño"], solution: { accepted: ["suero"] }, tags: [medication] }
+  - title: "Plantão"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["turno", "plantão"], ["relevo", "passagem de plantão"], ["planta", "ala do hospital"], ["cama", "leito"]], tags: [shift] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Le ___ dado algo para el dolor? (tú)" }, options: ["has", "ha", "he"], solution: { accepted: ["has"] }, tags: [shift] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le toca otra dosis a las diez." }, options: ["Le toca otra dosis a las diez.", "Le toca otra dosis a las doce.", "Le tocó otra dosis a las diez."], solution: { index: 0 }, tags: [shift, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Trabajo en la planta de cardiología' quer dizer…" }, options: ["Trabalho na ala de cardiologia.", "Trabalho com plantas cardíacas.", "Trabalho no térreo da cardiologia."], solution: { index: 0 }, tags: [shift] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu plantão começa às sete." }, solution: { accepted: ["Mi turno empieza a las siete.", "Mi turno comienza a las siete."] }, tags: [shift] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hacemos el relevo a las tres." }, solution: { accepted: ["Hacemos el relevo a las tres.", "Hacemos el relevo a las 3."] }, tags: [shift, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Precisa ficar de olho nela." }, distractors: ["tiene", "vigilar"], solution: { accepted: ["Hay que vigilarla."] }, tags: [shift] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Sou a enfermeira de plantão." }, solution: { accepted: ["Soy la enfermera de turno.", "Soy la enfermera de guardia."] }, tags: [shift] }

@@ -1,0 +1,71 @@
+course: pt-es
+track: healthcare
+level: B1
+unit: 2
+status: reviewed
+title: "Ingreso y constantes"
+goal: "Consigo admitir um paciente, aferir sinais vitais e perguntar o histórico"
+grammar:
+  - key: desde-cuando
+    note: "Há quanto tempo: *¿Desde cuándo tiene el dolor?* — *Desde hace tres días* / *Desde el lunes*. Com presente, como em português."
+    contrast: "*Desde hace* + período (três dias); *desde* + ponto no tempo (segunda-feira)."
+  - key: usted-cortes
+    note: "Instrução educada: *¿Podría remangarse, por favor?*, *Ahora le tomo el pulso*, *Respire hondo*."
+    contrast: "*¿Podría…?* (condicional) é mais suave que *¿Puede…?*. Com paciente assustado, faz diferença."
+items:
+  - { kind: word, term: "constantes", translation: "sinais vitais", example: "Le tomo las constantes." }
+  - { kind: word, term: "pulso", translation: "pulso", example: "Ahora le tomo el pulso." }
+  - { kind: word, term: "saturación", translation: "saturação", example: "La saturación está en noventa y cinco." }
+  - { kind: word, term: "termómetro", translation: "termômetro", example: "Póngase el termómetro." }
+  - { kind: phrase, term: "presión arterial", translation: "pressão arterial", example: "Tiene la presión arterial alta." }
+  - { kind: word, term: "ingreso", translation: "internação / admissão", example: "Hacemos el ingreso del paciente." }
+  - { kind: phrase, term: "historia clínica", translation: "prontuário / histórico", example: "Lo apunto en la historia clínica." }
+  - { kind: word, term: "antecedentes", translation: "antecedentes", example: "¿Tiene antecedentes de diabetes?" }
+  - { kind: phrase, term: "¿desde cuándo?", translation: "desde quando?", example: "¿Desde cuándo tiene el dolor?" }
+  - { kind: phrase, term: "desde hace", translation: "há (tempo)", example: "Desde hace tres días." }
+  - { kind: word, term: "remangarse", translation: "arregaçar a manga", example: "¿Podría remangarse, por favor?" }
+  - { kind: phrase, term: "respire hondo", translation: "respire fundo", example: "Respire hondo y aguante." }
+  - { kind: word, term: "glucosa", translation: "glicose", example: "Le mido la glucosa." }
+  - { kind: word, term: "medicación", translation: "medicação", example: "¿Toma alguna medicación?" }
+  - { kind: word, term: "fumador", translation: "fumante", example: "¿Es usted fumador?" }
+  - { kind: word, term: "brazalete", translation: "pulseira de identificação", example: "Le pongo el brazalete." }
+story:
+  title: "Un ingreso por la noche"
+  lines:
+    - { speaker: "Ana", text: "Buenas noches, señora Pérez. Soy Ana, su enfermera. Le voy a tomar las constantes.", translation: "Boa noite, senhora Pérez. Sou a Ana, sua enfermeira. Vou medir seus sinais vitais." }
+    - { speaker: "Ana", text: "¿Podría remangarse, por favor?", translation: "A senhora poderia arregaçar a manga, por favor?" }
+    - { speaker: "Paciente", text: "Claro. ¿Está bien la presión?", translation: "Claro. A pressão está boa?" }
+    - { speaker: "Ana", text: "Un poco alta. ¿Desde cuándo tiene el dolor de pecho?", translation: "Um pouco alta. Desde quando a senhora tem a dor no peito?" }
+    - { speaker: "Paciente", text: "Desde hace dos días.", translation: "Faz dois dias." }
+    - { speaker: "Ana", text: "¿Toma alguna medicación? ¿Tiene antecedentes de corazón?", translation: "Toma algum remédio? Tem histórico de problema cardíaco?" }
+lessons:
+  - title: "Sinais vitais"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["constantes", "sinais vitais"], ["pulso", "batimentos"], ["saturación", "saturação"], ["glucosa", "glicose"]], tags: [vitals] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ahora le ___ el pulso." }, options: ["tomo", "toma", "tomas"], solution: { accepted: ["tomo"] }, tags: [vitals] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La saturación está en noventa y cinco." }, options: ["La saturación está en noventa y cinco.", "La saturación está en ochenta y cinco.", "La saturación está en noventa y nueve."], solution: { index: 0 }, tags: [vitals, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ela tem a pressão arterial alta." }, solution: { accepted: ["Tiene la presión arterial alta.", "Tiene la tensión alta."] }, tags: [vitals] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Le tomo las constantes' significa…" }, options: ["Vou medir seus sinais vitais.", "Vou pegar suas coisas.", "Vou anotar seus dados constantes."], solution: { index: 0 }, tags: [vitals] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Respire hondo y aguante." }, solution: { accepted: ["Respire hondo y aguante."] }, tags: [vitals, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Coloque o termômetro, por favor." }, distractors: ["pon", "pulso"], solution: { accepted: ["Póngase el termómetro, por favor."] }, tags: [vitals] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿___ remangarse, por favor? (poderia)" }, options: ["Podría", "Puede que", "Pudo"], solution: { accepted: ["Podría"] }, tags: [usted-cortes] }
+  - title: "Admissão"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["ingreso", "internação"], ["historia clínica", "prontuário"], ["antecedentes", "histórico"], ["brazalete", "pulseira"]], tags: [admission] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Tiene antecedentes de diabetes?" }, options: ["¿Tiene antecedentes de diabetes?", "¿Tiene diabetes desde hace años?", "¿Tiene análisis de diabetes?"], solution: { index: 0 }, tags: [admission, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor toma algum remédio?" }, solution: { accepted: ["¿Toma alguna medicación?", "¿Toma algún medicamento?"] }, tags: [admission] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Perguntar se o paciente fuma:" }, options: ["¿Es usted fumador?", "¿Está usted fumando?", "¿Fuma usted ahora?"], solution: { index: 0 }, tags: [admission] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Lo apunto en la ___ clínica." }, options: ["historia", "historial de", "receta"], solution: { accepted: ["historia"] }, tags: [admission] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le pongo el brazalete." }, solution: { accepted: ["Le pongo el brazalete."] }, tags: [admission, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fazemos a admissão do paciente agora." }, distractors: ["ingresa", "cama"], solution: { accepted: ["Hacemos el ingreso del paciente ahora."] }, tags: [admission] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, como está a pressão da paciente?" }, options: ["Um pouco alta", "Normal", "Baixa"], solution: { index: 0 }, tags: [reading] }
+  - title: "Sintomas e tempo"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿___ cuándo tiene el dolor?" }, options: ["Desde", "Hace", "Por"], solution: { accepted: ["Desde"] }, tags: [desde-cuando] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tengo fiebre desde ___ tres días." }, options: ["hace", "de", "los"], solution: { accepted: ["hace"] }, tags: [desde-cuando] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estou com tosse desde segunda':" }, options: ["Tengo tos desde el lunes.", "Tengo tos desde hace el lunes.", "Tuve tos desde el lunes."], solution: { index: 0 }, tags: [desde-cuando] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Desde hace dos días." }, options: ["Desde hace dos días.", "Desde hace doce días.", "Hace dos días."], solution: { index: 0 }, tags: [desde-cuando, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Desde quando a senhora tem a dor no peito?" }, solution: { accepted: ["¿Desde cuándo tiene el dolor de pecho?", "¿Desde cuándo tiene dolor en el pecho?"] }, tags: [desde-cuando] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le mido la glucosa." }, solution: { accepted: ["Le mido la glucosa."] }, tags: [vitals, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tenho tontura há uma semana." }, distractors: ["hago", "tuve"], solution: { accepted: ["Tengo mareos desde hace una semana."] }, tags: [desde-cuando] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Respire fundo, por favor." }, solution: { accepted: ["Respire hondo, por favor."] }, tags: [usted-cortes] }
