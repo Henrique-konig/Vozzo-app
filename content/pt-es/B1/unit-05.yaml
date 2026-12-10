@@ -1,0 +1,158 @@
+course: pt-es
+level: B1
+unit: 5
+status: reviewed
+title: "Si fuera rico…"
+goal: "Consigo falar de desejos, hipóteses e dar conselhos"
+grammar:
+  - key: condicional
+    note: "Condicional: infinitivo + *-ía*: *viajaría*, *comería*. Irregulares: *haría*, *tendría*, *podría*, *diría*."
+    contrast: "Igual ao futuro do pretérito: *viajaría* = viajaria."
+  - key: si-imperfecto-subjuntivo
+    note: "Hipótese: *Si + imperfeito do subjuntivo, condicional*: *Si tuviera dinero, viajaría*."
+    contrast: "Português: 'se eu tivesse'. Espanhol: *si tuviera* (ou *tuviese*). Nunca *si tendría*."
+  - key: consejos
+    note: "Conselho: *Yo que tú, + condicional*: *Yo que tú, descansaría*. Ou *Deberías dormir más*."
+    contrast: "'Se eu fosse você' = *yo que tú* ou *si yo fuera tú*."
+items:
+  - { kind: word, term: "viajaría", translation: "viajaria", example: "Viajaría por todo el mundo." }
+  - { kind: word, term: "tuviera", translation: "tivesse", example: "Si tuviera tiempo, estudiaría más." }
+  - { kind: word, term: "fuera", translation: "fosse", example: "Si fuera rico, compraría una casa." }
+  - { kind: word, term: "podría", translation: "poderia", example: "¿Podría ayudarme?" }
+  - { kind: word, term: "debería", translation: "deveria", example: "Deberías dormir más." }
+  - { kind: phrase, term: "yo que tú", translation: "se eu fosse você", example: "Yo que tú, no iría." }
+  - { kind: word, term: "lotería", translation: "loteria", example: "Si me tocara la lotería…" }
+  - { kind: word, term: "sueño", translation: "sonho / sono", example: "Mi sueño es vivir en la playa." }
+  - { kind: word, term: "ahorrar", translation: "economizar", example: "Deberías ahorrar más." }
+  - { kind: word, term: "me encantaría", translation: "eu adoraria", example: "Me encantaría conocer Perú." }
+  - { kind: word, term: "haría", translation: "faria", example: "¿Qué harías tú?" }
+story:
+  title: "La lotería"
+  lines:
+    - { speaker: "Leo", text: "¿Qué harías si te tocara la lotería?", translation: "O que você faria se ganhasse na loteria?" }
+    - { speaker: "Ana", text: "Viajaría por todo el mundo. Me encantaría conocer Perú.", translation: "Viajaria pelo mundo todo. Adoraria conhecer o Peru." }
+    - { speaker: "Leo", text: "Yo compraría una casa en la playa.", translation: "Eu compraria uma casa na praia." }
+    - { speaker: "Ana", text: "Pero no juegas nunca… Yo que tú, ahorraría.", translation: "Mas você nunca joga… Se eu fosse você, economizaria." }
+    - { speaker: "Leo", text: "¡Bueno, soñar es gratis!", translation: "Bom, sonhar é de graça!" }
+lessons:
+  - title: "Eu faria"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Yo ___ por todo el mundo. (viajar)" }
+        options: ["viajaría", "viajaré", "viajaba"]
+        solution: { accepted: ["viajaría"] }
+        tags: [condicional]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Condicional de *hacer* (tú):" }
+        options: ["harías", "hacerías", "hicieras"]
+        solution: { index: 0 }
+        tags: [condicional]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["podría", "poderia"], ["debería", "deveria"], ["haría", "faria"], ["viajaría", "viajaria"]]
+        tags: [condicional]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O senhor poderia me ajudar?" }
+        solution: { accepted: ["¿Podría ayudarme?", "¿Me podría ayudar?"] }
+        tags: [condicional]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Me encantaría conocer Perú." }
+        solution: { accepted: ["Me encantaría conocer Perú."] }
+        tags: [condicional, listening]
+  - title: "Se eu tivesse"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Se eu tivesse tempo, estudaria mais\":" }
+        options: ["Si tuviera tiempo, estudiaría más.", "Si tendría tiempo, estudiaría más.", "Si tengo tiempo, estudiaría más."]
+        solution: { index: 0 }
+        explanation: "Depois de *si* nunca vem condicional: *si tuviera*."
+        tags: [si-clauses]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Si ___ rico, compraría una casa. (ser, yo)" }
+        options: ["fuera", "sería", "era"]
+        solution: { accepted: ["fuera"] }
+        tags: [si-clauses]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "O que você faria se ganhasse na loteria?" }
+        distractors: ["haces", "tocaría"]
+        solution: { accepted: ["¿Qué harías si te tocara la lotería?"] }
+        tags: [si-clauses]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Si fuera rico, ayudaría a mi familia." }
+        options: ["Si fuera rico, ayudaría a mi familia.", "Si soy rico, ayudo a mi familia.", "Si fuera rico, viajaría con mi familia."]
+        solution: { index: 0 }
+        tags: [si-clauses, listening]
+  - title: "Conselhos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Se eu fosse você, não iria\":" }
+        options: ["Yo que tú, no iría.", "Yo como tú, no iría.", "Si yo era tú, no iría."]
+        solution: { index: 0 }
+        tags: [consejos]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ dormir más. (deber, tú)" }
+        options: ["Deberías", "Debes de", "Deberás"]
+        solution: { accepted: ["Deberías"] }
+        tags: [consejos]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Você deveria economizar mais." }
+        solution: { accepted: ["Deberías ahorrar más.", "Debería ahorrar más."] }
+        tags: [consejos]
+  - title: "Sonhos"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Tengo sueño\" significa:" }
+        options: ["Estou com sono.", "Tenho um sonho.", "Estou sonhando."]
+        solution: { index: 0 }
+        explanation: "*sueño* = sono e também sonho. Contexto decide."
+        tags: [vocabulary]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que o Leo compraria?" }
+        options: ["Uma casa na praia", "Uma viagem ao Peru", "Um carro"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meu sonho é morar na praia." }
+        solution: { accepted: ["Mi sueño es vivir en la playa."] }
+        tags: [vocabulary]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Se eu tivesse dinheiro, viajaria pelo mundo." }
+        solution: { accepted: ["Si tuviera dinero, viajaría por el mundo.", "Si tuviese dinero, viajaría por el mundo.", "Si tuviera dinero, viajaría por todo el mundo."] }
+        tags: [si-clauses]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Si tuviera tiempo, estudiaría más." }
+        solution: { accepted: ["Si tuviera tiempo, estudiaría más."] }
+        tags: [si-clauses, listening]

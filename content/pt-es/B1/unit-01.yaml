@@ -1,0 +1,163 @@
+course: pt-es
+level: B1
+unit: 1
+status: reviewed
+title: "Trabajo y profesión"
+goal: "Consigo falar do meu trabalho, experiência e de uma entrevista"
+grammar:
+  - key: preterito-perfecto
+    note: "Pretérito perfeito composto: *he trabajado*, *has estudiado*, *ha sido*. Na Espanha é o passado de 'hoje/este ano'; na América Latina usa-se mais o indefinido."
+    contrast: "Português não tem esse tempo assim: 'tenho trabalhado' ≠ *he trabajado* (= trabalhei, já trabalhei)."
+  - key: llevar-tiempo
+    note: "Duração: *Llevo tres años en esta empresa* (estou há três anos)."
+    contrast: "'Estou há' vira *llevo*: *llevo dos años aquí*."
+  - key: se-impersonal
+    note: "*Se busca camarero* (procura-se garçom), *se necesita experiencia*."
+    contrast: "Igual ao português 'procura-se'. O verbo concorda: *se buscan camareros*."
+items:
+  - { kind: word, term: "empresa", translation: "empresa", example: "Trabajo en una empresa de tecnología." }
+  - { kind: word, term: "puesto", translation: "cargo / vaga", example: "Quiero el puesto de gerente." }
+  - { kind: word, term: "sueldo", translation: "salário", example: "El sueldo es bueno." }
+  - { kind: word, term: "jefe", translation: "chefe", example: "Mi jefe es muy exigente." }
+  - { kind: word, term: "compañero", translation: "colega", example: "Mis compañeros son simpáticos." }
+  - { kind: word, term: "entrevista", translation: "entrevista", example: "Mañana tengo una entrevista." }
+  - { kind: phrase, term: "currículum", translation: "currículo", example: "Le envío mi currículum." }
+  - { kind: phrase, term: "he trabajado", translation: "trabalhei / já trabalhei", example: "He trabajado en ventas." }
+  - { kind: phrase, term: "llevo", translation: "estou há", example: "Llevo tres años en esta empresa." }
+  - { kind: word, term: "experiencia", translation: "experiência", example: "Tengo experiencia en atención al cliente." }
+  - { kind: word, term: "despedir", translation: "demitir", example: "La empresa despidió a diez personas." }
+  - { kind: word, term: "contratar", translation: "contratar", example: "Van a contratar a dos personas." }
+story:
+  title: "La entrevista"
+  lines:
+    - { speaker: "Entrevistadora", text: "Hábleme de su experiencia.", translation: "Fale-me da sua experiência." }
+    - { speaker: "Leo", text: "He trabajado cinco años en ventas.", translation: "Trabalhei cinco anos em vendas." }
+    - { speaker: "Entrevistadora", text: "¿Y ahora dónde trabaja?", translation: "E agora onde o senhor trabalha?" }
+    - { speaker: "Leo", text: "Llevo dos años en una empresa de tecnología.", translation: "Estou há dois anos numa empresa de tecnologia." }
+    - { speaker: "Entrevistadora", text: "¿Por qué quiere este puesto?", translation: "Por que quer esta vaga?" }
+    - { speaker: "Leo", text: "Quiero aprender y crecer. Y el sueldo es mejor.", translation: "Quero aprender e crescer. E o salário é melhor." }
+lessons:
+  - title: "No trabalho"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["sueldo", "salário"], ["jefe", "chefe"], ["compañero", "colega"], ["puesto", "vaga"], ["despedir", "demitir"]]
+        tags: [work]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"La empresa despidió a diez personas\" significa:" }
+        options: ["A empresa demitiu dez pessoas.", "A empresa se despediu de dez pessoas.", "A empresa contratou dez pessoas."]
+        solution: { index: 0 }
+        explanation: "Falso amigo: *despedir* também é 'demitir'."
+        tags: [work, false-friends]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Eu trabalho numa empresa de tecnologia." }
+        solution: { accepted: ["Trabajo en una empresa de tecnología.", "Yo trabajo en una empresa de tecnología."] }
+        tags: [work]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Mi jefe es muy exigente." }
+        solution: { accepted: ["Mi jefe es muy exigente."] }
+        tags: [work, listening]
+  - title: "Já trabalhei"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Yo ___ trabajado en ventas." }
+        options: ["he", "ha", "has"]
+        solution: { accepted: ["he"] }
+        tags: [preterito-perfecto]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¿Alguna vez ___ vivido en otro país? (tú)" }
+        options: ["has", "he", "habéis"]
+        solution: { accepted: ["has"] }
+        tags: [preterito-perfecto]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Particípio de *escribir*:" }
+        options: ["escrito", "escribido", "escribo"]
+        solution: { index: 0 }
+        tags: [preterito-perfecto]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ela já enviou o currículo." }
+        distractors: ["he", "envió"]
+        solution: { accepted: ["Ya ha enviado el currículum."] }
+        tags: [preterito-perfecto]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "He trabajado en ventas." }
+        solution: { accepted: ["He trabajado en ventas."] }
+        tags: [preterito-perfecto, listening]
+  - title: "Há quanto tempo?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Estou há três anos nesta empresa\":" }
+        options: ["Llevo tres años en esta empresa.", "Estoy hace tres años en esta empresa.", "Hay tres años que estoy aquí empresa."]
+        solution: { index: 0 }
+        tags: [llevar-tiempo]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ana ___ dos años estudiando español." }
+        options: ["lleva", "llevo", "está"]
+        solution: { accepted: ["lleva"] }
+        tags: [llevar-tiempo]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Estou há dois anos aqui." }
+        solution: { accepted: ["Llevo dos años aquí."] }
+        tags: [llevar-tiempo]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Anúncio: \"Se busca camarero con experiencia\". O que procuram?" }
+        options: ["Garçom com experiência", "Camareira de hotel", "Cozinheiro sem experiência"]
+        solution: { index: 0 }
+        tags: [se-impersonal]
+  - title: "A entrevista"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["entrevista", "entrevista de emprego"], ["currículum", "currículo"], ["contratar", "contratar alguém"], ["experiencia", "experiência"]]
+        tags: [work]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Amanhã tenho uma entrevista." }
+        solution: { accepted: ["Mañana tengo una entrevista."] }
+        tags: [work]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, por que o Leo quer a vaga?" }
+        options: ["Quer aprender, crescer e ganhar mais", "Foi demitido", "Não gosta do chefe"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Tenho experiência em atendimento ao cliente." }
+        solution: { accepted: ["Tengo experiencia en atención al cliente."] }
+        tags: [work]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Llevo tres años en esta empresa." }
+        solution: { accepted: ["Llevo tres años en esta empresa.", "Llevo 3 años en esta empresa."] }
+        tags: [llevar-tiempo, listening]
