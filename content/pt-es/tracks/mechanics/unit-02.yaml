@@ -1,0 +1,71 @@
+course: pt-es
+track: mechanics
+level: B1
+unit: 2
+status: reviewed
+title: "Bajo el capó"
+goal: "Consigo descrever ruídos e vazamentos e explicar o reparo ao cliente"
+grammar:
+  - key: suena-a
+    note: "Descrever sintoma: *Suena a la correa* (parece barulho da correia), *Huele a quemado* (cheira a queimado), *Parece que el embrague patina*."
+    contrast: "Em português 'cheira a queimado' e 'parece a correia'. Em espanhol *oler a* e *sonar a* levam *a*: *huele a gasolina*."
+  - key: se-tiene-que
+    note: "O que precisa de troca, sem dizer quem faz: *La correa se tiene que cambiar*, *Hay que rellenar el refrigerante*."
+    contrast: "*Se tiene que* = impessoal. *Tiene que* sozinho tem sujeito: *El cliente tiene que volver mañana*."
+items:
+  - { kind: word, term: "capó", translation: "capô", example: "Abre el capó, por favor." }
+  - { kind: word, term: "correa", translation: "correia", example: "La correa está agrietada." }
+  - { kind: word, term: "bujía", translation: "vela de ignição", example: "Hay que cambiar las bujías." }
+  - { kind: word, term: "radiador", translation: "radiador", example: "El radiador pierde agua." }
+  - { kind: word, term: "refrigerante", translation: "líquido de arrefecimento", example: "Falta refrigerante." }
+  - { kind: phrase, term: "líquido de frenos", translation: "fluido de freio", example: "El líquido de frenos está bajo." }
+  - { kind: word, term: "embrague", translation: "embreagem", example: "El embrague patina." }
+  - { kind: word, term: "manguera", translation: "mangueira", example: "La manguera está rota." }
+  - { kind: word, term: "gotea", translation: "pinga", example: "Gotea aceite debajo del motor." }
+  - { kind: phrase, term: "huele a quemado", translation: "cheira a queimado", example: "Al subir la cuesta, huele a quemado." }
+  - { kind: phrase, term: "suena a", translation: "parece (som de)", example: "Suena a la correa." }
+  - { kind: word, term: "sobrecalentarse", translation: "superaquecer", example: "El motor se sobrecalienta en el tráfico." }
+  - { kind: phrase, term: "nivel del aceite", translation: "nível do óleo", example: "Revisa el nivel del aceite." }
+  - { kind: word, term: "rellenar", translation: "completar (fluido)", example: "Hay que rellenar el refrigerante." }
+  - { kind: word, term: "junta", translation: "junta (vedação)", example: "La junta de la tapa pierde aceite." }
+  - { kind: word, term: "patina", translation: "patina", example: "El embrague patina al subir." }
+story:
+  title: "La furgoneta caliente"
+  lines:
+    - { speaker: "Cliente", text: "La furgoneta se sobrecalienta en el tráfico.", translation: "A van superaquece no trânsito." }
+    - { speaker: "Mecánico", text: "Abre el capó, voy a mirar.", translation: "Abre o capô, vou olhar." }
+    - { speaker: "Mecánico", text: "Falta refrigerante, y la manguera de abajo gotea.", translation: "Falta líquido de arrefecimento, e a mangueira de baixo pinga." }
+    - { speaker: "Cliente", text: "¿Y ese ruido al arrancar?", translation: "E esse barulho ao ligar?" }
+    - { speaker: "Mecánico", text: "Suena a la correa. Está agrietada; se tiene que cambiar.", translation: "Parece a correia. Está rachada; precisa trocar." }
+    - { speaker: "Cliente", text: "Vale, cámbiela. Mañana necesito la furgoneta.", translation: "Tá, troque. Amanhã preciso da van." }
+lessons:
+  - title: "Motor e fluidos"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["capó", "capô"], ["correa", "correia"], ["bujía", "vela de ignição"], ["embrague", "embreagem"]], tags: [engine] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "'Refrigerante', na oficina, é…" }, options: ["líquido de arrefecimento", "refrigerante de beber", "ar-condicionado"], solution: { index: 0 }, explanation: "Falso amigo: o 'refri' de beber é *refresco*.", tags: [engine, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Revisa el nivel del aceite." }, options: ["Revisa el nivel del aceite.", "Revisa el nivel del agua.", "Rellena el nivel del aceite."], solution: { index: 0 }, tags: [engine, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "El líquido de ___ está bajo." }, options: ["frenos", "freno de", "frenar"], solution: { accepted: ["frenos"] }, tags: [engine] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["radiador", "radiador do motor"], ["manguera", "mangueira"], ["junta", "vedação"], ["rellenar", "completar"]], tags: [engine] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Abre o capô, por favor." }, solution: { accepted: ["Abre el capó, por favor.", "Abra el capó, por favor."] }, tags: [engine] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay que cambiar las bujías." }, solution: { accepted: ["Hay que cambiar las bujías."] }, tags: [engine, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "O radiador perde água." }, distractors: ["aceite", "pierden"], solution: { accepted: ["El radiador pierde agua."] }, tags: [engine] }
+  - title: "Ruídos e vazamentos"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Cheira a queimado':" }, options: ["Huele a quemado.", "Huele de quemado.", "Huele quemado a."], solution: { index: 0 }, tags: [symptoms] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ese ruido ___ a la correa." }, options: ["suena", "huele", "oye"], solution: { accepted: ["suena"] }, tags: [symptoms] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Gotea aceite debajo del motor." }, options: ["Gotea aceite debajo del motor.", "Golpea algo debajo del motor.", "Gotea agua encima del motor."], solution: { index: 0 }, tags: [symptoms, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'El embrague patina' quer dizer…" }, options: ["A embreagem está patinando.", "A embreagem está dura.", "A embreagem quebrou."], solution: { index: 0 }, tags: [symptoms] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O motor superaquece no trânsito." }, solution: { accepted: ["El motor se sobrecalienta en el tráfico."] }, items: ["sobrecalentarse"], tags: [symptoms] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "La junta de la tapa ___ aceite." }, options: ["pierde", "gotean", "huele"], solution: { accepted: ["pierde"] }, tags: [symptoms] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Al subir la cuesta, huele a quemado." }, solution: { accepted: ["Al subir la cuesta, huele a quemado."] }, tags: [symptoms, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A embreagem patina na subida." }, distractors: ["patinan", "frena"], solution: { accepted: ["El embrague patina al subir."] }, tags: [symptoms] }
+  - title: "Explicando o reparo"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Forma impessoal de 'a correia precisa ser trocada':" }, options: ["La correa se tiene que cambiar.", "La correa tiene cambiar.", "La correa se hay que cambiar."], solution: { index: 0 }, tags: [repair] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Hay que ___ el refrigerante." }, options: ["rellenar", "rellena", "relleno de"], solution: { accepted: ["rellenar"] }, tags: [repair] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La correa está agrietada; se tiene que cambiar." }, options: ["La correa está agrietada; se tiene que cambiar.", "La correa está apretada; se tiene que cambiar.", "La correa está agrietada; no hay que cambiarla."], solution: { index: 0 }, tags: [repair, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mangueira está rasgada e precisa trocar." }, solution: { accepted: ["La manguera está rota y hay que cambiarla.", "La manguera está rota y se tiene que cambiar."] }, tags: [repair] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Qual tem sujeito claro (não impessoal)?" }, options: ["El cliente tiene que volver mañana.", "Se tiene que cambiar el filtro.", "Hay que rellenar el aceite."], solution: { index: 0 }, tags: [repair] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Falta refrigerante y el motor se ___." }, options: ["sobrecalienta", "sobrecalentar", "calienta de"], solution: { accepted: ["sobrecalienta"] }, tags: [repair] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El líquido de frenos está bajo." }, solution: { accepted: ["El líquido de frenos está bajo."] }, tags: [repair, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Falta líquido de arrefecimento e a mangueira pinga." }, distractors: ["golpea", "sobra"], solution: { accepted: ["Falta refrigerante y la manguera gotea."] }, tags: [repair] }

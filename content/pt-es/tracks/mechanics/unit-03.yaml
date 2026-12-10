@@ -1,0 +1,72 @@
+course: pt-es
+track: mechanics
+level: B2
+unit: 3
+status: reviewed
+title: "Diagnosis y garantía"
+goal: "Consigo ler código de falha, explicar o diagnóstico e negociar garantia e peças"
+grammar:
+  - key: pasiva-informe
+    note: "Relatório de serviço: *Se ha borrado el código*, *La bobina ha sido sustituida*, *El coche se está probando ahora*."
+    contrast: "Na fala, a passiva com *se* (*se ha cambiado*) é bem mais comum que *ha sido cambiado*. No papel, as duas aparecem."
+  - key: a-no-ser-que
+    note: "Condição de garantia: *Está cubierto, a no ser que el daño venga de un golpe*; *siempre que guarde la factura*. As duas pedem subjuntivo."
+    contrast: "Português 'a não ser que venha' também usa subjuntivo. Erro comum: *siempre que guarda* — o certo é *siempre que guarde*."
+items:
+  - { kind: phrase, term: "código de error", translation: "código de falha", example: "La máquina da un código de error del sensor." }
+  - { kind: phrase, term: "máquina de diagnosis", translation: "scanner de diagnóstico", example: "Lo conectamos a la máquina de diagnosis." }
+  - { kind: word, term: "centralita", translation: "central eletrônica (ECU)", example: "La centralita guarda los errores." }
+  - { kind: word, term: "sensor", translation: "sensor", example: "El sensor de oxígeno falla." }
+  - { kind: word, term: "sustituir", translation: "substituir", example: "Hemos sustituido la bobina." }
+  - { kind: word, term: "borrar", translation: "apagar (código)", example: "Se ha borrado el código de error." }
+  - { kind: word, term: "garantía", translation: "garantia", example: "La pieza está en garantía." }
+  - { kind: word, term: "cubierto", translation: "coberto", example: "El daño no está cubierto." }
+  - { kind: phrase, term: "a no ser que", translation: "a não ser que", example: "Está cubierto, a no ser que sea por un golpe." }
+  - { kind: phrase, term: "siempre que", translation: "desde que", example: "Lo cubrimos siempre que guarde la factura." }
+  - { kind: word, term: "factura", translation: "nota fiscal / fatura", example: "Guarde la factura." }
+  - { kind: phrase, term: "recambio original", translation: "peça original", example: "Solo usamos recambio original." }
+  - { kind: word, term: "desgaste", translation: "desgaste", example: "El desgaste normal no entra en la garantía." }
+  - { kind: word, term: "bobina", translation: "bobina de ignição", example: "La bobina del cilindro dos falla." }
+  - { kind: word, term: "fallo", translation: "falha", example: "Hay un fallo intermitente." }
+  - { kind: phrase, term: "de segunda mano", translation: "usado / de segunda mão", example: "Puedo ponerle una pieza de segunda mano." }
+story:
+  title: "La luz del motor"
+  lines:
+    - { speaker: "Cliente", text: "Se encendió la luz del motor otra vez.", translation: "A luz do motor acendeu de novo." }
+    - { speaker: "Mecánica", text: "Lo conectamos a la máquina de diagnosis. Da un fallo en la bobina del cilindro dos.", translation: "Ligamos no scanner. Dá falha na bobina do cilindro dois." }
+    - { speaker: "Cliente", text: "¿Eso entra en la garantía?", translation: "Isso entra na garantia?" }
+    - { speaker: "Mecánica", text: "Sí, siempre que tenga la factura de la última revisión.", translation: "Sim, desde que o senhor tenha a nota da última revisão." }
+    - { speaker: "Mecánica", text: "Hemos sustituido la bobina y se ha borrado el código.", translation: "Substituímos a bobina e o código foi apagado." }
+    - { speaker: "Cliente", text: "Perfecto. ¿Y si vuelve a pasar?", translation: "Perfeito. E se acontecer de novo?" }
+    - { speaker: "Mecánica", text: "Vuelva y lo miramos sin coste, a no ser que sea otro problema.", translation: "Volte e olhamos sem custo, a não ser que seja outro problema." }
+lessons:
+  - title: "Código de falha"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["centralita", "central eletrônica"], ["sensor", "sensor do motor"], ["bobina", "bobina de ignição"], ["fallo", "falha"]], tags: [diagnosis] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Máquina de diagnosis' é…" }, options: ["o scanner que lê os códigos", "a máquina de lavar peças", "o elevador da oficina"], solution: { index: 0 }, tags: [diagnosis] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La máquina da un código de error del sensor." }, options: ["La máquina da un código de error del sensor.", "La máquina da un código de error del motor.", "La máquina no da ningún código de error."], solution: { index: 0 }, tags: [diagnosis, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "La ___ guarda los errores." }, options: ["centralita", "bobina", "factura"], solution: { accepted: ["centralita"] }, tags: [diagnosis] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O sensor de oxigênio falha." }, solution: { accepted: ["El sensor de oxígeno falla."] }, tags: [diagnosis] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Un fallo intermitente' é uma falha que…" }, options: ["aparece e some", "nunca aparece", "acontece sempre"], solution: { index: 0 }, tags: [diagnosis] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo conectamos a la máquina de diagnosis." }, solution: { accepted: ["Lo conectamos a la máquina de diagnosis."] }, tags: [diagnosis, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A bobina do cilindro dois falha." }, distractors: ["fallo", "fallan"], solution: { accepted: ["La bobina del cilindro dos falla."] }, tags: [diagnosis] }
+  - title: "Relatório do serviço"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'O código foi apagado' (mais comum na fala):" }, options: ["Se ha borrado el código.", "El código se borrado ha.", "Ha borrado el código se."], solution: { index: 0 }, items: ["borrar"], tags: [report] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Hemos ___ la bobina." }, options: ["sustituido", "sustituida", "sustituir"], solution: { accepted: ["sustituido"] }, explanation: "Com *haber* o particípio não concorda: *hemos sustituido*. Com *ser* concorda: *la bobina ha sido sustituida*.", items: ["sustituir"], tags: [report] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La bobina ha sido sustituida." }, options: ["La bobina ha sido sustituida.", "La bobina no ha sido sustituida.", "La bomba ha sido sustituida."], solution: { index: 0 }, tags: [report, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O carro está sendo testado agora." }, solution: { accepted: ["El coche se está probando ahora.", "El coche está siendo probado ahora.", "Se está probando el coche ahora."] }, tags: [report] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Solo usamos recambio original' quer dizer…" }, options: ["Só usamos peça original.", "Só trocamos o original.", "Só usamos peça usada."], solution: { index: 0 }, items: ["recambio original"], tags: [report] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se ___ borrado el código de error." }, options: ["ha", "han", "es"], solution: { accepted: ["ha"] }, tags: [report] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Se ha borrado el código de error." }, solution: { accepted: ["Se ha borrado el código de error."] }, tags: [report, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Posso colocar uma peça usada." }, distractors: ["original", "segundo"], solution: { accepted: ["Puedo ponerle una pieza de segunda mano."] }, tags: [report] }
+  - title: "Garantia"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Complete: 'Lo cubrimos siempre que ___ la factura.'" }, options: ["guarde", "guarda", "guardará"], solution: { index: 0 }, tags: [warranty] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Está cubierto, a no ser que ___ por un golpe." }, options: ["sea", "es", "fue"], solution: { accepted: ["sea"] }, tags: [warranty] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El desgaste normal no entra en la garantía." }, options: ["El desgaste normal no entra en la garantía.", "El desgaste normal entra en la garantía.", "El daño normal no entra en la garantía."], solution: { index: 0 }, tags: [warranty, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El daño no está cubierto' significa…" }, options: ["A garantia não paga o dano.", "O dano está escondido.", "O dano foi consertado."], solution: { index: 0 }, tags: [warranty] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "A peça está na garantia, desde que o senhor guarde a nota." }, solution: { accepted: ["La pieza está en garantía, siempre que guarde la factura.", "La pieza está en garantía siempre que guarde la factura."] }, tags: [warranty] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Vuelva y lo miramos sin coste, a no ser que ___ otro problema." }, options: ["sea", "es", "será"], solution: { accepted: ["sea"] }, tags: [warranty] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Lo cubrimos siempre que guarde la factura." }, solution: { accepted: ["Lo cubrimos siempre que guarde la factura."] }, tags: [warranty, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Está coberto, a não ser que seja por uma batida." }, distractors: ["es", "siempre"], solution: { accepted: ["Está cubierto, a no ser que sea por un golpe."] }, tags: [warranty] }
