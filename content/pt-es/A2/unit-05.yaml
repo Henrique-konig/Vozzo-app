@@ -1,0 +1,156 @@
+course: pt-es
+level: A2
+unit: 5
+status: reviewed
+title: "La salud"
+goal: "Consigo dizer o que estou sentindo e entender o médico"
+grammar:
+  - key: doler
+    note: "*doler* funciona como *gustar*: *Me duele la cabeza*, *Me duelen los pies*."
+    contrast: "Em português 'estou com dor de cabeça'. Em espanhol: *me duele la cabeza* (a cabeça me dói)."
+  - key: tener-que
+    note: "Obrigação: *tener que* + infinitivo. *Tienes que descansar*."
+    contrast: "Igual ao português 'ter que', só muda o verbo: *tengo que*."
+  - key: estar-feelings
+    note: "Estado físico usa *estar*: *Estoy cansado*, *Estoy resfriado*. *Tengo fiebre* (febre)."
+    contrast: "'Estou com febre' = *tengo fiebre*: com *tener*."
+items:
+  - { kind: word, term: "cabeza", translation: "cabeça", example: "Me duele la cabeza." }
+  - { kind: word, term: "estómago", translation: "estômago", example: "Me duele el estómago." }
+  - { kind: word, term: "garganta", translation: "garganta", example: "Me duele la garganta." }
+  - { kind: word, term: "fiebre", translation: "febre", example: "Tengo fiebre." }
+  - { kind: word, term: "tos", translation: "tosse", example: "Tengo tos desde ayer." }
+  - { kind: word, term: "resfriado", translation: "resfriado", example: "Estoy resfriado." }
+  - { kind: phrase, term: "me duele", translation: "me dói / estou com dor", example: "Me duele la espalda." }
+  - { kind: word, term: "médico", translation: "médico", example: "Tengo que ir al médico." }
+  - { kind: word, term: "farmacia", translation: "farmácia", example: "La farmacia está abierta." }
+  - { kind: word, term: "pastilla", translation: "comprimido", example: "Tome una pastilla cada ocho horas." }
+  - { kind: word, term: "descansar", translation: "descansar", example: "Tienes que descansar." }
+  - { kind: word, term: "cansado", translation: "cansado", example: "Estoy muy cansado." }
+story:
+  title: "En el médico"
+  lines:
+    - { speaker: "Médica", text: "Buenos días. ¿Qué le pasa?", translation: "Bom dia. O que o senhor tem?" }
+    - { speaker: "Diego", text: "Me duele la garganta y tengo fiebre.", translation: "Estou com dor de garganta e febre." }
+    - { speaker: "Médica", text: "¿Desde cuándo?", translation: "Desde quando?" }
+    - { speaker: "Diego", text: "Desde ayer. Y tengo un poco de tos.", translation: "Desde ontem. E estou com um pouco de tosse." }
+    - { speaker: "Médica", text: "Es un resfriado. Tome una pastilla cada ocho horas y descanse.", translation: "É um resfriado. Tome um comprimido a cada oito horas e descanse." }
+lessons:
+  - title: "O corpo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["cabeza", "cabeça"], ["estómago", "estômago"], ["fiebre", "febre"], ["tos", "tosse"]]
+        tags: [health]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Pastilla\" na farmácia é…" }
+        options: ["comprimido", "pastilha de menta", "pasta"]
+        solution: { index: 0 }
+        tags: [health]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Tengo fiebre." }
+        options: ["Tengo fiebre.", "Tengo frío.", "Tengo hambre."]
+        solution: { index: 0 }
+        tags: [health, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Estou resfriado." }
+        solution: { accepted: ["Estoy resfriado.", "Estoy resfriada."] }
+        tags: [health]
+  - title: "Me dói"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Estou com dor de cabeça\":" }
+        options: ["Me duele la cabeza.", "Tengo dolor la cabeza.", "Duelo la cabeza."]
+        solution: { index: 0 }
+        tags: [doler]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Me ___ los pies." }
+        options: ["duelen", "duele", "dolen"]
+        solution: { accepted: ["duelen"] }
+        tags: [doler]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Me ___ el estómago." }
+        options: ["duele", "duelen", "dolo"]
+        solution: { accepted: ["duele"] }
+        tags: [doler]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Estou com dor de garganta e febre." }
+        distractors: ["duelen", "estoy"]
+        solution: { accepted: ["Me duele la garganta y tengo fiebre."] }
+        tags: [doler]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Me duele la espalda." }
+        solution: { accepted: ["Me duele la espalda."] }
+        tags: [doler, listening]
+  - title: "Conselhos"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Tienes ___ descansar." }
+        options: ["que", "de", "a"]
+        solution: { accepted: ["que"] }
+        tags: [tener-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu tenho que ir ao médico." }
+        solution: { accepted: ["Tengo que ir al médico.", "Yo tengo que ir al médico."] }
+        tags: [tener-que]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["farmacia", "farmácia"], ["pastilla", "comprimido"], ["resfriado", "gripado"], ["cansado", "exausto"]]
+        tags: [health]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Tome una pastilla cada ocho horas." }
+        options: ["Tome una pastilla cada ocho horas.", "Tome dos pastillas cada hora.", "Tome una pastilla a las ocho."]
+        solution: { index: 0 }
+        tags: [health, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que o Diego tem?" }
+        options: ["Um resfriado", "Dor de estômago", "Dor nas costas"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estou com tosse desde ontem." }
+        solution: { accepted: ["Tengo tos desde ayer."] }
+        tags: [health]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Estou muito cansado, tenho que descansar." }
+        solution: { accepted: ["Estoy muy cansado, tengo que descansar.", "Estoy muy cansada, tengo que descansar."] }
+        commonErrorKeys: [muy-mucho]
+        tags: [tener-que]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "La farmacia está abierta." }
+        solution: { accepted: ["La farmacia está abierta."] }
+        tags: [health, listening]

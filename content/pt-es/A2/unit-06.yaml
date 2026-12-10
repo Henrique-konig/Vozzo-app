@@ -1,0 +1,156 @@
+course: pt-es
+level: A2
+unit: 6
+status: reviewed
+title: "Mi casa"
+goal: "Consigo descrever minha casa e onde as coisas estão"
+grammar:
+  - key: hay-estar
+    note: "*hay* apresenta algo novo (*Hay un sofá en el salón*). *estar* localiza algo conhecido (*El sofá está en el salón*)."
+    contrast: "Em português ambos viram 'tem/está'. Regra: *hay* + um/uma/número; *está* + o/a."
+  - key: prepositions-place
+    note: "*encima de* (em cima), *debajo de* (embaixo), *dentro de* (dentro), *entre* (entre), *detrás de* (atrás)."
+    contrast: "Sempre com *de*: *encima de la mesa*."
+  - key: comparatives
+    note: "*más grande que*, *menos caro que*, *tan grande como*. Irregulares: *mejor*, *peor*, *mayor*, *menor*."
+    contrast: "'Maior' para tamanho é *más grande*. *mayor* é mais para idade."
+items:
+  - { kind: word, term: "piso", translation: "apartamento (Espanha) / andar", example: "Vivo en un piso pequeño." }
+  - { kind: word, term: "salón", translation: "sala", example: "El salón es grande." }
+  - { kind: word, term: "cocina", translation: "cozinha", example: "La cocina tiene ventana." }
+  - { kind: word, term: "dormitorio", translation: "quarto", example: "Hay dos dormitorios." }
+  - { kind: word, term: "baño", translation: "banheiro", example: "El baño está al fondo." }
+  - { kind: word, term: "alquiler", translation: "aluguel", example: "El alquiler es caro." }
+  - { kind: phrase, term: "encima de", translation: "em cima de", example: "Las llaves están encima de la mesa." }
+  - { kind: phrase, term: "debajo de", translation: "embaixo de", example: "El gato está debajo de la cama." }
+  - { kind: word, term: "mesa", translation: "mesa", example: "La mesa es de madera." }
+  - { kind: word, term: "cama", translation: "cama", example: "La cama es cómoda." }
+  - { kind: word, term: "vecino", translation: "vizinho", example: "Mi vecino es simpático." }
+  - { kind: word, term: "mejor", translation: "melhor", example: "Este piso es mejor." }
+story:
+  title: "El piso nuevo"
+  lines:
+    - { speaker: "Ana", text: "¡Bienvenido a mi piso nuevo!", translation: "Bem-vindo ao meu apartamento novo!" }
+    - { speaker: "Diego", text: "¡Qué bonito! ¿Cuántos dormitorios hay?", translation: "Que bonito! Quantos quartos tem?" }
+    - { speaker: "Ana", text: "Hay dos dormitorios y un baño. El salón es más grande que el otro.", translation: "Tem dois quartos e um banheiro. A sala é maior que a do outro." }
+    - { speaker: "Diego", text: "¿Y el alquiler?", translation: "E o aluguel?" }
+    - { speaker: "Ana", text: "Es un poco caro, pero la cocina es mucho mejor.", translation: "É um pouco caro, mas a cozinha é muito melhor." }
+lessons:
+  - title: "Os cômodos"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["salón", "sala"], ["cocina", "cozinha"], ["dormitorio", "quarto"], ["baño", "banheiro"]]
+        tags: [home]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Na Espanha, \"piso\" é…" }
+        options: ["apartamento", "piscina", "pia"]
+        solution: { index: 0 }
+        tags: [home, false-friends]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Alquiler\" significa…" }
+        options: ["aluguel", "alicate", "alguém"]
+        solution: { index: 0 }
+        tags: [home]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Vivo en un piso pequeño." }
+        solution: { accepted: ["Vivo en un piso pequeño."] }
+        tags: [home, listening]
+  - title: "Hay ou está?"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ un sofá en el salón." }
+        options: ["Hay", "Está"]
+        solution: { accepted: ["Hay"] }
+        tags: [hay-estar]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "El sofá ___ en el salón." }
+        options: ["está", "hay"]
+        solution: { accepted: ["está"] }
+        tags: [hay-estar]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Quantos quartos tem?" }
+        distractors: ["tiene", "están"]
+        solution: { accepted: ["¿Cuántos dormitorios hay?"] }
+        tags: [hay-estar]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O banheiro fica no fundo." }
+        solution: { accepted: ["El baño está al fondo."] }
+        tags: [hay-estar]
+  - title: "Onde está?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["encima de", "em cima de"], ["debajo de", "embaixo de"], ["vecino", "vizinho"], ["mejor", "melhor"]]
+        tags: [prepositions]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "El gato está debajo ___ la cama." }
+        options: ["de", "en", "a"]
+        solution: { accepted: ["de"] }
+        tags: [prepositions]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Las llaves están encima de la mesa." }
+        options: ["Las llaves están encima de la mesa.", "Las llaves están debajo de la mesa.", "Las llaves están en la mesa."]
+        solution: { index: 0 }
+        tags: [prepositions, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "As chaves estão em cima da mesa." }
+        solution: { accepted: ["Las llaves están encima de la mesa."] }
+        tags: [prepositions]
+  - title: "Comparar"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "El salón es más grande ___ la cocina." }
+        options: ["que", "de", "como"]
+        solution: { accepted: ["que"] }
+        tags: [comparatives]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Este apartamento é melhor\":" }
+        options: ["Este piso es mejor.", "Este piso es más bueno.", "Este piso es mayor bueno."]
+        solution: { index: 0 }
+        tags: [comparatives]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Meu vizinho é tão simpático quanto você." }
+        solution: { accepted: ["Mi vecino es tan simpático como tú.", "Mi vecino es tan simpático como usted."] }
+        tags: [comparatives]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que é melhor no apartamento novo?" }
+        options: ["A cozinha", "O aluguel", "O banheiro"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "El alquiler es caro." }
+        solution: { accepted: ["El alquiler es caro."] }
+        tags: [home, listening]

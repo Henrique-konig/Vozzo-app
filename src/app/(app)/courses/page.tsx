@@ -47,7 +47,7 @@ export default async function CoursesPage() {
                 <div className="min-w-0 flex-1">
                   <h2 className="text-xl font-bold">{c.name}</h2>
                   <p className="text-sm text-muted">
-                    {e ? `Nível ${e.estimatedLevel} · ${LEVEL_NAMES[e.estimatedLevel]}` : `${total} lições · ${tracks ? `${tracks} trilhas de profissão` : "novo: nível A1, mais em breve"}`}
+                    {e ? `Nível ${e.estimatedLevel} · ${LEVEL_NAMES[e.estimatedLevel]}` : `${total} lições · ${tracks ? `${tracks} trilhas de profissão` : "novo: mais níveis em breve"}`}
                   </p>
                 </div>
                 <CourseButton courseId={id} name={c.name} active={active} started={!!e} />

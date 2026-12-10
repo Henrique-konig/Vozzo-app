@@ -1,0 +1,162 @@
+course: pt-es
+level: A2
+unit: 2
+status: reviewed
+title: "De viaje"
+goal: "Consigo me virar no aeroporto, no hotel e pedir informação de viagem"
+grammar:
+  - key: ir-en
+    note: "Meio de transporte usa *en*: *en avión*, *en tren*, *en autobús*. Exceção: *a pie* (a pé)."
+    contrast: "Igual ao português 'de avião'? Não: em espanhol é *en avión*, nunca *de avión*."
+  - key: quisiera
+    note: "Para pedir com educação: *Quisiera una habitación doble*. Mais educado que *quiero*."
+    contrast: "Equivale ao 'gostaria' do português."
+  - key: hay
+    note: "*hay* = há / tem (existência): *¿Hay wifi?*, *No hay toallas*."
+    contrast: "Em português falamos 'tem wifi?'. Em espanhol, para existência, é *hay*, não *tiene*."
+items:
+  - { kind: word, term: "aeropuerto", translation: "aeroporto", example: "El aeropuerto está lejos." }
+  - { kind: word, term: "vuelo", translation: "voo", example: "Mi vuelo sale a las ocho." }
+  - { kind: word, term: "billete", translation: "passagem / bilhete", example: "Un billete de ida y vuelta." }
+  - { kind: word, term: "maleta", translation: "mala", example: "Mi maleta es azul." }
+  - { kind: word, term: "pasaporte", translation: "passaporte", example: "Su pasaporte, por favor." }
+  - { kind: word, term: "habitación", translation: "quarto (hotel)", example: "Quisiera una habitación doble." }
+  - { kind: word, term: "reserva", translation: "reserva", example: "Tengo una reserva a nombre de Ana." }
+  - { kind: word, term: "llave", translation: "chave", example: "Aquí tiene la llave." }
+  - { kind: phrase, term: "ida y vuelta", translation: "ida e volta", example: "Un billete de ida y vuelta, por favor." }
+  - { kind: phrase, term: "en tren", translation: "de trem", example: "Vamos a Sevilla en tren." }
+  - { kind: word, term: "hay", translation: "há / tem", example: "¿Hay wifi en la habitación?" }
+  - { kind: word, term: "quisiera", translation: "gostaria", example: "Quisiera un billete a Madrid." }
+story:
+  title: "En el hotel"
+  lines:
+    - { speaker: "Recepcionista", text: "Buenas noches. ¿En qué puedo ayudarle?", translation: "Boa noite. Em que posso ajudá-la?" }
+    - { speaker: "Ana", text: "Tengo una reserva a nombre de Ana Souza.", translation: "Tenho uma reserva em nome de Ana Souza." }
+    - { speaker: "Recepcionista", text: "Sí, una habitación doble. Su pasaporte, por favor.", translation: "Sim, um quarto duplo. Seu passaporte, por favor." }
+    - { speaker: "Ana", text: "Aquí tiene. ¿Hay wifi en la habitación?", translation: "Aqui está. Tem wifi no quarto?" }
+    - { speaker: "Recepcionista", text: "Sí, la contraseña está en la llave.", translation: "Sim, a senha está na chave." }
+lessons:
+  - title: "No aeroporto"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["vuelo", "voo"], ["maleta", "mala"], ["billete", "passagem"], ["aeropuerto", "aeroporto"]]
+        tags: [travel]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "Em espanhol, \"maleta\" é…" }
+        options: ["mala de viagem", "maleta pequena de mão", "malandro"]
+        solution: { index: 0 }
+        tags: [travel, false-friends]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Vamos a Sevilla ___ tren." }
+        options: ["en", "de", "por"]
+        solution: { accepted: ["en"] }
+        tags: [ir-en]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Meu voo sai às oito." }
+        solution: { accepted: ["Mi vuelo sale a las ocho."] }
+        tags: [travel]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Su pasaporte, por favor." }
+        solution: { accepted: ["Su pasaporte, por favor."] }
+        tags: [travel, listening]
+  - title: "Comprar passagem"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Qual é o jeito mais educado de pedir?" }
+        options: ["Quisiera un billete a Madrid.", "Dame un billete a Madrid.", "Billete Madrid."]
+        solution: { index: 0 }
+        tags: [quisiera]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Uma passagem de ida e volta, por favor." }
+        distractors: ["de", "una"]
+        solution: { accepted: ["Un billete ida y vuelta, por favor.", "Un billete de ida y vuelta, por favor."] }
+        tags: [travel]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Un billete de ida y vuelta, por favor." }
+        options: ["Un billete de ida y vuelta, por favor.", "Un billete de ida, por favor.", "Dos billetes de ida, por favor."]
+        solution: { index: 0 }
+        tags: [travel, listening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu gostaria de uma passagem para Madri." }
+        solution: { accepted: ["Quisiera un billete a Madrid.", "Quisiera un billete para Madrid."] }
+        tags: [quisiera]
+  - title: "No hotel"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "\"Habitación\" num hotel é…" }
+        options: ["o quarto", "a habitação toda", "a recepção"]
+        solution: { index: 0 }
+        tags: [hotel]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿___ wifi en la habitación?" }
+        options: ["Hay", "Tiene", "Está"]
+        solution: { accepted: ["Hay"] }
+        tags: [hay]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Tenho uma reserva em nome de Ana." }
+        solution: { accepted: ["Tengo una reserva a nombre de Ana."] }
+        explanation: "'Em nome de' = *a nombre de*."
+        tags: [hotel]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["llave", "chave"], ["habitación", "quarto"], ["quisiera", "gostaria"]]
+        tags: [hotel]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não tem toalhas no quarto." }
+        distractors: ["tiene", "está"]
+        solution: { accepted: ["No hay toallas en la habitación."] }
+        tags: [hay]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Quisiera una habitación doble." }
+        solution: { accepted: ["Quisiera una habitación doble."] }
+        tags: [hotel, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, onde está a senha do wifi?" }
+        options: ["Na chave", "No passaporte", "Na recepção"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "O aeroporto fica longe, vamos de trem." }
+        solution: { accepted: ["El aeropuerto está lejos, vamos en tren."] }
+        tags: [ir-en, travel]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Mi maleta es azul." }
+        solution: { accepted: ["Mi maleta es azul."] }
+        tags: [travel, listening]
