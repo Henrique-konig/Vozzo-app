@@ -6,6 +6,7 @@ import { SayWord } from "@/components/say-word";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea } from "@/components/ui/input";
 import { GOALS, TRACK_LABELS } from "@/lib/tracks";
+import { courseInfo, courseOfAccent, sampleAudio } from "@/lib/courses";
 import { fx, setFxEnabled } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 import { updateProfileAction, type ProfileInput } from "@/server/actions/settings";
@@ -13,7 +14,6 @@ import { updateProfileAction, type ProfileInput } from "@/server/actions/setting
 const field = "grid gap-1 text-sm font-semibold";
 const select = "h-11 rounded-xl border-2 border-border bg-surface px-3 text-base font-normal";
 const noop = () => () => {};
-const SAMPLE: Record<string, string> = { en: "Hello! How are you today?", de: "Hallo! Wie geht es dir heute?" };
 
 function Section({ icon: Icon, title, hint, children }: { icon: typeof Bell; title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -55,7 +55,7 @@ function Switch({ checked, onChange, label, hint }: { checked: boolean; onChange
   );
 }
 
-export function SettingsForm({ initial, accents, lang, reminders }: { initial: ProfileInput; accents: Record<string, string>; lang: string; reminders?: React.ReactNode }) {
+export function SettingsForm({ initial, accents, reminders }: { initial: ProfileInput; accents: Record<string, string>; reminders?: React.ReactNode }) {
   const [saved, setSaved] = useState(initial);
   const [f, setF] = useState(initial);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -158,7 +158,7 @@ export function SettingsForm({ initial, accents, lang, reminders }: { initial: P
                   <input type="radio" name="accent" className="sr-only" checked={f.accent === k} onChange={() => set("accent", k)} />
                   {v}
                 </label>
-                <SayWord word={SAMPLE[lang] ?? SAMPLE.en} accent={k} label={`exemplo ${v}`} className="mr-1 rounded-full p-1.5 text-muted hover:text-brand">
+                <SayWord word={courseInfo(courseOfAccent(k)).sample.text} url={sampleAudio(courseOfAccent(k), k)} accent={k} label={`exemplo ${v}`} className="mr-1 rounded-full p-1.5 text-muted hover:text-brand">
                   <Volume2 className="size-4" aria-hidden />
                 </SayWord>
               </div>

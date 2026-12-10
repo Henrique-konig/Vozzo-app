@@ -8,7 +8,7 @@ export const TRACK_LABELS = {
   shows: "Séries e filmes",
 } as const;
 
-export const ACCENT_LABELS = { "en-US": "Americano", "en-GB": "Britânico", "en-AU": "Australiano" } as const;
+export const ACCENT_LABELS = { "en-US": "Americano", "en-GB": "Britânico" } as const;
 
 export const GOALS = [
   { xp: 10, label: "Leve", hint: "~5 min/dia" },

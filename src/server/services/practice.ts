@@ -4,13 +4,13 @@ import { env } from "../env";
 import { content, commonErrorsFor } from "../content";
 import { normalize } from "../domain/answer-check";
 import { applyCorrections, type LtMatch } from "../domain/journal";
-import { courseInfo, courseLang } from "@/lib/courses";
+import { courseInfo, courseLang, courseOfAccent } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
 import { scoreBest, type WordScore } from "../domain/pronunciation";
 import { applyActivity } from "./progress";
 import { addDays } from "../domain/dates";
 import { LessonError } from "./lesson";
-import { audioFor } from "../content/public";
+import { audioFor, wordAudio } from "../content/public";
 import { todayFor } from "./user";
 
 export const JOURNAL_XP = 10;
@@ -113,7 +113,9 @@ export async function pronunciationStats(userId: string, lang: string) {
 export async function savePronunciation(userId: string, input: { text: string; heard: string[]; accent: string; itemId?: string }) {
   const r = scoreBest(input.text, input.heard, input.accent.slice(0, 2));
   await db.pronunciationAttempt.create({ data: { userId, itemId: input.itemId ?? null, text: input.text, accent: input.accent, overall: r.overall, wordScores: r.words } });
-  return r;
+  const course = courseOfAccent(input.accent);
+  // Tapping a word plays the course audio for it when that word was ever generated on its own.
+  return { ...r, words: r.words.map((w) => ({ ...w, url: wordAudio(course, input.accent, w.word) })) };
 }
 
 function wordsOf(terms: string[], lang: string) {

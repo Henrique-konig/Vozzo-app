@@ -9,6 +9,7 @@ import { db } from "@/server/db";
 import { normalize } from "@/server/domain/answer-check";
 import type { ImportAnalysis } from "@/server/domain/import-text";
 import { getViewer } from "@/server/services/user";
+import { wordAudio } from "@/server/content/public";
 import { DeleteImport } from "./delete-import";
 
 export const metadata: Metadata = { title: "Texto importado" };
@@ -73,7 +74,7 @@ export default async function ImportedPage({ params }: { params: Promise<{ id: s
           <ul className="flex flex-wrap gap-2" lang={course.lang}>
             {a.topNew.map((w) => (
               <li key={w.word}>
-                <SayWord word={w.word} accent={accent} className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-semibold">
+                <SayWord word={w.word} url={wordAudio(course.id, accent, w.word)} accent={accent} className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3.5 py-1.5 text-sm font-semibold">
                   {w.word} <span className="text-muted">×{w.count}</span>
                 </SayWord>
               </li>

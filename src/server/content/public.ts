@@ -35,6 +35,11 @@ export function audioUrl(courseId: string, accent: string, hash: string) {
   return `/audio/${courseId}/${accent}/${hash}.mp3`;
 }
 
+/** Audio for a single word as the scorer or the importer writes it (lowercase): tries "Kaffee" for "kaffee" too. */
+export function wordAudio(courseId: string, accent: string, word: string): string | undefined {
+  return audioFor(courseId, accent, word) ?? audioFor(courseId, accent, word.charAt(0).toUpperCase() + word.slice(1));
+}
+
 /** URL of the generated audio for a text, when it exists. */
 export function audioFor(courseId: string, accent: string, text: string): string | undefined {
   const h = audioHash(text);
