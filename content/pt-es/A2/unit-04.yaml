@@ -1,0 +1,164 @@
+course: pt-es
+level: A2
+unit: 4
+status: reviewed
+title: "De compras"
+goal: "Consigo comprar roupa, perguntar preço e tamanho"
+grammar:
+  - key: demonstratives
+    note: "*este/esta* (perto de mim), *ese/esa* (perto de você), *aquel/aquella* (longe)."
+    contrast: "Em espanhol *este* não leva 'e' no fim no masculino singular: *este*, *ese*, *aquel*."
+  - key: direct-object
+    note: "Pronome objeto: *lo* (masc.), *la* (fem.), *los*, *las*. *¿La camisa? Me la llevo*."
+    contrast: "Em português o pronome muitas vezes some ('vou levar'). Em espanhol ele aparece: *me lo llevo*."
+  - key: cuanto-cuesta
+    note: "Preço: *¿Cuánto cuesta?* (um), *¿Cuánto cuestan?* (vários)."
+    contrast: "'Custa' vira *cuesta*: o 'o' vira 'ue'."
+items:
+  - { kind: phrase, term: "¿Cuánto cuesta?", translation: "quanto custa?", example: "¿Cuánto cuesta esta camisa?" }
+  - { kind: word, term: "camisa", translation: "camisa", example: "Esta camisa es bonita." }
+  - { kind: word, term: "zapatos", translation: "sapatos", example: "Los zapatos cuestan cincuenta euros." }
+  - { kind: word, term: "talla", translation: "tamanho (roupa)", example: "¿Qué talla usa?" }
+  - { kind: word, term: "barato", translation: "barato", example: "Es muy barato." }
+  - { kind: word, term: "caro", translation: "caro", example: "Es demasiado caro." }
+  - { kind: word, term: "probador", translation: "provador", example: "¿Dónde está el probador?" }
+  - { kind: phrase, term: "me lo llevo", translation: "vou levar", example: "Me gusta. Me lo llevo." }
+  - { kind: phrase, term: "con tarjeta", translation: "no cartão", example: "¿Puedo pagar con tarjeta?" }
+  - { kind: word, term: "rebajas", translation: "liquidação", example: "En enero hay rebajas." }
+  - { kind: word, term: "tienda", translation: "loja", example: "La tienda abre a las diez." }
+  - { kind: word, term: "efectivo", translation: "dinheiro vivo", example: "Pago en efectivo." }
+story:
+  title: "En la tienda"
+  lines:
+    - { speaker: "Ana", text: "Perdone, ¿cuánto cuesta esta camisa?", translation: "Com licença, quanto custa esta camisa?" }
+    - { speaker: "Vendedora", text: "Treinta euros. Está en rebajas.", translation: "Trinta euros. Está em liquidação." }
+    - { speaker: "Ana", text: "¿La tiene en la talla M?", translation: "Vocês têm no tamanho M?" }
+    - { speaker: "Vendedora", text: "Sí, aquí está. El probador está al fondo.", translation: "Sim, aqui está. O provador fica no fundo." }
+    - { speaker: "Ana", text: "Me queda bien. Me la llevo. ¿Puedo pagar con tarjeta?", translation: "Ficou bem. Vou levar. Posso pagar no cartão?" }
+lessons:
+  - title: "Quanto custa?"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["barato", "de preço baixo"], ["tienda", "loja"], ["talla", "tamanho"], ["zapatos", "sapatos"]]
+        tags: [shopping]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Cuánto ___ los zapatos?" }
+        options: ["cuestan", "cuesta", "costan"]
+        solution: { accepted: ["cuestan"] }
+        tags: [cuanto-cuesta]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Quanto custa esta camisa?" }
+        solution: { accepted: ["¿Cuánto cuesta esta camisa?"] }
+        tags: [cuanto-cuesta]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Es demasiado caro." }
+        options: ["Es demasiado caro.", "Es muy barato.", "No es caro."]
+        solution: { index: 0 }
+        tags: [shopping, listening]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"Rebajas\" significa…" }
+        options: ["liquidação", "rebaixamento", "rebanho"]
+        solution: { index: 0 }
+        tags: [shopping]
+  - title: "Este, ese, aquel"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "___ camisa aquí es bonita." }
+        options: ["Esta", "Este", "Aquel"]
+        solution: { accepted: ["Esta"] }
+        tags: [demonstratives]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Os sapatos lá no fundo da loja:" }
+        options: ["aquellos zapatos", "estos zapatos", "esos zapato"]
+        solution: { index: 0 }
+        tags: [demonstratives]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Gosto desse vestido." }
+        distractors: ["este", "de"]
+        solution: { accepted: ["Me gusta ese vestido."] }
+        commonErrorKeys: [gustar]
+        tags: [demonstratives, gustar]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Esta camisa es bonita." }
+        solution: { accepted: ["Esta camisa es bonita."] }
+        tags: [demonstratives, listening]
+  - title: "Provar e levar"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Onde se prova roupa?" }
+        options: ["en el probador", "en la caja", "en el escaparate"]
+        solution: { index: 0 }
+        tags: [shopping]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¿La camisa? Me ___ llevo." }
+        options: ["la", "lo", "le"]
+        solution: { accepted: ["la"] }
+        explanation: "*camisa* é feminino: *me la llevo*."
+        tags: [direct-object]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "¿Los zapatos? Me ___ llevo." }
+        options: ["los", "las", "lo"]
+        solution: { accepted: ["los"] }
+        tags: [direct-object]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Posso pagar no cartão?" }
+        solution: { accepted: ["¿Puedo pagar con tarjeta?"] }
+        tags: [shopping]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["efectivo", "dinheiro vivo"], ["con tarjeta", "no cartão"], ["probador", "provador"], ["rebajas", "liquidação"]]
+        tags: [shopping]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Me gusta. Me lo llevo." }
+        solution: { accepted: ["Me gusta. Me lo llevo."] }
+        tags: [direct-object, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, quanto custa a camisa?" }
+        options: ["Trinta euros", "Treze euros", "Cinquenta euros"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Vocês têm no tamanho M?" }
+        solution: { accepted: ["¿La tiene en la talla M?", "¿Lo tiene en la talla M?", "¿La tienen en la talla M?", "¿Lo tienen en la talla M?", "¿Tiene la talla M?", "¿Tienen la talla M?"] }
+        tags: [shopping]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "La tienda abre a las diez." }
+        solution: { accepted: ["La tienda abre a las diez.", "La tienda abre a las 10."] }
+        tags: [shopping, listening]

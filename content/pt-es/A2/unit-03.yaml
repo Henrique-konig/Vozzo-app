@@ -1,0 +1,164 @@
+course: pt-es
+level: A2
+unit: 3
+status: reviewed
+title: "En la ciudad"
+goal: "Consigo pedir e dar direções na cidade"
+grammar:
+  - key: estar-location
+    note: "Onde fica: *estar*. *¿Dónde está el museo?* — *Está al lado del banco*."
+    contrast: "Em português dizemos 'onde fica'. Em espanhol o normal é *¿dónde está?*"
+  - key: imperative-tu
+    note: "Imperativo com *tú*: *gira* (vire), *sigue* (siga), *cruza* (atravesse). Com *usted*: *gire*, *siga*, *cruce*."
+    contrast: "O imperativo de *usted* parece o do português formal: *siga recto* = 'siga reto'."
+  - key: contractions
+    note: "*a + el = al*, *de + el = del*: *al lado del banco*."
+    contrast: "Só essas duas contrações existem. Nada de 'no', 'na', 'pelo': *en el parque*, *por el centro*."
+items:
+  - { kind: word, term: "calle", translation: "rua", example: "La calle Mayor es larga." }
+  - { kind: phrase, term: "a la derecha", translation: "à direita", example: "Gira a la derecha." }
+  - { kind: phrase, term: "a la izquierda", translation: "à esquerda", example: "El banco está a la izquierda." }
+  - { kind: phrase, term: "todo recto", translation: "sempre reto", example: "Siga todo recto." }
+  - { kind: phrase, term: "al lado de", translation: "ao lado de", example: "Está al lado del museo." }
+  - { kind: word, term: "cerca", translation: "perto", example: "¿Está cerca?" }
+  - { kind: word, term: "lejos", translation: "longe", example: "No, está lejos." }
+  - { kind: word, term: "esquina", translation: "esquina", example: "En la esquina hay una farmacia." }
+  - { kind: word, term: "metro", translation: "metrô", example: "Tome el metro." }
+  - { kind: word, term: "parada", translation: "ponto (de ônibus)", example: "La parada está enfrente." }
+  - { kind: word, term: "enfrente", translation: "em frente", example: "El hotel está enfrente del parque." }
+  - { kind: word, term: "perdone", translation: "com licença / desculpe", example: "Perdone, ¿dónde está el metro?" }
+story:
+  title: "¿Dónde está el museo?"
+  lines:
+    - { speaker: "Ana", text: "Perdone, ¿dónde está el museo?", translation: "Com licença, onde fica o museu?" }
+    - { speaker: "Señor", text: "Siga todo recto y gire a la izquierda en la esquina.", translation: "Siga reto e vire à esquerda na esquina." }
+    - { speaker: "Ana", text: "¿Está lejos?", translation: "É longe?" }
+    - { speaker: "Señor", text: "No, está cerca. Al lado del banco.", translation: "Não, é perto. Ao lado do banco." }
+    - { speaker: "Ana", text: "¡Muchas gracias!", translation: "Muito obrigada!" }
+lessons:
+  - title: "Direções"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["a la derecha", "à direita"], ["a la izquierda", "à esquerda"], ["todo recto", "sempre reto"], ["cerca", "perto"], ["lejos", "longe"]]
+        tags: [directions]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 1
+        prompt: { text: "Como se diz \"rua\"?" }
+        options: ["calle", "rúa", "camino"]
+        solution: { index: 0 }
+        tags: [city]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Gira a la derecha." }
+        options: ["Gira a la derecha.", "Gira a la izquierda.", "Sigue todo recto."]
+        solution: { index: 0 }
+        tags: [directions, listening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "El banco está ___ izquierda." }
+        options: ["a la", "en la", "la"]
+        solution: { accepted: ["a la"] }
+        tags: [directions]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "É perto?" }
+        solution: { accepted: ["¿Está cerca?"] }
+        tags: [directions]
+  - title: "Onde fica?"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Onde fica o museu?\"" }
+        options: ["¿Dónde está el museo?", "¿Dónde es el museo?", "¿Dónde queda el museu?"]
+        solution: { index: 0 }
+        commonErrorKeys: [estar-location]
+        tags: [estar-location]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Está al lado ___ banco." }
+        options: ["del", "de el", "do"]
+        items: ["al lado de"]
+        solution: { accepted: ["del"] }
+        tags: [contractions]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Com licença, onde fica o metrô?" }
+        distractors: ["es", "queda"]
+        solution: { accepted: ["Perdone, ¿dónde está el metro?"] }
+        tags: [estar-location]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "O hotel fica em frente ao parque." }
+        solution: { accepted: ["El hotel está enfrente del parque.", "El hotel está frente al parque."] }
+        tags: [estar-location, contractions]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "En la esquina hay una farmacia." }
+        solution: { accepted: ["En la esquina hay una farmacia."] }
+        tags: [city, listening]
+  - title: "Siga reto"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Señor, ___ todo recto. (seguir, usted)" }
+        options: ["siga", "sigue", "sigo"]
+        solution: { accepted: ["siga"] }
+        tags: [imperative]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Ana, ___ la calle. (cruzar, tú)" }
+        options: ["cruza", "cruce", "cruzo"]
+        solution: { accepted: ["cruza"] }
+        tags: [imperative]
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 2
+        pairs: [["metro", "metrô"], ["parada", "ponto de ônibus"], ["calle", "rua"], ["enfrente", "em frente"]]
+        tags: [city]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Pegue o metrô e desça na segunda parada." }
+        solution: { accepted: ["Tome el metro y baje en la segunda parada.", "Coja el metro y baje en la segunda parada."] }
+        tags: [imperative, city]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Siga todo recto y gire a la izquierda." }
+        options: ["Siga todo recto y gire a la izquierda.", "Siga todo recto y gire a la derecha.", "Gire a la izquierda y siga todo recto."]
+        solution: { index: 0 }
+        tags: [imperative, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o museu fica…" }
+        options: ["perto, ao lado do banco", "longe, perto do metrô", "na esquina, em frente ao parque"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Não, é longe. Pegue o metrô." }
+        solution: { accepted: ["No, está lejos. Tome el metro.", "No, está lejos. Coja el metro."] }
+        tags: [directions, imperative]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "La parada está enfrente." }
+        solution: { accepted: ["La parada está enfrente."] }
+        tags: [city, listening]

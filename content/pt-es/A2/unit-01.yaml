@@ -1,0 +1,197 @@
+course: pt-es
+level: A2
+unit: 1
+status: reviewed
+title: "¿Qué hiciste ayer?"
+goal: "Consigo contar o que fiz ontem e no fim de semana"
+grammar:
+  - key: preterito-regular
+    note: "Pretérito indefinido regular: *-ar* → *hablé, hablaste, habló*; *-er/-ir* → *comí, comiste, comió*."
+    contrast: "Parece o português ('falei, comi'), mas o acento é obrigatório: *hablé*, *comió*. Sem acento *hablo* é presente!"
+  - key: preterito-irregular
+    note: "Irregulares comuns: *ir/ser* → *fui, fuiste, fue*; *hacer* → *hice, hiciste, hizo*; *tener* → *tuve*; *estar* → *estuve*."
+    contrast: "*fui* serve para 'fui' (ir) e 'fui' (ser), igual ao português."
+  - key: time-markers
+    note: "Marcadores de passado: *ayer*, *anoche*, *la semana pasada*, *el año pasado*, *hace dos días*."
+    contrast: "'Há dois dias' = *hace dos días*: o verbo é *hacer*, não *haber*."
+items:
+  - { kind: word, term: "ayer", translation: "ontem", example: "Ayer trabajé mucho." }
+  - { kind: word, term: "anoche", translation: "ontem à noite", example: "Anoche vi una película." }
+  - { kind: phrase, term: "la semana pasada", translation: "a semana passada", example: "La semana pasada fui a Lima." }
+  - { kind: phrase, term: "hace dos días", translation: "há dois dias", example: "Llegué hace dos días." }
+  - { kind: word, term: "fui", translation: "fui", example: "Fui al cine con Ana." }
+  - { kind: word, term: "hice", translation: "fiz", example: "No hice nada el domingo." }
+  - { kind: word, term: "comí", translation: "comi", example: "Comí paella en Valencia." }
+  - { kind: word, term: "hablé", translation: "falei", example: "Hablé con mi madre." }
+  - { kind: word, term: "estuve", translation: "estive", example: "Estuve en casa todo el día." }
+  - { kind: word, term: "tuve", translation: "tive", example: "Tuve una reunión." }
+  - { kind: phrase, term: "el fin de semana", translation: "o fim de semana", example: "¿Qué hiciste el fin de semana?" }
+  - { kind: word, term: "película", translation: "filme", example: "Vimos una película de terror." }
+story:
+  title: "El lunes por la mañana"
+  lines:
+    - { speaker: "Diego", text: "¿Qué hiciste el fin de semana?", translation: "O que você fez no fim de semana?" }
+    - { speaker: "Ana", text: "El sábado fui a la playa con mi hermana.", translation: "No sábado fui à praia com minha irmã." }
+    - { speaker: "Diego", text: "¡Qué bien! ¿Y el domingo?", translation: "Que legal! E no domingo?" }
+    - { speaker: "Ana", text: "No hice nada. Estuve en casa todo el día.", translation: "Não fiz nada. Fiquei em casa o dia todo." }
+    - { speaker: "Diego", text: "Yo vi una película y comí con mis padres.", translation: "Eu vi um filme e almocei com meus pais." }
+lessons:
+  - title: "Ontem"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 1
+        pairs: [["ayer", "ontem"], ["anoche", "ontem à noite"], ["hace dos días", "há dois dias"], ["la semana pasada", "a semana passada"]]
+        tags: [time-markers]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ayer ___ con mi madre. (hablar, yo)" }
+        options: ["hablé", "hablo", "habló"]
+        solution: { accepted: ["hablé"] }
+        explanation: "Sem acento, *hablo* é presente. *hablé* = falei."
+        tags: [preterito-regular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "Ana ___ paella en Valencia. (comer)" }
+        options: ["comió", "comí", "come"]
+        solution: { accepted: ["comió"] }
+        tags: [preterito-regular]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "\"Há dois dias\" em espanhol:" }
+        options: ["hace dos días", "hay dos días", "ha dos días"]
+        solution: { index: 0 }
+        tags: [time-markers]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 2
+        prompt: { text: "Ontem eu trabalhei muito." }
+        solution: { accepted: ["Ayer trabajé mucho.", "Ayer yo trabajé mucho."] }
+        tags: [preterito-regular]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 2
+        prompt: { audioText: "Anoche vi una película." }
+        options: ["Anoche vi una película.", "Ayer vi una película.", "Anoche veo una película."]
+        solution: { index: 0 }
+        tags: [time-markers, listening]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Hablé con mi madre." }
+        solution: { accepted: ["Hablé con mi madre."] }
+        tags: [preterito-regular, listening]
+  - title: "Fui, fiz, estive"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "El sábado ___ a la playa. (ir, yo)" }
+        options: ["fui", "fue", "iba"]
+        solution: { accepted: ["fui"] }
+        tags: [preterito-irregular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "¿Qué ___ ayer? (hacer, tú)" }
+        options: ["hiciste", "hice", "haciste"]
+        solution: { accepted: ["hiciste"] }
+        tags: [preterito-irregular]
+      - type: MATCH_PAIRS
+        skill: GRAMMAR
+        difficulty: 2
+        pairs: [["fui", "fui / eu fui"], ["hice", "fiz"], ["estuve", "estive"], ["tuve", "tive"]]
+        tags: [preterito-irregular]
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"Ele fez o jantar\":" }
+        options: ["Él hizo la cena.", "Él hició la cena.", "Él hace la cena."]
+        solution: { index: 0 }
+        tags: [preterito-irregular]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Não fiz nada no domingo." }
+        distractors: ["hizo", "hago"]
+        solution: { accepted: ["No hice nada el domingo."] }
+        tags: [preterito-irregular]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu tive uma reunião." }
+        solution: { accepted: ["Tuve una reunión.", "Yo tuve una reunión."] }
+        tags: [preterito-irregular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "Estuve en casa todo el día." }
+        solution: { accepted: ["Estuve en casa todo el día."] }
+        tags: [preterito-irregular, listening]
+  - title: "Fim de semana"
+    exercises:
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 2
+        prompt: { text: "O que você fez no fim de semana?" }
+        distractors: ["hice", "en"]
+        solution: { accepted: ["¿Qué hiciste el fin de semana?"] }
+        tags: [preterito-irregular]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 3
+        prompt: { text: "Eu fui ao cinema com a Ana." }
+        solution: { accepted: ["Fui al cine con Ana.", "Yo fui al cine con Ana."] }
+        explanation: "*a + el = al*: *al cine*."
+        tags: [preterito-irregular]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Nosotros ___ una película de terror. (ver)" }
+        options: ["vimos", "vemos", "vieron"]
+        solution: { accepted: ["vimos"] }
+        tags: [preterito-irregular]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 2
+        prompt: { text: "\"película\" significa:" }
+        options: ["filme", "pele", "pílula"]
+        solution: { index: 0 }
+        tags: [vocabulary]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 3
+        prompt: { audioText: "La semana pasada fui a Lima." }
+        options: ["La semana pasada fui a Lima.", "La semana que viene voy a Lima.", "La semana pasada fue a Lima."]
+        solution: { index: 0 }
+        tags: [time-markers, listening]
+  - title: "Juntando tudo"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 2
+        prompt: { text: "Na história, o que a Ana fez no domingo?" }
+        options: ["Ficou em casa", "Foi à praia", "Viu um filme"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "No sábado eu fui à praia com a minha irmã." }
+        solution: { accepted: ["El sábado fui a la playa con mi hermana."] }
+        tags: [preterito-irregular]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Eu cheguei há dois dias." }
+        solution: { accepted: ["Llegué hace dos días.", "Yo llegué hace dos días."] }
+        tags: [time-markers, preterito-regular]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Comí paella en Valencia." }
+        solution: { accepted: ["Comí paella en Valencia."] }
+        tags: [preterito-regular, listening]
