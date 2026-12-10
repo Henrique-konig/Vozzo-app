@@ -1,0 +1,71 @@
+course: pt-es
+track: electrical
+level: B1
+unit: 1
+status: reviewed
+title: "En la obra: electricidad"
+goal: "Consigo falar de instalação, quadro e segurança elétrica em espanhol"
+grammar:
+  - key: imperativo-oficio
+    note: "No trabalho as instruções usam o imperativo ou o infinitivo: *¡Corta la corriente!* / *Cortar la corriente antes de trabajar* (placas e manuais)."
+    contrast: "Placa em infinitivo (*No tocar*) não é falta de educação, é o estilo de aviso."
+  - key: saltar
+    note: "*Saltar* = desarmar (disjuntor): *Ha saltado el diferencial*. *Se ha ido la luz* = acabou a luz."
+    contrast: "Em português 'caiu o disjuntor'; em espanhol 'saltou': *saltó el automático*."
+items:
+  - { kind: word, term: "cable", translation: "cabo / fio", example: "Este cable está pelado." }
+  - { kind: word, term: "enchufe", translation: "tomada", example: "El enchufe no funciona." }
+  - { kind: word, term: "interruptor", translation: "interruptor", example: "El interruptor está junto a la puerta." }
+  - { kind: phrase, term: "cuadro eléctrico", translation: "quadro de luz", example: "El cuadro eléctrico está en la entrada." }
+  - { kind: word, term: "diferencial", translation: "DR (diferencial residual)", example: "Ha saltado el diferencial." }
+  - { kind: word, term: "automático", translation: "disjuntor", example: "Baja el automático de la cocina." }
+  - { kind: word, term: "bombilla", translation: "lâmpada", example: "Cambia la bombilla del baño." }
+  - { kind: word, term: "destornillador", translation: "chave de fenda", example: "Pásame el destornillador." }
+  - { kind: word, term: "alicates", translation: "alicate", example: "Corta el cable con los alicates." }
+  - { kind: phrase, term: "cinta aislante", translation: "fita isolante", example: "Pon cinta aislante en el empalme." }
+  - { kind: word, term: "cortocircuito", translation: "curto-circuito", example: "Hubo un cortocircuito." }
+  - { kind: phrase, term: "toma de tierra", translation: "aterramento", example: "Este enchufe no tiene toma de tierra." }
+  - { kind: phrase, term: "cortar la corriente", translation: "desligar a energia", example: "Antes de tocar, corta la corriente." }
+  - { kind: word, term: "pelado", translation: "descascado (fio)", example: "Ese cable está pelado: no lo toques." }
+  - { kind: word, term: "circuito", translation: "circuito", example: "Cada circuito tiene su automático." }
+  - { kind: phrase, term: "se ha ido la luz", translation: "acabou a luz", example: "Se ha ido la luz en todo el edificio." }
+story:
+  title: "Sin luz en la cocina"
+  lines:
+    - { speaker: "Clienta", text: "Se ha ido la luz en la cocina y no sé por qué.", translation: "Acabou a luz na cozinha e não sei por quê." }
+    - { speaker: "Diego", text: "Vamos a ver el cuadro eléctrico. Sí, ha saltado el diferencial.", translation: "Vamos ver o quadro. Sim, o DR desarmou." }
+    - { speaker: "Clienta", text: "¿Es peligroso?", translation: "É perigoso?" }
+    - { speaker: "Diego", text: "Puede ser un cortocircuito. Antes de nada, corto la corriente.", translation: "Pode ser um curto. Antes de tudo, desligo a energia." }
+    - { speaker: "Diego", text: "Mire, este cable está pelado. Por eso saltaba.", translation: "Olhe, este fio está descascado. Por isso desarmava." }
+    - { speaker: "Clienta", text: "¡Menos mal que ha venido!", translation: "Ainda bem que o senhor veio!" }
+lessons:
+  - title: "Peças e ferramentas"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["enchufe", "tomada"], ["bombilla", "lâmpada"], ["interruptor", "interruptor de luz"], ["cable", "fio"]], tags: [electrical] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["destornillador", "chave de fenda"], ["alicates", "alicate"], ["cinta aislante", "fita isolante"], ["automático", "disjuntor"]], tags: [electrical] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Enchufe' é…" }, options: ["tomada", "encanamento", "fusível"], solution: { index: 0 }, tags: [electrical, false-friends] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Pásame el destornillador." }, options: ["Pásame el destornillador.", "Pásame los alicates.", "Pásame la bombilla."], solution: { index: 0 }, tags: [electrical, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Cambia la ___ del baño; está fundida." }, options: ["bombilla", "bomba", "enchufe"], solution: { accepted: ["bombilla"] }, tags: [electrical] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "A tomada não funciona." }, solution: { accepted: ["El enchufe no funciona."] }, tags: [electrical] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Pon cinta aislante en el empalme." }, solution: { accepted: ["Pon cinta aislante en el empalme."] }, tags: [electrical, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Corta o fio com o alicate." }, distractors: ["destornillador", "corte"], solution: { accepted: ["Corta el cable con los alicates."] }, tags: [electrical] }
+  - title: "Problemas"
+    exercises:
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ha ___ el diferencial." }, options: ["saltado", "caído", "bajado de"], solution: { accepted: ["saltado"] }, tags: [saltar] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Se ha ido la luz en todo el edificio." }, options: ["Se ha ido la luz en todo el edificio.", "Se ha ido la luz en la cocina.", "Ha vuelto la luz en todo el edificio."], solution: { index: 0 }, tags: [problems, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Hubo un cortocircuito' significa…" }, options: ["Houve um curto-circuito.", "O circuito ficou curto.", "Cortaram o circuito."], solution: { index: 0 }, tags: [problems] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Este fio está descascado." }, solution: { accepted: ["Este cable está pelado."] }, tags: [problems] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["cortocircuito", "curto-circuito"], ["pelado", "descascado"], ["diferencial", "DR"], ["circuito", "circuito elétrico"]], tags: [problems] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Ha saltado el automático de la cocina." }, solution: { accepted: ["Ha saltado el automático de la cocina."] }, tags: [problems, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Acabou a luz e não sei por quê." }, distractors: ["porque", "fue"], solution: { accepted: ["Se ha ido la luz y no sé por qué."] }, tags: [problems] }
+      - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, por que o DR desarmava?" }, options: ["Por um fio descascado", "Por uma lâmpada queimada", "Por falta de aterramento"], solution: { index: 0 }, tags: [reading] }
+  - title: "Segurança"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Placa: 'No tocar. Peligro de muerte'. Significa…" }, options: ["Não tocar. Perigo de morte.", "Não toque música.", "Toque com cuidado."], solution: { index: 0 }, tags: [safety] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Antes de tocar, ___ la corriente. (cortar, tú)" }, options: ["corta", "corte", "cortas"], solution: { accepted: ["corta"] }, tags: [safety, imperative] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Este enchufe no tiene toma de tierra." }, options: ["Este enchufe no tiene toma de tierra.", "Este enchufe tiene toma de tierra.", "Este cable no tiene toma de tierra."], solution: { index: 0 }, tags: [safety, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Desligue a energia antes de trabalhar." }, solution: { accepted: ["Corta la corriente antes de trabajar.", "Corte la corriente antes de trabajar.", "Cortar la corriente antes de trabajar."] }, tags: [safety] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Ese cable está pelado: no lo ___. (tocar, tú)" }, options: ["toques", "tocas", "toca"], solution: { accepted: ["toques"] }, tags: [safety, imperative] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Cada circuito tiene su automático." }, solution: { accepted: ["Cada circuito tiene su automático."] }, tags: [safety, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Abaixa o disjuntor da cozinha." }, distractors: ["sube", "enchufe"], solution: { accepted: ["Baja el automático de la cocina."] }, tags: [safety] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Onde fica normalmente o 'cuadro eléctrico' num apartamento espanhol?" }, options: ["Perto da entrada", "Dentro da geladeira", "No telhado"], solution: { index: 0 }, items: ["cuadro eléctrico"], tags: [safety] }
