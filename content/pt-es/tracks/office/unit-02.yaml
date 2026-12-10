@@ -1,0 +1,71 @@
+course: pt-es
+track: office
+level: B1
+unit: 2
+status: reviewed
+title: "Llamadas y videollamadas"
+goal: "Consigo conduzir ligação e reunião por vídeo, pedir para repetir e combinar próximos passos"
+grammar:
+  - key: interrumpir
+    note: "Interromper com educação: *Si me permites, …*, *Perdona, una cosa…*, *¿Puedo añadir algo?*. Retomar: *Como decía…*."
+    contrast: "Em português 'deixa eu falar'. Em espanhol *déjame hablar* soa brusco numa reunião; prefira *si me permites*."
+  - key: me-encargo
+    note: "Assumir tarefa: *Me encargo yo* / *Yo me ocupo del informe*. Passar: *¿Te encargas tú de la presentación?*"
+    contrast: "*Encargarse DE algo*: *me encargo de las cifras*. Sem o *de* fica errado."
+items:
+  - { kind: word, term: "videollamada", translation: "chamada de vídeo", example: "La videollamada empieza a las tres." }
+  - { kind: word, term: "llamada", translation: "ligação", example: "Tengo una llamada con el cliente." }
+  - { kind: word, term: "silenciar", translation: "silenciar / mutar", example: "Silencia el micrófono, hay ruido." }
+  - { kind: phrase, term: "no se te oye", translation: "não dá pra te ouvir", example: "Perdona, no se te oye bien." }
+  - { kind: phrase, term: "se ha cortado", translation: "caiu / cortou", example: "Se ha cortado la llamada." }
+  - { kind: phrase, term: "compartir pantalla", translation: "compartilhar tela", example: "Voy a compartir pantalla." }
+  - { kind: phrase, term: "devolver la llamada", translation: "retornar a ligação", example: "Te devuelvo la llamada en cinco minutos." }
+  - { kind: phrase, term: "dejar un recado", translation: "deixar recado", example: "¿Quiere dejar un recado?" }
+  - { kind: phrase, term: "me encargo yo", translation: "deixa comigo", example: "Del acta me encargo yo." }
+  - { kind: phrase, term: "si me permites", translation: "se você me permite", example: "Si me permites, quiero añadir algo." }
+  - { kind: word, term: "conexión", translation: "conexão", example: "Tengo mala conexión hoy." }
+  - { kind: word, term: "micrófono", translation: "microfone", example: "Tienes el micrófono apagado." }
+  - { kind: phrase, term: "próximos pasos", translation: "próximos passos", example: "Repasemos los próximos pasos." }
+  - { kind: word, term: "resumir", translation: "resumir", example: "¿Puedes resumir lo que hemos decidido?" }
+  - { kind: phrase, term: "como decía", translation: "como eu dizia", example: "Como decía, el plazo es corto." }
+  - { kind: word, term: "añadir", translation: "acrescentar", example: "¿Puedo añadir algo?" }
+story:
+  title: "La videollamada de las tres"
+  lines:
+    - { speaker: "Andrés", text: "Hola a todos. ¿Me oís bien?", translation: "Oi, pessoal. Vocês me ouvem bem?" }
+    - { speaker: "Sofía", text: "Perdona, Andrés, no se te oye bien. Creo que es tu conexión.", translation: "Desculpa, Andrés, não dá pra te ouvir direito. Acho que é sua conexão." }
+    - { speaker: "Andrés", text: "¿Y ahora? Voy a compartir pantalla.", translation: "E agora? Vou compartilhar a tela." }
+    - { speaker: "Sofía", text: "Ahora sí. Si me permites, quiero añadir algo sobre el plazo.", translation: "Agora sim. Se você me permite, quero acrescentar algo sobre o prazo." }
+    - { speaker: "Andrés", text: "Claro. Luego repasamos los próximos pasos.", translation: "Claro. Depois revisamos os próximos passos." }
+    - { speaker: "Sofía", text: "Del resumen me encargo yo.", translation: "Do resumo cuido eu." }
+lessons:
+  - title: "Problemas na chamada"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["videollamada", "chamada de vídeo"], ["micrófono", "microfone"], ["conexión", "conexão"], ["silenciar", "mutar"]], tags: [calls] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "'No se te oye' quer dizer…" }, options: ["Não dá pra te ouvir.", "Você não ouve.", "Ninguém te conhece."], solution: { index: 0 }, tags: [calls] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Se ha cortado la llamada." }, options: ["Se ha cortado la llamada.", "Se ha acabado la llamada.", "Se ha cortado la luz."], solution: { index: 0 }, tags: [calls, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Tienes el ___ apagado." }, options: ["micrófono", "conexión", "pantalla"], solution: { accepted: ["micrófono"] }, tags: [calls] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Vou compartilhar a tela." }, solution: { accepted: ["Voy a compartir pantalla.", "Voy a compartir la pantalla."] }, tags: [calls] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Te devuelvo la llamada' significa…" }, options: ["Te ligo de volta.", "Te devolvo o celular.", "Desligo na sua cara."], solution: { index: 0 }, items: ["devolver la llamada"], tags: [calls] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Silencia el micrófono, hay ruido." }, solution: { accepted: ["Silencia el micrófono, hay ruido."] }, tags: [calls, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Hoje estou com conexão ruim." }, distractors: ["malo", "tiene"], solution: { accepted: ["Tengo mala conexión hoy.", "Hoy tengo mala conexión."] }, tags: [calls] }
+  - title: "Conduzindo a reunião"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Forma educada de interromper:" }, options: ["Si me permites, quiero añadir algo.", "Cállate, que hablo yo.", "Déjame hablar ya."], solution: { index: 0 }, tags: [meeting] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Puedo ___ algo?" }, options: ["añadir", "añado", "sumar de"], solution: { accepted: ["añadir"] }, tags: [meeting] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Como decía, el plazo es corto." }, options: ["Como decía, el plazo es corto.", "Como dije, el plazo es corto.", "Como decía, el plazo es largo."], solution: { index: 0 }, tags: [meeting, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["si me permites", "se você me permite"], ["como decía", "como eu dizia"], ["añadir", "acrescentar"], ["resumir", "resumir o que foi dito"]], tags: [meeting] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Desculpa, não dá pra te ouvir bem." }, solution: { accepted: ["Perdona, no se te oye bien.", "Perdón, no se te oye bien.", "Disculpa, no se te oye bien."] }, tags: [meeting] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Si me ___, quiero comentar una cosa." }, options: ["permites", "permito", "permitir"], solution: { accepted: ["permites"] }, tags: [meeting] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La videollamada empieza a las tres." }, solution: { accepted: ["La videollamada empieza a las tres."] }, tags: [meeting, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Você pode resumir o que decidimos?" }, distractors: ["resumen", "decidimos"], solution: { accepted: ["¿Puedes resumir lo que hemos decidido?"] }, tags: [meeting] }
+  - title: "Próximos passos"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Deixa comigo':" }, options: ["Me encargo yo.", "Me encargo a mí.", "Lo encargo yo de."], solution: { index: 0 }, tags: [next-steps] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Yo me encargo ___ las cifras." }, options: ["de", "a", "con"], solution: { accepted: ["de"] }, tags: [next-steps] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Repasemos los próximos pasos." }, options: ["Repasemos los próximos pasos.", "Repasamos los próximos pasos.", "Repasemos los primeros pasos."], solution: { index: 0 }, tags: [next-steps, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Do resumo cuido eu." }, solution: { accepted: ["Del resumen me encargo yo.", "Del resumen me ocupo yo.", "Yo me encargo del resumen."] }, tags: [next-steps] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "Na recepção: '¿Quiere dejar un recado?' Significa…" }, options: ["Quer deixar recado?", "Quer deixar o pacote?", "Quer sair agora?"], solution: { index: 0 }, items: ["dejar un recado"], tags: [next-steps] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Te ___ tú de la presentación?" }, options: ["encargas", "encargo", "encarga de"], solution: { accepted: ["encargas"] }, tags: [next-steps] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Te devuelvo la llamada en cinco minutos." }, solution: { accepted: ["Te devuelvo la llamada en cinco minutos."] }, tags: [next-steps, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Eu cuido da apresentação e você manda o resumo." }, distractors: ["encargo", "envías"], solution: { accepted: ["Yo me ocupo de la presentación y tú mandas el resumen."] }, tags: [next-steps] }

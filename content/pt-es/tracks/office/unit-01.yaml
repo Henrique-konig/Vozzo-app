@@ -1,0 +1,71 @@
+course: pt-es
+track: office
+level: B1
+unit: 1
+status: reviewed
+title: "En la oficina"
+goal: "Consigo escrever e-mails, marcar reuniões e falar de prazos em espanhol"
+grammar:
+  - key: correo-formal
+    note: "E-mail: abre com *Estimado/a Sr./Sra. García:* (formal) ou *Hola, Laura:* (colega). Fecha com *Quedo a la espera de su respuesta* e *Un saludo*."
+    contrast: "Depois da saudação vem dois-pontos, não vírgula: *Estimada Sra. López:*. E *Atentamente* é só para cartas bem formais."
+  - key: te-viene-bien
+    note: "Marcar reunião: *¿Te viene bien el martes a las diez?* / *¿Le viene bien…?* (formal). Resposta: *Sí, me viene bien* / *Mejor el miércoles*."
+    contrast: "Em português 'fica bom pra você?'. Em espanhol o verbo é *venir*: *me viene bien*, não *me queda bien* (isso é roupa)."
+items:
+  - { kind: phrase, term: "correo electrónico", translation: "e-mail", example: "Te mando un correo electrónico." }
+  - { kind: word, term: "adjunto", translation: "anexo / em anexo", example: "Te envío el informe adjunto." }
+  - { kind: phrase, term: "en copia", translation: "em cópia", example: "Pon a Marta en copia." }
+  - { kind: word, term: "asunto", translation: "assunto", example: "Escribe el asunto del correo." }
+  - { kind: word, term: "estimado", translation: "prezado", example: "Estimado señor García:" }
+  - { kind: phrase, term: "un saludo", translation: "abraço / atenciosamente", example: "Un saludo, Laura." }
+  - { kind: phrase, term: "quedo a la espera", translation: "fico no aguardo", example: "Quedo a la espera de su respuesta." }
+  - { kind: phrase, term: "fecha límite", translation: "data-limite / prazo final", example: "La fecha límite es el viernes." }
+  - { kind: word, term: "convocar", translation: "convocar", example: "Voy a convocar una reunión para el lunes." }
+  - { kind: phrase, term: "sala de reuniones", translation: "sala de reuniões", example: "Estamos en la sala de reuniones dos." }
+  - { kind: phrase, term: "¿te viene bien?", translation: "fica bom pra você?", example: "¿Te viene bien el martes a las diez?" }
+  - { kind: word, term: "entregar", translation: "entregar", example: "Tengo que entregar el informe hoy." }
+  - { kind: word, term: "recordatorio", translation: "lembrete", example: "Te mando un recordatorio mañana." }
+  - { kind: word, term: "reenviar", translation: "encaminhar", example: "¿Me puedes reenviar el correo?" }
+  - { kind: phrase, term: "confirmar asistencia", translation: "confirmar presença", example: "Por favor, confirmad asistencia antes del jueves." }
+  - { kind: phrase, term: "me viene bien", translation: "fica bom pra mim", example: "Sí, el martes me viene bien." }
+story:
+  title: "El correo del lunes"
+  lines:
+    - { speaker: "Laura", text: "Hola, Pablo: te envío el informe adjunto.", translation: "Oi, Pablo: te mando o relatório em anexo." }
+    - { speaker: "Laura", text: "La fecha límite es el viernes. ¿Te viene bien revisarlo el martes?", translation: "O prazo final é sexta. Fica bom pra você revisar na terça?" }
+    - { speaker: "Pablo", text: "El martes me viene bien. ¿A qué hora?", translation: "Terça fica bom pra mim. Que horas?" }
+    - { speaker: "Laura", text: "A las diez, en la sala de reuniones dos. Pongo a Marta en copia.", translation: "Às dez, na sala de reuniões dois. Coloco a Marta em cópia." }
+    - { speaker: "Pablo", text: "Perfecto. Te mando un recordatorio el lunes.", translation: "Perfeito. Te mando um lembrete na segunda." }
+    - { speaker: "Laura", text: "Genial. Un saludo.", translation: "Ótimo. Abraço." }
+lessons:
+  - title: "E-mails"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["adjunto", "anexo"], ["asunto", "assunto"], ["reenviar", "encaminhar"], ["recordatorio", "lembrete"]], tags: [office] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "'Pon a Marta en copia' quer dizer…" }, options: ["Coloque a Marta em cópia.", "Faça uma cópia para a Marta.", "Copie o que a Marta disse."], solution: { index: 0 }, items: ["en copia"], tags: [email] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Te envío el informe adjunto." }, options: ["Te envío el informe adjunto.", "Te envío el informe mañana.", "Te enviaré el informe adjunto."], solution: { index: 0 }, tags: [email, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ señor García:" }, options: ["Estimado", "Querido de", "Hola a"], solution: { accepted: ["Estimado"] }, tags: [email] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Pontuação certa depois da saudação formal:" }, options: ["Estimada Sra. López:", "Estimada Sra. López,", "Estimada Sra. López;"], solution: { index: 0 }, tags: [email] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Você pode me encaminhar o e-mail?" }, solution: { accepted: ["¿Me puedes reenviar el correo?", "¿Puedes reenviarme el correo?", "¿Me puede reenviar el correo?"] }, tags: [email] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quedo a la espera de su respuesta." }, solution: { accepted: ["Quedo a la espera de su respuesta."] }, tags: [email, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Escreve o assunto do e-mail." }, distractors: ["adjunto", "escriba"], solution: { accepted: ["Escribe el asunto del correo."] }, items: ["correo electrónico"], tags: [email] }
+  - title: "Reuniões"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Fica bom pra você na terça?'" }, options: ["¿Te viene bien el martes?", "¿Te queda bien el martes?", "¿Te va bueno el martes?"], solution: { index: 0 }, explanation: "*Quedar bien* é para roupa ou impressão. Para horário: *venir bien*.", tags: [meetings] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Sí, el martes me ___ bien." }, options: ["viene", "queda", "va de"], solution: { accepted: ["viene"] }, tags: [meetings] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Estamos en la sala de reuniones dos." }, options: ["Estamos en la sala de reuniones dos.", "Estamos en la sala de reuniones doce.", "Están en la sala de reuniones dos."], solution: { index: 0 }, tags: [meetings, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["convocar", "convocar reunião"], ["sala de reuniones", "sala de reuniões"], ["confirmar asistencia", "confirmar presença"], ["un saludo", "abraço"]], tags: [meetings] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vou convocar uma reunião para segunda." }, solution: { accepted: ["Voy a convocar una reunión para el lunes."] }, tags: [meetings] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Por favor, confirmad ___ antes del jueves." }, options: ["asistencia", "asistente", "presencia de"], solution: { accepted: ["asistencia"] }, tags: [meetings] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Te viene bien el martes a las diez?" }, solution: { accepted: ["¿Te viene bien el martes a las diez?"] }, tags: [meetings, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quarta é melhor para mim." }, distractors: ["queda", "martes"], solution: { accepted: ["El miércoles me viene mejor."] }, tags: [meetings] }
+  - title: "Prazos e retorno"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Fecha límite' é…" }, options: ["prazo final", "data de início", "limite de gastos"], solution: { index: 0 }, tags: [deadlines] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Tengo que ___ el informe hoy." }, options: ["entregar", "entrega", "dar de"], solution: { accepted: ["entregar"] }, tags: [deadlines] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "La fecha límite es el viernes." }, options: ["La fecha límite es el viernes.", "La fecha límite fue el viernes.", "La fecha límite es el jueves."], solution: { index: 0 }, tags: [deadlines, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Te mando um lembrete amanhã." }, solution: { accepted: ["Te mando un recordatorio mañana.", "Te envío un recordatorio mañana."] }, tags: [deadlines] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fecho natural para um cliente:" }, options: ["Quedo a la espera de su respuesta. Un saludo.", "Espero tu respuesta ya. Besos.", "Responde pronto. Adiós."], solution: { index: 0 }, tags: [deadlines] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quedo a la ___ de su respuesta." }, options: ["espera", "esperanza", "esperar"], solution: { accepted: ["espera"] }, tags: [deadlines] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tengo que entregar el informe hoy." }, solution: { accepted: ["Tengo que entregar el informe hoy."] }, tags: [deadlines, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O prazo final é sexta e ainda falta o resumo." }, distractors: ["jueves", "sobra"], solution: { accepted: ["La fecha límite es el viernes y todavía falta el resumen."] }, tags: [deadlines] }
