@@ -1,0 +1,71 @@
+course: pt-es
+track: sales
+level: A2
+unit: 1
+status: reviewed
+title: "En la tienda"
+goal: "Consigo receber o cliente na loja, ajudar com tamanho e provador e fechar a venda no caixa"
+grammar:
+  - key: le-puedo-ayudar
+    note: "Atender com *usted*: *¿Le puedo ayudar?*, *¿Qué talla usa?*, *¿Se lo envuelvo?*. Com cliente jovem, muitas lojas usam *tú*: *¿Te ayudo?*."
+    contrast: "Em português 'posso ajudar?' sem pronome. Em espanhol o pronome vem antes: *¿Le puedo ayudar?* ou depois: *¿Puedo ayudarle?*."
+  - key: me-queda
+    note: "Caimento: *Le queda bien* (fica bem), *Me queda grande / pequeño / estrecho*. Plural: *Los zapatos me quedan pequeños*."
+    contrast: "Português 'ficou grande em mim'. Espanhol: *me queda grande*, sem 'em'."
+items:
+  - { kind: word, term: "dependiente", translation: "vendedor(a) de loja", example: "La dependienta le ayuda enseguida." }
+  - { kind: phrase, term: "¿le puedo ayudar?", translation: "posso ajudar?", example: "Buenas tardes, ¿le puedo ayudar?" }
+  - { kind: phrase, term: "solo estoy mirando", translation: "só estou olhando", example: "Gracias, solo estoy mirando." }
+  - { kind: phrase, term: "¿qué talla usa?", translation: "que tamanho o senhor usa?", example: "¿Qué talla usa, la M o la L?" }
+  - { kind: phrase, term: "le queda bien", translation: "fica bem no senhor", example: "Esa chaqueta le queda muy bien." }
+  - { kind: phrase, term: "me queda grande", translation: "ficou grande em mim", example: "Esta camisa me queda grande." }
+  - { kind: phrase, term: "en efectivo", translation: "em dinheiro", example: "¿Paga en efectivo o con tarjeta?" }
+  - { kind: word, term: "ticket", translation: "cupom / recibo", example: "Aquí tiene el ticket." }
+  - { kind: word, term: "probarse", translation: "experimentar (roupa)", example: "¿Me lo puedo probar?" }
+  - { kind: word, term: "número", translation: "número (sapato)", example: "¿Qué número calza?" }
+  - { kind: word, term: "bolsa", translation: "sacola", example: "¿Quiere bolsa? Son diez céntimos." }
+  - { kind: phrase, term: "envolver para regalo", translation: "embrulhar para presente", example: "¿Se lo envuelvo para regalo?" }
+  - { kind: phrase, term: "en stock", translation: "em estoque", example: "Esa talla no la tenemos en stock." }
+  - { kind: word, term: "agotado", translation: "esgotado", example: "El modelo azul está agotado." }
+  - { kind: word, term: "estrecho", translation: "apertado", example: "El pantalón me queda estrecho." }
+  - { kind: word, term: "calzar", translation: "calçar", example: "Calzo un cuarenta y dos." }
+story:
+  title: "La chaqueta azul"
+  lines:
+    - { speaker: "Dependienta", text: "Buenas tardes, ¿le puedo ayudar?", translation: "Boa tarde, posso ajudar?" }
+    - { speaker: "Cliente", text: "Busco una chaqueta. ¿Me la puedo probar?", translation: "Procuro uma jaqueta. Posso experimentar?" }
+    - { speaker: "Dependienta", text: "Claro. ¿Qué talla usa?", translation: "Claro. Que tamanho o senhor usa?" }
+    - { speaker: "Cliente", text: "La M. Uy, me queda grande.", translation: "M. Ih, ficou grande." }
+    - { speaker: "Dependienta", text: "La S en azul está agotada, pero la tenemos en negro.", translation: "A P em azul está esgotada, mas temos em preto." }
+    - { speaker: "Cliente", text: "Perfecto. Le queda bien… digo, ¡me queda bien! Pago con tarjeta.", translation: "Perfeito. Fica bem… quer dizer, ficou bem em mim! Pago com cartão." }
+lessons:
+  - title: "Recebendo o cliente"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 1, prompt: { text: "Cliente: 'Solo estoy mirando'. Ele quer dizer…" }, options: ["Só estou olhando.", "Estou procurando algo.", "Quero pagar."], solution: { index: 0 }, tags: [sales] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 1, prompt: { text: "Buenas tardes, ¿le ___ ayudar?" }, options: ["puedo", "puede", "poder"], solution: { accepted: ["puedo"] }, tags: [sales] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 1, prompt: { audioText: "Gracias, solo estoy mirando." }, options: ["Gracias, solo estoy mirando.", "Gracias, solo estoy buscando.", "Gracias, ya estoy mirando."], solution: { index: 0 }, tags: [sales, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["dependiente", "vendedor"], ["bolsa", "sacola"], ["agotado", "esgotado"], ["ticket", "cupom"]], tags: [sales] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Boa tarde, posso ajudar?" }, solution: { accepted: ["Buenas tardes, ¿le puedo ayudar?", "Buenas tardes, ¿puedo ayudarle?", "Buenas tardes, ¿te puedo ayudar?", "Buenas tardes, ¿en qué le puedo ayudar?"] }, tags: [sales] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'El modelo azul está agotado' significa…" }, options: ["O modelo azul esgotou.", "O modelo azul está cansado.", "O modelo azul está em promoção."], solution: { index: 0 }, tags: [sales] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 2, prompt: { audioText: "La dependienta le ayuda enseguida." }, solution: { accepted: ["La dependienta le ayuda enseguida."] }, tags: [sales, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Essa cor não temos em estoque." }, distractors: ["agotado", "tiene"], solution: { accepted: ["Ese color no lo tenemos en stock."] }, tags: [sales] }
+  - title: "Tamanho e provador"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Ficou grande em mim':" }, options: ["Me queda grande.", "Queda grande en mí.", "Me queda en grande."], solution: { index: 0 }, tags: [sizes] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Los zapatos me ___ pequeños." }, options: ["quedan", "queda", "quedo"], solution: { accepted: ["quedan"] }, tags: [sizes] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Qué talla usa, la M o la L?" }, options: ["¿Qué talla usa, la M o la L?", "¿Qué talla usa, la S o la M?", "¿Qué talla busca, la M o la L?"], solution: { index: 0 }, tags: [sizes, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["estrecho", "apertado"], ["probarse", "experimentar"], ["calzar", "calçar"], ["número", "número do sapato"]], tags: [sizes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Posso experimentar?" }, solution: { accepted: ["¿Me lo puedo probar?", "¿Me la puedo probar?", "¿Puedo probármelo?", "¿Puedo probármela?"] }, tags: [sizes] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "¿Qué número ___?" }, options: ["calza", "usa de", "talla"], solution: { accepted: ["calza"] }, tags: [sizes] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Esa chaqueta le queda muy bien." }, solution: { accepted: ["Esa chaqueta le queda muy bien."] }, items: ["le queda bien"], tags: [sizes, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "A calça está apertada em mim." }, distractors: ["grande", "quedan"], solution: { accepted: ["El pantalón me queda estrecho."] }, tags: [sizes] }
+  - title: "No caixa"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'¿Paga en efectivo?' pergunta se o cliente paga…" }, options: ["em dinheiro", "agora mesmo", "em parcelas"], solution: { index: 0 }, tags: [checkout] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Aquí tiene el ___." }, options: ["ticket", "bolsa", "probador"], solution: { accepted: ["ticket"] }, tags: [checkout] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Quiere bolsa? Son diez céntimos." }, options: ["¿Quiere bolsa? Son diez céntimos.", "¿Quiere bolsa? Son doce céntimos.", "¿Quiere bolsa? Es gratis."], solution: { index: 0 }, tags: [checkout, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O senhor paga em dinheiro ou com cartão?" }, solution: { accepted: ["¿Paga en efectivo o con tarjeta?", "¿Va a pagar en efectivo o con tarjeta?"] }, tags: [checkout] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Quer que eu embrulhe para presente?'" }, options: ["¿Se lo envuelvo para regalo?", "¿Le envuelvo para regalo a usted?", "¿Lo envuelve usted para regalo?"], solution: { index: 0 }, items: ["envolver para regalo"], tags: [checkout] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "¿Se lo ___ para regalo?" }, options: ["envuelvo", "envuelve", "envolver"], solution: { accepted: ["envuelvo"] }, tags: [checkout] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Paga en efectivo o con tarjeta?" }, solution: { accepted: ["¿Paga en efectivo o con tarjeta?"] }, tags: [checkout, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Calço quarenta e dois." }, distractors: ["talla", "calza"], solution: { accepted: ["Calzo un cuarenta y dos."] }, tags: [checkout] }

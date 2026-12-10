@@ -1,0 +1,71 @@
+course: pt-es
+track: sales
+level: B2
+unit: 3
+status: reviewed
+title: "Venta, objetivos y teléfono"
+goal: "Consigo sugerir produtos sem forçar, falar de metas com a equipe e atender pedido por telefone"
+grammar:
+  - key: sugerir
+    note: "Sugerir sem pressionar: *Le recomiendo que se lo pruebe*, *¿Le interesaría ver el modelo a juego?*, *Si quiere, le enseño…*."
+    contrast: "*Recomendar que* + subjuntivo: *le recomiendo que lo pruebe* (não *que lo prueba*)."
+  - key: ya-que
+    note: "Justificar: *Ya que lo lleva, aproveche la oferta*; *Como es cliente habitual, tiene un diez por ciento*. *Ya que* e *como* abrem a frase com a causa."
+    contrast: "*Porque* raramente abre frase em espanhol; para causa no início use *como* ou *ya que*."
+items:
+  - { kind: phrase, term: "venta cruzada", translation: "venda adicional / cross-sell", example: "La venta cruzada sube el ticket medio." }
+  - { kind: phrase, term: "le recomiendo", translation: "recomendo ao senhor", example: "Le recomiendo que se lo pruebe." }
+  - { kind: word, term: "complemento", translation: "acessório", example: "Este cinturón es el complemento perfecto." }
+  - { kind: phrase, term: "a juego", translation: "combinando", example: "Tenemos el bolso a juego." }
+  - { kind: word, term: "fidelizar", translation: "fidelizar", example: "Queremos fidelizar al cliente." }
+  - { kind: word, term: "comisión", translation: "comissão", example: "Cobro comisión por cada venta." }
+  - { kind: phrase, term: "objetivo de ventas", translation: "meta de vendas", example: "Este mes superamos el objetivo de ventas." }
+  - { kind: word, term: "superar", translation: "superar / bater", example: "Superamos el objetivo en un diez por ciento." }
+  - { kind: word, term: "pedido", translation: "pedido", example: "Quería hacer un pedido." }
+  - { kind: phrase, term: "le paso con", translation: "vou transferir para", example: "Un momento, le paso con el almacén." }
+  - { kind: word, term: "disponible", translation: "disponível", example: "El modelo está disponible en tres colores." }
+  - { kind: phrase, term: "plazo de entrega", translation: "prazo de entrega", example: "El plazo de entrega es de tres días." }
+  - { kind: phrase, term: "gastos de envío", translation: "frete", example: "Los gastos de envío son gratis desde cincuenta euros." }
+  - { kind: phrase, term: "le interesaría", translation: "interessaria ao senhor", example: "¿Le interesaría ver el modelo nuevo?" }
+  - { kind: phrase, term: "ya que", translation: "já que", example: "Ya que lo lleva, aproveche la oferta." }
+  - { kind: phrase, term: "cliente habitual", translation: "cliente frequente", example: "Como es cliente habitual, tiene un descuento." }
+story:
+  title: "Una llamada a última hora"
+  lines:
+    - { speaker: "Vendedor", text: "Tienda Sol, buenas tardes. ¿En qué le puedo ayudar?", translation: "Loja Sol, boa tarde. Em que posso ajudar?" }
+    - { speaker: "Clienta", text: "Quería hacer un pedido: las botas marrones del escaparate.", translation: "Queria fazer um pedido: as botas marrons da vitrine." }
+    - { speaker: "Vendedor", text: "Están disponibles. Ya que las lleva, ¿le interesaría el bolso a juego?", translation: "Estão disponíveis. Já que vai levar, interessaria a bolsa combinando?" }
+    - { speaker: "Clienta", text: "¿Y los gastos de envío?", translation: "E o frete?" }
+    - { speaker: "Vendedor", text: "Como es cliente habitual, son gratis. El plazo de entrega es de tres días.", translation: "Como a senhora é cliente frequente, é grátis. O prazo de entrega é de três dias." }
+    - { speaker: "Clienta", text: "Vale, me llevo las dos cosas.", translation: "Tá, levo as duas coisas." }
+lessons:
+  - title: "Sugerir sem forçar"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Sugestão mais natural, sem forçar:" }, options: ["¿Le interesaría ver el bolso a juego?", "Tiene que comprar el bolso.", "Compre el bolso, ya."], solution: { index: 0 }, tags: [upsell] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Le recomiendo que se lo ___." }, options: ["pruebe", "prueba", "probará"], solution: { accepted: ["pruebe"] }, tags: [upsell] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este cinturón es el complemento perfecto." }, options: ["Este cinturón es el complemento perfecto.", "Este cinturón es el cumplido perfecto.", "Este cinturón no es el complemento perfecto."], solution: { index: 0 }, tags: [upsell, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["complemento", "acessório"], ["a juego", "combinando"], ["venta cruzada", "venda adicional"], ["fidelizar", "fidelizar o cliente"]], tags: [upsell] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Temos a bolsa combinando." }, solution: { accepted: ["Tenemos el bolso a juego."] }, tags: [upsell] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ lo lleva, aproveche la oferta." }, options: ["Ya que", "Porque", "Aunque"], solution: { accepted: ["Ya que"] }, tags: [upsell] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "¿Le interesaría ver el modelo nuevo?" }, solution: { accepted: ["¿Le interesaría ver el modelo nuevo?"] }, tags: [upsell, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Recomendo que o senhor experimente." }, distractors: ["prueba", "recomienda"], solution: { accepted: ["Le recomiendo que se lo pruebe."] }, tags: [upsell] }
+  - title: "Metas e comissão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Superamos el objetivo de ventas' significa…" }, options: ["Batemos a meta de vendas.", "Ficamos abaixo da meta.", "Mudamos a meta."], solution: { index: 0 }, items: ["superar"], tags: [targets] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Cobro ___ por cada venta." }, options: ["comisión", "comisario", "pedido"], solution: { accepted: ["comisión"] }, tags: [targets] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Superamos el objetivo en un diez por ciento." }, options: ["Superamos el objetivo en un diez por ciento.", "No superamos el objetivo por un diez por ciento.", "Superamos el objetivo en un doce por ciento."], solution: { index: 0 }, tags: [targets, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Queremos fidelizar o cliente." }, solution: { accepted: ["Queremos fidelizar al cliente."] }, tags: [targets] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Causa no começo da frase:" }, options: ["Como es cliente habitual, tiene un descuento.", "Porque es cliente habitual, tiene un descuento de.", "Es cliente habitual como, tiene un descuento."], solution: { index: 0 }, tags: [targets] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "La venta ___ sube el ticket medio." }, options: ["cruzada", "cruzado", "cruce"], solution: { accepted: ["cruzada"] }, tags: [targets] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Este mes superamos el objetivo de ventas." }, solution: { accepted: ["Este mes superamos el objetivo de ventas."] }, tags: [targets, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Como a senhora é cliente frequente, o frete é grátis." }, distractors: ["porque", "envíos"], solution: { accepted: ["Como es cliente habitual, los gastos de envío son gratis."] }, tags: [targets] }
+  - title: "Pedido por telefone"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Le paso con el almacén' significa…" }, options: ["Vou transferir para o estoque.", "Passo no estoque depois.", "O estoque passou por aqui."], solution: { index: 0 }, tags: [phone] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Quería hacer un ___." }, options: ["pedido", "pedir", "pide"], solution: { accepted: ["pedido"] }, tags: [phone] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "El plazo de entrega es de tres días." }, options: ["El plazo de entrega es de tres días.", "El plazo de entrega es de trece días.", "El plazo de devolución es de tres días."], solution: { index: 0 }, tags: [phone, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["gastos de envío", "frete"], ["plazo de entrega", "prazo de entrega"], ["disponible", "disponível"], ["le paso con", "transfiro para"]], tags: [phone] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "O modelo está disponível em três cores." }, solution: { accepted: ["El modelo está disponible en tres colores."] }, tags: [phone] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Los gastos de ___ son gratis desde cincuenta euros." }, options: ["envío", "enviar", "enviado"], solution: { accepted: ["envío"] }, tags: [phone] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Un momento, le paso con el almacén." }, solution: { accepted: ["Un momento, le paso con el almacén."] }, tags: [phone, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Já que vai levar as botas, interessaria a bolsa combinando?" }, distractors: ["porque", "interesa"], solution: { accepted: ["Ya que lleva las botas, ¿le interesaría el bolso a juego?"] }, tags: [phone] }
