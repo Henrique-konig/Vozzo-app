@@ -1,0 +1,140 @@
+course: pt-es
+level: C1
+unit: 6
+status: reviewed
+title: "En la reunión"
+goal: "Consigo participar de uma reunião: propor, interromper e chegar a acordos"
+grammar:
+  - key: softening
+    note: "Suavizar: condicional e imperfeito de cortesia: *Querría proponer…*, *Quería comentar…*, *¿Les parecería bien…?*"
+    contrast: "Português usa 'gostaria'. Espanhol aceita também *quería* (imperfeito) com o mesmo valor educado."
+  - key: interrupting
+    note: "Pedir a palavra: *Perdona que te interrumpa*, *Si me permites…*, *Antes de seguir…*"
+    contrast: "*Perdona que te interrumpa* pede subjuntivo (*interrumpa*)."
+  - key: agreements
+    note: "Fechar: *Entonces, quedamos en que…*, *En resumen…*, *Queda pendiente…*"
+    contrast: "*quedar en* = combinar/decidir: *quedamos en vernos el lunes*."
+items:
+  - { kind: word, term: "orden del día", translation: "pauta (da reunião)", example: "Pasemos al siguiente punto del orden del día." }
+  - { kind: word, term: "propuesta", translation: "proposta", example: "Tengo una propuesta." }
+  - { kind: word, term: "plazo", translation: "prazo", example: "El plazo termina el viernes." }
+  - { kind: word, term: "presupuesto", translation: "orçamento", example: "El presupuesto es limitado." }
+  - { kind: phrase, term: "perdona que te interrumpa", translation: "desculpe interromper", example: "Perdona que te interrumpa, pero hay un problema." }
+  - { kind: phrase, term: "quedamos en que", translation: "ficou combinado que", example: "Quedamos en que Ana lo revisa." }
+  - { kind: phrase, term: "en resumen", translation: "em resumo", example: "En resumen, necesitamos más tiempo." }
+  - { kind: word, term: "pendiente", translation: "pendente", example: "Queda pendiente la decisión final." }
+  - { kind: word, term: "acta", translation: "ata", example: "¿Quién redacta el acta?" }
+  - { kind: word, term: "quería", translation: "queria (educado)", example: "Quería comentar una cosa." }
+  - { kind: word, term: "encargarse", translation: "encarregar-se", example: "Yo me encargo del informe." }
+  - { kind: word, term: "informe", translation: "relatório", example: "El informe está listo." }
+story:
+  title: "Lunes, 9:00"
+  lines:
+    - { speaker: "Directora", text: "Empecemos. El primer punto del orden del día es el presupuesto.", translation: "Vamos começar. O primeiro ponto da pauta é o orçamento." }
+    - { speaker: "Leo", text: "Quería comentar que el plazo es muy corto.", translation: "Eu queria comentar que o prazo é muito curto." }
+    - { speaker: "Lucía", text: "Perdona que te interrumpa, pero tengo una propuesta.", translation: "Desculpe interromper, mas tenho uma proposta." }
+    - { speaker: "Directora", text: "Adelante.", translation: "Pode falar." }
+    - { speaker: "Lucía", text: "Yo me encargo del informe y lo entregamos el viernes.", translation: "Eu me encarrego do relatório e entregamos na sexta." }
+    - { speaker: "Directora", text: "Entonces quedamos en que Lucía hace el informe. Queda pendiente el presupuesto.", translation: "Então fica combinado que a Lucía faz o relatório. Fica pendente o orçamento." }
+lessons:
+  - title: "Vocabulário de reunião"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["plazo", "prazo"], ["presupuesto", "orçamento"], ["informe", "relatório"], ["acta", "ata"], ["orden del día", "pauta"]]
+        tags: [meetings]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Falso amigo: \"presupuesto\" é…" }
+        options: ["orçamento", "pressuposto", "imposto"]
+        solution: { index: 0 }
+        tags: [meetings, false-friends]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "El plazo termina el viernes." }
+        solution: { accepted: ["El plazo termina el viernes."] }
+        tags: [meetings, listening]
+  - title: "Propor com educação"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "Qual é a forma mais educada?" }
+        options: ["Quería comentar una cosa.", "Comento una cosa ya.", "Escuchen esto."]
+        solution: { index: 0 }
+        tags: [softening]
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "¿Les ___ bien empezar a las diez? (parecer, cortesia)" }
+        options: ["parecería", "parece de", "parecían"]
+        solution: { accepted: ["parecería"] }
+        tags: [softening]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Tenho uma proposta." }
+        solution: { accepted: ["Tengo una propuesta."] }
+        tags: [meetings]
+  - title: "Interromper"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Perdona que te ___, pero hay un problema. (interrumpir)" }
+        options: ["interrumpa", "interrumpo", "interrumpí"]
+        solution: { accepted: ["interrumpa"] }
+        tags: [interrupting, subjuntivo]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Eu me encarrego do relatório." }
+        distractors: ["encargue", "de"]
+        items: ["encargarse"]
+        solution: { accepted: ["Yo me encargo del informe."] }
+        tags: [meetings]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Perdona que te interrumpa, pero hay un problema." }
+        options: ["Perdona que te interrumpa, pero hay un problema.", "Perdona, no te interrumpo más.", "Perdona que llegue tarde, hay un problema."]
+        solution: { index: 0 }
+        tags: [interrupting, listening]
+  - title: "Fechar acordos"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "Entonces quedamos ___ que Ana lo revisa." }
+        options: ["en", "de", "a"]
+        solution: { accepted: ["en"] }
+        tags: [agreements]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Em resumo, precisamos de mais tempo." }
+        solution: { accepted: ["En resumen, necesitamos más tiempo."] }
+        tags: [agreements]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, o que ficou pendente?" }
+        options: ["O orçamento", "O relatório", "A ata"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 5
+        prompt: { text: "Quem redige a ata?" }
+        solution: { accepted: ["¿Quién redacta el acta?", "¿Quién escribe el acta?"] }
+        explanation: "*acta* é feminina, mas usa *el* por começar com 'a' tônico."
+        tags: [meetings]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "Queda pendiente la decisión final." }
+        solution: { accepted: ["Queda pendiente la decisión final."] }
+        tags: [agreements, listening]

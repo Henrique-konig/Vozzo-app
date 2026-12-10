@@ -1,0 +1,139 @@
+course: pt-es
+level: C1
+unit: 3
+status: reviewed
+title: "¿Ciudad o pueblo?"
+goal: "Consigo comparar estilos de vida e defender uma escolha com nuance"
+grammar:
+  - key: cuanto-mas
+    note: "Proporção: *Cuanto más grande es la ciudad, más caro es vivir*."
+    contrast: "Português: 'quanto mais… mais'. Espanhol: *cuanto más… más* (sem artigo)."
+  - key: lo-que
+    note: "*Lo que más me gusta es la tranquilidad*. *lo* + adjetivo: *lo bueno*, *lo malo*, *lo mejor*."
+    contrast: "'O bom' (o lado bom) = *lo bueno*, não *el bueno*."
+  - key: de-ahi-que
+    note: "Consequência formal: *de ahí que* + subjuntivo. *Los alquileres suben; de ahí que mucha gente se mude*."
+    contrast: "'Daí que' em português usa indicativo. Em espanhol, *de ahí que* pede subjuntivo."
+items:
+  - { kind: word, term: "pueblo", translation: "cidade pequena / vilarejo", example: "Me crié en un pueblo." }
+  - { kind: phrase, term: "España vaciada", translation: "Espanha despovoada (interior)", example: "La España vaciada pierde habitantes." }
+  - { kind: word, term: "tranquilidad", translation: "tranquilidade", example: "Lo que más me gusta es la tranquilidad." }
+  - { kind: word, term: "ruido", translation: "barulho", example: "En la ciudad hay demasiado ruido." }
+  - { kind: word, term: "atasco", translation: "engarrafamento", example: "Pasé una hora en un atasco." }
+  - { kind: phrase, term: "cuanto más", translation: "quanto mais", example: "Cuanto más trabajo, menos duermo." }
+  - { kind: phrase, term: "lo bueno", translation: "o lado bom", example: "Lo bueno es que todo está cerca." }
+  - { kind: phrase, term: "de ahí que", translation: "daí que / por isso", example: "De ahí que mucha gente se mude." }
+  - { kind: word, term: "vecindario", translation: "vizinhança", example: "El vecindario es muy seguro." }
+  - { kind: word, term: "mudarse", translation: "mudar-se", example: "Nos mudamos al campo." }
+  - { kind: phrase, term: "calidad de vida", translation: "qualidade de vida", example: "Allí tengo más calidad de vida." }
+  - { kind: word, term: "aislado", translation: "isolado", example: "A veces me siento aislado." }
+story:
+  title: "Volver al pueblo"
+  lines:
+    - { speaker: "Lucía", text: "¿Por qué te mudaste al pueblo?", translation: "Por que você se mudou para o interior?" }
+    - { speaker: "Diego", text: "Cuanto más tiempo pasaba en la ciudad, peor me sentía. Ruido, atascos…", translation: "Quanto mais tempo eu passava na cidade, pior me sentia. Barulho, engarrafamento…" }
+    - { speaker: "Lucía", text: "¿Y no te sientes aislado?", translation: "E você não se sente isolado?" }
+    - { speaker: "Diego", text: "A veces. Pero lo bueno es la calidad de vida. Y teletrabajo, de ahí que pueda vivir aquí.", translation: "Às vezes. Mas o lado bom é a qualidade de vida. E trabalho remoto, por isso posso morar aqui." }
+lessons:
+  - title: "Cidade e campo"
+    exercises:
+      - type: MATCH_PAIRS
+        skill: VOCABULARY
+        difficulty: 3
+        pairs: [["atasco", "engarrafamento"], ["ruido", "barulho"], ["vecindario", "vizinhança"], ["aislado", "isolado"]]
+        tags: [lifestyle]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 3
+        prompt: { text: "Na Espanha, \"pueblo\" geralmente é…" }
+        options: ["uma cidade pequena ou vilarejo", "o povo de um país apenas", "um bairro da capital"]
+        items: ["pueblo"]
+        solution: { index: 0 }
+        tags: [lifestyle, culture]
+      - type: MULTIPLE_CHOICE
+        skill: VOCABULARY
+        difficulty: 4
+        prompt: { text: "\"La España vaciada\" se refere a…" }
+        options: ["regiões do interior que perdem habitantes", "praias vazias no inverno", "uma crise econômica"]
+        items: ["España vaciada"]
+        solution: { index: 0 }
+        tags: [lifestyle, culture]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Pasé una hora en un atasco." }
+        solution: { accepted: ["Pasé una hora en un atasco."] }
+        tags: [lifestyle, listening]
+  - title: "Quanto mais"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "___ más trabajo, menos duermo." }
+        options: ["Cuanto", "Lo cuanto", "Mientras"]
+        solution: { accepted: ["Cuanto"] }
+        tags: [cuanto-mas]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Quanto maior a cidade, mais caro é viver." }
+        solution: { accepted: ["Cuanto más grande es la ciudad, más caro es vivir.", "Cuanto más grande la ciudad, más caro es vivir."] }
+        tags: [cuanto-mas]
+      - type: LISTEN_SELECT
+        skill: LISTENING
+        difficulty: 4
+        prompt: { audioText: "Cuanto más trabajo, menos duermo." }
+        options: ["Cuanto más trabajo, menos duermo.", "Cuanto menos trabajo, más duermo.", "Cuando trabajo, no duermo."]
+        solution: { index: 0 }
+        tags: [cuanto-mas, listening]
+  - title: "O bom e o ruim"
+    exercises:
+      - type: MULTIPLE_CHOICE
+        skill: GRAMMAR
+        difficulty: 3
+        prompt: { text: "\"O lado bom é que tudo fica perto\":" }
+        options: ["Lo bueno es que todo está cerca.", "El bueno es que todo está cerca.", "La buena es que todo está cerca."]
+        solution: { index: 0 }
+        tags: [lo-que]
+      - type: WORD_BANK
+        skill: GRAMMAR
+        difficulty: 4
+        prompt: { text: "O que eu mais gosto é a tranquilidade." }
+        distractors: ["el", "gusto"]
+        solution: { accepted: ["Lo que más me gusta es la tranquilidad."] }
+        tags: [lo-que]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Lá eu tenho mais qualidade de vida." }
+        solution: { accepted: ["Allí tengo más calidad de vida.", "Allá tengo más calidad de vida."] }
+        tags: [lifestyle]
+  - title: "Daí que"
+    exercises:
+      - type: FILL_BLANK
+        skill: GRAMMAR
+        difficulty: 5
+        prompt: { text: "Los alquileres suben; de ahí que mucha gente se ___. (mudar)" }
+        options: ["mude", "muda", "mudará"]
+        solution: { accepted: ["mude"] }
+        tags: [de-ahi-que, subjuntivo]
+      - type: MULTIPLE_CHOICE
+        skill: READING
+        difficulty: 3
+        prompt: { text: "Na história, por que o Diego pode morar no interior?" }
+        options: ["Porque trabalha remoto", "Porque é aposentado", "Porque a família mora lá"]
+        solution: { index: 0 }
+        tags: [reading]
+      - type: TRANSLATE_TYPE
+        skill: WRITING
+        difficulty: 4
+        prompt: { text: "Nós nos mudamos para o campo." }
+        solution: { accepted: ["Nos mudamos al campo."] }
+        items: ["mudarse"]
+        tags: [lifestyle]
+      - type: LISTEN_TYPE
+        skill: LISTENING
+        difficulty: 5
+        prompt: { audioText: "A veces me siento aislado." }
+        solution: { accepted: ["A veces me siento aislado."] }
+        tags: [lifestyle, listening]
