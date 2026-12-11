@@ -1,0 +1,71 @@
+course: pt-es
+track: sales
+level: B1
+unit: 2
+status: reviewed
+title: "Cambios y devoluciones"
+goal: "Consigo atender troca e devolução, explicar a política da loja e acalmar um cliente insatisfeito"
+grammar:
+  - key: se-lo
+    note: "Dois pronomes juntos: *le* vira *se* antes de *lo/la*. *Se lo cambio* (troco para o senhor), *Se la devolvemos* (devolvemos a ela)."
+    contrast: "Nunca *le lo*. Em português 'troco ele pro senhor'; em espanhol *se lo cambio*."
+  - key: lamento-que
+    note: "Acalmar: *Lamento que haya tenido este problema*, *Siento que tenga que volver*. *Lamento que* / *siento que* pedem subjuntivo."
+    contrast: "Português também: 'lamento que tenha tido'. Erro comum: *lamento que ha tenido* — o certo é *haya*."
+items:
+  - { kind: phrase, term: "cambiar por", translation: "trocar por", example: "¿Lo puedo cambiar por otra talla?" }
+  - { kind: phrase, term: "vale de compra", translation: "vale-compras", example: "Le damos un vale de compra." }
+  - { kind: word, term: "defectuoso", translation: "com defeito", example: "El producto vino defectuoso." }
+  - { kind: phrase, term: "plazo de devolución", translation: "prazo de devolução", example: "El plazo de devolución es de treinta días." }
+  - { kind: phrase, term: "sin usar", translation: "sem uso", example: "La prenda tiene que estar sin usar." }
+  - { kind: phrase, term: "con el ticket", translation: "com o cupom", example: "Solo se aceptan cambios con el ticket." }
+  - { kind: phrase, term: "política de la tienda", translation: "política da loja", example: "Es la política de la tienda." }
+  - { kind: phrase, term: "devolver el dinero", translation: "devolver o dinheiro", example: "Le devolvemos el dinero en la tarjeta." }
+  - { kind: phrase, term: "lamento las molestias", translation: "desculpe o transtorno", example: "Lamento las molestias, señora." }
+  - { kind: word, term: "quejarse", translation: "reclamar", example: "El cliente se quejó del servicio." }
+  - { kind: word, term: "solución", translation: "solução", example: "Vamos a buscar una solución." }
+  - { kind: phrase, term: "en perfecto estado", translation: "em perfeito estado", example: "El producto está en perfecto estado." }
+  - { kind: phrase, term: "no se admiten", translation: "não se aceitam", example: "No se admiten devoluciones de ropa interior." }
+  - { kind: phrase, term: "se lo cambio", translation: "troco para o senhor", example: "Si quiere, se lo cambio ahora mismo." }
+  - { kind: phrase, term: "lamento que", translation: "lamento que", example: "Lamento que haya tenido este problema." }
+  - { kind: phrase, term: "hoja de reclamaciones", translation: "livro de reclamações", example: "Quiero la hoja de reclamaciones." }
+story:
+  title: "El vestido roto"
+  lines:
+    - { speaker: "Clienta", text: "Compré este vestido ayer y la cremallera vino defectuosa.", translation: "Comprei este vestido ontem e o zíper veio com defeito." }
+    - { speaker: "Dependiente", text: "Lamento que haya tenido este problema. ¿Tiene el ticket?", translation: "Lamento que a senhora tenha tido esse problema. Tem o cupom?" }
+    - { speaker: "Clienta", text: "Sí, aquí está. ¿Me devuelven el dinero?", translation: "Sim, aqui está. Vocês me devolvem o dinheiro?" }
+    - { speaker: "Dependiente", text: "Claro. O, si prefiere, se lo cambio por otro igual.", translation: "Claro. Ou, se preferir, troco por outro igual." }
+    - { speaker: "Clienta", text: "Prefiero el dinero, gracias.", translation: "Prefiro o dinheiro, obrigada." }
+    - { speaker: "Dependiente", text: "Perfecto. Se lo devolvemos en la tarjeta. Lamento las molestias.", translation: "Perfeito. Devolvemos no cartão. Desculpe o transtorno." }
+lessons:
+  - title: "Troca ou reembolso"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["defectuoso", "com defeito"], ["vale de compra", "vale-compras"], ["sin usar", "sem uso"], ["solución", "solução"]], tags: [returns] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Troco para o senhor':" }, options: ["Se lo cambio.", "Le lo cambio.", "Lo le cambio."], solution: { index: 0 }, tags: [returns] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "¿Lo puedo cambiar por otra talla?" }, options: ["¿Lo puedo cambiar por otra talla?", "¿Lo puedo cambiar por otro color?", "¿Lo puedo devolver sin ticket?"], solution: { index: 0 }, tags: [returns, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Si quiere, ___ lo cambio ahora mismo." }, options: ["se", "le", "lo"], solution: { accepted: ["se"] }, tags: [returns] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O produto veio com defeito." }, solution: { accepted: ["El producto vino defectuoso.", "El producto llegó defectuoso."] }, tags: [returns] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Le damos un vale de compra' significa que o cliente recebe…" }, options: ["um vale para gastar na loja", "o dinheiro de volta", "um desconto na próxima semana"], solution: { index: 0 }, tags: [returns] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le devolvemos el dinero en la tarjeta." }, solution: { accepted: ["Le devolvemos el dinero en la tarjeta."] }, items: ["devolver el dinero"], tags: [returns, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Devolvemos a ela no cartão." }, distractors: ["le", "lo"], solution: { accepted: ["Se la devolvemos en la tarjeta."] }, tags: [returns] }
+  - title: "A política da loja"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'No se admiten devoluciones' quer dizer…" }, options: ["Não aceitamos devoluções.", "Não admitimos funcionários.", "Devoluções só amanhã."], solution: { index: 0 }, tags: [policy] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "El plazo de ___ es de treinta días." }, options: ["devolución", "devolver de", "devuelto"], solution: { accepted: ["devolución"] }, tags: [policy] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Solo se aceptan cambios con el ticket." }, options: ["Solo se aceptan cambios con el ticket.", "No se aceptan cambios con el ticket.", "Solo se aceptan cambios sin el ticket."], solution: { index: 0 }, tags: [policy, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A peça tem que estar sem uso." }, solution: { accepted: ["La prenda tiene que estar sin usar.", "La prenda debe estar sin usar."] }, tags: [policy] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["política de la tienda", "política da loja"], ["con el ticket", "com o cupom"], ["en perfecto estado", "em perfeito estado"], ["plazo de devolución", "prazo de devolução"]], tags: [policy] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No se ___ devoluciones de ropa interior." }, options: ["admiten", "admite", "admitimos de"], solution: { accepted: ["admiten"] }, tags: [policy] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El producto está en perfecto estado." }, solution: { accepted: ["El producto está en perfecto estado."] }, tags: [policy, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "É a política da loja, sinto muito." }, distractors: ["lamento", "tiendas"], solution: { accepted: ["Es la política de la tienda, lo siento."] }, tags: [policy] }
+  - title: "Cliente insatisfeito"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Correto:" }, options: ["Lamento que haya tenido este problema.", "Lamento que ha tenido este problema.", "Lamento que tuvo este problema."], solution: { index: 0 }, tags: [complaints] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Siento que ___ que volver a la tienda." }, options: ["tenga", "tiene", "tendrá"], solution: { accepted: ["tenga"] }, tags: [complaints] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lamento las molestias, señora." }, options: ["Lamento las molestias, señora.", "Lamento la espera, señora.", "Lamentamos las molestias, señora."], solution: { index: 0 }, tags: [complaints, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Quiero la hoja de reclamaciones' — o cliente quer…" }, options: ["registrar uma reclamação formal", "a nota fiscal", "falar com o caixa"], solution: { index: 0 }, items: ["hoja de reclamaciones"], tags: [complaints] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Vamos buscar uma solução." }, solution: { accepted: ["Vamos a buscar una solución.", "Vamos a encontrar una solución."] }, tags: [complaints] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "El cliente se ___ del servicio." }, options: ["quejó", "quejaba de", "queja"], solution: { accepted: ["quejó"] }, items: ["quejarse"], tags: [complaints] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lamento que haya tenido este problema." }, solution: { accepted: ["Lamento que haya tenido este problema."] }, tags: [complaints, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Desculpe o transtorno; troco agora mesmo." }, distractors: ["le", "molesta"], solution: { accepted: ["Lamento las molestias; se lo cambio ahora mismo."] }, tags: [complaints] }
