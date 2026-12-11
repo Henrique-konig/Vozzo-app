@@ -1,6 +1,7 @@
 import "server-only";
 import { db } from "../db";
-import { addDays, localDate } from "../domain/dates";
+import { addDays, isValidTimeZone, localDate } from "../domain/dates";
+import { retention } from "../domain/retention";
 
 /** Neon Free: 1 GB of Postgres storage per project. */
 export const DB_LIMIT_MB = 1024;
@@ -46,4 +47,23 @@ export async function usageStats(now = new Date()) {
       return { day, n: counts.get(day) ?? 0 };
     }),
   };
+}
+
+/** Signups in the last RETENTION_DAYS: recent enough to reflect the app as it is now, old enough to have a D30. */
+export const RETENTION_DAYS = 120;
+
+/** D1/D7/D30 for recent signups, from DailyActivity (any XP that day counts as active). */
+export async function retentionStats(now = new Date()) {
+  const recent = { createdAt: { gte: new Date(now.getTime() - RETENTION_DAYS * 86_400_000) } };
+  const [users, activity] = await Promise.all([
+    db.user.findMany({ where: recent, select: { id: true, createdAt: true, timezone: true } }),
+    db.dailyActivity.findMany({ where: { user: recent }, select: { userId: true, localDate: true } }),
+  ]);
+  const byUser = new Map<string, string[]>();
+  for (const a of activity) byUser.set(a.userId, [...(byUser.get(a.userId) ?? []), a.localDate]);
+  const cohorts = users.map((u) => ({
+    signup: localDate(u.createdAt, isValidTimeZone(u.timezone) ? u.timezone : "America/Sao_Paulo"),
+    active: byUser.get(u.id) ?? [],
+  }));
+  return retention(cohorts, localDate(now, "UTC"));
 }
