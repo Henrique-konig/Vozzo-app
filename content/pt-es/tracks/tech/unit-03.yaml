@@ -1,0 +1,72 @@
+course: pt-es
+track: tech
+level: B2
+unit: 3
+status: reviewed
+title: "Planificación y postmortem"
+goal: "Consigo estimar, defender uma decisão técnica e explicar um incidente sem culpar ninguém"
+grammar:
+  - key: estimar
+    note: "Estimar com cautela: *Debería estar listo el jueves*, *Tardaríamos unos tres días*, *Calculo que nos llevará una semana*."
+    contrast: "*Tardar* = levar tempo: *tardamos tres días* (não *demoramos tres días en*, que existe mas é menos comum na Espanha)."
+  - key: tendriamos-que-haber
+    note: "Postmortem sem culpa: *Tendríamos que haber añadido una alerta* (deveríamos ter), *Si hubiéramos tenido tests, lo habríamos visto antes*."
+    contrast: "Português 'deveríamos ter adicionado'. Espanhol: *tendríamos que haber* ou *deberíamos haber* + particípio."
+items:
+  - { kind: word, term: "estimar", translation: "estimar", example: "¿Cuánto estimas para esta tarea?" }
+  - { kind: word, term: "estimación", translation: "estimativa", example: "Mi estimación es de tres días." }
+  - { kind: word, term: "prioridad", translation: "prioridade", example: "Esto es prioridad alta." }
+  - { kind: word, term: "sprint", translation: "sprint", example: "No cabe en este sprint." }
+  - { kind: phrase, term: "deuda técnica", translation: "dívida técnica", example: "Tenemos mucha deuda técnica en este módulo." }
+  - { kind: word, term: "requisito", translation: "requisito", example: "El cliente cambió los requisitos." }
+  - { kind: word, term: "funcionalidad", translation: "funcionalidade", example: "Esta funcionalidad sale en el próximo lanzamiento." }
+  - { kind: word, term: "inconveniente", translation: "desvantagem", example: "El inconveniente es que es más lento." }
+  - { kind: phrase, term: "a largo plazo", translation: "a longo prazo", example: "A largo plazo, esta opción es más barata." }
+  - { kind: phrase, term: "causa raíz", translation: "causa raiz", example: "La causa raíz fue una migración sin probar." }
+  - { kind: phrase, term: "medida correctora", translation: "ação corretiva", example: "Como medida correctora, añadimos una alerta." }
+  - { kind: phrase, term: "sin culpar a nadie", translation: "sem culpar ninguém", example: "Analizamos el fallo sin culpar a nadie." }
+  - { kind: word, term: "alerta", translation: "alerta", example: "No saltó ninguna alerta." }
+  - { kind: phrase, term: "tendríamos que haber", translation: "deveríamos ter", example: "Tendríamos que haber probado la migración." }
+  - { kind: word, term: "tardar", translation: "demorar / levar (tempo)", example: "Tardaríamos unos tres días." }
+  - { kind: word, term: "lanzamiento", translation: "lançamento", example: "El lanzamiento es el lunes." }
+story:
+  title: "El martes negro"
+  lines:
+    - { speaker: "Lucía", text: "Vamos a repasar el incidente del martes, sin culpar a nadie.", translation: "Vamos revisar o incidente de terça, sem culpar ninguém." }
+    - { speaker: "Iván", text: "La causa raíz fue una migración de la base de datos sin probar.", translation: "A causa raiz foi uma migração do banco de dados sem testar." }
+    - { speaker: "Marta", text: "Y no saltó ninguna alerta. Lo vimos por los clientes.", translation: "E nenhum alerta disparou. Vimos pelos clientes." }
+    - { speaker: "Lucía", text: "Tendríamos que haber probado la migración en un entorno de pruebas.", translation: "Deveríamos ter testado a migração num ambiente de testes." }
+    - { speaker: "Iván", text: "Como medida correctora, propongo una alerta y un paso de revisión.", translation: "Como ação corretiva, proponho um alerta e uma etapa de revisão." }
+    - { speaker: "Lucía", text: "De acuerdo. ¿Cuánto tardaríamos?", translation: "De acordo. Quanto tempo levaríamos?" }
+    - { speaker: "Iván", text: "Calculo que dos días. Cabe en este sprint.", translation: "Calculo que dois dias. Cabe nesta sprint." }
+lessons:
+  - title: "Planejando"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["estimación", "estimativa"], ["prioridad", "prioridade"], ["requisito", "requisito do cliente"], ["lanzamiento", "lançamento"]], tags: [planning] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Estimativa cautelosa:" }, options: ["Debería estar listo el jueves.", "Está listo el jueves seguro.", "Estaba listo el jueves."], solution: { index: 0 }, tags: [planning] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tardaríamos unos tres días." }, options: ["Tardaríamos unos tres días.", "Tardamos unos tres días.", "Tardaríamos unos trece días."], solution: { index: 0 }, items: ["tardar"], tags: [planning, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Calculo que nos ___ una semana." }, options: ["llevará", "llevar", "lleva de"], solution: { accepted: ["llevará"] }, tags: [planning] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Isso não cabe nesta sprint." }, solution: { accepted: ["No cabe en este sprint.", "Esto no cabe en este sprint."] }, tags: [planning] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Mi ___ es de tres días." }, options: ["estimación", "estimar", "estimado"], solution: { accepted: ["estimación"] }, tags: [planning] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El cliente cambió los requisitos." }, solution: { accepted: ["El cliente cambió los requisitos."] }, tags: [planning, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quanto você estima para esta tarefa?" }, distractors: ["estimación", "estima"], solution: { accepted: ["¿Cuánto estimas para esta tarea?"] }, items: ["estimar"], tags: [planning] }
+  - title: "Pesando opções"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El inconveniente es que es más lento' — 'inconveniente' aqui é…" }, options: ["desvantagem", "falta de educação", "atraso"], solution: { index: 0 }, tags: [options] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "A largo ___, esta opción es más barata." }, options: ["plazo", "tiempo de", "pazo"], solution: { accepted: ["plazo"] }, tags: [options] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Tenemos mucha deuda técnica en este módulo." }, options: ["Tenemos mucha deuda técnica en este módulo.", "Tenemos poca deuda técnica en este módulo.", "Tenemos mucha duda técnica en este módulo."], solution: { index: 0 }, tags: [options, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["inconveniente", "desvantagem"], ["deuda técnica", "dívida técnica"], ["funcionalidad", "funcionalidade"], ["a largo plazo", "a longo prazo"]], tags: [options] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Essa funcionalidade sai no próximo lançamento." }, solution: { accepted: ["Esta funcionalidad sale en el próximo lanzamiento.", "Esa funcionalidad sale en el próximo lanzamiento."] }, tags: [options] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "Defender uma opção com argumento:" }, options: ["Aunque es más lenta, a largo plazo nos ahorra trabajo.", "Es más lenta, entonces es mejor siempre.", "Lenta pero mejor porque sí."], solution: { index: 0 }, tags: [options] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "El inconveniente es que es más lento." }, solution: { accepted: ["El inconveniente es que es más lento."] }, tags: [options, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Isso é prioridade alta e não cabe nesta sprint." }, distractors: ["prioritario", "caben"], solution: { accepted: ["Esto es prioridad alta y no cabe en este sprint."] }, tags: [options] }
+  - title: "Postmortem"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 4, prompt: { text: "'Deveríamos ter testado a migração':" }, options: ["Tendríamos que haber probado la migración.", "Tendríamos que probar la migración ayer.", "Habríamos que probado la migración."], solution: { index: 0 }, tags: [postmortem] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "Si hubiéramos tenido tests, lo ___ visto antes." }, options: ["habríamos", "hubiéramos de", "hemos"], solution: { accepted: ["habríamos"] }, tags: [postmortem] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La causa raíz fue una migración sin probar." }, options: ["La causa raíz fue una migración sin probar.", "La causa raíz fue una migración sin parar.", "La causa no fue una migración sin probar."], solution: { index: 0 }, tags: [postmortem, listening] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'No saltó ninguna alerta' significa…" }, options: ["Nenhum alerta disparou.", "Nenhum alerta foi apagado.", "O alerta pulou uma etapa."], solution: { index: 0 }, tags: [postmortem] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 4, prompt: { text: "Analisamos a falha sem culpar ninguém." }, solution: { accepted: ["Analizamos el fallo sin culpar a nadie.", "Analizamos el error sin culpar a nadie."] }, tags: [postmortem] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 4, prompt: { text: "Como medida ___, añadimos una alerta." }, options: ["correctora", "corregida", "correcta de"], solution: { accepted: ["correctora"] }, tags: [postmortem] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 4, prompt: { audioText: "Tendríamos que haber probado la migración." }, solution: { accepted: ["Tendríamos que haber probado la migración."] }, tags: [postmortem, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 4, prompt: { text: "A causa raiz foi uma migração sem testar." }, distractors: ["probada", "raíces"], solution: { accepted: ["La causa raíz fue una migración sin probar."] }, tags: [postmortem] }

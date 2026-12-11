@@ -1,0 +1,71 @@
+course: pt-es
+track: tech
+level: B1
+unit: 1
+status: reviewed
+title: "En el trabajo: software"
+goal: "Consigo participar da daily, reportar bugs e falar de deploy em espanhol"
+grammar:
+  - key: daily
+    note: "Formato da daily: *Ayer terminé el login. Hoy estoy con los tests. Estoy bloqueado por la API.* — *estar con* = estar trabalhando em."
+    contrast: "Em português 'estou no login'. Em espanhol *estoy con el login* (não *estoy en el login*, que é lugar)."
+  - key: se-ha-caido
+    note: "Coisas que quebram sozinhas usam *se*: *Se ha caído el servidor*, *Se ha roto el build*, *Se me ha olvidado el commit*."
+    contrast: "Português 'o servidor caiu'. Espanhol na hora: *se ha caído* (Espanha) ou *se cayó* (América)."
+items:
+  - { kind: phrase, term: "reunión diaria", translation: "daily", example: "La reunión diaria es a las nueve y media." }
+  - { kind: word, term: "desplegar", translation: "fazer deploy", example: "Vamos a desplegar esta tarde." }
+  - { kind: word, term: "despliegue", translation: "deploy", example: "El despliegue falló a medias." }
+  - { kind: phrase, term: "entorno de producción", translation: "ambiente de produção", example: "No toques el entorno de producción." }
+  - { kind: word, term: "rama", translation: "branch", example: "Crea una rama nueva para el cambio." }
+  - { kind: word, term: "bloqueado", translation: "bloqueado / travado", example: "Estoy bloqueado por la API." }
+  - { kind: phrase, term: "estoy con", translation: "estou trabalhando em", example: "Hoy estoy con los tests." }
+  - { kind: phrase, term: "ya está arreglado", translation: "já está resolvido", example: "El bug del login ya está arreglado." }
+  - { kind: phrase, term: "se ha caído", translation: "caiu", example: "Se ha caído el servidor." }
+  - { kind: word, term: "registro", translation: "log", example: "Mira el registro de errores." }
+  - { kind: word, term: "servidor", translation: "servidor", example: "El servidor responde muy lento." }
+  - { kind: phrase, term: "base de datos", translation: "banco de dados", example: "La base de datos está llena." }
+  - { kind: word, term: "reproducir", translation: "reproduzir", example: "No consigo reproducir el bug." }
+  - { kind: word, term: "tarea", translation: "tarefa", example: "Esa tarea es mía." }
+  - { kind: word, term: "revertir", translation: "reverter", example: "Hay que revertir el último despliegue." }
+  - { kind: word, term: "bug", translation: "bug", example: "Encontré un bug en el carrito." }
+story:
+  title: "La reunión de las nueve y media"
+  lines:
+    - { speaker: "Marta", text: "Buenos días. Empiezo yo: ayer terminé el login y hoy estoy con los tests.", translation: "Bom dia. Começo eu: ontem terminei o login e hoje estou nos testes." }
+    - { speaker: "Iván", text: "Yo estoy bloqueado por la API de pagos. No responde.", translation: "Eu estou travado pela API de pagamentos. Não responde." }
+    - { speaker: "Marta", text: "¿Has mirado el registro de errores?", translation: "Você olhou o log de erros?" }
+    - { speaker: "Iván", text: "Sí. Creo que se ha caído el servidor de pruebas.", translation: "Sim. Acho que o servidor de testes caiu." }
+    - { speaker: "Lucía", text: "Lo reviso yo. ¿Seguimos con el despliegue esta tarde?", translation: "Eu verifico. Seguimos com o deploy hoje à tarde?" }
+    - { speaker: "Marta", text: "Sí, pero si falla, hay que revertir enseguida.", translation: "Sim, mas se falhar, tem que reverter na hora." }
+lessons:
+  - title: "Na daily"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["reunión diaria", "daily"], ["tarea", "tarefa"], ["rama", "branch"], ["bloqueado", "travado"]], tags: [tech] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Hoje estou nos testes' (trabalhando neles):" }, options: ["Hoy estoy con los tests.", "Hoy estoy en los tests.", "Hoy soy con los tests."], solution: { index: 0 }, tags: [daily] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Estoy bloqueado por la API." }, options: ["Estoy bloqueado por la API.", "Estoy bloqueado con la API.", "Está bloqueado por la API."], solution: { index: 0 }, tags: [daily, listening] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Ayer ___ el login." }, options: ["terminé", "termino", "terminaba de"], solution: { accepted: ["terminé"] }, tags: [daily] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Essa tarefa é minha." }, solution: { accepted: ["Esa tarea es mía.", "Esta tarea es mía."] }, tags: [daily] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Crea una rama nueva' — 'rama' aqui é…" }, options: ["branch", "galho de árvore", "pasta"], solution: { index: 0 }, tags: [daily] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La reunión diaria es a las nueve y media." }, solution: { accepted: ["La reunión diaria es a las nueve y media."] }, tags: [daily, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Cria uma branch nova para a mudança." }, distractors: ["ramo", "cambiar"], solution: { accepted: ["Crea una rama nueva para el cambio."] }, tags: [daily] }
+  - title: "Erros e revisão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'No consigo reproducir el bug' quer dizer…" }, options: ["Não consigo reproduzir o bug.", "Não consigo consertar o bug.", "Não encontro o bug."], solution: { index: 0 }, tags: [bugs] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Mira el ___ de errores." }, options: ["registro", "servidor", "rama"], solution: { accepted: ["registro"] }, tags: [bugs] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El bug del login ya está arreglado." }, options: ["El bug del login ya está arreglado.", "El bug del login no está arreglado.", "El bug del logo ya está arreglado."], solution: { index: 0 }, tags: [bugs, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["registro", "log"], ["base de datos", "banco de dados"], ["reproducir", "reproduzir"], ["ya está arreglado", "já está resolvido"]], tags: [bugs] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Encontrei um bug no carrinho." }, solution: { accepted: ["Encontré un bug en el carrito.", "He encontrado un bug en el carrito."] }, tags: [bugs] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No ___ reproducir el bug." }, options: ["consigo", "logro de", "puedo de"], solution: { accepted: ["consigo"] }, tags: [bugs] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La base de datos está llena." }, solution: { accepted: ["La base de datos está llena."] }, tags: [bugs, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O servidor responde muito devagar." }, distractors: ["despacio", "responden"], solution: { accepted: ["El servidor responde muy lento."] }, tags: [bugs] }
+  - title: "Deploy e incidentes"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'O servidor caiu' (agora há pouco, Espanha):" }, options: ["Se ha caído el servidor.", "Ha caído el servidor se.", "El servidor ha caído se."], solution: { index: 0 }, tags: [deploy] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Vamos a ___ esta tarde." }, options: ["desplegar", "despliegue", "desplegado"], solution: { accepted: ["desplegar"] }, tags: [deploy] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Hay que revertir el último despliegue." }, options: ["Hay que revertir el último despliegue.", "Hay que repetir el último despliegue.", "No hay que revertir el último despliegue."], solution: { index: 0 }, tags: [deploy, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Não mexa no ambiente de produção." }, solution: { accepted: ["No toques el entorno de producción.", "No toque el entorno de producción."] }, tags: [deploy] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'El despliegue falló a medias' significa…" }, options: ["O deploy falhou pela metade.", "O deploy foi feito na hora.", "O deploy foi cancelado."], solution: { index: 0 }, tags: [deploy] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se ha ___ el servidor de pruebas." }, options: ["caído", "caer", "caída"], solution: { accepted: ["caído"] }, tags: [deploy] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Se ha caído el servidor." }, solution: { accepted: ["Se ha caído el servidor."] }, tags: [deploy, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Se o deploy falhar, tem que reverter na hora." }, distractors: ["falle", "revierte"], solution: { accepted: ["Si el despliegue falla, hay que revertir enseguida."] }, tags: [deploy] }

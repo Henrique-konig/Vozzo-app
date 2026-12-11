@@ -1,0 +1,71 @@
+course: pt-es
+track: tech
+level: B1
+unit: 2
+status: reviewed
+title: "Revisión de código"
+goal: "Consigo comentar código, pedir mudança com educação e responder a uma revisão"
+grammar:
+  - key: pedir-con-tacto
+    note: "Pedir mudança sem soar seco: *¿Podrías renombrar esta variable?*, *¿Qué te parece si lo separamos en dos funciones?*, *Quizás sería más claro…*."
+    contrast: "*Cambia esto* é ordem. *¿Podrías cambiar esto?* é pedido. Em revisão, o condicional evita briga."
+  - key: lo-hice-asi
+    note: "Responder: *Tienes razón, lo cambio*; *Lo hice así porque…*; *Prefiero dejarlo así por ahora, abro una tarea aparte*."
+    contrast: "Concordar: *tienes razón* (não *tienes la razón* — esse uso existe, mas soa mais enfático)."
+items:
+  - { kind: phrase, term: "revisión de código", translation: "code review", example: "¿Me haces la revisión de código?" }
+  - { kind: word, term: "fusionar", translation: "mergear", example: "Ya puedes fusionar la rama." }
+  - { kind: word, term: "comentario", translation: "comentário", example: "Te he dejado un comentario en la línea doce." }
+  - { kind: word, term: "sugerencia", translation: "sugestão", example: "Es solo una sugerencia, no es obligatorio." }
+  - { kind: phrase, term: "solicitar cambios", translation: "pedir alterações", example: "He tenido que solicitar cambios." }
+  - { kind: phrase, term: "pruebas unitarias", translation: "testes unitários", example: "Faltan pruebas unitarias." }
+  - { kind: phrase, term: "nombre de la variable", translation: "nome da variável", example: "El nombre de la variable no es claro." }
+  - { kind: phrase, term: "¿qué te parece si...?", translation: "que tal se...?", example: "¿Qué te parece si lo separamos en dos funciones?" }
+  - { kind: phrase, term: "¿podrías...?", translation: "você poderia...?", example: "¿Podrías renombrar esta variable?" }
+  - { kind: phrase, term: "lo cambio", translation: "eu mudo", example: "Tienes razón, lo cambio." }
+  - { kind: phrase, term: "lo hice así porque", translation: "fiz assim porque", example: "Lo hice así porque la API no lo permite." }
+  - { kind: word, term: "legible", translation: "legível", example: "Así el código es más legible." }
+  - { kind: word, term: "duplicado", translation: "duplicado", example: "Este bloque está duplicado." }
+  - { kind: word, term: "refactorizar", translation: "refatorar", example: "Habría que refactorizar esta clase." }
+  - { kind: word, term: "conflicto", translation: "conflito", example: "Hay un conflicto con la rama principal." }
+  - { kind: phrase, term: "tienes razón", translation: "você tem razão", example: "Tienes razón, se me pasó." }
+story:
+  title: "Doce comentarios"
+  lines:
+    - { speaker: "Pablo", text: "Te he dejado doce comentarios en la revisión de código.", translation: "Te deixei doze comentários no code review." }
+    - { speaker: "Ana", text: "¡Doce! ¿Algo grave?", translation: "Doze! Algo grave?" }
+    - { speaker: "Pablo", text: "No, casi todo son sugerencias. Pero faltan pruebas unitarias.", translation: "Não, quase tudo são sugestões. Mas faltam testes unitários." }
+    - { speaker: "Pablo", text: "Y este bloque está duplicado. ¿Qué te parece si lo separamos en una función?", translation: "E este bloco está duplicado. Que tal se separarmos numa função?" }
+    - { speaker: "Ana", text: "Tienes razón, lo cambio. Lo del nombre lo hice así porque la API lo llama igual.", translation: "Você tem razão, eu mudo. O do nome fiz assim porque a API chama igual." }
+    - { speaker: "Pablo", text: "Vale, tiene sentido. Cuando lo subas, lo apruebo y lo fusionas.", translation: "Beleza, faz sentido. Quando subir, eu aprovo e você mergeia." }
+lessons:
+  - title: "Fluxo do PR"
+    exercises:
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 1, pairs: [["fusionar", "mergear"], ["comentario", "comentário"], ["conflicto", "conflito"], ["sugerencia", "sugestão"]], tags: [review] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Solicitar cambios' numa revisão é…" }, options: ["pedir alterações antes de aprovar", "aprovar na hora", "fechar o PR"], solution: { index: 0 }, tags: [review] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Ya puedes fusionar la rama." }, options: ["Ya puedes fusionar la rama.", "Ya puedes borrar la rama.", "Ya no puedes fusionar la rama."], solution: { index: 0 }, tags: [review, listening] }
+      - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "Hay un ___ con la rama principal." }, options: ["conflicto", "comentario", "legible"], solution: { accepted: ["conflicto"] }, tags: [review] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Faltam testes unitários." }, solution: { accepted: ["Faltan pruebas unitarias.", "Faltan tests unitarios."] }, tags: [review] }
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Você faz o meu code review?'" }, options: ["¿Me haces la revisión de código?", "¿Me revisas de código?", "¿Haces mí la revisión?"], solution: { index: 0 }, tags: [review] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Te he dejado un comentario en la línea doce." }, solution: { accepted: ["Te he dejado un comentario en la línea doce."] }, tags: [review, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Tive que pedir alterações." }, distractors: ["cambio", "tengo"], solution: { accepted: ["He tenido que solicitar cambios."] }, tags: [review] }
+  - title: "Comentando com educação"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mais educado num comentário:" }, options: ["¿Podrías renombrar esta variable?", "Renombra esto.", "Esto está mal, cámbialo."], solution: { index: 0 }, tags: [comments] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿Qué te ___ si lo separamos en dos funciones?" }, options: ["parece", "pareces", "parecer"], solution: { accepted: ["parece"] }, tags: [comments] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El nombre de la variable no es claro." }, options: ["El nombre de la variable no es claro.", "El nombre de la variable es claro.", "El número de la variable no es claro."], solution: { index: 0 }, tags: [comments, listening] }
+      - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["legible", "legível"], ["duplicado", "repetido"], ["refactorizar", "refatorar"], ["nombre de la variable", "nome da variável"]], tags: [comments] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "É só uma sugestão, não é obrigatório." }, solution: { accepted: ["Es solo una sugerencia, no es obligatorio.", "Es sólo una sugerencia, no es obligatorio."] }, tags: [comments] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿___ renombrar esta variable?" }, options: ["Podrías", "Puedes de", "Podías a"], solution: { accepted: ["Podrías"] }, tags: [comments] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Así el código es más legible." }, solution: { accepted: ["Así el código es más legible."] }, tags: [comments, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Esse bloco está duplicado; seria preciso refatorar." }, distractors: ["duplica", "refactoriza"], solution: { accepted: ["Este bloque está duplicado; habría que refactorizar."] }, tags: [comments] }
+  - title: "Respondendo à revisão"
+    exercises:
+      - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "Concordar e aceitar a mudança:" }, options: ["Tienes razón, lo cambio.", "Tienes razón, cambio lo.", "Tienes la razón, cámbialo tú."], solution: { index: 0 }, tags: [reply] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Lo ___ así porque la API no lo permite." }, options: ["hice", "hago de", "hecho"], solution: { accepted: ["hice"] }, tags: [reply] }
+      - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tienes razón, se me pasó." }, options: ["Tienes razón, se me pasó.", "Tienes razón, me pasó.", "Tienes razón, se me olvida."], solution: { index: 0 }, tags: [reply, listening] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Você tem razão, eu mudo." }, solution: { accepted: ["Tienes razón, lo cambio."] }, tags: [reply] }
+      - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Prefiero dejarlo así por ahora, abro una tarea aparte' quer dizer…" }, options: ["Prefiro deixar assim por enquanto e abrir outra tarefa.", "Vou apagar a tarefa.", "Já mudei tudo."], solution: { index: 0 }, tags: [reply] }
+      - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tienes razón, lo ___." }, options: ["cambio", "cambia", "cambiado"], solution: { accepted: ["cambio"] }, tags: [reply] }
+      - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo hice así porque la API no lo permite." }, solution: { accepted: ["Lo hice así porque la API no lo permite."] }, tags: [reply, listening] }
+      - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Quando você subir, eu aprovo." }, distractors: ["subes", "apruebas"], solution: { accepted: ["Cuando lo subas, lo apruebo."] }, tags: [reply] }
