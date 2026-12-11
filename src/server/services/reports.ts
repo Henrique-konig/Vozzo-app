@@ -66,3 +66,44 @@ export async function openExerciseReports() {
 export async function resolveExerciseReports(exerciseId: string) {
   await db.exerciseReport.updateMany({ where: { exerciseId, status: "open" }, data: { status: "done" } });
 }
+
+/** Exercises people miss most in the last 30 days (answers are pruned after that). Needs a few answers to mean anything. */
+export async function hardestExercises(minAnswers = 8, take = 40) {
+  const rows = await db.$queryRaw<{ exerciseId: string; n: bigint; wrong: bigint; almost: bigint; users: bigint }[]>`
+    SELECT e."exerciseId", count(*) AS n,
+      count(*) FILTER (WHERE e.result = 'wrong') AS wrong,
+      count(*) FILTER (WHERE e.result = 'almost') AS almost,
+      count(DISTINCT a."userId") AS users
+    FROM "ExerciseAnswer" e JOIN "LessonAttempt" a ON a.id = e."attemptId"
+    WHERE NOT e.suspicious
+    GROUP BY 1 HAVING count(*) >= ${minAnswers} AND count(*) FILTER (WHERE e.result <> 'correct') > 0
+    ORDER BY count(*) FILTER (WHERE e.result = 'wrong')::float / count(*) DESC, count(*) DESC
+    LIMIT ${take}`;
+  const ids = rows.map((r) => r.exerciseId);
+  const wrongs = ids.length
+    ? await db.$queryRaw<{ exerciseId: string; answer: Answer | null; n: bigint }[]>`
+        SELECT "exerciseId", answer::jsonb AS answer, count(*) AS n FROM "ExerciseAnswer"
+        WHERE "exerciseId" = ANY(${ids}) AND result = 'wrong' AND NOT suspicious GROUP BY 1, 2`
+    : [];
+  return rows.map((r) => {
+    const ex = getExercise(r.exerciseId);
+    const n = Number(r.n);
+    const tally = new Map<string, number>();
+    for (const w of wrongs) {
+      if (w.exerciseId !== r.exerciseId) continue;
+      const t = answerText(ex, w.answer);
+      if (t) tally.set(t, (tally.get(t) ?? 0) + Number(w.n));
+    }
+    return {
+      exerciseId: r.exerciseId,
+      type: ex?.type,
+      prompt: ex && ("text" in ex.prompt ? ex.prompt.text : ex.prompt.audioText),
+      official: ex ? official(ex) : [],
+      n,
+      users: Number(r.users),
+      wrongPct: Math.round((Number(r.wrong) / n) * 100),
+      almostPct: Math.round((Number(r.almost) / n) * 100),
+      topWrong: [...tally].sort((a, b) => b[1] - a[1]).slice(0, 3),
+    };
+  });
+}

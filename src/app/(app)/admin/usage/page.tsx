@@ -36,6 +36,9 @@ export default async function UsagePage() {
         <Link href="/admin/reports" className="mt-3 inline-flex font-semibold text-brand hover:underline">
           Problemas reportados nos exercícios: {exerciseReports} em aberto →
         </Link>
+        <Link href="/admin/exercises" className="mt-1 flex font-semibold text-brand hover:underline">
+          Exercícios com mais erro (30 dias) →
+        </Link>
       </header>
 
       <Card className="grid gap-3">
