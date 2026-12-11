@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { getSession } from "@/server/auth";
 import { adminEmails } from "@/server/env";
-import { DB_LIMIT_MB, usageStats } from "@/server/services/admin";
+import { DB_LIMIT_MB, RETENTION_DAYS, retentionStats, usageStats } from "@/server/services/admin";
 
 export const metadata: Metadata = { title: "Uso (admin)", robots: { index: false } };
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Uso (admin)", robots: { index: false
 export default async function UsagePage() {
   const s = await getSession();
   if (!s || !adminEmails.includes(s.user.email.toLowerCase())) notFound();
-  const [u, exerciseReports] = await Promise.all([usageStats(), db.exerciseReport.count({ where: { status: "open" } })]);
+  const [u, exerciseReports, retention] = await Promise.all([usageStats(), db.exerciseReport.count({ where: { status: "open" } }), retentionStats()]);
   const pct = Math.min(100, (u.dbMb / DB_LIMIT_MB) * 100);
   const max = Math.max(1, ...u.lessons.map((d) => d.n));
   const stats: [string, number, string?][] = [
@@ -75,6 +75,27 @@ export default async function UsagePage() {
           </Card>
         ))}
       </div>
+
+      <Card className="grid gap-4">
+        <div className="grid gap-1">
+          <h2 className="text-lg font-bold">Retenção</h2>
+          <p className="text-sm text-muted">
+            Quem se cadastrou nos últimos {RETENTION_DAYS} dias e voltou. D1: no dia seguinte. D7: em algum dia entre o 7º e o 13º. D30: entre o 30º e o 36º. Só conta quem
+            já passou da janela.
+          </p>
+        </div>
+        <dl className="grid grid-cols-3 gap-3">
+          {retention.map((r) => (
+            <div key={r.key} className="rounded-2xl bg-surface-2 p-3 md:p-4">
+              <dt className="text-sm font-semibold text-muted">{r.label}</dt>
+              <dd className="font-display text-2xl font-extrabold tabular-nums">{r.pct === null ? "—" : `${r.pct}%`}</dd>
+              <dd className="text-xs text-muted">
+                {r.retained} de {r.eligible}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Card>
 
       <Card>
         <h2 className="mb-4 text-lg font-bold">Lições concluídas · 14 dias (UTC)</h2>
