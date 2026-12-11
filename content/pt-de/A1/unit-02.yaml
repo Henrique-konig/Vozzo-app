@@ -277,7 +277,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "De onde vocês vêm? (ihr)" }
-        solution: { accepted: ["Woher kommt ihr?"] }
+        solution: { accepted: ["Woher kommt ihr?", "Wo kommt ihr her?"] }
         tags: [w-questions, verb-conjugation]
       - type: LISTEN_TYPE
         skill: LISTENING

@@ -65,7 +65,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Precisamos economizar energia." }
-        solution: { accepted: ["Wir müssen Energie sparen."] }
+        solution: { accepted: ["Wir müssen Energie sparen.", "Wir müssen Energie einsparen."] }
         commonErrorKeys: [modal-zu]
         tags: [umwelt-vocab]
       - type: LISTEN_SELECT

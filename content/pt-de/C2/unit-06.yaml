@@ -124,7 +124,7 @@ lessons:
         skill: WRITING
         difficulty: 5
         prompt: { text: "Meu local de trabalho fica no terceiro andar." }
-        solution: { accepted: ["Mein Arbeitsplatz ist im dritten Stock."] }
+        solution: { accepted: ["Mein Arbeitsplatz ist im dritten Stock.", "Mein Arbeitsplatz befindet sich im dritten Stock."] }
         tags: [fugenelemente]
       - type: WORD_BANK
         skill: GRAMMAR

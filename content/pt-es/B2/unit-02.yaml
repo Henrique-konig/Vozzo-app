@@ -66,7 +66,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Já tenho o visto de residência." }
-        solution: { accepted: ["Ya tengo el permiso de residencia."] }
+        solution: { accepted: ["Ya tengo el permiso de residencia.", "Ya tengo la visa de residencia."] }
         tags: [abroad]
       - type: LISTEN_TYPE
         skill: LISTENING

@@ -60,7 +60,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "No começo eu tinha saudade de casa." }
-        solution: { accepted: ["Am Anfang hatte ich Heimweh."] }
+        solution: { accepted: ["Am Anfang hatte ich Heimweh.", "Anfangs hatte ich Heimweh."] }
         commonErrorKeys: [verb-second]
         tags: [migration-vocab]
       - type: LISTEN_SELECT

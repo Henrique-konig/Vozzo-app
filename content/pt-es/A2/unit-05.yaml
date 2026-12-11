@@ -70,7 +70,7 @@ lessons:
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["espalda", "costas"], ["receta", "receita médica"], ["jarabe", "xarope"], ["alergia", "alergia a algo"]], tags: [health] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Espalda' quer dizer…" }, options: ["costas", "espada", "ombro"], solution: { index: 0 }, tags: [health, false-friends] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tengo tos y fiebre." }, options: ["Tengo tos y fiebre.", "Tengo tos y frío.", "Tengo dos fiebres."], solution: { index: 0 }, tags: [health, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho alergia a penicilina." }, solution: { accepted: ["Tengo alergia a la penicilina."] }, tags: [health] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho alergia a penicilina." }, solution: { accepted: ["Tengo alergia a la penicilina.", "Soy alérgico a la penicilina.", "Soy alérgica a la penicilina."] }, tags: [health] }
   - title: "Me dói"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -172,4 +172,4 @@ lessons:
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Preciso de uma receita para este remédio." }, distractors: ["jarabe", "tengo"], solution: { accepted: ["Necesito una receta para este medicamento."] }, tags: [health] }
       - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estou muito cansado' em espanhol:" }, options: ["Estoy muy cansado.", "Estoy mucho cansado.", "Soy muy cansado."], solution: { index: 0 }, commonErrorKeys: [muy-mucho], tags: [health] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "La farmacia está abierta." }, options: ["La farmacia está abierta.", "La farmacia está cerrada.", "La farmacia está cerca."], solution: { index: 0 }, tags: [health, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tome um comprimido a cada oito horas." }, solution: { accepted: ["Tome una pastilla cada ocho horas."] }, tags: [health] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Tome um comprimido a cada oito horas." }, solution: { accepted: ["Tome una pastilla cada ocho horas.", "Tome un comprimido cada ocho horas."] }, tags: [health] }

@@ -222,7 +222,7 @@ lessons:
         skill: WRITING
         difficulty: 5
         prompt: { text: "Segundo um estudo novo, dormimos pouco demais." }
-        solution: { accepted: ["Laut einer neuen Studie schlafen wir zu wenig."] }
+        solution: { accepted: ["Laut einer neuen Studie schlafen wir zu wenig.", "Einer neuen Studie zufolge schlafen wir zu wenig."] }
         commonErrorKeys: [verb-second]
         tags: [nominalisierung]
       - type: FILL_BLANK

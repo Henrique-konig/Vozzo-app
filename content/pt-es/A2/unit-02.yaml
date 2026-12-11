@@ -17,7 +17,7 @@ grammar:
 items:
   - { kind: word, term: "aeropuerto", translation: "aeroporto", example: "El aeropuerto está lejos." }
   - { kind: word, term: "vuelo", translation: "voo", example: "Mi vuelo sale a las ocho." }
-  - { kind: word, term: "billete", translation: "passagem / bilhete", example: "Un billete de ida y vuelta." }
+  - { kind: word, term: "billete", translation: "passagem / bilhete (Espanha; no México: boleto)", example: "Un billete de ida y vuelta." }
   - { kind: word, term: "maleta", translation: "mala", example: "Mi maleta es azul." }
   - { kind: word, term: "pasaporte", translation: "passaporte", example: "Su pasaporte, por favor." }
   - { kind: word, term: "habitación", translation: "quarto (hotel)", example: "Quisiera una habitación doble." }
@@ -75,7 +75,7 @@ lessons:
         tags: [travel, listening]
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["andén", "plataforma"], ["retraso", "atraso"], ["equipaje", "bagagem"], ["vuelo", "voo"]], tags: [travel] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El vuelo tiene retraso." }, options: ["El vuelo tiene retraso.", "El vuelo sale ahora.", "El tren tiene retraso."], solution: { index: 0 }, tags: [travel, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "O seu cartão de embarque, por favor." }, solution: { accepted: ["Su tarjeta de embarque, por favor."] }, tags: [travel] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "O seu cartão de embarque, por favor." }, solution: { accepted: ["Su tarjeta de embarque, por favor.", "Su pase de abordar, por favor."] }, tags: [travel] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Equipaje de mano' é…" }, options: ["bagagem de mão", "mala despachada", "carrinho de malas"], solution: { index: 0 }, tags: [travel] }
   - title: "Comprar passagem"
     exercises:
@@ -104,7 +104,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Eu gostaria de uma passagem para Madri." }
-        solution: { accepted: ["Quisiera un billete a Madrid.", "Quisiera un billete para Madrid."] }
+        solution: { accepted: ["Quisiera un billete a Madrid.", "Quisiera un billete para Madrid.", "Quisiera un boleto a Madrid.", "Quisiera un boleto para Madrid."] }
         tags: [quisiera]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "___ un billete a Sevilla, por favor." }, options: ["Quisiera", "Quiso", "Quisieron"], solution: { accepted: ["Quisiera"] }, tags: [travel, politeness] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El tren sale del andén tres." }, solution: { accepted: ["El tren sale del andén tres.", "El tren sale del andén 3."] }, tags: [travel, listening] }
@@ -130,7 +130,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Tenho uma reserva em nome de Ana." }
-        solution: { accepted: ["Tengo una reserva a nombre de Ana."] }
+        solution: { accepted: ["Tengo una reserva a nombre de Ana.", "Tengo una reservación a nombre de Ana.", "Yo tengo una reserva a nombre de Ana."] }
         explanation: "'Em nome de' = *a nombre de*."
         tags: [hotel]
       - type: MATCH_PAIRS
@@ -153,7 +153,7 @@ lessons:
         tags: [hotel, listening]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿___ wifi en la habitación?" }, options: ["Hay", "Está", "Tiene"], solution: { accepted: ["Hay"] }, tags: [hay] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Aquí tiene la llave." }, options: ["Aquí tiene la llave.", "Aquí tiene la maleta.", "Aquí está la llave."], solution: { index: 0 }, tags: [hotel, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu tenho uma reserva em nome da Ana." }, solution: { accepted: ["Tengo una reserva a nombre de Ana."] }, tags: [hotel] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu tenho uma reserva em nome da Ana." }, solution: { accepted: ["Tengo una reserva a nombre de Ana.", "Tengo una reservación a nombre de Ana.", "Yo tengo una reserva a nombre de Ana."] }, tags: [hotel] }
   - title: "Juntando tudo"
     exercises:
       - type: MULTIPLE_CHOICE
@@ -178,4 +178,4 @@ lessons:
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Na Espanha, 'billete' é passagem. E no México?" }, options: ["boleto", "ticketo", "pasaje de mano"], solution: { index: 0 }, tags: [travel, variants] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "O voo está atrasado e a minha mala é azul." }, distractors: ["vuelta", "está"], solution: { accepted: ["El vuelo tiene retraso y mi maleta es azul."] }, tags: [travel] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Quisiera una habitación doble." }, options: ["Quisiera una habitación doble.", "Quisiera una habitación individual.", "Quiero una habitación doble."], solution: { index: 0 }, tags: [hotel, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nós vamos a Sevilha de trem." }, solution: { accepted: ["Vamos a Sevilla en tren."] }, tags: [travel] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nós vamos a Sevilha de trem." }, solution: { accepted: ["Vamos a Sevilla en tren.", "Vamos en tren a Sevilla."] }, tags: [travel] }

@@ -136,7 +136,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "A cliente está insatisfeita com a cor." }
-        solution: { accepted: ["La clienta está descontenta con el color."] }
+        solution: { accepted: ["La clienta está descontenta con el color.", "La clienta está insatisfecha con el color."] }
         tags: [siento-que]
       - type: LISTEN_TYPE
         skill: LISTENING

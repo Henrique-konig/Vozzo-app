@@ -66,7 +66,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Ela ficou triste com a notícia." }
-        solution: { accepted: ["Se puso triste con la noticia."] }
+        solution: { accepted: ["Se puso triste con la noticia.", "Ella se puso triste con la noticia."] }
         tags: [ponerse]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -135,7 +135,7 @@ lessons:
         solution: { accepted: ["¡Estupendo! Nos vemos allí.", "¡Estupendo! Nos vemos allá."] }
         tags: [quedar]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "¿___ el sábado para cenar?" }, options: ["Quedamos", "Quedamos en", "Marcamos de"], solution: { accepted: ["Quedamos"] }, tags: [quedar] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A gente se encontra às oito na praça?" }, solution: { accepted: ["¿Quedamos a las ocho en la plaza?"] }, tags: [quedar] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A gente se encontra às oito na praça?" }, solution: { accepted: ["¿Quedamos a las ocho en la plaza?", "¿Nos vemos a las ocho en la plaza?"] }, tags: [quedar] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Lo siento, no puedo quedar hoy." }, options: ["Lo siento, no puedo quedar hoy.", "Lo siento, no puedo quedarme hoy.", "Lo siento, hoy puedo quedar."], solution: { index: 0 }, tags: [quedar, listening] }
   - title: "Espero que…"
     exercises:

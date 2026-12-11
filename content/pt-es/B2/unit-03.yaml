@@ -150,7 +150,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Uma desvantagem é o barulho." }
-        solution: { accepted: ["Una desventaja es el ruido."] }
+        solution: { accepted: ["Una desventaja es el ruido.", "Un inconveniente es el ruido."] }
         tags: [opinion]
       - type: LISTEN_TYPE
         skill: LISTENING

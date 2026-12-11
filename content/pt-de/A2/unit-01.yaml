@@ -89,7 +89,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Nós compramos pão." }
-        solution: { accepted: ["Wir haben Brot gekauft."] }
+        solution: { accepted: ["Wir haben Brot gekauft.", "Wir kauften Brot."] }
         tags: [perfekt-haben]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -129,7 +129,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Nós comemos pizza." }
-        solution: { accepted: ["Wir haben Pizza gegessen."] }
+        solution: { accepted: ["Wir haben Pizza gegessen.", "Wir aßen Pizza."] }
         tags: [partizip-irregular]
       - type: WORD_BANK
         skill: GRAMMAR

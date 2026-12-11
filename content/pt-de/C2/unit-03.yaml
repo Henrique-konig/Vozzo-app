@@ -227,7 +227,7 @@ lessons:
         skill: WRITING
         difficulty: 5
         prompt: { text: "Ele sentiu o frio." }
-        solution: { accepted: ["Er spürte die Kälte."] }
+        solution: { accepted: ["Er spürte die Kälte.", "Er fühlte die Kälte."] }
         tags: [literarisches-praeteritum]
       - type: FILL_BLANK
         skill: GRAMMAR

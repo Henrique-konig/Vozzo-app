@@ -15,7 +15,7 @@ grammar:
     note: "Muitos anglicismos: *el wifi*, *el portátil* (notebook), *el móvil* (Espanha) / *el celular* (América)."
     contrast: "'Notebook' em espanhol é *portátil* ou *laptop*."
 items:
-  - { kind: word, term: "móvil", translation: "celular (Espanha)", example: "Se me rompió el móvil." }
+  - { kind: word, term: "móvil", translation: "celular (Espanha; no México: celular)", example: "Se me rompió el móvil." }
   - { kind: word, term: "celular", translation: "celular (América)", example: "Mi celular no tiene batería." }
   - { kind: word, term: "portátil", translation: "notebook", example: "Trabajo con un portátil." }
   - { kind: word, term: "contraseña", translation: "senha", example: "Se me olvidó la contraseña." }

@@ -129,7 +129,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "A opinião dos cidadãos é importante." }
-        solution: { accepted: ["Die Meinung der Bürger ist wichtig."] }
+        solution: { accepted: ["Die Meinung der Bürger ist wichtig.", "Die Meinung der Bürgerinnen und Bürger ist wichtig."] }
         tags: [genitiv]
       - type: WORD_BANK
         skill: GRAMMAR

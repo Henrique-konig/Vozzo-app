@@ -132,7 +132,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Estou há dois anos aqui." }
-        solution: { accepted: ["Llevo dos años aquí."] }
+        solution: { accepted: ["Llevo dos años aquí.", "Llevo aquí dos años."] }
         tags: [llevar-tiempo]
       - type: MULTIPLE_CHOICE
         skill: READING
@@ -156,7 +156,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Amanhã tenho uma entrevista." }
-        solution: { accepted: ["Mañana tengo una entrevista."] }
+        solution: { accepted: ["Mañana tengo una entrevista.", "Tengo una entrevista mañana."] }
         tags: [work]
       - type: MULTIPLE_CHOICE
         skill: READING

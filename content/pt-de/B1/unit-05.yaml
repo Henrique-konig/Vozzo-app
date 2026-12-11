@@ -68,7 +68,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Esse é o meu sonho." }
-        solution: { accepted: ["Das ist mein Traum."] }
+        solution: { accepted: ["Das ist mein Traum.", "Dies ist mein Traum."] }
         tags: [konjunktiv-wuerde]
       - type: LISTEN_SELECT
         skill: LISTENING

@@ -58,7 +58,7 @@ lessons:
       - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "'Faltam duas caixas' em espanhol:" }, options: ["Faltan dos cajas.", "Falta dos cajas.", "Faltan dos caja."], solution: { index: 0 }, tags: [receiving] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hoy recibimos dos camiones." }, solution: { accepted: ["Hoy recibimos dos camiones."] }, tags: [receiving, listening] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Confere o romaneio antes de assinar." }, distractors: ["firma", "revisas"], solution: { accepted: ["Revisa el albarán antes de firmar."] }, tags: [receiving] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quantos paletes o caminhão traz?" }, solution: { accepted: ["¿Cuántos palés trae el camión?"] }, tags: [receiving] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quantos paletes o caminhão traz?" }, solution: { accepted: ["¿Cuántos palés trae el camión?", "¿Cuántas tarimas trae el camión?"] }, tags: [receiving] }
   - title: "Estoque e turno"
     exercises:
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["fichar", "bater o ponto"], ["inventario", "inventário"], ["turno de noche", "turno da noite"], ["¿me cubres?", "me cobre?"]], tags: [shift] }

@@ -87,7 +87,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Você pode brincar um pouquinho mais." }
-        solution: { accepted: ["Puedes jugar un ratito más."] }
+        solution: { accepted: ["Puedes jugar un ratito más.", "Puedes jugar un poquito más."] }
         tags: [diminutives-kids]
       - type: LISTEN_SELECT
         skill: LISTENING

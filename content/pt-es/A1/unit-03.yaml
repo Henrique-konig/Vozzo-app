@@ -133,7 +133,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Meu pai é professor." }
-        solution: { accepted: ["Mi padre es profesor."] }
+        solution: { accepted: ["Mi padre es profesor.", "Mi papá es profesor."] }
         commonErrorKeys: [article-possessive]
         tags: [possessives]
       - type: LISTEN_SELECT
@@ -231,7 +231,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Meus pais moram na Bahia e têm um cachorro." }
-        solution: { accepted: ["Mis padres viven en Bahía y tienen un perro."] }
+        solution: { accepted: ["Mis padres viven en Bahía y tienen un perro.", "Mis papás viven en Bahía y tienen un perro."] }
         tags: [family, possessives]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -239,6 +239,6 @@ lessons:
         prompt: { audioText: "Tengo un hermano y una hermana." }
         solution: { accepted: ["Tengo un hermano y una hermana."] }
         tags: [family, listening]
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu tio é médico." }, solution: { accepted: ["Mi tío es médico."] }, tags: [family] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu tio é médico." }, solution: { accepted: ["Mi tío es médico.", "Mi tío es doctor."] }, tags: [family] }
       - { type: MULTIPLE_CHOICE, skill: READING, difficulty: 2, prompt: { text: "Na história, onde moram os pais da Ana?" }, options: ["Na Bahia", "Em Lima", "Em São Paulo"], solution: { index: 0 }, tags: [reading] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Mis padres ___ un perro." }, options: ["tienen", "tiene", "tenemos"], solution: { accepted: ["tienen"] }, tags: [verb-conjugation] }
