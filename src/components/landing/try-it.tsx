@@ -35,6 +35,20 @@ const DEMOS = [
       </>
     ),
   },
+  {
+    flag: "🇪🇸",
+    name: "Espanhol",
+    accent: "es-ES",
+    audio: "/audio/pt-es/es-ES/63e8bc39cc3d.mp3",
+    prompt: "Eu tenho 30 anos.",
+    options: ["Soy 30 años.", "Tengo 30 años.", "Estoy con 30 años."],
+    right: 1,
+    why: (
+      <>
+        Aqui é igual ao português: idade usa <em>tener</em>. A pegadinha é achar que é <em>ser</em>, como no inglês.
+      </>
+    ),
+  },
 ];
 
 export function TryIt() {
@@ -59,9 +73,9 @@ export function TryIt() {
                   setLang(i);
                   setPicked(null);
                 }}
-                className={cn("rounded-full px-3 py-1 text-sm font-semibold transition-colors", lang === i ? "bg-surface shadow-card" : "text-muted hover:text-fg")}
+                className={cn("whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold transition-colors sm:px-3", lang === i ? "bg-surface shadow-card" : "text-muted hover:text-fg")}
               >
-                <span aria-hidden>{x.flag}</span> {x.name}
+                <span aria-hidden className="max-[359px]:hidden">{x.flag} </span>{x.name}
               </button>
             ))}
           </div>
