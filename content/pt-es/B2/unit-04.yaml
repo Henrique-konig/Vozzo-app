@@ -158,7 +158,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Quero fazer um mestrado." }
-        solution: { accepted: ["Quiero hacer un máster."] }
+        solution: { accepted: ["Quiero hacer un máster.", "Quiero hacer una maestría."] }
         tags: [education]
       - type: LISTEN_TYPE
         skill: LISTENING

@@ -96,7 +96,7 @@ lessons:
         tags: [cuanto-mas, listening]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuanto más grande es la ciudad, ___ ruido hay." }, options: ["más", "mucho más", "lo más"], solution: { accepted: ["más"] }, tags: [cuanto-mas] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Cuantos más coches ___, más atascos habrá. (haber)" }, options: ["haya", "hay", "habrá"], solution: { accepted: ["haya"] }, tags: [cuanto-mas] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quanto mais eu trabalho, menos eu durmo." }, solution: { accepted: ["Cuanto más trabajo, menos duermo."] }, tags: [cuanto-mas] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Quanto mais eu trabalho, menos eu durmo." }, solution: { accepted: ["Cuanto más trabajo, menos duermo.", "Mientras más trabajo, menos duermo."] }, tags: [cuanto-mas] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Vivo rodeada de naturaleza." }, solution: { accepted: ["Vivo rodeada de naturaleza.", "Vivo rodeado de naturaleza."] }, tags: [city-country, listening] }
       - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Quanto menos, melhor' em espanhol:" }, options: ["Cuanto menos, mejor.", "Cuanto menos, más mejor.", "Mientras menos, mejor que."], solution: { index: 0 }, tags: [cuanto-mas] }
   - title: "O bom e o ruim"
@@ -146,7 +146,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Nós nos mudamos para o campo." }
-        solution: { accepted: ["Nos mudamos al campo."] }
+        solution: { accepted: ["Nos mudamos al campo.", "Nosotros nos mudamos al campo."] }
         items: ["mudarse"]
         tags: [lifestyle]
       - type: LISTEN_TYPE
@@ -157,5 +157,5 @@ lessons:
         tags: [lifestyle, listening]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "No hay trabajo; de ahí que los jóvenes se ___. (ir)" }, options: ["vayan", "van", "irán"], solution: { accepted: ["vayan"] }, tags: [de-ahi-que] }
       - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 3, prompt: { text: "'De ahí que' equivale a…" }, options: ["por isso / daí que", "a partir dali", "apesar disso"], solution: { index: 0 }, tags: [de-ahi-que] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O despovoamento é um problema grave." }, solution: { accepted: ["La despoblación es un problema grave."] }, tags: [city-country] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O despovoamento é um problema grave." }, solution: { accepted: ["La despoblación es un problema grave.", "La despoblación es un grave problema."] }, tags: [city-country] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Los alquileres son carísimos; de ahí que muchos se muden." }, options: ["Los alquileres son carísimos; de ahí que muchos se muden.", "Los alquileres son baratísimos; de ahí que muchos se muden.", "Los alquileres son carísimos; por eso nadie se muda."], solution: { index: 0 }, tags: [de-ahi-que, listening] }

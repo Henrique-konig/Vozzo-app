@@ -132,7 +132,7 @@ lessons:
         tags: [idioms]
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Es pan comido' equivale a…" }, options: ["É moleza.", "Já comeram tudo.", "É pão velho."], solution: { index: 0 }, tags: [idioms-food] }
       - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 3, prompt: { text: "Cuando me miró, me puse como un ___." }, options: ["tomate", "pimiento", "limón"], solution: { accepted: ["tomate"] }, tags: [idioms-food] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Esse carro custou os olhos da cara." }, solution: { accepted: ["Ese coche costó un ojo de la cara.", "Ese coche me costó un ojo de la cara.", "Ese carro costó un ojo de la cara."] }, tags: [idioms-body] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Esse carro custou os olhos da cara." }, solution: { accepted: ["Ese coche costó un ojo de la cara.", "Ese coche me costó un ojo de la cara.", "Ese carro costó un ojo de la cara.", "Ese carro me costó un ojo de la cara."] }, tags: [idioms-body] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Estoy hasta las narices de este ruido." }, options: ["Estoy hasta las narices de este ruido.", "Estoy hasta la nariz de este ruido.", "Estoy en las nubes con este ruido."], solution: { index: 0 }, tags: [idioms-body, listening] }
   - title: "Juntando tudo"
     exercises:

@@ -237,7 +237,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "A Lucía é da Argentina e fala inglês." }
-        solution: { accepted: ["Lucía es de Argentina y habla inglés."] }
+        solution: { accepted: ["Lucía es de Argentina y habla inglés.", "Lucía es de la Argentina y habla inglés."] }
         tags: [countries, languages]
       - type: LISTEN_SELECT
         skill: LISTENING

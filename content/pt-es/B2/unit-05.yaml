@@ -77,7 +77,7 @@ lessons:
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["comentó", "comentou"], ["explicó", "explicou"], ["mintió", "mentiu"], ["aseguró", "garantiu"]], tags: [reported-speech] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Estoy cansado.' → Dijo que ___ cansado." }, options: ["estaba", "está", "estuvo"], solution: { accepted: ["estaba"] }, tags: [estilo-indirecto] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "'Iré mañana.' → Dijo que ___ al día siguiente." }, options: ["iría", "irá", "iba a ir mañana"], solution: { accepted: ["iría"] }, tags: [estilo-indirecto] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele me explicou que não podia vir." }, solution: { accepted: ["Me explicó que no podía venir."] }, tags: [estilo-indirecto] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ele me explicou que não podia vir." }, solution: { accepted: ["Me explicó que no podía venir.", "Él me explicó que no podía venir."] }, tags: [estilo-indirecto] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Comentó que estaba cansado." }, options: ["Comentó que estaba cansado.", "Comentó que está cansado.", "Contestó que estaba cansado."], solution: { index: 0 }, tags: [estilo-indirecto, listening] }
   - title: "Pediu que"
     exercises:
@@ -99,7 +99,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Ele prometeu que faria." }
-        solution: { accepted: ["Prometió que lo haría."] }
+        solution: { accepted: ["Prometió que lo haría.", "Él prometió que lo haría."] }
         tags: [estilo-indirecto]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Me pidió que la ___. (llamar, yo)" }, options: ["llamara", "llamo", "llamaré"], solution: { accepted: ["llamara"] }, tags: [pedir-que] }
       - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Ela me pediu que eu chegasse cedo." }, solution: { accepted: ["Me pidió que llegara temprano.", "Me pidió que llegase temprano."] }, tags: [pedir-que] }

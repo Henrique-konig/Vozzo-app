@@ -95,7 +95,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Primeiro fazemos um teste de alergia." }
-        solution: { accepted: ["Primero hacemos una prueba de alergia."] }
+        solution: { accepted: ["Primero hacemos una prueba de alergia.", "Primero hacemos un test de alergia."] }
         tags: [beauty]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Antes del tinte, es necesario que ___ una prueba de alergia. (hacer, nós)" }, options: ["hagamos", "hacemos", "haremos"], solution: { accepted: ["hagamos"] }, tags: [beauty] }
       - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Coloco as luvas para a tintura." }, solution: { accepted: ["Me pongo los guantes para el tinte."] }, tags: [beauty] }
@@ -142,7 +142,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Um loiro acinzentado ficaria bem na senhora." }
-        solution: { accepted: ["Un rubio ceniza le quedaría bien."] }
+        solution: { accepted: ["Un rubio ceniza le quedaría bien.", "Un rubio cenizo le quedaría bien."] }
         tags: [beauty]
       - type: LISTEN_TYPE
         skill: LISTENING

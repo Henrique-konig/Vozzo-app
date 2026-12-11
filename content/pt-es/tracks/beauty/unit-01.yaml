@@ -138,7 +138,7 @@ lessons:
         items: ["secar"]
         solution: { accepted: ["¿Se lo seco con secador?", "¿Lo seco con secador?", "¿Se lo seco con el secador?"] }
         tags: [beauty]
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Quero mais volume em cima." }, solution: { accepted: ["Quiero más volumen arriba."] }, tags: [beauty] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Quero mais volume em cima." }, solution: { accepted: ["Quiero más volumen arriba.", "Quiero más volumen por arriba."] }, tags: [beauty] }
       - { type: FILL_BLANK, skill: VOCABULARY, difficulty: 2, prompt: { text: "¿Te seco con el ___?" }, options: ["secador", "secadora", "seco"], solution: { accepted: ["secador"] }, tags: [beauty] }
   - title: "Juntando tudo"
     exercises:

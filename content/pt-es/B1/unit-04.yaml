@@ -19,7 +19,7 @@ items:
   - { kind: word, term: "delgado", translation: "magro", example: "Es alta y delgada." }
   - { kind: word, term: "pelo", translation: "cabelo", example: "Tiene el pelo rizado." }
   - { kind: word, term: "ojos", translation: "olhos", example: "Tiene los ojos verdes." }
-  - { kind: word, term: "gafas", translation: "óculos", example: "Lleva gafas." }
+  - { kind: word, term: "gafas", translation: "óculos (Espanha; no México: lentes)", example: "Lleva gafas." }
   - { kind: word, term: "barba", translation: "barba", example: "Mi padre lleva barba." }
   - { kind: word, term: "simpático", translation: "simpático", example: "Tu vecino es muy simpático." }
   - { kind: word, term: "listo", translation: "esperto / pronto", example: "Es muy listo." }
@@ -65,7 +65,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Ela tem os olhos verdes." }
-        solution: { accepted: ["Tiene los ojos verdes."] }
+        solution: { accepted: ["Tiene los ojos verdes.", "Ella tiene los ojos verdes."] }
         tags: [tener-llevar]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -75,7 +75,7 @@ lessons:
         tags: [appearance, listening]
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["calvo", "careca"], ["gafas", "óculos"], ["pelo rizado", "cabelo cacheado"], ["barba", "barba cheia"]], tags: [appearance] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "Tiene los ojos verdes y el pelo largo." }, options: ["Tiene los ojos verdes y el pelo largo.", "Tiene los ojos azules y el pelo largo.", "Tiene los ojos verdes y el pelo corto."], solution: { index: 0 }, tags: [appearance, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu pai é careca e usa óculos." }, solution: { accepted: ["Mi padre es calvo y lleva gafas.", "Mi padre es calvo y usa gafas."] }, tags: [appearance, tener-llevar] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Meu pai é careca e usa óculos." }, solution: { accepted: ["Mi padre es calvo y lleva gafas.", "Mi padre es calvo y usa gafas.", "Mi padre es calvo y lleva lentes.", "Mi padre es calvo y usa lentes."] }, tags: [appearance, tener-llevar] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Mi hermano ___ barba." }, options: ["tiene", "es", "está"], solution: { accepted: ["tiene"] }, tags: [tener-llevar] }
   - title: "Personalidade"
     exercises:
@@ -103,7 +103,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Meu avô é muito teimoso." }
-        solution: { accepted: ["Mi abuelo es muy terco."] }
+        solution: { accepted: ["Mi abuelo es muy terco.", "Mi abuelo es muy testarudo."] }
         commonErrorKeys: [muy-mucho]
         tags: [personality]
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'Vago' em espanhol é…" }, options: ["preguiçoso", "impreciso", "vazio"], solution: { index: 0 }, tags: [personality, false-friends] }
@@ -165,7 +165,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Ele tem cabelo cacheado e usa barba." }
-        solution: { accepted: ["Tiene el pelo rizado y lleva barba."] }
+        solution: { accepted: ["Tiene el pelo rizado y lleva barba.", "Tiene el pelo rizado y tiene barba.", "Tiene el cabello rizado y lleva barba."] }
         tags: [tener-llevar]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -174,6 +174,6 @@ lessons:
         solution: { accepted: ["Tu vecino es muy simpático."] }
         tags: [personality, listening]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Es el chico ___ lleva gafas." }, options: ["que", "quien", "cual"], solution: { accepted: ["que"] }, tags: [relative-que] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mulher que tem o cabelo cacheado é a minha chefe." }, solution: { accepted: ["La mujer que tiene el pelo rizado es mi jefa."] }, tags: [relative-que] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "A mulher que tem o cabelo cacheado é a minha chefe." }, solution: { accepted: ["La mujer que tiene el pelo rizado es mi jefa.", "La mujer que tiene el cabello rizado es mi jefa."] }, tags: [relative-que] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Meu irmão é moreno e alto." }, distractors: ["está", "lleva"], solution: { accepted: ["Mi hermano es moreno y alto."] }, tags: [appearance] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Es la chica que lleva una camisa roja." }, options: ["Es la chica que lleva una camisa roja.", "Es la chica que lleva una falda roja.", "Es el chico que lleva una camisa roja."], solution: { index: 0 }, tags: [relative-que, listening] }

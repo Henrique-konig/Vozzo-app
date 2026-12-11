@@ -17,7 +17,7 @@ grammar:
 items:
   - { kind: word, term: "pues", translation: "então / bom", example: "Pues no sé, ya veremos." }
   - { kind: phrase, term: "o sea", translation: "ou seja / quer dizer", example: "O sea, que no vienes." }
-  - { kind: word, term: "vale", translation: "ok / combinado", example: "Vale, nos vemos a las ocho." }
+  - { kind: word, term: "vale", translation: "ok / combinado (Espanha; no México: sale, va)", example: "Vale, nos vemos a las ocho." }
   - { kind: phrase, term: "es que", translation: "é que", example: "Es que no tengo tiempo." }
   - { kind: word, term: "bueno", translation: "bom / enfim", example: "Bueno, me voy." }
   - { kind: phrase, term: "¿verdad?", translation: "né? / não é?", example: "Es tarde, ¿verdad?" }

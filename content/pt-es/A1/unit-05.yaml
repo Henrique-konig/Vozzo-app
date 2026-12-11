@@ -73,7 +73,7 @@ lessons:
         skill: WRITING
         difficulty: 2
         prompt: { text: "Café com leite." }
-        solution: { accepted: ["Café con leche."] }
+        solution: { accepted: ["Café con leche.", "Un café con leche."] }
         tags: [food]
       - type: LISTEN_TYPE
         skill: LISTENING
@@ -184,7 +184,7 @@ lessons:
         options: ["Me gusta el café.", "No me gusta el café.", "Me gustan los cafés."]
         solution: { index: 0 }
         tags: [gustar, listening]
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu gosto de fruta." }, solution: { accepted: ["Me gusta la fruta."] }, commonErrorKeys: [gustar], tags: [gustar] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu gosto de fruta." }, solution: { accepted: ["Me gusta la fruta.", "A mí me gusta la fruta.", "Me gustan las frutas."] }, commonErrorKeys: [gustar], tags: [gustar] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "No me gusta el queso." }, solution: { accepted: ["No me gusta el queso."] }, tags: [gustar, listening] }
   - title: "Que gostoso!"
     exercises:
@@ -215,7 +215,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Mais um café e a conta, por favor." }
-        solution: { accepted: ["Otro café y la cuenta, por favor."] }
+        solution: { accepted: ["Otro café y la cuenta, por favor.", "Un café más y la cuenta, por favor."] }
         commonErrorKeys: [un-otro]
         tags: [ordering]
       - type: LISTEN_TYPE

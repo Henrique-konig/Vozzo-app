@@ -64,7 +64,7 @@ lessons:
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 3, pairs: [["orden del día", "pauta"], ["acta", "ata"], ["aplazar", "adiar"], ["presupuesto", "orçamento"]], tags: [meeting] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Presupuesto' em reunião é…" }, options: ["orçamento", "pressuposto", "previsão do tempo"], solution: { index: 0 }, tags: [meeting, false-friends] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Hay que aplazar la reunión." }, options: ["Hay que aplazar la reunión.", "Hay que adelantar la reunión.", "Hay que empezar la reunión."], solution: { index: 0 }, tags: [meeting, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Obrigado a todos os presentes." }, solution: { accepted: ["Gracias a todos los asistentes."] }, tags: [meeting] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Obrigado a todos os presentes." }, solution: { accepted: ["Gracias a todos los asistentes.", "Gracias a todos los presentes."] }, tags: [meeting] }
       - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Decidimos por votação." }, solution: { accepted: ["Lo decidimos por votación.", "Decidimos por votación."] }, tags: [meeting] }
   - title: "Propor com educação"
     exercises:

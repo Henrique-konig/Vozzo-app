@@ -121,7 +121,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "As pastilhas de freio estão gastas." }
-        solution: { accepted: ["Die Bremsbeläge sind abgenutzt."] }
+        solution: { accepted: ["Die Bremsbeläge sind abgenutzt.", "Die Bremsbeläge sind verschlissen."] }
         tags: [mechanics]
       - type: WORD_BANK
         skill: GRAMMAR

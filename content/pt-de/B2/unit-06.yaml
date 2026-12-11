@@ -58,7 +58,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Meu notebook está quebrado." }
-        solution: { accepted: ["Mein Laptop ist kaputt."] }
+        solution: { accepted: ["Mein Laptop ist kaputt.", "Mein Notebook ist kaputt."] }
         tags: [passiv-modal]
       - type: LISTEN_SELECT
         skill: LISTENING

@@ -24,7 +24,7 @@ items:
   - { kind: phrase, term: "creo que", translation: "acho que", example: "Creo que es importante." }
   - { kind: word, term: "habrá", translation: "haverá", example: "En el futuro habrá menos agua." }
   - { kind: word, term: "bosque", translation: "floresta / bosque", example: "Los bosques están en peligro." }
-  - { kind: word, term: "coche", translation: "carro", example: "Voy en bici, no en coche." }
+  - { kind: word, term: "coche", translation: "carro (Espanha; no México: carro)", example: "Voy en bici, no en coche." }
   - { kind: word, term: "grave", translation: "grave / sério", example: "Es un problema grave." }
   - { kind: word, term: "energía", translation: "energia", example: "Hay que ahorrar energía." }
   - { kind: word, term: "plástico", translation: "plástico", example: "Uso menos plástico." }
@@ -89,7 +89,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "É preciso cuidar do meio ambiente." }
-        solution: { accepted: ["Hay que cuidar el medio ambiente."] }
+        solution: { accepted: ["Hay que cuidar el medio ambiente.", "Hay que cuidar del medio ambiente."] }
         explanation: "*cuidar* sem *de*: *cuidar el medio ambiente*."
         tags: [hay-que]
       - type: LISTEN_SELECT
@@ -156,7 +156,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Eu vou de bicicleta, não de carro." }
-        solution: { accepted: ["Voy en bici, no en coche.", "Voy en bicicleta, no en coche."] }
+        solution: { accepted: ["Voy en bici, no en coche.", "Voy en bicicleta, no en coche.", "Voy en bici, no en carro.", "Voy en bicicleta, no en carro."] }
         tags: [environment]
       - type: LISTEN_TYPE
         skill: LISTENING

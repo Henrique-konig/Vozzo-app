@@ -104,7 +104,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Quer que eu passe as camisas?" }
-        solution: { accepted: ["¿Quiere que planche las camisas?"] }
+        solution: { accepted: ["¿Quiere que planche las camisas?", "¿Quiere que le planche las camisas?"] }
         tags: [quiere-que]
       - type: FILL_BLANK
         skill: GRAMMAR

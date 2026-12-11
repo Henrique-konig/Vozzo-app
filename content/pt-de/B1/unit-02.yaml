@@ -130,7 +130,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Ela viu uma raposa." }
-        solution: { accepted: ["Sie sah einen Fuchs."] }
+        solution: { accepted: ["Sie sah einen Fuchs.", "Sie hat einen Fuchs gesehen."] }
         tags: [praeteritum-weak-strong]
       - type: LISTEN_SELECT
         skill: LISTENING

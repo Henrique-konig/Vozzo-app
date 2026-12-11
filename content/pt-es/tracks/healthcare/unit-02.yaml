@@ -68,4 +68,4 @@ lessons:
       - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Desde quando a senhora tem a dor no peito?" }, solution: { accepted: ["¿Desde cuándo tiene el dolor de pecho?", "¿Desde cuándo tiene dolor en el pecho?"] }, tags: [desde-cuando] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Le mido la glucosa." }, solution: { accepted: ["Le mido la glucosa."] }, tags: [vitals, listening] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Tenho tontura há uma semana." }, distractors: ["hago", "tuve"], solution: { accepted: ["Tengo mareos desde hace una semana."] }, tags: [desde-cuando] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Respire fundo, por favor." }, solution: { accepted: ["Respire hondo, por favor."] }, tags: [usted-cortes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Respire fundo, por favor." }, solution: { accepted: ["Respire hondo, por favor.", "Respire profundo, por favor."] }, tags: [usted-cortes] }

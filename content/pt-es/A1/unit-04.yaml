@@ -89,7 +89,7 @@ lessons:
         solution: { accepted: ["Tengo treinta años.", "Tengo 30 años."] }
         tags: [numbers, listening]
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "quince" }, options: ["15", "50", "5"], solution: { index: 0 }, tags: [numbers, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho três irmãos." }, solution: { accepted: ["Tengo tres hermanos."] }, tags: [numbers] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Eu tenho três irmãos." }, solution: { accepted: ["Tengo tres hermanos.", "Yo tengo tres hermanos."] }, tags: [numbers] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "Como se escreve 16?" }, options: ["dieciséis", "diez y seis", "deciseis"], solution: { index: 0 }, tags: [numbers] }
   - title: "Que horas são?"
     exercises:
@@ -141,7 +141,7 @@ lessons:
         solution: { accepted: ["¿Qué hora es?"] }
         tags: [time, listening]
       - { type: MULTIPLE_CHOICE, skill: GRAMMAR, difficulty: 2, prompt: { text: "13h em espanhol:" }, options: ["Es la una.", "Son la una.", "Es las una."], solution: { index: 0 }, tags: [time] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "São cinco horas." }, solution: { accepted: ["Son las cinco."] }, tags: [time] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "São cinco horas." }, solution: { accepted: ["Son las cinco.", "Son las cinco en punto."] }, tags: [time] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Son las dos." }, solution: { accepted: ["Son las dos.", "Son las 2."] }, tags: [time, listening] }
   - title: "Dias da semana"
     exercises:
@@ -200,7 +200,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "No domingo eu almoço com a minha família." }
-        solution: { accepted: ["El domingo como con mi familia."] }
+        solution: { accepted: ["El domingo como con mi familia.", "El domingo almuerzo con mi familia.", "Los domingos como con mi familia.", "Los domingos almuerzo con mi familia."] }
         tags: [days]
       - type: MULTIPLE_CHOICE
         skill: READING
@@ -220,7 +220,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Amanhã eu tenho aula às dez." }
-        solution: { accepted: ["Mañana tengo clase a las diez."] }
+        solution: { accepted: ["Mañana tengo clase a las diez.", "Mañana tengo una clase a las diez.", "Mañana yo tengo clase a las diez."] }
         tags: [time, days]
       - type: LISTEN_TYPE
         skill: LISTENING

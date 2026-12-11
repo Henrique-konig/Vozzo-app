@@ -20,7 +20,7 @@ items:
   - { kind: word, term: "certificación", translation: "medição (para pagamento)", example: "Enviamos la certificación del mes." }
   - { kind: word, term: "penalización", translation: "multa contratual", example: "Si nos retrasamos, hay penalización." }
   - { kind: word, term: "acabados", translation: "acabamento", example: "Los acabados son de primera calidad." }
-  - { kind: word, term: "fontanero", translation: "encanador", example: "El fontanero viene mañana." }
+  - { kind: word, term: "fontanero", translation: "encanador (Espanha; no México: plomero)", example: "El fontanero viene mañana." }
   - { kind: word, term: "pintor", translation: "pintor", example: "El pintor termina el viernes." }
   - { kind: word, term: "inspección", translation: "vistoria", example: "La inspección es el jueves." }
   - { kind: phrase, term: "visto bueno", translation: "aprovação / sinal verde", example: "Necesitamos el visto bueno del cliente." }
@@ -54,7 +54,7 @@ lessons:
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "___ cambiar las ventanas. (seria preciso)" }, options: ["Habría que", "Hay que", "Habrá que"], solution: { accepted: ["Habría que"] }, tags: [changes] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Eso ___ unos dos mil euros más. (custaria)" }, options: ["costaría", "costará", "cuesta"], solution: { accepted: ["costaría"] }, tags: [changes] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Cualquier modificación cuesta dinero." }, options: ["Cualquier modificación cuesta dinero.", "Ninguna modificación cuesta dinero.", "Cualquier modificación cuesta tiempo."], solution: { index: 0 }, tags: [changes, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Precisamos da aprovação do cliente." }, solution: { accepted: ["Necesitamos el visto bueno del cliente."] }, tags: [changes] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Precisamos da aprovação do cliente." }, solution: { accepted: ["Necesitamos el visto bueno del cliente.", "Necesitamos la aprobación del cliente."] }, tags: [changes] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 3, prompt: { text: "'Certificación' na obra espanhola é…" }, options: ["a medição do que foi feito, para cobrar", "o certificado de curso do pedreiro", "a escritura do imóvel"], solution: { index: 0 }, tags: [changes] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "Mándamelo por escrito, por favor." }, solution: { accepted: ["Mándamelo por escrito, por favor."] }, tags: [changes, listening] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Seria preciso mudar o orçamento." }, distractors: ["hay", "costaría"], solution: { accepted: ["Habría que cambiar el presupuesto."] }, tags: [changes] }
@@ -68,4 +68,4 @@ lessons:
       - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Os acabamentos são de primeira qualidade." }, solution: { accepted: ["Los acabados son de primera calidad."] }, tags: [team] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "La inspección es el jueves." }, solution: { accepted: ["La inspección es el jueves."] }, tags: [team, listening] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Fale com o mestre de obras." }, distractors: ["habla", "fontanero"], solution: { accepted: ["Hable con el encargado."] }, tags: [team] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O encanador vem amanhã." }, solution: { accepted: ["El fontanero viene mañana."] }, tags: [team] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "O encanador vem amanhã." }, solution: { accepted: ["El fontanero viene mañana.", "El plomero viene mañana."] }, tags: [team] }

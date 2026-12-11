@@ -58,7 +58,7 @@ lessons:
         skill: WRITING
         difficulty: 2
         prompt: { text: "Quanto custa esta camisa?" }
-        solution: { accepted: ["¿Cuánto cuesta esta camisa?"] }
+        solution: { accepted: ["¿Cuánto cuesta esta camisa?", "¿Cuánto vale esta camisa?"] }
         tags: [cuanto-cuesta]
       - type: LISTEN_SELECT
         skill: LISTENING

@@ -91,7 +91,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "O trem chegou no horário." }
-        solution: { accepted: ["Der Zug ist pünktlich angekommen."] }
+        solution: { accepted: ["Der Zug ist pünktlich angekommen.", "Der Zug kam pünktlich an."] }
         commonErrorKeys: [perfekt-sein]
         tags: [perfekt-sein]
       - type: WORD_BANK
@@ -196,7 +196,7 @@ lessons:
         skill: WRITING
         difficulty: 3
         prompt: { text: "Eu fui de trem para Viena." }
-        solution: { accepted: ["Ich bin mit dem Zug nach Wien gefahren."] }
+        solution: { accepted: ["Ich bin mit dem Zug nach Wien gefahren.", "Ich fuhr mit dem Zug nach Wien."] }
         commonErrorKeys: [perfekt-sein, mit-dativ]
         tags: [transport-mit, perfekt-sein]
       - type: LISTEN_SELECT

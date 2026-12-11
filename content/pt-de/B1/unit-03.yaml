@@ -242,7 +242,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Você se interessa por ficção científica? (informal)" }
-        solution: { accepted: ["Interessierst du dich für Science-Fiction?"] }
+        solution: { accepted: ["Interessierst du dich für Science-Fiction?", "Interessierst du dich für Sciencefiction?"] }
         tags: [reflexive, verb-prepositions]
       - type: WORD_BANK
         skill: GRAMMAR

@@ -64,7 +64,7 @@ lessons:
       - { type: MATCH_PAIRS, skill: VOCABULARY, difficulty: 2, pairs: [["carta", "cardápio"], ["camarero", "garçom"], ["plato del día", "prato do dia"], ["¿qué le pongo?", "o que vai querer?"]], tags: [dining] }
       - { type: MULTIPLE_CHOICE, skill: VOCABULARY, difficulty: 2, prompt: { text: "'La carta' no restaurante é…" }, options: ["o cardápio", "a conta", "a carta de vinhos só"], solution: { index: 0 }, tags: [dining, false-friends] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El plato del día es paella." }, options: ["El plato del día es paella.", "El plato del día es pescado.", "El plato de hoy es pasta."], solution: { index: 0 }, tags: [dining, listening] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Aqui está o cardápio." }, solution: { accepted: ["Aquí tiene la carta."] }, tags: [dining] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 2, prompt: { text: "Aqui está o cardápio." }, solution: { accepted: ["Aquí tiene la carta.", "Aquí tiene el menú.", "Aquí está la carta."] }, tags: [dining] }
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 2, prompt: { text: "Buenas, ¿qué le ___?" }, options: ["pongo", "pone", "pones"], solution: { accepted: ["pongo"] }, tags: [dining] }
       - { type: LISTEN_TYPE, skill: LISTENING, difficulty: 3, prompt: { audioText: "El camarero toma nota." }, solution: { accepted: ["El camarero toma nota."] }, tags: [dining, listening] }
       - { type: WORD_BANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "Gostaria de ver o cardápio?" }, distractors: ["quiere", "cuenta"], solution: { accepted: ["¿Le gustaría ver la carta?"] }, tags: [condicional-cortes] }

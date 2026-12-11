@@ -134,7 +134,7 @@ lessons:
         prompt: { audioText: "Trabajo en una oficina." }
         solution: { accepted: ["Trabajo en una oficina."] }
         tags: [routine, listening]
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu chego em casa às seis." }, solution: { accepted: ["Llego a casa a las seis."] }, tags: [routine, time] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Eu chego em casa às seis." }, solution: { accepted: ["Llego a casa a las seis.", "Yo llego a casa a las seis."] }, tags: [routine, time] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 2, prompt: { audioText: "El almuerzo es a la una." }, options: ["El almuerzo es a la una.", "El almuerzo es a las dos.", "La cena es a la una."], solution: { index: 0 }, tags: [routine, listening] }
   - title: "À noite"
     exercises:
@@ -235,5 +235,5 @@ lessons:
         solution: { accepted: ["Mañana voy a estudiar español."] }
         tags: [ir-a, listening]
       - { type: FILL_BLANK, skill: GRAMMAR, difficulty: 3, prompt: { text: "¿Vas ___ cenar en casa?" }, options: ["a", "de", "en"], solution: { accepted: ["a"] }, commonErrorKeys: [ir-a], tags: [ir-a] }
-      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nós vamos comer agora." }, solution: { accepted: ["Vamos a comer ahora."] }, commonErrorKeys: [ir-a], tags: [ir-a] }
+      - { type: TRANSLATE_TYPE, skill: WRITING, difficulty: 3, prompt: { text: "Nós vamos comer agora." }, solution: { accepted: ["Vamos a comer ahora.", "Nosotros vamos a comer ahora.", "Ahora vamos a comer."] }, commonErrorKeys: [ir-a], tags: [ir-a] }
       - { type: LISTEN_SELECT, skill: LISTENING, difficulty: 3, prompt: { audioText: "Voy a estudiar." }, options: ["Voy a estudiar.", "Voy estudiar.", "Vas a estudiar."], solution: { index: 0 }, tags: [ir-a, listening] }

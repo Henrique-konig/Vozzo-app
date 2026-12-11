@@ -157,7 +157,7 @@ lessons:
         skill: WRITING
         difficulty: 5
         prompt: { text: "Lamento não ter te ligado." }
-        solution: { accepted: ["Lamento no haberte llamado."] }
+        solution: { accepted: ["Lamento no haberte llamado.", "Siento no haberte llamado."] }
         tags: [regret]
       - type: LISTEN_TYPE
         skill: LISTENING

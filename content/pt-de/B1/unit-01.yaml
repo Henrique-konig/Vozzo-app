@@ -136,7 +136,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Ele quer pedir demissão porque faz muitas horas extras." }
-        solution: { accepted: ["Er will kündigen, weil er viele Überstunden macht."] }
+        solution: { accepted: ["Er will kündigen, weil er viele Überstunden macht.", "Er möchte kündigen, weil er viele Überstunden macht."] }
         commonErrorKeys: [weil-verb-end]
         tags: [nebensatz-dass]
       - type: LISTEN_SELECT

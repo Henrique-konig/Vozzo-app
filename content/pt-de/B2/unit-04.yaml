@@ -123,7 +123,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Para trabalhar aqui, preciso de um certificado alemão." }
-        solution: { accepted: ["Um hier zu arbeiten, brauche ich ein deutsches Zeugnis."] }
+        solution: { accepted: ["Um hier zu arbeiten, brauche ich ein deutsches Zeugnis.", "Um hier zu arbeiten, brauche ich ein deutsches Zertifikat."] }
         commonErrorKeys: [verb-second]
         tags: [um-zu]
       - type: WORD_BANK
@@ -220,7 +220,7 @@ lessons:
         skill: WRITING
         difficulty: 4
         prompt: { text: "Pretendo estudar no exterior." }
-        solution: { accepted: ["Ich habe vor, im Ausland zu studieren."] }
+        solution: { accepted: ["Ich habe vor, im Ausland zu studieren.", "Ich plane, im Ausland zu studieren."] }
         tags: [zu-infinitiv]
       - type: FILL_BLANK
         skill: GRAMMAR
