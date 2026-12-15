@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { glossKey, promptSegments, splitWords } from "@/lib/gloss";
+import { glossKey, promptSegments, splitWords, tappableWords } from "@/lib/gloss";
 import { lookupGloss, type Glossary } from "./gloss";
 
 const g: Glossary = { toPt: { wir: "nós", "teacher": "professor", no: "não" }, fromPt: { nós: "wir", no: "im / in der" } };
@@ -23,12 +23,14 @@ describe("gloss", () => {
     expect(promptSegments("TRANSLATE_TYPE", "Eu tenho dois irmãos.")).toEqual([{ text: "Eu tenho dois irmãos.", side: "pt" }]);
     expect(promptSegments("FILL_BLANK", "El muro tiene ___ de ancho. (largura)")).toEqual([
       { text: "El muro tiene ___ de ancho. ", side: "target" },
-      { text: "(largura)", side: "pt" },
+      { text: "(largura)", side: null },
     ]);
     expect(promptSegments("MULTIPLE_CHOICE", "'Andamio' é…")).toEqual([
       { text: "'Andamio'", side: "target" },
-      { text: " é…", side: "pt" },
+      { text: " é…", side: null },
     ]);
+    expect(promptSegments("MULTIPLE_CHOICE", "Qual está certa?")).toEqual([{ text: "Qual está certa?", side: null }]);
+    expect(tappableWords("MULTIPLE_CHOICE", 'Como se diz "olá"?')).toEqual([{ word: "olá", side: "target" }]);
   });
 
   it("splits words keeping apostrophes and hyphens", () => {

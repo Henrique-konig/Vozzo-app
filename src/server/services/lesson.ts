@@ -1,6 +1,6 @@
 import "server-only";
 import { accentFor, courseLang } from "@/lib/courses";
-import { glossKey, splitWords, type GlossSide } from "@/lib/gloss";
+import { glossKey, tappableWords, type GlossSide } from "@/lib/gloss";
 import { db } from "../db";
 import { commonErrorsFor, content, courseLessons, getExercise, getLesson, trackOf } from "../content";
 import { toPublic, type PublicExercise } from "../content/public";
@@ -225,7 +225,7 @@ export async function lookupWord(userId: string, args: { attemptId: string; exer
   const ex = getExercise(args.exerciseId);
   const key = glossKey(args.word);
   const prompt = "text" in ex.prompt ? ex.prompt.text : "";
-  if (!splitWords(prompt).some((p) => p.word && glossKey(p.text) === key)) throw new LessonError("Palavra fora do enunciado");
+  if (!tappableWords(ex.type, prompt).some((w) => glossKey(w.word) === key)) throw new LessonError("Palavra fora do enunciado");
 
   const hit = lookupGloss(content.glossary[attempt.courseId], args.word, args.side);
   if (!hit) return { gloss: null };
