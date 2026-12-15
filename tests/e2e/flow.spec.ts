@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import type { CompiledContent, Exercise } from "../../src/server/content/types";
 import { easierExercise } from "../../src/server/domain/swap";
 import { lookupGloss } from "../../src/server/domain/gloss";
-import { promptSegments, splitWords } from "../../src/lib/gloss";
+import { tappableWords } from "../../src/lib/gloss";
 
 const content = JSON.parse(readFileSync("src/generated/content.json", "utf8")) as CompiledContent;
 
@@ -101,8 +101,8 @@ test("toque na palavra: a prompt word shows its translation and the lesson no lo
     await expect(section).toHaveCount(1);
     const ex = content.exercises[(await section.getAttribute("data-exercise"))!] as Exercise;
     const text = "text" in ex.prompt ? ex.prompt.text : "";
-    const hit = promptSegments(ex.type, text)
-      .flatMap((seg) => splitWords(seg.text).filter((p) => p.word).map((p) => ({ word: p.text, g: lookupGloss(content.glossary["pt-en"], p.text, seg.side) })))
+    const hit = tappableWords(ex.type, text)
+      .map((w) => ({ word: w.word, g: lookupGloss(content.glossary["pt-en"], w.word, w.side) }))
       .find((w) => w.g);
     if (ex.type !== "MATCH_PAIRS" && !ex.type.startsWith("LISTEN") && hit) {
       await section.locator("[data-gloss]", { hasText: new RegExp(`^${hit.word}$`) }).first().click();

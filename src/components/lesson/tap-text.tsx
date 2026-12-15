@@ -46,8 +46,10 @@ export function TapText({ text, type }: { text: string; type: string }) {
   let n = 0;
   return (
     <span ref={root}>
-      {promptSegments(type, text).map((seg) =>
-        splitWords(seg.text).map((p) => {
+      {promptSegments(type, text).map((seg) => {
+        const side = seg.side;
+        if (!side) return <span key={n++}>{seg.text}</span>;
+        return splitWords(seg.text).map((p) => {
           if (!p.word) return <span key={n++}>{p.text}</span>;
           const i = n++;
           return (
@@ -57,7 +59,7 @@ export function TapText({ text, type }: { text: string; type: string }) {
                 data-gloss
                 aria-expanded={open?.i === i}
                 aria-describedby={open?.i === i ? tipId : undefined}
-                onClick={(e) => tap(i, p.text, seg.side, e.currentTarget)}
+                onClick={(e) => tap(i, p.text, side, e.currentTarget)}
                 className="cursor-help rounded underline decoration-border decoration-dotted decoration-2 underline-offset-4 hover:decoration-brand focus-visible:outline-2 focus-visible:outline-brand"
               >
                 {p.text}
@@ -76,8 +78,8 @@ export function TapText({ text, type }: { text: string; type: string }) {
               )}
             </span>
           );
-        }),
-      )}
+        });
+      })}
     </span>
   );
 }
