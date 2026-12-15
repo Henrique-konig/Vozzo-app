@@ -1,7 +1,7 @@
 "use server";
 import { z } from "zod";
 import { requireUserId } from "../auth";
-import { completeAttempt, LessonError, startAttempt, submitAnswer, swapExercise } from "../services/lesson";
+import { completeAttempt, LessonError, lookupWord, startAttempt, submitAnswer, swapExercise } from "../services/lesson";
 import { dailyExerciseIds, reviewExerciseIds } from "../services/review";
 import { enforce } from "../services/rate-limit";
 import { activeCourse, ensureEnrollment } from "../services/user";
@@ -64,4 +64,19 @@ export async function swapExerciseAction(input: { attemptId: string; exerciseId:
 
 export async function completeLessonAction(attemptId: string) {
   return run(async () => completeAttempt(await requireUserId(), z.string().max(40).parse(attemptId)));
+}
+
+const lookupSchema = z.object({
+  attemptId: z.string().max(40),
+  exerciseId: z.string().max(80),
+  word: z.string().min(1).max(60),
+  side: z.enum(["target", "pt"]),
+});
+
+export async function lookupWordAction(input: z.input<typeof lookupSchema>) {
+  return run(async () => {
+    const userId = await requireUserId();
+    await enforce(`gloss:${userId}`, 120, 60);
+    return lookupWord(userId, lookupSchema.parse(input));
+  });
 }

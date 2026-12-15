@@ -9,7 +9,8 @@ import { Progress } from "../ui/progress";
 import { cn } from "@/lib/utils";
 import { Md } from "@/lib/md";
 import { fx } from "@/lib/sound";
-import { completeLessonAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction, swapExerciseAction } from "@/server/actions/lesson";
+import { completeLessonAction, lookupWordAction, startDailyAction, startLessonAction, startReviewAction, submitAnswerAction, swapExerciseAction } from "@/server/actions/lesson";
+import { GlossContext, type GlossResult } from "./tap-text";
 import { PullEasier } from "./pull-easier";
 import { ReportProblem } from "./report-problem";
 import { ExerciseView } from "./exercises";
@@ -119,10 +120,20 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [feedback, pos, queue.length, attemptId]);
 
+  const glossLookup = useCallback(
+    async (word: string, side: "target" | "pt"): Promise<GlossResult> => {
+      if (!attemptId || !current) return { error: "Lição ainda carregando" };
+      const r = await lookupWordAction({ attemptId, exerciseId: current.id, word, side });
+      return r.ok ? r.data : { error: r.error };
+    },
+    [attemptId, current],
+  );
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Enter" || e.shiftKey) return;
       if (document.querySelector("dialog[open]")) return; // typing in "Reportar problema"
+      if (e.target instanceof Element && e.target.closest("[data-gloss]")) return; // Enter on a word opens its translation
       e.preventDefault();
       if (feedback) next();
       else check();
@@ -229,7 +240,9 @@ export function LessonPlayer({ start, accent, backTo = "/learn" }: { start: Star
               {swapNote}
             </p>
           )}
-          <ExerciseView exercise={current} value={answer} onChange={pick} locked={!!feedback} accent={accent} />
+          <GlossContext value={glossLookup}>
+            <ExerciseView exercise={current} value={answer} onChange={pick} locked={!!feedback} accent={accent} />
+          </GlossContext>
         </motion.section>
       </AnimatePresence>
 

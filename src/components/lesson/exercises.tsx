@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { AudioButton } from "./audio-button";
 import type { ExerciseProps } from "./types";
+import { TapText } from "./tap-text";
 import { langName } from "@/lib/courses";
 
 const optionClass = (selected: boolean, locked: boolean) =>
@@ -33,7 +34,9 @@ export function ChoiceExercise({ exercise, value, onChange, locked, accent }: Ex
           <AudioButton url={exercise.audioUrl} text={exercise.ttsText} accent={accent} autoPlay big slowOnReplay />
         </div>
       ) : (
-        <p className="text-2xl font-bold">{exercise.prompt}</p>
+        <p className="text-2xl font-bold">
+          <TapText text={exercise.prompt ?? ""} type={exercise.type} />
+        </p>
       )}
       <div role="radiogroup" className="grid gap-3">
         {options.map((o, i) => (
@@ -74,7 +77,9 @@ export function TypeExercise({ exercise, value, onChange, locked, accent }: Exer
           {after}
         </p>
       ) : (
-        <p className="text-2xl font-bold">{exercise.prompt}</p>
+        <p className="text-2xl font-bold">
+          <TapText text={exercise.prompt ?? ""} type={exercise.type} />
+        </p>
       )}
       {exercise.hint && <p className="text-sm text-muted">Dica: {exercise.hint}</p>}
       {exercise.type === "FILL_BLANK" && exercise.options ? (
@@ -127,7 +132,9 @@ export function WordBankExercise({ exercise, onChange, locked }: ExerciseProps) 
   };
   return (
     <div className="grid gap-6">
-      <p className="text-2xl font-bold">{exercise.prompt}</p>
+      <p className="text-2xl font-bold">
+          <TapText text={exercise.prompt ?? ""} type={exercise.type} />
+        </p>
       <div className="flex min-h-28 flex-wrap content-start gap-2 border-y-2 border-border py-3" aria-label="Sua frase">
         {picked.map((i) => (
           <motion.button layoutId={`tok-${i}`} key={i} type="button" disabled={locked} className="rounded-xl border-2 border-b-4 border-border bg-surface px-3 py-2 font-semibold" onClick={() => update(picked.filter((p) => p !== i))}>

@@ -140,6 +140,7 @@ model LessonAttempt {
   lessonId    String? // null = generated (daily/review/placement)
   kind        String // "lesson" | "daily" | "review" | "placement"
   exerciseIds Json // string[] — order served
+  hints       Json             @default("[]") // string[] — exercises where a word translation was shown before answering
   startedAt   DateTime         @default(now())
   completedAt DateTime?
   accuracy    Float?
