@@ -27,6 +27,13 @@ const TIPS: Record<string, { sound: string; tip: string }[]> = {
     { sound: "fim surdo", tip: "b, d, g no fim soam p, t, k: Hund = “hunt”." },
     { sound: "z / s", tip: "z = “ts” (Zeit); s antes de vogal é zumbido (Sonne)." },
   ],
+  es: [
+    { sound: "d / t + i", tip: "Não vira “dji” nem “tchi”: día = “dí-a”, tiempo = “tiêmpo”." },
+    { sound: "-o / -e no fim", tip: "O final é “o” e “e” de verdade: como ≠ “comu”, grande ≠ “grandi”." },
+    { sound: "j / g + e, i", tip: "Som forte da garganta, como o “rr” carioca: jamón, gente." },
+    { sound: "v = b", tip: "Não existe “v” com os dentes: vaca soa “baca”." },
+    { sound: "ll / y", tip: "Quase um “i” forte ou o “j” de “já”: calle, yo (na Argentina, “ch”)." },
+  ],
 };
 
 const tone = (s: number) => (s >= 0.85 ? "text-success" : s >= 0.6 ? "text-fire" : "text-danger");
@@ -34,8 +41,9 @@ const tone = (s: number) => (s >= 0.85 ? "text-success" : s >= 0.6 ? "text-fire"
 export default async function SpeakPage({ searchParams }: { searchParams: Promise<{ text?: string }> }) {
   const v = await getViewer();
   const custom = z.string().trim().min(1).max(300).safeParse((await searchParams).text);
-  const [sentences, stats] = await Promise.all([speakingSentences(v.user.id, v.courseId, v.accent), pronunciationStats(v.user.id, v.course.lang)]);
-  const list = custom.success ? [{ itemId: undefined, text: custom.data, translation: "" }, ...sentences] : sentences;
+  const stats = await pronunciationStats(v.user.id, v.course.lang);
+  const sentences = await speakingSentences(v.user.id, v.courseId, v.accent, { hardWords: stats.hardWords.map((w) => w.word) });
+  const list = custom.success ? [{ key: "custom", itemId: undefined, text: custom.data, translation: "" }, ...sentences] : sentences;
   const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%`);
 
   return (

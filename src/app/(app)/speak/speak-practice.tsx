@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, Mic, Square } from "lucide-react";
 import { AudioButton } from "@/components/lesson/audio-button";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { pronunciationAction } from "@/server/actions/practice";
+import { moreSentencesAction, pronunciationAction } from "@/server/actions/practice";
 import { SayWord } from "@/components/say-word";
 import type { WordScore } from "@/server/domain/pronunciation";
 
@@ -27,7 +27,7 @@ const getCtor = (): RecognitionCtor | undefined => {
 };
 const noop = () => () => {};
 
-type Sentence = { itemId?: string; text: string; translation: string; audioUrl?: string };
+type Sentence = { key: string; itemId?: string; text: string; translation: string; audioUrl?: string };
 
 /** Fallback without speech recognition (Firefox): record yourself and compare by ear. Audio never leaves the device. */
 function RecordCompare({ sentence, accent }: { sentence: Sentence; accent: string }) {
@@ -118,7 +118,11 @@ function ScoreRing({ value }: { value: number }) {
   );
 }
 
-export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; accent: string }) {
+export function SpeakPractice({ sentences: first, accent }: { sentences: Sentence[]; accent: string }) {
+  const [sentences, setSentences] = useState(first);
+  const [round, setRound] = useState(1);
+  const [loading, setLoading] = useState(false);
+  const seen = useRef<string[]>([]);
   const supported = useSyncExternalStore(
     noop,
     () => !!getCtor(),
@@ -168,6 +172,19 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
     setError(null);
   };
 
+  /** Endless practice: the next batch skips what this session already showed (and repeats only when all were seen). */
+  async function more() {
+    setLoading(true);
+    seen.current = [...seen.current, ...sentences.map((x) => x.key)].slice(-2000);
+    const res = await moreSentencesAction(seen.current);
+    setLoading(false);
+    if (!res.ok) return setError(res.error);
+    setSentences(res.data);
+    setScores({});
+    setRound((r) => r + 1);
+    go(0);
+  }
+
   if (!s) return <p className="rounded-3xl border border-dashed border-border p-10 text-center text-muted">Complete uma lição para liberar frases de pronúncia.</p>;
 
   const dots = (
@@ -197,10 +214,19 @@ export function SpeakPractice({ sentences, accent }: { sentences: Sentence[]; ac
       <Button variant="outline" disabled={i === 0} onClick={() => go(i - 1)} className="justify-self-start">
         <ChevronLeft className="size-4" /> Anterior
       </Button>
-      <span className="text-sm tabular-nums text-muted">{i + 1}/{sentences.length}</span>
-      <Button variant={result && result.overall >= 0.8 ? "primary" : "outline"} disabled={i >= sentences.length - 1} onClick={() => go(i + 1)} className="justify-self-end">
-        Próxima <ChevronRight className="size-4" />
-      </Button>
+      <span className="text-center text-sm tabular-nums text-muted">
+        {i + 1}/{sentences.length}
+        {round > 1 && <span className="block text-xs">rodada {round}</span>}
+      </span>
+      {i < sentences.length - 1 ? (
+        <Button variant={result && result.overall >= 0.8 ? "primary" : "outline"} onClick={() => go(i + 1)} className="justify-self-end">
+          Próxima <ChevronRight className="size-4" />
+        </Button>
+      ) : (
+        <Button variant="primary" disabled={loading} onClick={more} className="justify-self-end">
+          {loading ? "Carregando…" : "Mais frases"} <ChevronRight className="size-4" />
+        </Button>
+      )}
     </div>
   );
 

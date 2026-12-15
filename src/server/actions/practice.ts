@@ -7,7 +7,8 @@ import { db } from "../db";
 import { activeCourse } from "../services/user";
 import { ALL_ACCENTS } from "@/lib/courses";
 import { enforce } from "../services/rate-limit";
-import { importText, savePronunciation, writeJournal } from "../services/practice";
+import { importText, pronunciationStats, savePronunciation, speakingSentences, writeJournal } from "../services/practice";
+import { getViewer } from "../services/user";
 import { run } from "./result";
 
 const ltMatches = z
@@ -61,5 +62,17 @@ export async function deleteImportAction(id: string) {
     await db.importedSource.deleteMany({ where: { id: z.string().max(40).parse(id), userId } });
     revalidatePath("/import");
     return null;
+  });
+}
+
+/** Next batch of pronunciation sentences; `seen` = keys already shown in this session. */
+export async function moreSentencesAction(seen: string[]) {
+  return run(async () => {
+    const userId = await requireUserId();
+    await enforce(`speak-more:${userId}`, 60, 60);
+    const keys = z.array(z.string().max(16)).max(2000).parse(seen);
+    const v = await getViewer();
+    const stats = await pronunciationStats(userId, v.course.lang);
+    return speakingSentences(userId, v.courseId, v.accent, { seen: keys, hardWords: stats.hardWords.map((w) => w.word) });
   });
 }
