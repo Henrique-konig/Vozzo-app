@@ -1,10 +1,12 @@
 import "server-only";
 import { accentFor, courseLang } from "@/lib/courses";
+import { glossKey, splitWords, type GlossSide } from "@/lib/gloss";
 import { db } from "../db";
 import { commonErrorsFor, content, courseLessons, getExercise, getLesson, trackOf } from "../content";
 import { toPublic, type PublicExercise } from "../content/public";
 import { checkAnswer, type Answer } from "../domain/answer-check";
 import { localDate } from "../domain/dates";
+import { lookupGloss } from "../domain/gloss";
 import { gradeFor, newCard, review } from "../domain/srs";
 import { unlockState } from "../domain/unlock";
 import { easierExercise } from "../domain/swap";
@@ -85,7 +87,9 @@ export async function submitAnswer(userId: string, args: { attemptId: string; ex
     for (const itemId of ex.itemIds) {
       const existing = await tx.reviewCard.findUnique({ where: { userId_itemId: { userId, itemId } } });
       if (existing?.suspended) continue;
-      const next = review(existing ?? newCard(now), gradeFor(outcome.result, true), now);
+      // A right answer after peeking at a word's translation is graded as "almost": the word comes back sooner.
+      const grade = outcome.result === "correct" && (attempt.hints as string[]).includes(ex.id) ? "almost" : outcome.result;
+      const next = review(existing ?? newCard(now), gradeFor(grade, true), now);
       const wrong = outcome.result === "wrong" ? 1 : 0;
       await tx.reviewCard.upsert({
         where: { userId_itemId: { userId, itemId } },
@@ -163,10 +167,11 @@ export async function completeAttempt(userId: string, attemptId: string): Promis
   if (ids.some((id) => !answered.has(id))) throw new LessonError("Responda todos os exercícios");
 
   const seen = new Set<string>();
+  const hints = new Set(attempt.hints as string[]);
   const scored: ScoredAnswer[] = attempt.answers.map((a) => {
     const firstTry = !seen.has(a.exerciseId);
     seen.add(a.exerciseId);
-    return { exerciseId: a.exerciseId, result: a.result as ScoredAnswer["result"], firstTry, suspicious: a.suspicious };
+    return { exerciseId: a.exerciseId, result: a.result as ScoredAnswer["result"], firstTry, suspicious: a.suspicious, hinted: hints.has(a.exerciseId) };
   });
   const xp = lessonXp(scored);
   const user = await db.user.findUniqueOrThrow({ where: { id: userId }, select: { timezone: true } });
@@ -207,3 +212,26 @@ export async function completeAttempt(userId: string, attemptId: string): Promis
 }
 
 export { content };
+
+/**
+ * Tap-a-word: the translation of one word of the exercise prompt. Before the answer it counts as a hint
+ * (no first-try XP, no perfect, the word comes back sooner); after the answer it is free.
+ */
+export async function lookupWord(userId: string, args: { attemptId: string; exerciseId: string; word: string; side: GlossSide }) {
+  const attempt = await db.lessonAttempt.findUnique({ where: { id: args.attemptId }, select: { userId: true, completedAt: true, exerciseIds: true, courseId: true } });
+  if (!attempt || attempt.userId !== userId) throw new LessonError("Tentativa não encontrada");
+  if (attempt.completedAt) throw new LessonError("Lição já concluída");
+  if (!(attempt.exerciseIds as string[]).includes(args.exerciseId)) throw new LessonError("Exercício fora desta lição");
+  const ex = getExercise(args.exerciseId);
+  const key = glossKey(args.word);
+  const prompt = "text" in ex.prompt ? ex.prompt.text : "";
+  if (!splitWords(prompt).some((p) => p.word && glossKey(p.text) === key)) throw new LessonError("Palavra fora do enunciado");
+
+  const hit = lookupGloss(content.glossary[attempt.courseId], args.word, args.side);
+  if (!hit) return { gloss: null };
+  const answered = await db.exerciseAnswer.findFirst({ where: { attemptId: args.attemptId, exerciseId: ex.id }, select: { id: true } });
+  if (!answered) {
+    await db.$executeRaw`UPDATE "LessonAttempt" SET "hints" = "hints" || to_jsonb(${ex.id}::text) WHERE "id" = ${args.attemptId} AND NOT ("hints" ? ${ex.id})`;
+  }
+  return { gloss: hit.gloss, word: hit.word, hinted: !answered };
+}

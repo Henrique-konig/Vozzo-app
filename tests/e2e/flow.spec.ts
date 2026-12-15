@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import type { CompiledContent, Exercise } from "../../src/server/content/types";
 import { easierExercise } from "../../src/server/domain/swap";
+import { lookupGloss } from "../../src/server/domain/gloss";
+import { promptSegments, splitWords } from "../../src/lib/gloss";
 
 const content = JSON.parse(readFileSync("src/generated/content.json", "utf8")) as CompiledContent;
 
@@ -89,6 +91,34 @@ test("sign up → onboarding → complete a lesson → streak lit, next lesson u
   await expect(page.getByTitle("Sequência acesa hoje")).toBeVisible();
   await expect(page.getByRole("link", { name: "Cumprimentos (concluída)" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Meu nome é…", exact: true })).toBeVisible();
+});
+
+test("toque na palavra: a prompt word shows its translation and the lesson no longer counts as perfect", async ({ page }) => {
+  await signUp(page);
+  await page.getByRole("link", { name: "Cumprimentos" }).click();
+  const section = page.locator('section[data-state="open"]');
+  for (let i = 0; i < 20; i++) {
+    await expect(section).toHaveCount(1);
+    const ex = content.exercises[(await section.getAttribute("data-exercise"))!] as Exercise;
+    const text = "text" in ex.prompt ? ex.prompt.text : "";
+    const hit = promptSegments(ex.type, text)
+      .flatMap((seg) => splitWords(seg.text).filter((p) => p.word).map((p) => ({ word: p.text, g: lookupGloss(content.glossary["pt-en"], p.text, seg.side) })))
+      .find((w) => w.g);
+    if (ex.type !== "MATCH_PAIRS" && !ex.type.startsWith("LISTEN") && hit) {
+      await section.locator("[data-gloss]", { hasText: new RegExp(`^${hit.word}$`) }).first().click();
+      await expect(page.getByRole("tooltip")).toContainText(hit.g!.gloss);
+      await expect(page.getByRole("tooltip")).toContainText("conta como dica");
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("tooltip")).toHaveCount(0);
+      break;
+    }
+    await answerCorrectly(page);
+    await page.waitForTimeout(450);
+    await page.getByRole("button", { name: "Verificar" }).click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+  }
+  await finishLesson(page);
+  await expect(page.getByRole("heading", { name: "Lição concluída!" })).toBeVisible();
 });
 
 test("treinar erros da semana: a missed word opens a focused session", async ({ page }) => {

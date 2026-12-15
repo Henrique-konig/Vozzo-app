@@ -57,4 +57,6 @@ export type CompiledContent = {
   commonErrors: Record<string, CommonError[]>; // by course
   /** Generated audio hashes per course and accent (from public/audio/<course>/<accent>/manifest.json). */
   audio: Record<string, Record<string, string[]>>;
+  /** Tap-a-word dictionary per course: course language → pt (toPt) and pt → course language (fromPt), keys from glossKey. */
+  glossary: Record<string, { toPt: Record<string, string>; fromPt: Record<string, string> }>;
 };

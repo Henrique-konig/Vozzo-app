@@ -16,6 +16,10 @@ describe("lessonXp", () => {
   it("suspicious answers earn nothing", () => {
     expect(lessonXp([a("correct", true, true), a("correct", true, true)]).total).toBe(0);
   });
+  it("a hinted right answer keeps accuracy but loses first-try XP, combo and perfect", () => {
+    const xp = lessonXp([...Array.from({ length: 4 }, () => a("correct")), { ...a("correct"), hinted: true }]);
+    expect(xp).toMatchObject({ firstTry: 4, combo: 0, perfect: 0, isPerfect: false, accuracy: 1, total: 14 });
+  });
 });
 
 describe("misc", () => {

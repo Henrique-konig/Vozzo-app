@@ -10,6 +10,7 @@ import { z } from "zod";
 import { CEFR, commonErrorFileSchema, unitFileSchema, type CommonError } from "../src/server/content/schema";
 import type { CompiledContent, Exercise, LearningItem } from "../src/server/content/types";
 import { audioHash, detectItems, slug, targetTexts } from "./content-lib";
+import { glossKey } from "../src/lib/gloss";
 
 const ROOT = join(import.meta.dirname, "..");
 const DEFAULT_CONTENT = join(ROOT, "content");
@@ -46,7 +47,7 @@ function load<T>(file: string, schema: z.ZodType<T>): T | null {
 export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors: string[]; warnings: string[] } {
   errors = [];
   warnings = [];
-  const out: CompiledContent = { version: "", courses: {}, units: {}, lessons: {}, exercises: {}, items: {}, commonErrors: {}, audio: {} };
+  const out: CompiledContent = { version: "", courses: {}, units: {}, lessons: {}, exercises: {}, items: {}, commonErrors: {}, audio: {}, glossary: {} };
 
   // Common errors (D2)
   for (const file of existsSync(join(CONTENT, "common-errors")) ? walk(join(CONTENT, "common-errors")) : []) {
@@ -67,7 +68,7 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
     out.commonErrors[data.course] = data.errors as CommonError[];
   }
 
-  const unitFiles = walk(CONTENT).filter((f) => !f.includes(`${join(CONTENT, "common-errors")}`));
+  const unitFiles = walk(CONTENT).filter((f) => !f.includes(`${join(CONTENT, "common-errors")}`) && !f.includes(`${join(CONTENT, "glossary")}`));
   for (const file of unitFiles.sort()) {
     const u = load(file, unitFileSchema);
     if (!u) continue;
@@ -160,6 +161,7 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
     });
     for (const ids of Object.values(c.tracks)) ids.sort((a, b) => out.units[a].number - out.units[b].number);
   }
+  buildGlossary(CONTENT, out);
   for (const c of Object.keys(out.courses)) {
     const dir = join(ROOT, "public/audio", c);
     out.audio[c] = {};
@@ -171,6 +173,37 @@ export function build(CONTENT = DEFAULT_CONTENT): { out: CompiledContent; errors
   }
   out.version = audioHash(JSON.stringify(out));
   return { out, errors, warnings };
+}
+
+const ARTICLES = new Set(["the", "a", "an", "der", "die", "das", "ein", "eine", "el", "la", "los", "las", "un", "una"]);
+const glossFileSchema = z.object({ course: z.string(), toPt: z.record(z.string(), z.string()).default({}), fromPt: z.record(z.string(), z.string()).default({}) });
+
+/** Word → translation per course: single-word items (and "der Hund"-style nouns) both ways, then content/glossary/<course>.yaml on top. */
+function buildGlossary(CONTENT: string, out: CompiledContent) {
+  for (const c of Object.keys(out.courses)) out.glossary[c] = { toPt: {}, fromPt: {} };
+  for (const it of Object.values(out.items)) {
+    const g = out.glossary[it.id.split(".")[0]];
+    if (!g || it.kind === "rule") continue;
+    const words = it.term.split(/\s+/).map(glossKey).filter(Boolean);
+    const word = words.length === 1 ? words[0] : words.length === 2 && ARTICLES.has(words[0]) ? words[1] : undefined;
+    if (word) g.toPt[word] ??= it.translation;
+    for (const t of it.translation.replace(/\([^)]*\)/g, "").split(/\s*[/,]\s*/)) {
+      const k = glossKey(t.replace(/^(?:o|a|os|as|um|uma)\s+/i, ""));
+      if (k && !/\s/.test(k)) g.fromPt[k] ??= it.term;
+    }
+  }
+  const dir = join(CONTENT, "glossary");
+  for (const file of existsSync(dir) ? walk(dir) : []) {
+    const data = load(file, glossFileSchema);
+    if (!data) continue;
+    const g = out.glossary[data.course];
+    if (!g) {
+      fail(file, `curso desconhecido ${data.course}`);
+      continue;
+    }
+    for (const [k, v] of Object.entries(data.toPt)) g.toPt[glossKey(k)] = v;
+    for (const [k, v] of Object.entries(data.fromPt)) g.fromPt[glossKey(k)] = v;
+  }
 }
 
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
