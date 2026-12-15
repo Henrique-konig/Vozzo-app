@@ -7,6 +7,8 @@ import { applyCorrections, type LtMatch } from "../domain/journal";
 import { courseInfo, courseLang, courseOfAccent } from "@/lib/courses";
 import { analyzeImport } from "../domain/import-text";
 import { scoreBest, type WordScore } from "../domain/pronunciation";
+import { nextSentences } from "../domain/speaking";
+import type { CefrLevel } from "../content/schema";
 import { applyActivity } from "./progress";
 import { addDays } from "../domain/dates";
 import { LessonError } from "./lesson";
@@ -73,20 +75,42 @@ export async function journalStats(userId: string, courseId: string, today: stri
   return { entries: all.length, words, streak, writtenToday: days.has(today), days: [...days] };
 }
 
-/** Sentences to practice speaking: examples of words the learner has studied, then the course's first ones. */
-export async function speakingSentences(userId: string, courseId: string, accent: string, limit = 12) {
-  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true }, orderBy: { due: "asc" }, take: 60 });
-  const studied = cards.map((c) => content.items[c.itemId]).filter(Boolean);
-  const all = Object.values(content.items).filter((i) => i.id.startsWith(`${courseId}.`));
-  const seen = new Set<string>();
-  const out: { itemId: string; text: string; translation: string; audioUrl?: string }[] = [];
-  for (const i of [...studied, ...all]) {
-    if (!i.example || seen.has(i.example)) continue;
-    seen.add(i.example);
-    out.push({ itemId: i.id, text: i.example, translation: i.translation, audioUrl: audioFor(courseId, accent, i.example) });
-    if (out.length >= limit) break;
-  }
-  return out;
+type SpeakSentence = { key: string; itemId?: string; text: string; translation: string; words: string[]; level: CefrLevel; studied: boolean };
+const pools = new Map<string, Omit<SpeakSentence, "studied">[]>();
+const textKey = (t: string) => [...t].reduce((h, ch) => Math.imul(h ^ ch.codePointAt(0)!, 16777619) >>> 0, 2166136261).toString(36);
+
+/** Every sentence of a course worth saying out loud: item examples (with the word they teach) and listening exercises. */
+function speakPool(courseId: string) {
+  let pool = pools.get(courseId);
+  if (pool) return pool;
+  const lang = courseLang(courseId);
+  const byText = new Map<string, Omit<SpeakSentence, "studied">>();
+  const add = (text: string, level: CefrLevel, itemId?: string, translation = "") => {
+    if (byText.has(text) || !/\s/.test(text.trim())) return;
+    byText.set(text, { key: textKey(text), itemId, text, translation, level, words: normalize(text, lang).split(" ").filter(Boolean) });
+  };
+  for (const i of Object.values(content.items)) if (i.id.startsWith(`${courseId}.`) && i.example) add(i.example, i.level, i.id, `${i.term} = ${i.translation}`);
+  for (const e of Object.values(content.exercises))
+    if (e.id.startsWith(`${courseId}.`) && (e.type === "LISTEN_TYPE" || e.type === "LISTEN_SELECT")) add(e.prompt.audioText, e.level);
+  pool = [...byText.values()];
+  pools.set(courseId, pool);
+  return pool;
+}
+
+export const SPEAK_BATCH = 12;
+
+/** A batch of sentences to practice speaking; call again with the keys already shown for the next one, endlessly. */
+export async function speakingSentences(userId: string, courseId: string, accent: string, opts: { seen?: string[]; hardWords?: string[] } = {}) {
+  const cards = await db.reviewCard.findMany({ where: { userId, itemId: { startsWith: `${courseId}.` } }, select: { itemId: true } });
+  const studied = new Set(cards.map((c) => c.itemId));
+  const pool = speakPool(courseId).map((s) => ({ ...s, studied: !!s.itemId && studied.has(s.itemId) }));
+  return nextSentences(pool, { seen: new Set(opts.seen), hardWords: new Set(opts.hardWords), limit: SPEAK_BATCH }).map((s) => ({
+    key: s.key,
+    itemId: s.itemId,
+    text: s.text,
+    translation: s.translation,
+    audioUrl: audioFor(courseId, accent, s.text),
+  }));
 }
 
 /** Recent pronunciation results in one language: averages, best score and the words most often not recognized. */

@@ -266,6 +266,20 @@ test("pronunciation falls back to record-and-compare without speech recognition 
   await expect(page.getByText(/^2\//)).toBeVisible();
 });
 
+test("pronunciation never runs out: after the batch, more new sentences come", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/speak");
+  const first = new Set<string>();
+  for (let k = 0; k < 12; k++) {
+    first.add((await page.locator("p[lang]").first().textContent())!);
+    if (k < 11) await page.getByRole("button", { name: "Próxima" }).click();
+  }
+  await page.getByRole("button", { name: "Mais frases" }).click();
+  await expect(page.getByText("rodada 2")).toBeVisible();
+  await expect(page.getByText(/^1\/12/)).toBeVisible();
+  expect(first.has((await page.locator("p[lang]").first().textContent())!)).toBe(false);
+});
+
 test("perfect placement → C2 path opens right away, lower levels stay free", async ({ page }) => {
   await page.goto("/login");
   await page.getByLabel("E-mail de teste").fill(`e2e-pl-${Date.now()}@teste.dev`);
